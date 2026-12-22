@@ -29,10 +29,40 @@ SOURCES = [
     "https://www.vpngate.net/api/iphone/",
     "https://cdn.jsdelivr.net/gh/GeorgeXie2333/vpngate-list-mirror@latest/data/vpngate.csv",
 ]
-COUNTRIES = ("JP", "KR")
-PER_COUNTRY = 14
-MIN_PER_COUNTRY = 6
+# JP/KR are the core pools; other countries are added dynamically when the
+# VPN Gate list has enough residential candidates (global volunteer pool).
+CORE_COUNTRIES = ("JP", "KR")
+PER_COUNTRY = {"JP": 14, "KR": 14}
+DEFAULT_PER_COUNTRY = 8
+MIN_PER_COUNTRY = {"JP": 6, "KR": 6}
 CANDIDATES_PER_COUNTRY = 30
+MAX_COUNTRIES = 14
+COUNTRY_LABEL = {
+    "JP": ("🇯🇵", "日本"), "KR": ("🇰🇷", "韩国"), "US": ("🇺🇸", "美国"),
+    "RU": ("🇷🇺", "俄罗斯"), "TH": ("🇹🇭", "泰国"), "VN": ("🇻🇳", "越南"),
+    "ID": ("🇮🇩", "印尼"), "GB": ("🇬🇧", "英国"), "CA": ("🇨🇦", "加拿大"),
+    "HR": ("🇭🇷", "克罗地亚"), "MX": ("🇲🇽", "墨西哥"), "JO": ("🇯🇴", "约旦"),
+    "VE": ("🇻🇪", "委内瑞拉"), "GD": ("🇬🇩", "格林纳达"), "TW": ("🇹🇼", "台湾"),
+    "HK": ("🇭🇰", "香港"), "SG": ("🇸🇬", "新加坡"), "AU": ("🇦🇺", "澳大利亚"),
+    "DE": ("🇩🇪", "德国"), "FR": ("🇫🇷", "法国"), "NL": ("🇳🇱", "荷兰"),
+    "IN": ("🇮🇳", "印度"), "BR": ("🇧🇷", "巴西"), "PH": ("🇵🇭", "菲律宾"),
+    "MY": ("🇲🇾", "马来西亚"), "UA": ("🇺🇦", "乌克兰"), "PL": ("🇵🇱", "波兰"),
+    "ES": ("🇪🇸", "西班牙"), "IT": ("🇮🇹", "意大利"), "SE": ("🇸🇪", "瑞典"),
+    "CH": ("🇨🇭", "瑞士"), "AT": ("🇦🇹", "奥地利"), "BE": ("🇧🇪", "比利时"),
+    "CZ": ("🇨🇿", "捷克"), "RO": ("🇷🇴", "罗马尼亚"), "HU": ("🇭🇺", "匈牙利"),
+    "BG": ("🇧🇬", "保加利亚"), "RS": ("🇷🇸", "塞尔维亚"), "LT": ("🇱🇹", "立陶宛"),
+    "LV": ("🇱🇻", "拉脱维亚"), "EE": ("🇪🇪", "爱沙尼亚"), "FI": ("🇫🇮", "芬兰"),
+    "NO": ("🇳🇴", "挪威"), "DK": ("🇩🇰", "丹麦"), "IE": ("🇮🇪", "爱尔兰"),
+    "PT": ("🇵🇹", "葡萄牙"), "GR": ("🇬🇷", "希腊"), "TR": ("🇹🇷", "土耳其"),
+    "IL": ("🇮🇱", "以色列"), "EG": ("🇪🇬", "埃及"), "ZA": ("🇿🇦", "南非"),
+    "AR": ("🇦🇷", "阿根廷"), "CL": ("🇨🇱", "智利"), "CO": ("🇨🇴", "哥伦比亚"),
+    "PE": ("🇵🇪", "秘鲁"), "NZ": ("🇳🇿", "新西兰"), "PK": ("🇵🇰", "巴基斯坦"),
+    "BD": ("🇧🇩", "孟加拉"), "LK": ("🇱🇰", "斯里兰卡"), "NP": ("🇳🇵", "尼泊尔"),
+    "KH": ("🇰🇭", "柬埔寨"), "MM": ("🇲🇲", "缅甸"), "LA": ("🇱🇦", "老挝"),
+}
+def label(cc):
+    flag, name = COUNTRY_LABEL.get(cc, ("🌍", cc))
+    return flag, name
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_YAML = os.environ.get("OUTPUT_YAML", os.path.join(HERE, "vpngate-jp-kr.yaml"))
@@ -141,6 +171,13 @@ def score(row):
 
 def main():
     rows = fetch_rows()
+    from collections import Counter
+    counts = Counter(r.get("CountryShort") for r in rows
+                     if not (r.get("HostName") or "").startswith("public-vpn"))
+    extra = [cc for cc, n in counts.most_common()
+             if cc not in CORE_COUNTRIES and n >= 2]
+    COUNTRIES = list(CORE_COUNTRIES) + extra[:MAX_COUNTRIES - len(CORE_COUNTRIES)]
+    print("countries:", [(cc, counts.get(cc, 0)) for cc in COUNTRIES])
     candidates = {}
     for cc in COUNTRIES:
         cand = [r for r in rows
@@ -176,22 +213,24 @@ def main():
             alive = list(ex.map(lambda it: tcp_alive(it[1]["server"], it[1]["port"]), tcp_items))
         live = [item for item, ok in zip(tcp_items, alive) if ok]
         live.sort(key=lambda it: (it[2].get("proxy", True), -score(it[0])))
-        sel[cc] = live[:PER_COUNTRY]
+        sel[cc] = live[:PER_COUNTRY.get(cc, DEFAULT_PER_COUNTRY)]
         print(cc, "residential", len(clean), "tcp-live", len(live), "picked", len(sel[cc]))
         for r, o, v in sel[cc]:
             print(" ", cc, r["HostName"], r["IP"], o["proto"], o["port"],
                   "proxy=", v.get("proxy"), v.get("isp"))
 
-    for cc in COUNTRIES:
-        if len(sel[cc]) < MIN_PER_COUNTRY:
+    for cc in CORE_COUNTRIES:
+        if len(sel[cc]) < MIN_PER_COUNTRY[cc]:
             raise SystemExit(
                 f"{cc} only {len(sel[cc])} live residential nodes "
-                f"(< {MIN_PER_COUNTRY}); keeping old subscription untouched")
+                f"(< {MIN_PER_COUNTRY[cc]}); keeping old subscription untouched")
+    COUNTRIES = [cc for cc in COUNTRIES if sel[cc]]
+    print("kept countries:", COUNTRIES)
 
     def yq(text, indent):
         return "\n".join(" " * indent + l for l in text.strip().splitlines())
 
-    proxies, names = [], {"JP": [], "KR": []}
+    proxies, names = [], {cc: [] for cc in COUNTRIES}
     for cc in COUNTRIES:
         for i, (r, o, v) in enumerate(sel[cc], 1):
             host = re.sub(r"[^A-Za-z0-9_-]", "-", r["HostName"] or "node")
@@ -221,7 +260,7 @@ def main():
         return "\n".join(g)
 
     yaml_text = "\n".join([
-        "# VPN Gate JP+KR home-broadband nodes (volunteer exits, may die anytime;",
+        "# VPN Gate global home-broadband nodes (volunteer exits, may die anytime;",
         "# regenerated hourly by GitHub Actions - do not edit by hand)",
         "mixed-port: 7890", "allow-lan: false", "mode: rule",
         "log-level: info", "ipv6: false", "proxies:"] + proxies + [
@@ -244,7 +283,7 @@ def main():
                    for r, o, v in sel[cc]] for cc in COUNTRIES}
     with open(OUT_REPORT, "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=1)
-    print("JP", len(names["JP"]), "KR", len(names["KR"]), "->", OUT_YAML)
+    print({cc: len(names[cc]) for cc in COUNTRIES}, "total", sum(len(v) for v in names.values()), "->", OUT_YAML)
 
 
 if __name__ == "__main__":
