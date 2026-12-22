@@ -265,14 +265,15 @@ def main():
         "mixed-port: 7890", "allow-lan: false", "mode: rule",
         "log-level: info", "ipv6: false", "proxies:"] + proxies + [
         "proxy-groups:",
-        group("🏠 日韩家宽", "select",
-              ["🇯🇵 日本家宽", "🇰🇷 韩国家宽", "⚡ 日本自动", "⚡ 韩国自动"]),
-        group("🇯🇵 日本家宽", "select", names["JP"]),
-        group("🇰🇷 韩国家宽", "select", names["KR"]),
-        group("⚡ 日本自动", "url-test", names["JP"]),
-        group("⚡ 韩国自动", "url-test", names["KR"]),
+        group("🏠 全球家宽", "select",
+              [f"{label(cc)[0]} {label(cc)[1]}家宽" for cc in COUNTRIES] +
+              [f"⚡ {label(cc)[1]}自动" for cc in COUNTRIES]),
+        ] + [group(f"{label(cc)[0]} {label(cc)[1]}家宽", "select", names[cc])
+             for cc in COUNTRIES] +
+        [group(f"⚡ {label(cc)[1]}自动", "url-test", names[cc])
+         for cc in COUNTRIES] + [
         "rules:", "  - GEOSITE,cn,DIRECT", "  - GEOIP,CN,DIRECT",
-        "  - MATCH,🏠 日韩家宽", ""])
+        "  - MATCH,🏠 全球家宽", ""])
 
     tmp = OUT_YAML + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
