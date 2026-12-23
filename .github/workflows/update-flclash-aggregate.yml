@@ -46,6 +46,8 @@ jobs:
         run: curl --fail --location --retry 3 --output GeoLite2-Country.mmdb https://raw.githubusercontent.com/P3TERX/GeoLite.mmdb/download/GeoLite2-Country.mmdb
       - name: Test country and residential classification
         run: python -m unittest discover -s tests -v
+        env:
+          PYTHONPATH: scripts
       - name: Install Linux Mihomo for configuration verification
         run: |
           mkdir -p .cache/mihomo
