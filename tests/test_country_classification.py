@@ -2,6 +2,7 @@ import unittest
 
 import geo_classify as geo
 import build_flclash_aggregate as build
+from native_core_audit import node_key as audit_node_key
 
 
 class CountryClassificationTests(unittest.TestCase):
@@ -195,6 +196,75 @@ class CountryClassificationTests(unittest.TestCase):
         self.assertEqual(provider["type"], "http")
         self.assertEqual(provider["interval"], 86400)
         self.assertNotEqual(provider["url"], source["aggregate_url"])
+
+    def test_latency_hash_and_flag_code_regressions(self):
+        self.assertNotEqual(geo.country_from_name("🇻🇳 VN 162ms"), "MS")
+        self.assertEqual(geo.country_from_name("美国 118 [1a01296ad3bfb00b]"), "US")
+        self.assertEqual(geo.country_from_name("🇨🇳TW-家宽-01"), "TW")
+        self.assertEqual(geo.country_from_name("GB【高速节点：https://gb.example.com】"), "GB")
+        self.assertEqual(geo.country_from_name("台湾01|501ms|14Mbps|住宅"), "TW")
+        self.assertEqual(geo.country_from_name("泰国-曼谷-07【家宽】"), "TH")
+
+    def test_node_name_country_wins_over_source_hint_in_source_code(self):
+        source = {"key": "us-src", "country_hint": "🇺🇸 美国"}
+        self.assertEqual(build.source_code({"name": "🇸🇬 Singapore 02"}, source), "SG")
+        self.assertEqual(build.source_code({"name": "🇬🇧 GB-07"}, source), "GB")
+        self.assertEqual(build.source_code({"name": "plain-node-9"}, source), "US")
+
+    def test_audit_node_key_matches_build_node_key(self):
+        node = build.normalize_node({"name": "n1", "type": "ss", "server": "192.0.2.9", "port": "8388", "cipher": "aes-256-gcm", "password": "pw"})
+        self.assertEqual(audit_node_key(node), build.node_key(node))
+
+    def test_verified_audit_filters_fake_flags_dead_and_untested(self):
+        sources = [
+            {"key": "normal", "label": "免费normal", "url": "https://example.com/normal.yaml", "country_hint": "🇺🇸 美国"},
+            {"key": "home", "label": "住宅韩国", "url": "https://example.com/home.yaml", "residential": True},
+        ]
+        fake_us_real_th = {"name": "美国 01", "type": "ss", "server": "192.0.2.11", "port": 8388, "cipher": "aes-256-gcm", "password": "a"}
+        dead_us = {"name": "美国 02", "type": "ss", "server": "192.0.2.12", "port": 8388, "cipher": "aes-256-gcm", "password": "b"}
+        untested_jp = {"name": "日本 03", "type": "ss", "server": "192.0.2.13", "port": 8388, "cipher": "aes-256-gcm", "password": "c"}
+        real_kr_res = {"name": "🇰🇷 韩国 (South Korea) 01 (家宽)", "type": "trojan", "server": "192.0.2.14", "port": 443, "password": "d"}
+        fallbacks = {"normal": [fake_us_real_th, dead_us, untested_jp], "home": [real_kr_res]}
+        import build_flclash_aggregate as b
+        # Patch load_source via fallbacks/cache by temporarily intercepting
+        orig_load = b.load_source
+        b.load_source = lambda s, c, fb=None: ({"proxies": fallbacks[s["key"]]}, {"ok": True, "fetch": "mock", "url_used": "mock", "errors": []})
+        try:
+            keys = {name: b.node_key(b.normalize_node(n)) for name, n in (
+                ("fake", fake_us_real_th), ("dead", dead_us), ("untested", untested_jp), ("res", real_kr_res)
+            )}
+            audit = {
+                keys["fake"]: {"alive": True, "country": "TH", "exit_ip": "1.2.3.4", "checked_at": 1},
+                keys["dead"]: {"alive": False, "country": "", "checked_at": 1},
+                keys["res"]: {"alive": True, "country": "KR", "exit_ip": "5.6.7.8", "checked_at": 1},
+            }
+            cfg, status, classification = b.build_flattened(
+                sources, None, fallbacks, audit_results=audit, require_verified=True
+            )
+        finally:
+            b.load_source = orig_load
+
+        names = [n["name"] for n in cfg["proxies"]]
+        # Fake US exiting in TH must carry [TH] marker and land only in Thailand.
+        th_names = [n for n in names if n.startswith("[TH]")]
+        self.assertEqual(len(th_names), 1)
+        self.assertIn("美国 01", th_names[0])
+        self.assertFalse(any(n.startswith("[US]") for n in names))
+        self.assertFalse(any("美国 02" in n for n in names))
+        self.assertFalse(any("日本 03" in n for n in names))
+        self.assertEqual(classification["normal"]["country_codes"], ["TH"])
+        self.assertEqual(classification["home"]["country_codes"], ["KR"])
+
+        groups = {g["name"]: g for g in cfg["proxy-groups"]}
+        self.assertIn("🇹🇭 泰国", groups)
+        self.assertIn("🏠 韩国", groups)
+        self.assertNotIn("🇺🇸 美国", groups)
+        self.assertFalse(any("其他地区" in g for g in groups))
+        self.assertEqual(groups["🇹🇭 泰国"]["proxies"][0], "🇹🇭 泰国 · 自动选择")
+        self.assertEqual(groups["🇹🇭 泰国 · 自动选择"]["tolerance"], 0)
+        self.assertEqual(groups["🇹🇭 泰国 · 自动选择"]["type"], "url-test")
+        self.assertEqual(groups["🧭 节点总控"]["proxies"][0], "🚀 自动选择")
+        self.assertEqual(groups["🧭 节点总控"]["proxies"][2], "🏠 住宅")
 
 
 if __name__ == "__main__":

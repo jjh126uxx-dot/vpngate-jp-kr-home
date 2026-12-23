@@ -10,6 +10,8 @@ on:
       - "fallbacks-flclash.json"
       - "scripts/build_flclash_aggregate.py"
       - "scripts/geo_classify.py"
+      - "scripts/exit_audit.py"
+      - "scripts/native_core_audit.py"
       - "scripts/validate_flclash_aggregate.py"
       - "tests/test_country_classification.py"
       - "requirements-flclash.txt"
@@ -55,6 +57,8 @@ jobs:
           gzip -dc .cache/mihomo/mihomo.gz > .cache/mihomo/mihomo
           chmod +x .cache/mihomo/mihomo
       - name: Build dynamic and flattened subscriptions
+        env:
+          AUDIT_BUDGET: "3000"
         run: |
           python scripts/build_flclash_aggregate.py \
             --sources sources.json \
@@ -63,6 +67,11 @@ jobs:
             --static-output output/flclash-aggregate.yaml \
             --status-output output/flclash-aggregate-status.json \
             --cache-dir .cache/flclash-sources \
+            --exit-audit-cache exit-audit-cache.json \
+            --audit-mihomo .cache/mihomo/mihomo \
+            --audit-budget "$AUDIT_BUDGET" \
+            --audit-workers 64 \
+            --require-verified \
             --min-nodes 200
       - name: Validate country groups and provider refresh intervals
         run: python scripts/validate_flclash_aggregate.py flclash-aggregate.yaml output/flclash-aggregate.yaml
@@ -74,7 +83,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add flclash-aggregate.yaml output classified-providers countries.json sources.json fallbacks-flclash.json scripts/build_flclash_aggregate.py scripts/geo_classify.py scripts/validate_flclash_aggregate.py tests/test_country_classification.py requirements-flclash.txt
+          git add flclash-aggregate.yaml output classified-providers exit-audit-cache.json countries.json sources.json fallbacks-flclash.json scripts/build_flclash_aggregate.py scripts/geo_classify.py scripts/exit_audit.py scripts/native_core_audit.py scripts/validate_flclash_aggregate.py tests/test_country_classification.py requirements-flclash.txt
           if git diff --cached --quiet; then
             echo "no change"
           else

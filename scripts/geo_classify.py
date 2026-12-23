@@ -79,11 +79,103 @@ def sort_country_codes(codes) -> list[str]:
     return sorted(set(codes), key=lambda code: _COUNTRY_ORDER.get(code, (len(COUNTRY_REGIONS), 999)) + (BY_CODE.get(code, {}).get("name_zh", code), code))
 
 
-def flag_code(text: str) -> str:
+# Strip trailing latency ("123ms"), throughput ("2.4MB/s"), volume ("140MB") and
+# hex hash tags ("[fb78c1...]") before hunting two-letter country codes, so
+# "162ms" never matches MS and "1GB" never matches GB.
+_LATENCY_RE = re.compile(r"\d+(?:\.\d+)?\s*(?:ms|毫秒|s|秒)\b", re.I)
+_BANDWIDTH_RE = re.compile(r"\d+(?:\.\d+)?\s*(?:[KMGT]?B(?:/s)?|[KMGT]bps|Mbps|Gbps|mbps|kbps)\b", re.I)
+_HEX_TOKEN_RE = re.compile(r"\b[0-9a-fA-F]{7,}\b")
+
+# Two-letter tokens that are almost never a country in a proxy name unless
+# accompanied by a flag or full country name.
+SOFT_AMBIGUOUS_CODES = {
+    "NO", "SO", "AM", "AS", "BY", "OR", "ON", "TO", "TV", "ME", "MD",
+    "CD", "CF", "TD", "BI", "NA", "IO", "IN",
+}
+# Note: IN is kept for exact uppercase "IN" tokens ("IN · VLESS") while lowercase "in"
+# is never matched because we use case-sensitive matching below.
+
+_UPPER_ALIAS_MAP: dict[str, str] = {}
+for item in COUNTRIES:
+    code = item["code"]
+    for alias in BY_CODE[code].get("aliases", []):
+        if alias.isascii() and len(alias) == 2 and alias.isupper() and alias not in ("SS",):
+            _UPPER_ALIAS_MAP[alias] = code
+_UPPER_ALIAS_MAP["UK"] = "GB"
+_UPPER_ALIAS_MAP["EL"] = "GR"
+
+
+def _clean_for_code(text: str) -> str:
+    cleaned = re.sub(r"[A-Za-z0-9.-]+\.(?:com|top|net|cc|su|xyz|fun|online|vip|shop|site|me|io|link|cloud|info|click|fast|hosting|ir)(?![A-Za-z])", " ", text, flags=re.I)
+    cleaned = re.sub(r"@[A-Za-z0-9_]+", " ", cleaned)
+    # Remove ms / MB / GB units (case-insensitive only attached to digits)
+    cleaned = re.sub(r"\d+(?:\.\d+)?\s*(?:ms|KB|MB|GB|TB|B/s|MB/s|KB/s|Mbps|mbps|kbps|Kbps)(?![A-Za-z])", " ", cleaned, flags=re.I)
+    cleaned = re.sub(r"\b\d+\s*(?:ms|ms\b)(?![A-Za-z])", " ", cleaned, flags=re.I)
+    # Remove standalone numbers with unit suffixes glued to letters, e.g. "74ms"
+    cleaned = re.sub(r"\d+(?:\.\d+)?[A-Za-z]*ms(?![A-Za-z])", " ", cleaned, flags=re.I)
+    # Remove hex/hash tokens (alphanumeric with digits and hex letters, length >= 7, or 6+ hex)
+    cleaned = re.sub(r"(?<![A-Za-z0-9])[0-9a-fA-F]{6,}(?![A-Za-z0-9])", " ", cleaned)
+    cleaned = re.sub(r"\[[0-9a-fA-F]{6,}\]", " ", cleaned)
+    # Remove bare bracket hex like [1a01296ad3bfb00b]
+    cleaned = re.sub(r"\[[0-9a-zA-Z]{8,}\]", " ", cleaned)
+    return cleaned
+
+
+def _flag_positions(text: str) -> list[tuple[int, str]]:
+    found: list[tuple[int, str]] = []
     for item in COUNTRIES:
-        if item.get("flag") and item["flag"] in text:
-            return item["code"]
-    return ""
+        flag = item.get("flag")
+        if flag:
+            start = 0
+            while True:
+                pos = text.find(flag, start)
+                if pos < 0:
+                    break
+                found.append((pos, item["code"]))
+                start = pos + len(flag)
+    found.sort(key=lambda x: x[0])
+    return found
+
+
+def flag_code(text: str) -> str:
+    """Return the most plausible flag country in *text* using position + name context."""
+    flags = _flag_positions(text)
+    if not flags:
+        return ""
+    codes = [c for _, c in flags]
+    first_pos = flags[0][0]
+    cleaned = _clean_for_code(text)
+    best_score = -1.0
+    best_code = ""
+    seen = set()
+    for pos, code in flags:
+        if code in seen:
+            continue
+        seen.add(code)
+        score = 10.0
+        if pos == first_pos:
+            score += 4.0
+        # Boost if an alias of this country appears explicitly in the text
+        for alias in BY_CODE[code].get("aliases", []):
+            if not alias or alias in AMBIGUOUS_CODES:
+                continue
+            if alias.isascii():
+                # 2-letter codes only match uppercase
+                flags_re = 0 if len(alias) <= 3 else re.I
+                if re.search(rf"(?<![A-Za-z]){re.escape(alias)}(?![A-Za-z])", cleaned, flags_re):
+                    score += 8.0
+                    break
+            elif alias in cleaned:
+                score += 8.0
+                break
+        if code == "CN" and any(c in codes for c in ("TW", "HK", "MO")):
+            score -= 25.0
+        if code in ("TW", "HK", "MO") and "CN" in codes:
+            score += 6.0
+        if score > best_score:
+            best_score = score
+            best_code = code
+    return best_code
 
 
 def _alias_pattern(alias: str) -> str:
@@ -92,31 +184,91 @@ def _alias_pattern(alias: str) -> str:
     return re.escape(alias)
 
 
+# Non-2-letter aliases (Chinese names, English names, 3-letter codes like USA/TWN/UAE).
 ALIASES = sorted(
     (
-        (len(alias), item["code"], re.compile(_alias_pattern(alias), re.I))
+        (len(alias), item["code"], re.compile(_alias_pattern(alias), re.I if len(alias) > 3 else 0))
         for item in COUNTRIES
         for alias in BY_CODE[item["code"]]["aliases"]
-        if len(alias) >= 2 and alias not in AMBIGUOUS_CODES
+        if len(alias) > 2 and alias not in AMBIGUOUS_CODES
     ),
     key=lambda item: item[0],
     reverse=True,
 )
 
+# Explicit Chinese country/region names that must never be lost inside a longer name.
+_EXPLICIT_REGIONS = [
+    ("台湾", "TW"), ("台灣", "TW"), ("香港", "HK"), ("澳门", "MO"), ("澳門", "MO"),
+    ("日本", "JP"), ("韩国", "KR"), ("南韩", "KR"), ("南韓", "KR"), ("朝鲜", "KP"), ("北韩", "KP"),
+    ("新加坡", "SG"), ("马来西亚", "MY"), ("馬來西亞", "MY"), ("泰国", "TH"), ("泰國", "TH"),
+    ("越南", "VN"), ("菲律宾", "PH"), ("菲律賓", "PH"), ("印尼", "ID"), ("印度尼西亚", "ID"),
+    ("印度", "IN"), ("美国", "US"), ("美國", "US"), ("英国", "GB"), ("英國", "GB"),
+    ("德国", "DE"), ("德國", "DE"), ("法国", "FR"), ("法國", "FR"), ("俄罗斯", "RU"), ("俄羅斯", "RU"),
+    ("加拿大", "CA"), ("澳大利亚", "AU"), ("澳洲", "AU"), ("澳大", "AU"), ("新西兰", "NZ"), ("紐西蘭", "NZ"),
+    ("巴西", "BR"), ("阿根廷", "AR"), ("土耳其", "TR"), ("伊朗", "IR"), ("以色列", "IL"),
+]
+
+_UPPER_CODE_RE = re.compile(r"(?<![A-Za-z])([A-Z]{2})(?![A-Za-z])")
+
 
 def country_from_name(name: str) -> str:
-    """Prefer explicit flags and full names over ambiguous short codes."""
-    flag = flag_code(name)
-    if flag:
-        return flag
-    for _, code, pattern in ALIASES:
-        if pattern.search(name):
-            return code
-    for code in re.findall(r"(?<![A-Za-z])([A-Z]{2})(?![A-Za-z])", name):
-        if code in AMBIGUOUS_CODES:
+    """Return ISO country code from node name, avoiding latency/hash false positives."""
+    text = str(name or "")
+    cleaned = _clean_for_code(text)
+
+    # 1. Explicit Chinese country names (very strong signal, e.g. "伊朗 008" despite AD code).
+    zh_hits = [(cleaned.index(zh), code) for zh, code in _EXPLICIT_REGIONS if zh in cleaned]
+    # Filter out generic words like "大陆" false? 澳大 is prefix of 澳大利亚, harmless.
+
+    # 2. Flags (scored).
+    flag = flag_code(text)
+
+    # 3. Strict uppercase 2-letter codes (including UK->GB).
+    upper_codes = []
+    for tok in _UPPER_CODE_RE.findall(cleaned):
+        if tok in ("SS",):
             continue
-        if code in BY_CODE:
+        mapped = _UPPER_ALIAS_MAP.get(tok)
+        if not mapped or mapped not in BY_CODE:
+            continue
+        if tok in SOFT_AMBIGUOUS_CODES and tok != "IN":
+            continue
+        upper_codes.append(mapped)
+
+    # If Chinese explicit country word exists and agrees with flag or is in TW/HK/MO, use it.
+    if zh_hits:
+        # Prefer TW/HK/MO if mixed with CN (e.g. "中国台湾" or "🇨🇳 台湾")
+        non_cn = [code for _, code in zh_hits if code != "CN"]
+        if flag in non_cn:
+            return flag
+        if non_cn:
+            # If there's also an uppercase code matching flag, trust flag; else explicit zh code.
+            if flag and upper_codes and flag in upper_codes:
+                return flag
+            # Deduplicate preserving order
+            uniq = list(dict.fromkeys(non_cn))
+            # If there are 2 different non-CN explicit countries ("美国->芬兰"), prefer flag or first
+            if flag and flag in uniq:
+                return flag
+            return uniq[0]
+        return "CN"
+
+    if flag:
+        # Check CN flag with TW/HK/MO uppercase code (🇨🇳TW-...)
+        if flag == "CN" and upper_codes:
+            for c in ("TW", "HK", "MO"):
+                if c in upper_codes:
+                    return c
+        # If first token uppercase code is TW/HK/MO and flag is CN, handled above.
+        return flag
+
+    # 4. Long explicit non-2-letter aliases (Taiwan, Hong Kong, TWN, etc.)
+    for _, code, pattern in ALIASES:
+        if pattern.search(cleaned):
             return code
+
+    if upper_codes:
+        return upper_codes[0]
     return ""
 
 
@@ -131,8 +283,19 @@ def country_label(code: str, residential: bool = False) -> str:
 
 
 def is_residential(source: dict) -> bool:
-    text = f"{source.get('label', '')} {source.get('url', '')} {source.get('key', '')}"
-    return bool(source.get("residential")) or "住宅" in text or "residential-by-country" in text or "vpn-gate" in text
+    if source.get("residential") is False:
+        return False
+    if source.get("residential"):
+        return True
+    label = str(source.get("label", ""))
+    url = str(source.get("url", "")).lower()
+    if "住宅" in label or "家宽" in label or "家寬" in label:
+        return True
+    if "residential-by-country" in url or "residential-by-country" in str(source.get("key", "")).lower():
+        return True
+    if "vpn gate" in label.lower() and "住宅" in label:
+        return True
+    return False
 
 
 def hint_code(source: dict) -> str:

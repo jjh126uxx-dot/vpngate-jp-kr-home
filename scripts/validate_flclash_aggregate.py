@@ -22,11 +22,26 @@ def validate_country_layout(config: dict) -> None:
     providers = config.get("proxy-providers", {})
     residential_use = {
         name for name, provider in providers.items()
-        if name.endswith("-classified")
-        and providers.get(name.removesuffix("-classified"), {}).get("override", {}).get("additional-prefix", "").startswith("🏠 ")
+        if (
+            (name.endswith("-classified") or provider.get("x-residential") is True)
+            and (
+                provider.get("x-residential") is True
+                or str(provider.get("override", {}).get("additional-prefix", "")).startswith("🏠 ")
+                or str(providers.get(name.removesuffix("-classified"), {}).get("override", {}).get("additional-prefix", "")).startswith("🏠 ")
+            )
+        )
     }
-    if residential_use:
-        assert set(residential_auto.get("use", [])) - {"01-source-classified"} == residential_use, "residential auto-selection must contain only residential providers"
+    for name in residential_auto.get("use", []):
+        if name == "01-source-classified":
+            continue
+        provider = providers.get(name, {})
+        orig = providers.get(name.removesuffix("-classified"), {})
+        is_res = (
+            provider.get("x-residential") is True
+            or str(provider.get("override", {}).get("additional-prefix", "")).startswith("🏠 ")
+            or str(orig.get("override", {}).get("additional-prefix", "")).startswith("🏠 ")
+        )
+        assert is_res, f"{name} in residential auto-selection is not residential"
     ordinary = [name for name in control if not name.startswith(("🚀", "🌍", "🏠"))]
     codes = []
     for name in ordinary:
@@ -89,6 +104,7 @@ def validate_dynamic(path: Path) -> dict:
     for name, provider in providers.items():
         assert provider["type"] == "http", (name, provider.get("type"))
         assert provider["interval"] == 86400, (name, provider.get("interval"))
+        assert not provider.get("payload"), (name, "HTTP provider must not carry a static payload that overrides HTTP refresh")
     for group in config["proxy-groups"]:
         if "filter" in group:
             re.compile(group["filter"])

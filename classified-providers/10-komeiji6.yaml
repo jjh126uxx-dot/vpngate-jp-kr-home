@@ -35,21 +35,6 @@ proxies:
   udp: true
   sni: px.ads.linkedin.com
   skip-cert-verify: true
-- type: vless
-  name: '[LT] 10-komeiji6 | 立陶宛|非代理·原生|01'
-  server: 157.22.192.234
-  port: 443
-  uuid: d96d4e3a-a2ff-4f63-979e-632b79d16fcb
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: www.lamoda.ru
-  sni: www.lamoda.ru
-  skip-cert-verify: false
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: 0QKHNeUlTml7kO4c7nGYQTs8za2_lG1S4m3aRcR0yWg
-    short-id: 14b06766e0c1d3b2
 - name: '[US] 10-komeiji6 | 美国|非代理·原生|03'
   server: noded10.gykisjdcth.top
   port: 10022
@@ -58,45 +43,13 @@ proxies:
   udp: true
   sni: noded10.gykisjdcth.top
   skip-cert-verify: true
-- name: '[US] 10-komeiji6 | 美国|非代理·原生|04'
-  type: vmess
-  server: 172.67.190.164
-  port: 443
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  cipher: auto
-  alterId: '0'
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: guanwang.awsno.com
-  network: ws
-  ws-opts:
-    path: /hls/cctv5phd.m3u8
-    headers:
-      Host: guanwang.awsno.com
-- name: '[US] 10-komeiji6 | 美国|非代理·原生|05'
-  type: vmess
-  server: 188.114.99.137
-  port: 443
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  cipher: auto
-  alterId: '0'
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  servername: guanwang.awsno.com
-  network: ws
-  ws-opts:
-    path: /hls/cctv5phd.m3u8
-    headers:
-      Host: guanwang.awsno.com
 - name: '[US] 10-komeiji6 | 美国|非代理·原生|06'
   type: anytls
   server: noded16.gykisjdcth.top
   port: 10022
   password: b1685d32-6be0-4274-9625-323109811173
   udp: true
-- name: '[US] 10-komeiji6 | 美国|非代理·广播|01'
+- name: '[MX] 10-komeiji6 | 美国|非代理·广播|01'
   server: 178.93.231.7
   port: 52014
   type: vless
@@ -316,19 +269,6 @@ proxies:
   xudp: true
   packet-encoding: xudp
   servername: pl1.efv.me
-- name: '[SE] 10-komeiji6 | 瑞典|代理VPN·广播|01'
-  type: vless
-  server: 94.185.83.38
-  port: 443
-  uuid: eb11f13e-ac07-0002-95c2-4df2c4851e15
-  udp: true
-  tls: true
-  servername: brointelengence.com
-  client-fingerprint: chrome
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 6VMgXXhZdJCiOG05EyK_zTHh00kpFGrZJeZIEPgqhjY
-    short-id: 1c3e8241a8743df9
 - name: '[DE] 10-komeiji6 | 德国|代理·广播|02'
   type: ss
   server: 18.202.221.143

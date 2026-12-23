@@ -9,6 +9,7 @@ that do not support providers.
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import hashlib
 import json
 import re
@@ -62,7 +63,7 @@ def normalize_node(raw: dict) -> dict:
 
 
 def source_code(raw: dict, source: dict, geo: GeoClassifier | None = None) -> str:
-    return hint_code(source) or country_from_name(clean_name(raw.get("name"))) or (geo.country(str(raw.get("server", ""))) if geo else "")
+    return country_from_name(clean_name(raw.get("name"))) or hint_code(source) or (geo.country(str(raw.get("server", ""))) if geo else "")
 
 
 def marker(code: str) -> str:
@@ -79,15 +80,52 @@ def classified_base_url() -> str:
 
 def fetch_bytes(url: str) -> bytes:
     request = Request(url, headers={"User-Agent": "FlClash-Aggregator/2.0"})
-    with urlopen(request, timeout=45) as response:
+    with urlopen(request, timeout=18) as response:
         body = response.read()
         if len(body) < 32:
             raise ValueError(f"response too small: {len(body)} bytes")
         return body
 
 
+def prefetch_sources(sources: list[dict], cache_dir: Path | None, fallbacks: dict[str, list[dict]]) -> None:
+    """Fetch all sources concurrently up front so build_flattened never blocks serially."""
+    if cache_dir is None:
+        return
+    cache_dir.mkdir(parents=True, exist_ok=True)
+
+    def _one(source: dict) -> str:
+        key = source["key"]
+        doc, st = load_source(source, cache_dir, None)
+        if not st.get("ok"):
+            fb_nodes = fallbacks.get(key)
+            if fb_nodes and not (cache_dir / f"{key}.yaml").exists():
+                payload = yaml.safe_dump({"proxies": fb_nodes}, allow_unicode=True, sort_keys=False)
+                atomic_write(cache_dir / f"{key}.yaml", payload)
+                st["fetch"] = "embedded-fallback"
+        return f"{key}:{st.get('fetch')}"
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=min(16, max(1, len(sources)))) as pool:
+        list(pool.map(_one, sources))
+
+
+def load_source_from_disk(source: dict, cache_dir: Path | None, fallback_nodes: list[dict] | None = None) -> tuple[dict, dict]:
+    """Read pre-fetched source cache without any network I/O."""
+    if cache_dir is not None:
+        cache_path = cache_dir / f"{source['key']}.yaml"
+        if cache_path.exists():
+            try:
+                doc = parse_document(cache_path.read_bytes())
+                return doc, {"ok": True, "fetch": "cache", "url_used": str(cache_path), "errors": []}
+            except Exception:
+                pass
+    if fallback_nodes:
+        return {"proxies": fallback_nodes}, {"ok": True, "fetch": "payload", "url_used": "embedded-fallback", "errors": []}
+    return {}, {"ok": False, "fetch": "failed", "url_used": "", "errors": ["prefetch-cache-miss"]}
+
+
 def parse_document(body: bytes) -> dict:
-    data = yaml.safe_load(body.decode("utf-8-sig", "replace"))
+    loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+    data = yaml.load(body.decode("utf-8-sig", "replace"), Loader=loader)
     if isinstance(data, dict):
         proxies = data.get("proxies")
         if isinstance(proxies, list):
@@ -121,6 +159,9 @@ def load_source(source: dict, cache_dir: Path | None, fallback_nodes: list[dict]
             document = parse_document(body)
             if source.get("aggregate_filter") and kind == "fallback":
                 pattern = re.compile(source["aggregate_filter"], re.I)
+                document["proxies"] = [x for x in document.get("proxies", []) if isinstance(x, dict) and pattern.search(clean_name(x.get("name")))]
+            if source.get("fallback_filter") and kind == "fallback":
+                pattern = re.compile(source["fallback_filter"], re.I)
                 document["proxies"] = [x for x in document.get("proxies", []) if isinstance(x, dict) and pattern.search(clean_name(x.get("name")))]
             if not isinstance(document.get("proxies"), list) or not document["proxies"]:
                 raise ValueError("empty proxies list")
@@ -160,55 +201,6 @@ def base_config() -> dict:
     }
 
 
-def make_groups(provider_names: list[str]) -> list[dict]:
-    groups = [
-        {
-            "name": "🚀 自动选择",
-            "type": "url-test",
-            "use": provider_names,
-            "url": TEST_URL,
-            "interval": 300,
-            "tolerance": 50,
-            "exclude-filter": NOISE_PATTERN,
-        },
-        {
-            "name": "🌍 全部节点",
-            "type": "select",
-            "proxies": ["🚀 自动选择"],
-            "use": provider_names,
-            "exclude-filter": NOISE_PATTERN,
-        },
-    ]
-    country_names = []
-    for label, pattern in COUNTRIES:
-        country_names.append(label)
-        groups.append({
-            "name": label,
-            "type": "url-test",
-            "use": provider_names,
-            "filter": pattern,
-            "exclude-filter": NOISE_PATTERN,
-            "url": TEST_URL,
-            "interval": 300,
-            "tolerance": 50,
-        })
-    groups.append({
-        "name": "🌐 其他地区",
-        "type": "url-test",
-        "use": provider_names,
-        "exclude-filter": f"(?:{NOISE_PATTERN})|(?:{'|'.join(p for _, p in COUNTRIES)})",
-        "url": TEST_URL,
-        "interval": 300,
-        "tolerance": 50,
-    })
-    groups.insert(0, {
-        "name": "🧭 节点总控",
-        "type": "select",
-        "proxies": ["🚀 自动选择", "🌍 全部节点", *country_names, "🌐 其他地区"],
-    })
-    return groups
-
-
 def build_dynamic(
     sources: list[dict],
     fallbacks: dict[str, list[dict]] | None = None,
@@ -234,8 +226,6 @@ def build_dynamic(
         }
         if source.get("aggregate_filter"):
             entry["filter"] = source["aggregate_filter"]
-        if fallbacks.get(key):
-            entry["payload"] = fallbacks[key]
         providers[key] = entry
         classified_key = f"{key}-classified"
         classified = {
@@ -244,10 +234,8 @@ def build_dynamic(
             "interval": max(300, int(float(source.get("interval_seconds", 86400)))),
             "path": f"./providers/classified/{key}.yaml",
             "health-check": {"enable": True, "url": TEST_URL, "interval": 300},
+            "x-residential": residential,
         }
-        payload = classification.get(key, {}).get("classified_payload")
-        if payload:
-            classified["payload"] = payload
         providers[classified_key] = classified
         classified_providers.append(classified_key)
         (residential_classified if residential else normal_classified).append(classified_key)
@@ -266,7 +254,14 @@ def build_dynamic(
                 providers[f"{key}-classified"] = entry
     cfg["proxy-providers"] = providers
     cfg["proxy-groups"] = make_groups(classified_providers, normal_classified, residential_classified, classification)
-    cfg["rules"] = ["GEOIP,CN,DIRECT", "MATCH,🧭 节点总控"]
+    cfg["proxy-groups"].append({
+        "name": "_后台订阅刷新",
+        "type": "select",
+        "hidden": True,
+        "use": [s["key"] for s in sources],
+        "exclude-filter": ".*",
+    })
+    cfg["rules"] = ["IP-CIDR,127.0.0.0/8,DIRECT,no-resolve", "MATCH,🧭 节点总控"]
     return cfg
 
 
@@ -330,40 +325,54 @@ def make_groups(
     residential_classified: list[str],
     classification: dict[str, dict],
 ) -> list[dict]:
+    def has_country(name: str, code: str) -> bool:
+        info = classification.get(name.removesuffix("-classified"), {})
+        return code in info.get("country_codes", [])
+
+    # Only providers that actually hold at least one verified node may be used
+    # by url-test/select groups: an empty provider pool makes mihomo fall back
+    # to COMPATIBLE (direct local egress).
+    non_empty_normal = [
+        p for p in normal_classified
+        if classification.get(p.removesuffix("-classified"), {}).get("country_codes")
+    ]
+    non_empty_res = [
+        p for p in residential_classified
+        if classification.get(p.removesuffix("-classified"), {}).get("country_codes")
+    ]
+
     def providers_for_country(providers: list[str], code: str) -> list[str]:
-        """Keep each country group scoped to sources that actually contain it."""
-        return [
-            name
-            for name in providers
-            if code in classification.get(name.removesuffix("-classified"), {}).get("country_codes", [])
-        ]
+        return [name for name in providers if has_country(name, code)]
 
     groups = [
-        {"name": "🚀 自动选择", "type": "url-test", "use": normal_classified, "url": TEST_URL, "interval": 300, "tolerance": 0, "exclude-filter": NOISE_PATTERN},
-        {"name": "🌍 全部节点", "type": "select", "proxies": ["🚀 自动选择", "🏠 住宅"], "use": classified_providers, "exclude-filter": NOISE_PATTERN},
+        {"name": "🚀 自动选择", "type": "url-test", "use": non_empty_normal, "url": TEST_URL, "interval": 300, "tolerance": 0, "exclude-filter": NOISE_PATTERN},
+        {"name": "🌍 全部节点", "type": "select", "proxies": ["🚀 自动选择", "🏠 住宅"], "use": list(dict.fromkeys(non_empty_normal + non_empty_res)), "exclude-filter": NOISE_PATTERN},
     ]
-    country_codes = sort_country_codes(code for source in classification.values() for code in source.get("country_codes", []))
-    residential_codes = sort_country_codes(code for source in classification.values() if source.get("residential") for code in source.get("country_codes", []))
+    country_codes = sort_country_codes(code for p in non_empty_normal for code in classification.get(p.removesuffix("-classified"), {}).get("country_codes", []))
+    residential_codes = sort_country_codes(code for p in non_empty_res for code in classification.get(p.removesuffix("-classified"), {}).get("country_codes", []))
+    actual_normal_labels: list[str] = []
+    actual_res_labels: list[str] = []
     residential_auto = residential_auto_name()
-    groups.extend([{
-        "name": residential_auto,
-        "type": "url-test",
-        "hidden": True,
-        "use": residential_classified,
-        "url": TEST_URL,
-        "interval": 300,
-        "tolerance": 0,
-        "exclude-filter": NOISE_PATTERN,
-    }, {
-        "name": "🏠 住宅",
-        "type": "select",
-        "use": residential_classified,
-        "proxies": [residential_auto, *[country_label(code, True) for code in residential_codes]],
-        "exclude-filter": NOISE_PATTERN,
-    }])
+    if non_empty_res:
+        groups.extend([{
+            "name": residential_auto,
+            "type": "url-test",
+            "hidden": True,
+            "use": non_empty_res,
+            "url": TEST_URL,
+            "interval": 300,
+            "tolerance": 0,
+            "exclude-filter": NOISE_PATTERN,
+        }, {
+            "name": "🏠 住宅",
+            "type": "select",
+            "use": non_empty_res,
+            "proxies": [residential_auto],
+            "exclude-filter": NOISE_PATTERN,
+        }])
     for residential, codes in [(False, country_codes), (True, residential_codes)]:
         for code in codes:
-            use = providers_for_country(residential_classified if residential else normal_classified, code)
+            use = providers_for_country(non_empty_res if residential else non_empty_normal, code)
             if not use:
                 continue
             common = {
@@ -389,12 +398,26 @@ def make_groups(
                 "exclude-filter": NOISE_PATTERN,
                 "filter": country_filter(code),
             })
+            if residential:
+                actual_res_labels.append(country_label(code, True))
+            else:
+                actual_normal_labels.append(country_label(code))
+    for g in groups:
+        if g["name"] == "🏠 住宅":
+            g["proxies"] = [residential_auto, *actual_res_labels]
+    master_children = ["🚀 自动选择", "🌍 全部节点"]
+    if actual_res_labels or non_empty_res:
+        master_children.append("🏠 住宅")
     groups.insert(0, {
         "name": "🧭 节点总控",
         "type": "select",
-        "proxies": ["🚀 自动选择", "🌍 全部节点", "🏠 住宅", *[country_label(code) for code in country_codes], *[country_label(code, True) for code in residential_codes]],
+        "proxies": [*master_children, *actual_normal_labels, *actual_res_labels],
     })
     return groups
+
+
+def is_residential_labelled(name: str) -> bool:
+    return bool(re.search(r"家宽|家寬|住宅", name))
 
 
 def build_flattened(
@@ -402,42 +425,126 @@ def build_flattened(
     cache_dir: Path | None,
     fallbacks: dict[str, list[dict]] | None = None,
     geo: GeoClassifier | None = None,
+    audit_results: dict[str, dict] | None = None,
+    require_verified: bool = False,
+    use_prefetched_cache: bool = False,
+    preserved_payloads: dict[str, list[dict]] | None = None,
 ) -> tuple[dict, list[dict], dict[str, dict]]:
     fallbacks = fallbacks or {}
+    preserved_payloads = preserved_payloads or {}
     nodes: list[dict] = []
     classified_nodes: dict[str, list[dict]] = defaultdict(list)
     status: list[dict] = []
-    by_country: dict[tuple[str, bool], list[str]] = defaultdict(list)
     classification: dict[str, dict] = {}
 
+    # Nodes labelled 住宅/家宽 from ordinary sources are unified into this
+    # residential provider so they never pollute ordinary country pools.
+    residential_house_key: str | None = None
+    if audit_results is not None:
+        residential_house_key = next(
+            (s["key"] for s in sources if s["key"] == "46-vpn-gate" and is_residential(s)),
+            next((s["key"] for s in sources if is_residential(s)), None),
+        )
+
+    deferred_residential: list[tuple[str, str, str, dict]] = []  # (origin_key, original, code, node)
+    seen: set[str] = set()
+
     for source in sources:
-        document, fetch_status = load_source(source, cache_dir, fallbacks.get(source["key"]))
+        key_src = source["key"]
+        res_source = is_residential(source)
+        if use_prefetched_cache:
+            document, fetch_status = load_source_from_disk(source, cache_dir, fallbacks.get(key_src))
+        else:
+            document, fetch_status = load_source(source, cache_dir, fallbacks.get(key_src))
         row = {
-            "key": source["key"],
+            "key": key_src,
             "url": source["url"],
             "aggregate_url": source.get("aggregate_url", ""),
             "nodes": 0,
             "candidate_nodes": 0,
             "skipped_invalid": 0,
             "skipped_dependencies": 0,
-            "residential": is_residential(source),
+            "skipped_dead_exit": 0,
+            "skipped_unverified": 0,
+            "verified_exit_nodes": 0,
+            "residential": res_source,
             "country_counts": {},
             "unresolved_without_country": 0,
             **fetch_status,
         }
-        classification[source["key"]] = {"source": source, "residential": is_residential(source), "name_codes": [], "country_codes": [], "by_code": {}, "geo_names": [], "unresolved_names": []}
+        info = {
+            "source": source, "residential": res_source,
+            "name_codes": [], "country_codes": [], "by_code": {},
+            "geo_names": [], "unresolved_names": [],
+        }
+        classification[key_src] = info
         if not fetch_status["ok"]:
-            row["error"] = "; ".join(fetch_status["errors"])[-1000:]
+            row["error"] = "; ".join(fetch_status.get("errors", []))[-1000:]
             status.append(row)
             continue
 
-        # Keep independently managed subscriptions independent. The same
-        # proxy can occur in multiple sources without erasing a whole source.
-        seen: set[str] = set()
-        raw_nodes = [x for x in document.get("proxies", []) if valid_node(x)]
+        seen.clear()  # dedup per source (same server may appear in multiple sources independently)
+        all_doc_proxies = document.get("proxies", [])
+        raw_nodes = [x for x in all_doc_proxies if valid_node(x)]
+        row["candidate_nodes"] = len(raw_nodes)
+        row["skipped_invalid"] = len(all_doc_proxies) - len(raw_nodes)
+        candidate_names = {clean_name(x.get("name")) for x in raw_nodes}
+
+        def _emit(node_base: dict, original: str, code: str, target_key: str, target_res: bool) -> None:
+            nonlocal seen
+            final = f"{'🏠 ' if target_res else ''}{marker(code)}{target_key} | {original}"
+            used = {n["name"] for n in classified_nodes[target_key]}
+            suffix = 2
+            unique_final = final
+            while unique_final in used:
+                unique_final = f"{final} ({suffix})"
+                suffix += 1
+            nn = dict(node_base)
+            nn["name"] = unique_final
+            nodes.append(nn)
+            classified_nodes[target_key].append(dict(nn))
+            tinfo = classification[target_key]
+            tinfo["country_codes"].append(code)
+            tinfo["by_code"].setdefault(code, []).append(original)
+
+        if audit_results is not None:
+            if key_src in preserved_payloads:
+                row["preserved_from_previous"] = True
+                for nd in preserved_payloads[key_src]:
+                    m = re.match(r"^(🏠 )?\[([A-Z]{2})\] ", nd.get("name", ""))
+                    if m:
+                        nodes.append(dict(nd))
+                        classified_nodes[key_src].append(dict(nd))
+                        info["country_codes"].append(m.group(2))
+                        row["nodes"] += 1
+            else:
+                for raw in raw_nodes:
+                    original = clean_name(raw.get("name"))
+                    node = normalize_node(raw)
+                    node.pop("dialer-proxy", None)
+                    node.pop("proxy", None)
+                    arow = audit_results.get(node_key(node))
+                    if not arow or not arow.get("alive") or arow.get("country") not in BY_CODE:
+                        if arow is not None and not arow.get("alive"):
+                            row["skipped_dead_exit"] += 1
+                        else:
+                            row["skipped_unverified"] += 1
+                        continue
+                    code = arow["country"]
+                    row["verified_exit_nodes"] += 1
+                    if not res_source and is_residential_labelled(original) and residential_house_key and residential_house_key != key_src:
+                        deferred_residential.append((key_src, original, code, node))
+                    else:
+                        _emit(node, original, code, key_src, res_source)
+            row["nodes"] = len(classified_nodes[key_src])
+            info["country_codes"] = sorted(set(info["country_codes"]))
+            row["country_counts"] = {c: len(set(info["by_code"].get(c, []))) for c in info["country_codes"]}
+            status.append(row)
+            continue
+
+        # Legacy name/hint/geo classification (kept for default callers & unit tests).
         if geo:
             geo.prepare({str(x.get("server", "")) for x in raw_nodes if not source_code(x, source)})
-        info = classification[source["key"]]
         for raw in raw_nodes:
             code = source_code(raw, source, geo)
             if not code or code not in BY_CODE:
@@ -450,16 +557,12 @@ def build_flattened(
                 info["by_code"].setdefault(code, []).append(clean_name(raw.get("name")))
                 info["geo_names"].append(clean_name(raw.get("name")))
         row["unresolved_without_country"] = len(info["unresolved_names"])
-        for key in ("country_codes", "name_codes"):
-            info[key] = sorted(set(info[key]))
-        for key in ("geo_names", "unresolved_names"):
-            info[key] = sorted(set(info[key]))
-        row["country_counts"] = {code: info["by_code"].get(code, []).__len__() for code in info["country_codes"]}
-        row["candidate_nodes"] = len(raw_nodes)
-        row["skipped_invalid"] = len(document.get("proxies", [])) - len(raw_nodes)
+        for k2 in ("country_codes", "name_codes", "geo_names", "unresolved_names"):
+            info[k2] = sorted(set(info[k2]))
+        row["country_counts"] = {c: len(info["by_code"].get(c, [])) for c in info["country_codes"]}
+
         raw_groups = document.get("proxy-groups", [])
         group_names = {str(x.get("name")) for x in raw_groups if isinstance(x, dict) and x.get("name")}
-        candidate_names = {clean_name(x.get("name")) for x in raw_nodes}
         accepted_raw = []
         for raw in raw_nodes:
             if clean_name(raw.get("name")) in info["unresolved_names"]:
@@ -477,7 +580,7 @@ def build_flattened(
             original = clean_name(raw.get("name"))
             node = normalize_node(raw)
             current_code = source_code(raw, source, geo)
-            final = f"{residential_prefix(source)}{marker(current_code)}{source['key']} | {original}"
+            final = f"{residential_prefix(source)}{marker(current_code)}{key_src} | {original}"
             suffix = 2
             unique_final = final
             while unique_final in used_names:
@@ -488,18 +591,61 @@ def build_flattened(
             node["name"] = unique_final
             for field in ("dialer-proxy", "proxy"):
                 if field in node:
-                    node[field] = rename_ref(node[field], node_map, {n: f"{source['key']} | {n}" for n in group_names if n not in SPECIAL_REFS})
-            key = node_key(node)
-            if key in seen:
+                    node[field] = rename_ref(node[field], node_map, {n: f"{key_src} | {n}" for n in group_names if n not in SPECIAL_REFS})
+            if node_key(node) in seen:
                 continue
-            seen.add(key)
+            seen.add(node_key(node))
             nodes.append(node)
-            classified_node = dict(node)
-            classified_nodes[source["key"]].append(classified_node)
-            by_country[(current_code, is_residential(source))].append(node["name"])
+            classified_nodes[key_src].append(dict(node))
             row["nodes"] += 1
-
         status.append(row)
+
+    # Emit deferred residential-labelled nodes from ordinary sources into the
+    # designated residential provider (using their true origin key in the label).
+    if deferred_residential and residential_house_key:
+        used = {n["name"] for n in classified_nodes[residential_house_key]}
+        for origin_key, original, code, node in deferred_residential:
+            final = f"🏠 [{code}] {origin_key} | {original}"
+            suffix = 2
+            unique_final = final
+            while unique_final in used:
+                unique_final = f"{final} ({suffix})"
+                suffix += 1
+            used.add(unique_final)
+            nn = dict(node)
+            nn["name"] = unique_final
+            nodes.append(nn)
+            classified_nodes[residential_house_key].append(dict(nn))
+            classification[residential_house_key]["by_code"].setdefault(code, []).append(original)
+        for srow in status:
+            if srow["key"] == residential_house_key:
+                srow["nodes"] = len(classified_nodes[residential_house_key])
+                srow["verified_exit_nodes"] = srow.get("verified_exit_nodes", 0) + len(deferred_residential)
+
+    if audit_results is not None:
+        for s in sources:
+            k = s["key"]
+            codes = {
+                m.group(1)
+                for nd in classified_nodes[k]
+                if (m := re.match(r"^(?:🏠 )?\[([A-Z]{2})\] ", nd["name"]))
+            }
+            classification[k]["country_codes"] = sorted(codes)
+
+    by_country: dict[tuple[str, bool], list[str]] = defaultdict(list)
+    for nd in nodes:
+        m = re.match(r"^(🏠 )?\[([A-Z]{2})\] ", nd["name"])
+        if m:
+            cc = m.group(2)
+            is_res = bool(m.group(1))
+            by_country[(cc, is_res)].append(nd["name"])
+        else:
+            # Legacy non-marker fallback
+            for code in BY_CODE:
+                if f"[{code}] " in nd["name"]:
+                    is_res = nd["name"].startswith("🏠 ")
+                    by_country[(code, is_res)].append(nd["name"])
+                    break
 
     all_names = [n["name"] for n in nodes]
     normal_names = [n["name"] for n in nodes if not n["name"].startswith("🏠 ")]
@@ -517,20 +663,45 @@ def build_flattened(
     for residential, codes in [(False, country_codes), (True, residential_codes)]:
         for code in codes:
             auto_name = residential_auto_name(code) if residential else country_auto_name(code)
-            groups.append({"name": auto_name, "type": "url-test", "hidden": True, "proxies": by_country[(code, residential)], "url": TEST_URL, "interval": 300, "tolerance": 0})
-            groups.append({"name": country_label(code, residential), "type": "select", "proxies": [auto_name, *by_country[(code, residential)]]})
+            pool = by_country[(code, residential)]
+            groups.append({"name": auto_name, "type": "url-test", "hidden": True, "proxies": pool, "url": TEST_URL, "interval": 300, "tolerance": 0})
+            groups.append({"name": country_label(code, residential), "type": "select", "proxies": [auto_name, *pool]})
     cfg = base_config()
     cfg["proxies"] = nodes
     cfg["proxy-groups"] = groups
-    cfg["rules"] = ["GEOIP,CN,DIRECT", "MATCH,🧭 节点总控"]
+    cfg["rules"] = ["MATCH,🧭 节点总控"]
     cfg["classified-providers"] = {source["key"]: classified_nodes[source["key"]] for source in sources}
-    for key, source in classification.items():
-        source["country_codes"] = sorted({
-            match.group(1)
-            for node in cfg["classified-providers"][key]
-            if (match := re.match(r"^(?:🏠 )?\[([A-Z]{2})\] ", node["name"]))
+    for key, info in classification.items():
+        info["country_codes"] = sorted({
+            m.group(1)
+            for nd in cfg["classified-providers"][key]
+            if (m := re.match(r"^(?:🏠 )?\[([A-Z]{2})\] ", nd["name"]))
         })
     return cfg, status, classification
+
+
+def collect_audit_candidates(
+    sources: list[dict],
+    cache_dir: Path | None,
+    fallbacks: dict[str, list[dict]] | None = None,
+) -> list[tuple[str, dict]]:
+    """Collect deduplicated (node_key, normalized_node) across all sources for auditing."""
+    fallbacks = fallbacks or {}
+    unique: dict[str, dict] = {}
+    for source in sources:
+        document, fetch_status = load_source(source, cache_dir, fallbacks.get(source["key"]))
+        if not fetch_status.get("ok"):
+            continue
+        for raw in document.get("proxies", []):
+            if not valid_node(raw):
+                continue
+            node = normalize_node(raw)
+            node.pop("dialer-proxy", None)
+            node.pop("proxy", None)
+            key = node_key(node)
+            if key not in unique:
+                unique[key] = node
+    return list(unique.items())
 
 
 def main() -> None:
@@ -545,6 +716,12 @@ def main() -> None:
     parser.add_argument("--geo-cache", default=".cache/flclash-geo.json")
     parser.add_argument("--classified-base-url", default="https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers")
     parser.add_argument("--min-nodes", type=int, default=200)
+    parser.add_argument("--exit-audit-cache", default="exit-audit-cache.json")
+    parser.add_argument("--audit-mihomo", default="", help="Optional mihomo binary path for live incremental exit audit")
+    parser.add_argument("--audit-budget", type=int, default=0, help="Max new nodes to probe live in this build (0 = cache only)")
+    parser.add_argument("--audit-workers", type=int, default=64)
+    parser.add_argument("--require-verified", action="store_true")
+    parser.add_argument("--skip-prefetch", action="store_true", help="Use already-cached source YAMLs without network prefetch")
     args = parser.parse_args()
 
     root = Path(__file__).resolve().parent.parent
@@ -557,8 +734,65 @@ def main() -> None:
         cache_dir.mkdir(parents=True, exist_ok=True)
 
     geo = GeoClassifier((root / args.geoip_database).resolve(), (root / args.geo_cache).resolve())
+    if not args.skip_prefetch:
+        prefetch_sources(sources, cache_dir, fallbacks)
+    audit_results = None
+    if args.exit_audit_cache:
+        audit_path = (root / args.exit_audit_cache).resolve()
+        audit_results = {}
+        if audit_path.exists():
+            try:
+                loaded = json.loads(audit_path.read_text(encoding="utf-8"))
+                if isinstance(loaded, dict):
+                    audit_results = {k: v for k, v in loaded.items() if isinstance(v, dict)}
+            except Exception as exc:
+                print(f"warning: failed to read audit cache {audit_path}: {exc}", file=sys.stderr)
+        if args.audit_mihomo and args.audit_budget > 0:
+            from exit_audit import ExitAuditor
+            auditor = ExitAuditor(
+                (root / args.audit_mihomo).resolve() if not Path(args.audit_mihomo).is_absolute() else Path(args.audit_mihomo),
+                cache_file=audit_path,
+                workers=args.audit_workers,
+                cache_ttl=72 * 3600,
+                negative_ttl=12 * 3600,
+            )
+            # Make sure in-memory cache reflects anything loaded from disk.
+            auditor.cache = dict(audit_results)
+            candidates = collect_audit_candidates(sources, cache_dir, fallbacks)
+            auditor.audit(candidates, force=False, max_new=args.audit_budget)
+            audit_results = auditor.cache
+            auditor.save_cache()
+    preserved_payloads: dict[str, list[dict]] = {}
+    if audit_results is not None:
+        for source in sources:
+            key = source["key"]
+            out_file = root / "classified-providers" / f"{key}.yaml"
+            if out_file.exists():
+                try:
+                    old = parse_document(out_file.read_bytes())
+                    if old.get("proxies"):
+                        # Mark as candidate; only preserved if fresh verified result is empty.
+                        preserved_payloads[key] = old["proxies"]
+                except Exception:
+                    pass
+
+    def _run_flatten(preserved: dict[str, list[dict]]):
+        return build_flattened(
+            sources, cache_dir, fallbacks, geo,
+            audit_results=audit_results,
+            require_verified=args.require_verified,
+            use_prefetched_cache=True,
+            preserved_payloads=preserved,
+        )
+
     try:
-        flattened, status, classification = build_flattened(sources, cache_dir, fallbacks, geo)
+        # First pass without preservation to see which sources genuinely lack verified nodes.
+        flattened, status, classification = _run_flatten({})
+        empty_keys = {s["key"] for s in status if s.get("ok") and s.get("nodes", 0) == 0 and s["key"] in preserved_payloads}
+        if empty_keys:
+            keep_only = {k: v for k, v in preserved_payloads.items() if k in empty_keys}
+            flattened, status, classification = _run_flatten(keep_only)
+            print(f"preserved previous classified payloads for {len(empty_keys)} empty sources: {sorted(empty_keys)}", file=sys.stderr)
     finally:
         geo.close()
     classification_views = flattened.pop("classified-providers")
@@ -566,10 +800,10 @@ def main() -> None:
         key = source["key"]
         info = classification[key]
         info["classified_payload"] = classification_views[key]
-        if key not in fallbacks:
-            info["classified_url"] = f"{args.classified_base_url.rstrip('/')}/{key}.yaml"
-        document = {"proxies": classification_views[key]}
-        atomic_write(root / "classified-providers" / f"{key}.yaml", yaml.safe_dump(document, allow_unicode=True, sort_keys=False))
+        info["classified_url"] = f"{args.classified_base_url.rstrip('/')}/{key}.yaml"
+        payload_nodes = classification_views[key]
+        out_file = root / "classified-providers" / f"{key}.yaml"
+        atomic_write(out_file, yaml.safe_dump({"proxies": payload_nodes}, allow_unicode=True, sort_keys=False))
     dynamic = build_dynamic(sources, fallbacks, classification)
     status_payload = {
         "generated_at_utc": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),

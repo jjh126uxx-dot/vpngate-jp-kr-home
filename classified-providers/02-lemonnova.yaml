@@ -1,61 +1,5 @@
 proxies:
 - port: 443
-  server: 154.26.138.236
-  skip-cert-verify: true
-  tls: true
-  type: http
-  name: '[SG] 02-lemonnova | 新加坡 1-3MB/s e6f1f4'
-- password: 'null'
-  port: 443
-  server: 154.26.139.24
-  skip-cert-verify: true
-  tls: true
-  type: http
-  username: 'null'
-  name: '[SG] 02-lemonnova | 新加坡 1-3MB/s c65833'
-- port: 443
-  server: 154.26.138.233
-  skip-cert-verify: true
-  sni: 154.26.138.233
-  tls: true
-  type: http
-  name: '[SG] 02-lemonnova | 新加坡 1-3MB/s 0b994a'
-- port: 443
-  server: 154.26.138.78
-  skip-cert-verify: true
-  sni: 154.26.138.78
-  tls: true
-  type: http
-  name: '[SG] 02-lemonnova | 新加坡 1-3MB/s 53164c'
-- port: 443
-  server: 154.26.138.253
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  name: '[SG] 02-lemonnova | 新加坡 1-3MB/s d59570'
-- port: 443
-  server: 185.250.38.135
-  skip-cert-verify: true
-  sni: 185.250.38.135
-  tls: true
-  type: http
-  name: '[SG] 02-lemonnova | 新加坡 1-3MB/s 37d604'
-- server: 189.74.115.10
-  port: 443
-  type: vless
-  uuid: 7b874035-5cb5-4942-9998-5789ff17462e
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs
-    short-id: a8
-  servername: api.erlenwiese.top
-  client-fingerprint: firefox
-  network: tcp
-  udp: true
-  name: '[AT] 02-lemonnova | 奥地利 1-3MB/s 809960'
-- port: 443
   server: 134.65.17.77
   skip-cert-verify: true
   sni: 134.65.17.77
@@ -94,19 +38,6 @@ proxies:
     headers:
       Host: score-jpeg-tahoe-viewers.trycloudflare.com
   name: '[CA] 02-lemonnova | 加拿大 1-3MB/s 0fad11'
-- server: 189.74.118.19
-  port: 443
-  type: vless
-  uuid: 7b874035-5cb5-4942-9998-5789ff17462e
-  tls: true
-  servername: api.visteno.site
-  client-fingerprint: chrome
-  network: grpc
-  grpc-opts:
-    grpc-mode: gun
-    grpc-service-name: r7Kp4mN9tQ2v
-  udp: true
-  name: '[CZ] 02-lemonnova | 捷克 1-3MB/s 603b48'
 - port: 9002
   server: 158.173.154.3
   skip-cert-verify: true
@@ -136,13 +67,6 @@ proxies:
   password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
   udp: true
   name: '[DE] 02-lemonnova | 德国 1-3MB/s b73867'
-- type: ss
-  server: 35.178.90.174
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=
-  udp: true
-  name: '[DE] 02-lemonnova | 德国 1-3MB/s ffb16e'
 - password: 'null'
   port: 443
   server: 213.109.163.119
@@ -152,13 +76,6 @@ proxies:
   username: 'null'
   udp: true
   name: '[DE] 02-lemonnova | 德国 1-3MB/s 61aee7'
-- port: 443
-  server: 141.94.16.250
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  name: '[FR] 02-lemonnova | 法国 1-3MB/s adc915'
 - password: None
   port: 443
   server: 82.66.235.221
@@ -168,13 +85,6 @@ proxies:
   username: ''
   udp: true
   name: '[FR] 02-lemonnova | 法国 1-3MB/s cba865'
-- password: freeuser1
-  port: 9251
-  server: fr012.freeconnect.link
-  tls: true
-  type: http
-  username: freeuser1
-  name: '[FR] 02-lemonnova | 法国 1-3MB/s 092651'
 - password: 0720c874-35e8-11ef-aa88-f23c913c8d2b
   port: 443
   server: 12587198-tcxds0-tdq4vj-1l0qa.fr.oshuawei.com
@@ -192,13 +102,6 @@ proxies:
   type: hysteria
   up: '20'
   name: '[FR] 02-lemonnova | 法国 1-3MB/s 3539f1'
-- password: freeuser1
-  port: 9251
-  server: ma1-gb.freeconnect.link
-  tls: true
-  type: http
-  username: freeuser1
-  name: '[GB] 02-lemonnova | 英国 1-3MB/s 641d95'
 - password: e4b72b531a2d10900519
   port: 443
   server: 206.189.118.214
@@ -215,21 +118,6 @@ proxies:
   type: http
   udp: true
   name: '[IL] 02-lemonnova | 以色列 1-3MB/s b92f39'
-- type: vless
-  server: 157.22.192.234
-  port: 443
-  uuid: d96d4e3a-a2ff-4f63-979e-632b79d16fcb
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: www.lamoda.ru
-  sni: www.lamoda.ru
-  skip-cert-verify: false
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: 0QKHNeUlTml7kO4c7nGYQTs8za2_lG1S4m3aRcR0yWg
-    short-id: 14b06766e0c1d3b2
-  name: '[LT] 02-lemonnova | 立陶宛 1-3MB/s faa847'
 - alterId: '0'
   cipher: auto
   port: 1270
@@ -292,13 +180,6 @@ proxies:
   udp: true
   username: 'null'
   name: '[NL] 02-lemonnova | 荷兰 1-3MB/s bbcb8f'
-- password: freeuser1
-  port: 9251
-  server: nl209.freeconnect.link
-  tls: true
-  type: http
-  username: freeuser1
-  name: '[NL] 02-lemonnova | 荷兰 1-3MB/s 24fc3c'
 - port: 443
   server: 51.158.243.91
   skip-cert-verify: true
@@ -324,36 +205,6 @@ proxies:
   username: testuser1
   udp: true
   name: '[NL] 02-lemonnova | 荷兰 1-3MB/s 771b97'
-- type: vless
-  server: 91.132.190.191
-  port: 443
-  uuid: 86fc90d5-67de-46cb-b1b9-c98067c80df9
-  udp: true
-  network: tcp
-  tls: true
-  flow: xtls-rprx-vision
-  servername: www.wildberries.ru
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: vWMmS5PpMYt2jF5Y8b2pABi0tkCUvN5SaHMOi8uMHjs
-    short-id: 793396d68d218397
-  name: '[AF] 02-lemonnova | 荷兰 1-3MB/s b20af3'
-- password: freeuser1
-  port: 9251
-  server: nl205.freeconnect.link
-  sni: nl205.freeconnect.link
-  tls: true
-  type: http
-  username: freeuser1
-  name: '[NL] 02-lemonnova | 荷兰 1-3MB/s 3930a7'
-- password: freeuser1
-  port: 9251
-  server: nl199.freeconnect.link
-  tls: true
-  type: http
-  username: freeuser1
-  name: '[BA] 02-lemonnova | 荷兰 1-3MB/s 30ba5a'
 - password: 'null'
   port: 9002
   server: 84.17.47.146
@@ -363,35 +214,6 @@ proxies:
   username: 'null'
   udp: true
   name: '[NL] 02-lemonnova | 荷兰 1-3MB/s d468f4'
-- password: freeuser1
-  port: 9251
-  server: nl202.freeconnect.link
-  tls: true
-  type: http
-  username: freeuser1
-  name: '[NL] 02-lemonnova | 荷兰 <1MB/s f1c97a'
-- password: freeuser1
-  port: 9251
-  server: nl229.freeconnect.link
-  tls: true
-  type: http
-  username: freeuser1
-  name: '[NL] 02-lemonnova | 荷兰 1-3MB/s baf84e'
-- type: vless
-  server: 189.74.116.82
-  port: 443
-  uuid: 7b874035-5cb5-4942-9998-5789ff17462e
-  udp: true
-  network: tcp
-  tls: true
-  flow: xtls-rprx-vision
-  servername: vistulacdn.top
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs
-    short-id: a8
-  name: '[PL] 02-lemonnova | 波兰 1-3MB/s afe7b4'
 - password: 'null'
   port: 443
   server: 151.115.54.133
@@ -401,7 +223,7 @@ proxies:
   type: http
   username: 'null'
   udp: true
-  name: '[BE] 02-lemonnova | 波兰 <1MB/s 392be7'
+  name: '[PL] 02-lemonnova | 波兰 <1MB/s 392be7'
 - port: 9002
   server: 193.176.84.40
   skip-cert-verify: true
@@ -571,7 +393,7 @@ proxies:
   server: 176.116.32.9
   type: ss
   udp: true
-  name: '[CA] 02-lemonnova | 美国 1-3MB/s ca60a1'
+  name: '[US] 02-lemonnova | 美国 1-3MB/s ca60a1'
 - password: 'null'
   port: 9002
   server: 138.199.35.216
@@ -767,13 +589,6 @@ proxies:
   type: http
   username: 'null'
   name: '[US] 02-lemonnova | 美国 1-3MB/s 8510c0'
-- password: freeuser1
-  port: 9251
-  server: dl1-us.freeconnect.link
-  tls: true
-  type: http
-  username: freeuser1
-  name: '[US] 02-lemonnova | 美国 1-3MB/s fcb9f6'
 - type: hysteria
   server: 204.202.24.22
   port: 35678
@@ -828,4 +643,4 @@ proxies:
   tls: true
   type: http
   udp: true
-  name: '[AD] 02-lemonnova | 美国 1-3MB/s daa6ad'
+  name: '[US] 02-lemonnova | 美国 1-3MB/s daa6ad'
