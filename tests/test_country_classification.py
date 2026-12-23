@@ -58,8 +58,15 @@ class CountryClassificationTests(unittest.TestCase):
         }
         config, status, classification = build.build_flattened(sources, None, fallbacks)
         groups = {group["name"]: group for group in config["proxy-groups"]}
-        self.assertEqual(len(groups["🏠 台灣"]["proxies"]), 1)
-        self.assertEqual(len(groups["🏠 越南"]["proxies"]), 1)
+        self.assertEqual(len(groups["🏠 台灣"]["proxies"]), 2)
+        self.assertEqual(len(groups["🏠 越南"]["proxies"]), 2)
+        self.assertEqual(groups["🏠 住宅"]["proxies"][0], "🏠 住宅 · 自动选择")
+        for label in ("🏠 台灣", "🏠 越南"):
+            auto = groups[label]["proxies"][0]
+            self.assertEqual(auto, f"{label} · 自动选择")
+            self.assertEqual(groups[auto]["type"], "url-test")
+            self.assertTrue(groups[auto]["hidden"])
+            self.assertEqual(len(groups[auto]["proxies"]), 1)
         self.assertTrue(config["classified-providers"]["40-source-2"][0]["name"].startswith("🏠 [TW] "))
         self.assertTrue(config["classified-providers"]["45-2-2"][0]["name"].startswith("🏠 [VN] "))
         self.assertEqual(classification["40-source-2"]["country_codes"], ["TW"])
@@ -107,7 +114,11 @@ class CountryClassificationTests(unittest.TestCase):
         self.assertEqual(auto["filter"], geo.country_filter("JP"))
         self.assertEqual(japan["filter"], auto["filter"])
         self.assertEqual(japan["use"], ["one-classified"])
-        self.assertEqual(by_name["🏠 台灣"]["type"], "url-test")
+        self.assertEqual(by_name["🏠 台灣"]["type"], "select")
+        self.assertEqual(by_name["🏠 台灣"]["proxies"][0], "🏠 台灣 · 自动选择")
+        self.assertEqual(by_name["🏠 台灣 · 自动选择"]["use"], ["home-classified"])
+        self.assertEqual(by_name["🏠 住宅"]["proxies"][0], "🏠 住宅 · 自动选择")
+        self.assertEqual(by_name["🏠 住宅 · 自动选择"]["use"], ["home-classified"])
         self.assertNotIn("hidden", by_name["🏠 台灣"])
         control = by_name["🧭 节点总控"]["proxies"]
         self.assertLess(control.index("🇯🇵 日本"), control.index("🇺🇸 美国"))
@@ -130,6 +141,30 @@ class CountryClassificationTests(unittest.TestCase):
         self.assertEqual(by_name["🇯🇵 日本"]["use"], ["japan-classified"])
         self.assertEqual(by_name["🇺🇸 美国"]["use"], ["america-classified"])
         self.assertEqual(by_name["🏠 日本"]["use"], ["home-classified"])
+        self.assertEqual(by_name["🏠 日本 · 自动选择"]["use"], ["home-classified"])
+
+    def test_every_selection_category_has_its_low_latency_group_first(self):
+        classification = {
+            "one": {"country_codes": ["US", "JP"], "residential": False},
+            "home": {"country_codes": ["TW"], "residential": True},
+        }
+        groups = build.make_groups(["one-classified", "home-classified"], ["one-classified"], ["home-classified"], classification)
+        by_name = {group["name"]: group for group in groups}
+        for label in ("🇺🇸 美国", "🇯🇵 日本", "🏠 台灣", "🏠 住宅"):
+            with self.subTest(label=label):
+                group = by_name[label]
+                self.assertEqual(group["type"], "select")
+                auto_name = group["proxies"][0]
+                self.assertIn("自动选择", auto_name)
+                auto = by_name[auto_name]
+                self.assertEqual(auto["type"], "url-test")
+                self.assertTrue(auto["hidden"])
+                if label == "🏠 台灣":
+                    self.assertEqual(auto["filter"], geo.country_filter("TW"))
+                    self.assertEqual(auto["use"], ["home-classified"])
+                if label == "🏠 住宅":
+                    self.assertNotIn("one-classified", auto["use"])
+                    self.assertEqual(auto["use"], ["home-classified"])
 
     def test_original_source_still_refreshes_from_its_own_url(self):
         source = {

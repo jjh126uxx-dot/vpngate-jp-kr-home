@@ -320,6 +320,10 @@ def country_auto_name(code: str) -> str:
     return f"{country_label(code)} · 自动选择"
 
 
+def residential_auto_name(code: str | None = None) -> str:
+    return f"{country_label(code, True) if code else '🏠 住宅'} · 自动选择"
+
+
 def make_groups(
     classified_providers: list[str],
     normal_classified: list[str],
@@ -340,13 +344,23 @@ def make_groups(
     ]
     country_codes = sort_country_codes(code for source in classification.values() for code in source.get("country_codes", []))
     residential_codes = sorted({code for key, source in classification.items() if source.get("residential") for code in source.get("country_codes", [])}, key=lambda code: country_label(code, True))
-    groups.append({
+    residential_auto = residential_auto_name()
+    groups.extend([{
+        "name": residential_auto,
+        "type": "url-test",
+        "hidden": True,
+        "use": residential_classified,
+        "url": TEST_URL,
+        "interval": 300,
+        "tolerance": 50,
+        "exclude-filter": NOISE_PATTERN,
+    }, {
         "name": "🏠 住宅",
         "type": "select",
         "use": residential_classified,
-        "proxies": [country_label(code, True) for code in residential_codes],
+        "proxies": [residential_auto, *[country_label(code, True) for code in residential_codes]],
         "exclude-filter": NOISE_PATTERN,
-    })
+    }])
     for residential, codes in [(False, country_codes), (True, residential_codes)]:
         for code in codes:
             use = providers_for_country(residential_classified if residential else normal_classified, code)
@@ -360,25 +374,21 @@ def make_groups(
                 "exclude-filter": NOISE_PATTERN,
                 "filter": country_filter(code),
             }
-            if residential:
-                # Keep the existing residential presentation and url-test groups.
-                groups.append({"name": country_label(code, True), "type": "url-test", **common})
-            else:
-                auto_name = country_auto_name(code)
-                groups.append({
-                    "name": auto_name,
-                    "type": "url-test",
-                    "hidden": True,
-                    **common,
-                })
-                groups.append({
-                    "name": country_label(code),
-                    "type": "select",
-                    "proxies": [auto_name],
-                    "use": use,
-                    "exclude-filter": NOISE_PATTERN,
-                    "filter": country_filter(code),
-                })
+            auto_name = residential_auto_name(code) if residential else country_auto_name(code)
+            groups.append({
+                "name": auto_name,
+                "type": "url-test",
+                "hidden": True,
+                **common,
+            })
+            groups.append({
+                "name": country_label(code, residential),
+                "type": "select",
+                "proxies": [auto_name],
+                "use": use,
+                "exclude-filter": NOISE_PATTERN,
+                "filter": country_filter(code),
+            })
     groups.insert(0, {
         "name": "🧭 节点总控",
         "type": "select",
@@ -496,20 +506,19 @@ def build_flattened(
     residential_names = [n["name"] for n in nodes if n["name"].startswith("🏠 ")]
     country_codes = sort_country_codes(code for code, residential in by_country if not residential)
     residential_codes = sorted({code for code, residential in by_country if residential}, key=lambda code: country_label(code, True))
+    residential_auto = residential_auto_name()
     groups = [
         {"name": "🧭 节点总控", "type": "select", "proxies": ["🚀 自动选择", "🌍 全部节点", "🏠 住宅", *[country_label(code) for code in country_codes], *[country_label(code, True) for code in residential_codes]]},
         {"name": "🚀 自动选择", "type": "url-test", "proxies": normal_names, "url": TEST_URL, "interval": 300, "tolerance": 50},
         {"name": "🌍 全部节点", "type": "select", "proxies": ["🚀 自动选择", "🏠 住宅", *all_names]},
-        {"name": "🏠 住宅", "type": "select", "proxies": [*[country_label(code, True) for code in residential_codes], *residential_names]},
+        {"name": residential_auto, "type": "url-test", "hidden": True, "proxies": residential_names, "url": TEST_URL, "interval": 300, "tolerance": 50},
+        {"name": "🏠 住宅", "type": "select", "proxies": [residential_auto, *[country_label(code, True) for code in residential_codes], *residential_names]},
     ]
     for residential, codes in [(False, country_codes), (True, residential_codes)]:
         for code in codes:
-            if residential:
-                groups.append({"name": country_label(code, True), "type": "url-test", "proxies": by_country[(code, residential)], "url": TEST_URL, "interval": 300, "tolerance": 50})
-            else:
-                auto_name = country_auto_name(code)
-                groups.append({"name": auto_name, "type": "url-test", "hidden": True, "proxies": by_country[(code, residential)], "url": TEST_URL, "interval": 300, "tolerance": 50})
-                groups.append({"name": country_label(code), "type": "select", "proxies": [auto_name, *by_country[(code, residential)]]})
+            auto_name = residential_auto_name(code) if residential else country_auto_name(code)
+            groups.append({"name": auto_name, "type": "url-test", "hidden": True, "proxies": by_country[(code, residential)], "url": TEST_URL, "interval": 300, "tolerance": 50})
+            groups.append({"name": country_label(code, residential), "type": "select", "proxies": [auto_name, *by_country[(code, residential)]]})
     cfg = base_config()
     cfg["proxies"] = nodes
     cfg["proxy-groups"] = groups
