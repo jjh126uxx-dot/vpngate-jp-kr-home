@@ -12,7 +12,7 @@
 
 `https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/output/flclash-aggregate.yaml`
 
-动态配置适合 FlClash 和 Mihomo。每个公开源都保留为独立 `proxy-provider`，更新周期为 24 小时。FlClash 本机已经存在相同 URL 的原始订阅时，会把这些 provider 绑定到原始订阅的本地缓存，原始订阅的自动更新机制继续生效。
+动态配置适合 FlClash 和 Mihomo。每个公开源都保留为独立 `proxy-provider`，更新周期为 24 小时。原始 FlClash URL 订阅不会被删除，它们原有的自动更新设置也保持不变；本机聚合中的各个源还会由核心按同一 URL 每 24 小时刷新。
 
 扁平快照适合只支持单文件节点列表的客户端，由 GitHub Actions 每 6 小时重新抓取。构建会保留最近一次成功抓取的源缓存，单个源临时失效时不会清空整份快照。
 
@@ -26,7 +26,8 @@
 
 ## 更新流程
 
-- 原始 FlClash URL 订阅由 FlClash 自己按 24 小时周期更新
+- 本机原订阅的自动更新开关和 24 小时周期保持不变
+- 本机聚合中的 46 个 HTTP provider 由核心独立按 24 小时周期更新
 - 公开动态配置由 GitHub Actions 每 6 小时刷新文件和源状态
 - `output/flclash-aggregate-status.json` 记录每个源的抓取方式、节点数和失败原因
 - 失败保护要求最终快照至少有 200 个节点，低于阈值时不替换旧输出

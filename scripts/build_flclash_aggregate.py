@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Build FlClash/Mihomo aggregation configs.
 
-The dynamic output keeps one proxy-provider per source. In FlClash, provider URLs
-that already exist as URL profiles are resolved to the app's local profile files,
-so the original 24-hour profile refresh remains authoritative. The flattened
-output is a portable snapshot for clients that do not support providers.
+The dynamic output keeps one HTTP proxy-provider per source with a 24-hour
+refresh interval. Original URL profiles remain intact and keep their own app
+refresh settings. The flattened output is a portable snapshot for clients
+that do not support providers.
 """
 from __future__ import annotations
 
@@ -140,8 +140,7 @@ def load_source(source: dict, cache_dir: Path | None, fallback_nodes: list[dict]
 
 
 def provider_url(source: dict) -> str:
-    # Keep the original URL in dynamic FlClash output so existing URL profiles
-    # are resolved to their local cached files and keep their own update cycle.
+    # Keep each original source independently refreshable by the proxy core.
     return source["url"]
 
 
