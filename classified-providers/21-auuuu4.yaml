@@ -30,24 +30,17 @@ proxies:
   obfs-password: KCxd7iT2uwrrWvLM
 - name: '[US] 21-auuuu4 | [US] FV-01 static #2'
   type: ss
-  server: 108.181.133.138
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: H12pAAJYL
-  udp: true
-- name: '[US] 21-auuuu4 | [US] FV-01 static #3'
-  type: ss
   server: 67.220.73.247
   port: 443
   cipher: chacha20-ietf-poly1305
   password: DGjtV63aPW3E
   udp: true
-- name: '[CA] 21-auuuu4 | [CA] FV-01 static'
+- name: '[US] 21-auuuu4 | [US] FV-01 static #3'
   type: ss
-  server: 134.195.198.163
+  server: 108.181.133.138
   port: 443
   cipher: chacha20-ietf-poly1305
-  password: PmCqK98WqhSC
+  password: H12pAAJYL
   udp: true
 - name: '[US] 21-auuuu4 | [US] FV-01 static #4'
   type: ss
@@ -74,6 +67,13 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: z7p1VKRZWIVDbzXl
+- name: '[CA] 21-auuuu4 | [CA] FV-01 static'
+  type: ss
+  server: 134.195.198.163
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: PmCqK98WqhSC
+  udp: true
 - name: '[DE] 21-auuuu4 | [DE] CAP-01 static'
   type: hysteria2
   server: 89.163.239.238
@@ -83,56 +83,15 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: 3EVwb0oCVHdstdqF
-- name: '[NL] 21-auuuu4 | [NL] CAP-01 static'
+- name: '[ES] 21-auuuu4 | [ES] CAP-01 static'
   type: hysteria2
-  server: 51.15.16.68
+  server: 212.227.235.66
   port: 8444
-  password: capadmae6e0190:iZy3zLesAUKUNuQIN984xVCB
+  password: capadm912be8e6:oOFamDlufuLeHFOMNHg5qoj1
   sni: vpn.local
   skip-cert-verify: true
   obfs: salamander
-  obfs-password: KdWwvcyQ63AKjTiH
-- name: '[KR] 21-auuuu4 | [KR] CAP-01 static'
-  type: hysteria2
-  server: 151.245.106.49
-  port: 8444
-  password: capadm82c81367:a6RtzN3JClM6BaqzRTqO7etq
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: Hpp7fuZbpiaWTVGR
-- name: '[FI] 21-auuuu4 | [FI] CAP-01 static'
-  type: hysteria2
-  server: 95.216.27.15
-  port: 8444
-  password: capadm258b1ab7:8RdoQaU08L9NVHgURjbzIxER
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: DWDmNNRqwYLowEfP
-- name: '[CH] 21-auuuu4 | [CH] CAP-01 static'
-  type: hysteria2
-  server: 208.69.78.217
-  port: 8444
-  password: capadm39eba6a5:saSUTUy1ElDk17BmgHQPBcsS
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: ZV0GzCPrZAODCoa3
-- name: '[DE] 21-auuuu4 | [DE] FV-01 static'
-  type: ss
-  server: 136.176.66.193
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: 20d0c39f4d08c6c36d7cfb6a5eb67b15
-  udp: true
-- name: '[NL] 21-auuuu4 | [NL] FV-01 static'
-  type: ss
-  server: 108.181.122.170
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: CJmTCCx7Ltud
-  udp: true
+  obfs-password: DPFFQi18XEIWDuvG
 - name: '[FR] 21-auuuu4 | [FR] CAP-01 static'
   type: hysteria2
   server: 51.77.217.70
@@ -142,6 +101,38 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: f60kKHxrdcf8Ic4W
+- name: '[NL] 21-auuuu4 | [NL] FV-01 static'
+  type: ss
+  server: 108.181.122.170
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: CJmTCCx7Ltud
+  udp: true
+- name: '[CH] 21-auuuu4 | [CH] CAP-01 static'
+  type: hysteria2
+  server: 208.69.78.217
+  port: 8444
+  password: capadm39eba6a5:saSUTUy1ElDk17BmgHQPBcsS
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: ZV0GzCPrZAODCoa3
+- name: '[KR] 21-auuuu4 | [KR] CAP-01 static'
+  type: hysteria2
+  server: 151.245.106.49
+  port: 8444
+  password: capadm82c81367:a6RtzN3JClM6BaqzRTqO7etq
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: Hpp7fuZbpiaWTVGR
+- name: '[FR] 21-auuuu4 | [FR] FV-01 static'
+  type: ss
+  server: 23.162.152.245
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: ySGkGhr2sKHV
+  udp: true
 - name: '[PL] 21-auuuu4 | [PL] CAP-01 static'
   type: hysteria2
   server: 54.37.136.194
@@ -160,29 +151,6 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: XeOkp8byYwmJn2rw
-- name: '[ES] 21-auuuu4 | [ES] CAP-01 static'
-  type: hysteria2
-  server: 212.227.235.66
-  port: 8444
-  password: capadm912be8e6:oOFamDlufuLeHFOMNHg5qoj1
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: DPFFQi18XEIWDuvG
-- name: '[CH] 21-auuuu4 | [CH] FV-01 static'
-  type: ss
-  server: 208.69.78.133
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: ncIkubmoDGslAA
-  udp: true
-- name: '[ES] 21-auuuu4 | [ES] FV-01 static'
-  type: ss
-  server: 108.181.121.178
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: WSyL4XTwNsdv
-  udp: true
 - name: '[SG] 21-auuuu4 | [SG] CAP-01 static'
   type: hysteria2
   server: 194.233.67.103
@@ -192,19 +160,49 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: 6eW6aRU8GPFtN9RP
-- name: '[FR] 21-auuuu4 | [FR] FV-01 static'
+- name: '[DE] 21-auuuu4 | [DE] FV-01 static'
   type: ss
-  server: 23.162.152.245
+  server: 136.176.66.193
   port: 443
   cipher: chacha20-ietf-poly1305
-  password: ySGkGhr2sKHV
+  password: 20d0c39f4d08c6c36d7cfb6a5eb67b15
   udp: true
-- name: '[ES] 21-auuuu4 | [ES] FV-01 static #2'
+- name: '[FI] 21-auuuu4 | [FI] CAP-01 static'
+  type: hysteria2
+  server: 95.216.27.15
+  port: 8444
+  password: capadm258b1ab7:8RdoQaU08L9NVHgURjbzIxER
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: DWDmNNRqwYLowEfP
+- name: '[CH] 21-auuuu4 | [CH] FV-01 static'
+  type: ss
+  server: 208.69.78.133
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: ncIkubmoDGslAA
+  udp: true
+- name: '[ES] 21-auuuu4 | [ES] FV-01 static'
   type: ss
   server: 108.181.121.170
   port: 443
   cipher: chacha20-ietf-poly1305
   password: qItG8SueYQcP
+  udp: true
+- name: '[ES] 21-auuuu4 | [ES] FV-01 static #2'
+  type: ss
+  server: 108.181.121.178
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: WSyL4XTwNsdv
+  udp: true
+- name: '[NL] 21-auuuu4 | [NL] FV-01 static #2'
+  type: ss
+  server: 108.181.124.226
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: 6daLqV3AjUb3
   udp: true
 - name: '[GB] 21-auuuu4 | [GB] CAP-01 static #3'
   type: hysteria2
@@ -215,13 +213,6 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: 85ec8yqtBiHTqcaf
-- name: '[GB] 21-auuuu4 | [GB] FV-01 static'
-  type: ss
-  server: 66.163.117.245
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: n87cM0Lv7Y3T
-  udp: true
 - name: '[IN] 21-auuuu4 | [IN] CAP-01 static'
   type: hysteria2
   server: 194.61.31.126
@@ -231,10 +222,19 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: 4Aq0dfygV4UbmCmN
-- name: '[NL] 21-auuuu4 | [NL] FV-01 static #2'
+- name: '[GB] 21-auuuu4 | [GB] FV-01 static'
   type: ss
-  server: 108.181.124.226
+  server: 66.163.117.245
   port: 443
   cipher: chacha20-ietf-poly1305
-  password: 6daLqV3AjUb3
+  password: n87cM0Lv7Y3T
   udp: true
+- name: '[NL] 21-auuuu4 | [NL] CAP-01 static'
+  type: hysteria2
+  server: 51.15.16.68
+  port: 8444
+  password: capadmae6e0190:iZy3zLesAUKUNuQIN984xVCB
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: KdWwvcyQ63AKjTiH

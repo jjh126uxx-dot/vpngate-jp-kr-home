@@ -8,6 +8,36 @@ from pathlib import Path
 
 import yaml
 
+from geo_classify import BY_CODE, country_label, sort_country_codes
+
+
+def validate_country_layout(config: dict) -> None:
+    groups = {group["name"]: group for group in config["proxy-groups"]}
+    control = groups["🧭 节点总控"]["proxies"]
+    ordinary = [name for name in control if not name.startswith(("🚀", "🌍", "🏠"))]
+    codes = []
+    for name in ordinary:
+        group = groups[name]
+        assert group["type"] == "select", (name, group["type"])
+        assert len(group["proxies"]) >= 1 and "自动选择" in group["proxies"][0], name
+        auto = groups[group["proxies"][0]]
+        assert auto["type"] == "url-test" and auto["hidden"] is True, name
+        assert auto["interval"] == 300 and auto["tolerance"] == 50, name
+        # The explicit code marker is the source of truth for country filters.
+        if "filter" in group:
+            assert auto.get("filter") == group["filter"], name
+            match = re.search(r"\\\[([A-Z]{2})\\\]", group["filter"])
+            assert match, name
+            code = match.group(1)
+        else:
+            assert auto.get("proxies"), name
+            code = next(code for code in BY_CODE if country_label(code) == name)
+        assert name == country_label(code), name
+        codes.append(code)
+    assert codes == sort_country_codes(codes), "ordinary countries are not in Asia-Pacific-first order"
+    assert codes[0] in {"CN", "TW", "HK", "MO", "JP", "KR", "KP", "SG", "MY", "TH", "VN", "PH", "ID", "BN", "KH", "LA", "MM", "TL", "IN", "LK", "BD", "NP", "BT", "MV", "PK", "AF", "MN", "KZ", "KG", "TJ", "TM", "UZ", "AU", "NZ"}
+    assert not any(group.get("hidden") and group["name"].startswith("🏠 ") for group in config["proxy-groups"])
+
 
 def validate_dynamic(path: Path) -> dict:
     config = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -23,6 +53,7 @@ def validate_dynamic(path: Path) -> dict:
         if "filter" in group:
             re.compile(group["filter"])
             assert "\\[" in group["filter"], group["name"]
+    validate_country_layout(config)
     return {"groups": len(groups), "providers": len(providers), "residential_countries": [name for name in groups if name.startswith("🏠 ")]}
 
 
@@ -31,6 +62,7 @@ def validate_flat(path: Path) -> dict:
     groups = {group["name"]: group for group in config["proxy-groups"]}
     assert "🏠 住宅" in groups
     assert not any("其他地区" in name for name in groups)
+    validate_country_layout(config)
     for name, group in groups.items():
         if name.startswith("🏠 ") and name != "🏠 住宅":
             assert group["proxies"], name

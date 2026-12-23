@@ -37,6 +37,47 @@ for code, aliases in EXTRA_ALIASES.items():
 # In a name such as "SS-007", SS means Shadowsocks, not South Sudan.
 AMBIGUOUS_CODES = {"AS", "SS", "TO"}
 
+# Ordinary country entries start with East/Southeast Asia, followed by the
+# rest of Asia-Pacific, Europe, the Americas, the Middle East and Africa.
+# These are display regions only, not proxy routing rules or source filters.
+COUNTRY_REGIONS = (
+    ("亚太", (
+        "CN", "TW", "HK", "MO", "JP", "KR", "KP", "SG", "MY", "TH", "VN", "PH", "ID", "BN", "KH", "LA", "MM", "TL",
+        "IN", "LK", "BD", "NP", "BT", "MV", "PK", "AF", "MN", "KZ", "KG", "TJ", "TM", "UZ",
+        "AU", "NZ", "FJ", "PG", "SB", "VU", "NC", "PF", "KI", "TO", "WS", "FM", "PW", "MH", "NR", "TV", "CK", "NU", "TK",
+        "AS", "GU", "MP", "UM", "CX", "CC", "NF", "HM", "PN",
+    )),
+    ("欧洲", (
+        "GB", "IE", "FR", "DE", "NL", "BE", "LU", "CH", "AT", "IT", "ES", "PT", "AD", "MC", "SM", "VA", "MT", "LI",
+        "DK", "NO", "SE", "FI", "IS", "AX", "FO", "SJ", "EE", "LV", "LT", "PL", "CZ", "SK", "HU", "RO", "BG", "GR",
+        "AL", "RS", "HR", "BA", "SI", "ME", "MK", "MD", "UA", "BY", "RU", "GI", "GG", "IM", "JE", "XK",
+    )),
+    ("美洲", (
+        "US", "CA", "MX", "BZ", "GT", "HN", "SV", "NI", "CR", "PA", "CU", "JM", "HT", "DO", "BS", "PR", "VI", "VG",
+        "AI", "AG", "DM", "GD", "KN", "LC", "MS", "VC", "TT", "BB", "GP", "MQ", "BL", "MF", "SX", "BQ", "CW", "AW",
+        "TC", "KY", "BM", "GL", "PM", "BR", "AR", "CL", "UY", "PY", "BO", "PE", "EC", "CO", "VE", "GY", "SR", "GF", "FK",
+    )),
+    ("中东", (
+        "AE", "SA", "QA", "KW", "BH", "OM", "YE", "IQ", "IR", "IL", "JO", "LB", "SY", "PS", "TR", "CY", "AM", "AZ", "GE", "IO",
+    )),
+    ("非洲", (
+        "ZA", "EG", "NG", "KE", "GH", "MA", "DZ", "TN", "LY", "SD", "SS", "ET", "ER", "DJ", "SO", "TZ", "UG", "RW", "BI",
+        "CD", "CG", "GA", "GQ", "CM", "CF", "TD", "NE", "ML", "BF", "SN", "GM", "GW", "GN", "SL", "LR", "CI", "TG", "BJ",
+        "MR", "CV", "ST", "AO", "ZM", "ZW", "MW", "MZ", "BW", "NA", "SZ", "LS", "MG", "MU", "SC", "KM", "YT", "RE", "SH", "EH", "WF", "TF",
+    )),
+    ("其他地区代码", ("AQ", "BV", "GS")),
+)
+_COUNTRY_ORDER = {
+    code: (region_index, code_index)
+    for region_index, (_, codes) in enumerate(COUNTRY_REGIONS)
+    for code_index, code in enumerate(codes)
+}
+
+
+def sort_country_codes(codes) -> list[str]:
+    """Put Asia-Pacific first, then keep a stable order within each region."""
+    return sorted(set(codes), key=lambda code: _COUNTRY_ORDER.get(code, (len(COUNTRY_REGIONS), 999)) + (BY_CODE.get(code, {}).get("name_zh", code), code))
+
 
 def flag_code(text: str) -> str:
     for item in COUNTRIES:

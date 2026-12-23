@@ -84,6 +84,49 @@ class CountryClassificationTests(unittest.TestCase):
         self.assertEqual(node["password"], "123456")
         self.assertEqual(node["uuid"], "42")
 
+    def test_countries_start_with_asia_pacific(self):
+        ordered = geo.sort_country_codes(["US", "DE", "JP", "BR", "CN", "AU", "TW", "HK"])
+        self.assertEqual(ordered, ["CN", "TW", "HK", "JP", "AU", "DE", "US", "BR"])
+        self.assertEqual(len(geo._COUNTRY_ORDER), sum(len(codes) for _, codes in geo.COUNTRY_REGIONS))
+        self.assertEqual(set(geo.BY_CODE), set(geo._COUNTRY_ORDER))
+
+    def test_country_auto_selection_is_first_and_only_uses_that_country(self):
+        classification = {
+            "one": {"country_codes": ["US", "JP"], "residential": False},
+            "home": {"country_codes": ["TW"], "residential": True},
+        }
+        groups = build.make_groups(["one-classified", "home-classified"], ["one-classified"], ["home-classified"], classification)
+        by_name = {group["name"]: group for group in groups}
+        japan = by_name["🇯🇵 日本"]
+        auto = by_name[japan["proxies"][0]]
+        self.assertEqual(japan["type"], "select")
+        self.assertEqual(auto["name"], "🇯🇵 日本 · 自动选择")
+        self.assertEqual(auto["type"], "url-test")
+        self.assertTrue(auto["hidden"])
+        self.assertEqual(auto["use"], ["one-classified"])
+        self.assertEqual(auto["filter"], geo.country_filter("JP"))
+        self.assertEqual(japan["filter"], auto["filter"])
+        self.assertEqual(by_name["🏠 台灣"]["type"], "url-test")
+        self.assertNotIn("hidden", by_name["🏠 台灣"])
+        control = by_name["🧭 节点总控"]["proxies"]
+        self.assertLess(control.index("🇯🇵 日本"), control.index("🇺🇸 美国"))
+        self.assertTrue(all(" · 自动选择" not in name for name in control))
+
+    def test_original_source_still_refreshes_from_its_own_url(self):
+        source = {
+            "key": "original",
+            "label": "Original source",
+            "url": "https://upstream.example/feed.yaml",
+            "aggregate_url": "https://cache.example/aggregate.yaml",
+            "interval_seconds": 86400,
+        }
+        config = build.build_dynamic([source])
+        provider = config["proxy-providers"]["original"]
+        self.assertEqual(provider["url"], source["url"])
+        self.assertEqual(provider["type"], "http")
+        self.assertEqual(provider["interval"], 86400)
+        self.assertNotEqual(provider["url"], source["aggregate_url"])
+
 
 if __name__ == "__main__":
     unittest.main()
