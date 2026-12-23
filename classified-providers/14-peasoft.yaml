@@ -64,6 +64,18 @@ proxies:
   sni: de2.jey.cc.cd
   tls: false
   type: hysteria2
+- name: '[AE] 14-peasoft | 🇦🇪[www.v2nodes.com] vless-AE-1...'
+  network: ws
+  port: 14430
+  server: 95.174.68.188
+  servername: 95.174.68.188
+  tls: false
+  type: vless
+  uuid: 965ffbbe-c6b6-4d5f-8dea-6d8abc55d9c0
+  ws-opts:
+    headers:
+      Host: 95.174.68.188
+    path: /vless
 - alpn:
   - h2
   client-fingerprint: chrome
@@ -77,6 +89,18 @@ proxies:
   tls: true
   type: vless
   uuid: 3736a333-65ab-4d59-a7c8-6f2023b4c930
+- name: '[FR] 14-peasoft | 🇫🇷[www.v2nodes.com] vless-FR-1... #1'
+  network: ws
+  port: 80
+  server: ov-france1.09vpn.com
+  servername: ov-france1.09vpn.com
+  tls: false
+  type: vless
+  uuid: 25f86cb1-2140-4085-abcb-c3a0ea7a4be0
+  ws-opts:
+    headers:
+      Host: ov-france1.09vpn.com
+    path: /vless/
 - name: '[GB] 14-peasoft | 🇬🇧[www.v2nodes.com] vless-GB-1...'
   port: 4443
   server: 57.129.131.200
@@ -105,6 +129,17 @@ proxies:
     headers:
       Host: ws.holograms.media
     path: /ws
+- client-fingerprint: firefox
+  grpc-opts:
+    grpc-service-name: 138-124-86-230-sslip-io
+  name: '[SE] 14-peasoft | 🇸🇪[www.v2nodes.com] vless-SE-1...'
+  network: grpc
+  port: 48115
+  server: 138.124.86.230
+  servername: 138-124-86-230.sslip.io
+  tls: true
+  type: vless
+  uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
 - name: '[SG] 14-peasoft | 🇸🇬[www.v2nodes.com] vless-SG-1... #2'
   network: ws
   port: 443
@@ -226,6 +261,12 @@ proxies:
   server: 82.153.233.63
   type: ss
 - cipher: aes-256-gcm
+  name: '[CH] 14-peasoft | 🇨🇭[www.v2nodes.com] ss-CH-1626... #2'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 186.190.215.25
+  type: ss
+- cipher: aes-256-gcm
   name: '[CH] 14-peasoft | 🇨🇭[www.v2nodes.com] ss-CH-1626... #3'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
@@ -236,6 +277,24 @@ proxies:
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 82.153.233.81
+  type: ss
+- cipher: aes-256-gcm
+  name: '[CH] 14-peasoft | 🏳[www.v2nodes.com] ss- #2'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 186.190.215.171
+  type: ss
+- cipher: aes-256-gcm
+  name: '[CH] 14-peasoft | 🏳[www.v2nodes.com] ss- #3'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 186.190.215.60
+  type: ss
+- cipher: aes-256-gcm
+  name: '[CH] 14-peasoft | 🇨🇭[www.v2nodes.com] ss-CH-1625...'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 186.190.215.177
   type: ss
 - cipher: aes-256-gcm
   name: '[CH] 14-peasoft | 🇨🇭[www.v2nodes.com] ss-CH-1625... #1'
@@ -260,6 +319,18 @@ proxies:
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 23.166.88.147
+  type: ss
+- cipher: aes-256-gcm
+  name: '[CH] 14-peasoft | 🇨🇭[www.v2nodes.com] ss-CH-1625... #5'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 186.190.215.207
+  type: ss
+- cipher: aes-256-gcm
+  name: '[CH] 14-peasoft | 🇨🇭[www.v2nodes.com] ss-CH-1625... #6'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 79.127.184.75
   type: ss
 - cipher: aes-256-gcm
   name: '[CZ] 14-peasoft | 🇨🇿[www.v2nodes.com] ss-CZ-1625...'
@@ -730,12 +801,6 @@ proxies:
   port: 5555
   server: 8.209.221.90
   type: ss
-- cipher: chacha20-ietf-poly1305
-  name: '[KR] 14-peasoft | 🇰🇷[www.v2nodes.com] ss-KR-1126...'
-  password: '12242'
-  port: 10099
-  server: 115.161.136.145
-  type: ss
 - cipher: aes-256-gcm
   name: '[LK] 14-peasoft | 🇱🇰[www.v2nodes.com] ss-LK-1626...'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -783,6 +848,12 @@ proxies:
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 89.222.112.197
+  type: ss
+- cipher: chacha20-ietf-poly1305
+  name: '[NL] 14-peasoft | 🇳🇱[www.v2nodes.com] ss-NL-1618...'
+  password: 29ZZXVa34x7sC48w9FKQ54UKHiJJGTVgKFppBRgviLrVCAYVVyKZdD3obbpjCyk31V5b2G2d7xzqmaPBFdcheCVB9UQ4ZghF
+  port: 51628
+  server: 156.67.120.205
   type: ss
 - cipher: aes-256-gcm
   name: '[NL] 14-peasoft | 🇳🇱[www.v2nodes.com] ss-NL-1614...'
@@ -1159,6 +1230,22 @@ proxies:
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   xudp: true
+- name: '[BA] 14-peasoft | 🇧🇦BA_1|1.7MB/s|P002-260618'
+  password: None
+  port: 9443
+  server: 185.164.35.16
+  skip-cert-verify: true
+  sub_tag: P002-260618
+  tls: true
+  type: http
+  udp: true
+  x-toolall-mihomo: true
+- name: '[PL] 14-peasoft | 🇵🇱PL_1|1.2MB/s'
+  port: 443
+  server: 37.120.156.18
+  skip-cert-verify: true
+  tls: true
+  type: http
 - name: '[TW] 14-peasoft | 🇹🇼TW_1|2.7MB/s'
   password: exaxgqkKkd0TAMrCxeonWg==
   port: 1443
@@ -1181,6 +1268,12 @@ proxies:
   type: hysteria
   up: 20 Mbps
   x-toolall-mihomo: true
+- name: '[US] 14-peasoft | 🇺🇸US_2|1.5MB/s'
+  port: 443
+  server: 68.235.56.59
+  skip-cert-verify: true
+  tls: true
+  type: http
 - name: '[AU] 14-peasoft | 🇦🇺 澳大利亚 | AUS #1'
   password: e9e6f86b-d4fe-4f3a-9d4a-d2cf7e0febc1
   port: 55619
@@ -1423,6 +1516,29 @@ proxies:
   sni: noded10.gykisjdcth.top
   type: anytls
   udp: true
+- name: '[BE] 14-peasoft | BE_speednode_0001'
+  port: 443
+  server: 146.70.123.98
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: '[CZ] 14-peasoft | BR_speednode_0002'
+  password: None
+  port: 9443
+  server: 152.233.16.174
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: '[DE] 14-peasoft | DE_speednode_0003'
+  password: None
+  port: 443
+  server: 149.36.50.1
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
 - name: '[DE] 14-peasoft | DK_speednode_0004'
   port: 9002
   server: 158.173.154.1
@@ -1441,6 +1557,20 @@ proxies:
 - name: '[DE] 14-peasoft | DK_speednode_0006'
   port: 9002
   server: 158.173.154.5
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: '[GB] 14-peasoft | GB_speednode_0008'
+  port: 443
+  server: 212.102.63.31
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: '[NL] 14-peasoft | NL_speednode_0014'
+  port: 443
+  server: 149.36.51.129
   skip-cert-verify: true
   tls: true
   type: http
