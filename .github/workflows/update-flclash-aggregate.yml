@@ -1,0 +1,59 @@
+name: update-flclash-aggregate
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "sources.json"
+      - "fallbacks-flclash.json"
+      - "scripts/build_flclash_aggregate.py"
+      - "requirements-flclash.txt"
+      - ".github/workflows/update-flclash-aggregate.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: flclash-aggregate
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore last-known-good source cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/flclash-sources
+          key: flclash-sources-${{ github.run_id }}
+          restore-keys: |
+            flclash-sources-
+      - name: Install YAML parser
+        run: python -m pip install --disable-pip-version-check -r requirements-flclash.txt
+      - name: Build dynamic and flattened subscriptions
+        run: |
+          python scripts/build_flclash_aggregate.py \
+            --sources sources.json \
+            --fallbacks fallbacks-flclash.json \
+            --dynamic-output flclash-aggregate.yaml \
+            --static-output output/flclash-aggregate.yaml \
+            --status-output output/flclash-aggregate-status.json \
+            --cache-dir .cache/flclash-sources \
+            --min-nodes 200
+      - name: Commit generated snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add flclash-aggregate.yaml output sources.json fallbacks-flclash.json scripts/build_flclash_aggregate.py requirements-flclash.txt
+          if git diff --cached --quiet; then
+            echo "no change"
+          else
+            git commit -m "chore: refresh FlClash aggregation"
+            git push
+          fi
