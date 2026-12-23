@@ -57,7 +57,9 @@ jobs:
             git commit -m "chore: refresh FlClash aggregation"
             # The hourly VPN Gate workflow writes to the same branch.
             for attempt in 1 2 3 4 5; do
-              git pull --rebase origin main
+              # During rebase, "theirs" is this run's freshly built snapshot.
+              # Resolve generated-file conflicts without dropping VPN Gate changes.
+              git pull --rebase --strategy-option=theirs origin main
               if git push origin HEAD:main; then
                 exit 0
               fi
