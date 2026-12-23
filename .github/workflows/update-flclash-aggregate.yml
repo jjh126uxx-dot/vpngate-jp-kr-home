@@ -9,7 +9,11 @@ on:
       - "sources.json"
       - "fallbacks-flclash.json"
       - "scripts/build_flclash_aggregate.py"
+      - "scripts/geo_classify.py"
+      - "scripts/validate_flclash_aggregate.py"
+      - "tests/test_country_classification.py"
       - "requirements-flclash.txt"
+      - "countries.json"
       - ".github/workflows/update-flclash-aggregate.yml"
 
 permissions:
@@ -30,12 +34,24 @@ jobs:
       - name: Restore last-known-good source cache
         uses: actions/cache@v4
         with:
-          path: .cache/flclash-sources
+          path: |
+            .cache/flclash-sources
+            .cache/flclash-geo.json
           key: flclash-sources-${{ github.run_id }}
           restore-keys: |
             flclash-sources-
-      - name: Install YAML parser
+      - name: Install build dependencies
         run: python -m pip install --disable-pip-version-check -r requirements-flclash.txt
+      - name: Refresh GeoIP country database
+        run: curl --fail --location --retry 3 --output GeoLite2-Country.mmdb https://raw.githubusercontent.com/P3TERX/GeoLite.mmdb/download/GeoLite2-Country.mmdb
+      - name: Test country and residential classification
+        run: python -m unittest discover -s tests -v
+      - name: Install Linux Mihomo for configuration verification
+        run: |
+          mkdir -p .cache/mihomo
+          curl --fail --location --retry 3 --output .cache/mihomo/mihomo.gz https://github.com/MetaCubeX/mihomo/releases/download/v1.19.35/mihomo-linux-amd64-v1.19.35.gz
+          gzip -dc .cache/mihomo/mihomo.gz > .cache/mihomo/mihomo
+          chmod +x .cache/mihomo/mihomo
       - name: Build dynamic and flattened subscriptions
         run: |
           python scripts/build_flclash_aggregate.py \
@@ -46,11 +62,17 @@ jobs:
             --status-output output/flclash-aggregate-status.json \
             --cache-dir .cache/flclash-sources \
             --min-nodes 200
+      - name: Validate country groups and provider refresh intervals
+        run: python scripts/validate_flclash_aggregate.py flclash-aggregate.yaml output/flclash-aggregate.yaml
+      - name: Verify both configurations with Mihomo
+        run: |
+          .cache/mihomo/mihomo -t -d .cache/mihomo -f "$PWD/flclash-aggregate.yaml"
+          .cache/mihomo/mihomo -t -d .cache/mihomo -f "$PWD/output/flclash-aggregate.yaml"
       - name: Commit generated snapshot
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add flclash-aggregate.yaml output sources.json fallbacks-flclash.json scripts/build_flclash_aggregate.py requirements-flclash.txt
+          git add flclash-aggregate.yaml output classified-providers countries.json sources.json fallbacks-flclash.json scripts/build_flclash_aggregate.py scripts/geo_classify.py scripts/validate_flclash_aggregate.py tests/test_country_classification.py requirements-flclash.txt
           if git diff --cached --quiet; then
             echo "no change"
           else

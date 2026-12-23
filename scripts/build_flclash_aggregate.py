@@ -12,6 +12,7 @@ import argparse
 import hashlib
 import json
 import re
+import shutil
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -19,43 +20,19 @@ from urllib.request import Request, urlopen
 
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from geo_classify import (  # noqa: E402
+    BY_CODE,
+    GeoClassifier,
+    country_filter,
+    country_from_name,
+    country_label,
+    hint_code,
+    is_residential,
+)
+
 TEST_URL = "https://www.gstatic.com/generate_204"
-NOISE_PATTERN = r"流量|剩余|过期|到期|有效期|官网|订阅|套餐|机场|公告|说明|traffic|expire|expiration|website|subscribe|subscription|quota"
-COUNTRIES = [
-    ("🇭🇰 香港", r"香港|Hong[ _-]?Kong|🇭🇰|(^|[^A-Za-z])HK([^A-Za-z]|$)"),
-    ("🇹🇼 台湾", r"台湾|Taiwan|🇹🇼|(^|[^A-Za-z])TW([^A-Za-z]|$)"),
-    ("🇯🇵 日本", r"日本|Japan|🇯🇵|(^|[^A-Za-z])JP([^A-Za-z]|$)"),
-    ("🇸🇬 新加坡", r"新加坡|Singapore|🇸🇬|(^|[^A-Za-z])SG([^A-Za-z]|$)"),
-    ("🇰🇷 韩国", r"韩国|South[ _-]?Korea|Korea|🇰🇷|(^|[^A-Za-z])KR([^A-Za-z]|$)"),
-    ("🇺🇸 美国", r"美国|United[ _-]?States|USA|🇺🇸|(^|[^A-Za-z])US([^A-Za-z]|$)"),
-    ("🇬🇧 英国", r"英国|United[ _-]?Kingdom|🇬🇧|(^|[^A-Za-z])UK([^A-Za-z]|$)|(^|[^A-Za-z])GB([^A-Za-z]|$)"),
-    ("🇩🇪 德国", r"德国|Germany|🇩🇪|(^|[^A-Za-z])DE([^A-Za-z]|$)"),
-    ("🇫🇷 法国", r"法国|France|🇫🇷|(^|[^A-Za-z])FR([^A-Za-z]|$)"),
-    ("🇳🇱 荷兰", r"荷兰|Netherlands|🇳🇱|(^|[^A-Za-z])NL([^A-Za-z]|$)"),
-    ("🇨🇦 加拿大", r"加拿大|Canada|🇨🇦|(^|[^A-Za-z])CA([^A-Za-z]|$)"),
-    ("🇦🇺 澳大利亚", r"澳大利亚|Australia|🇦🇺|(^|[^A-Za-z])AU([^A-Za-z]|$)"),
-    ("🇷🇺 俄罗斯", r"俄罗斯|Russia|🇷🇺|(^|[^A-Za-z])RU([^A-Za-z]|$)"),
-    ("🇮🇳 印度", r"印度|India|🇮🇳|(^|[^A-Za-z])IN([^A-Za-z]|$)"),
-    ("🇻🇳 越南", r"越南|Vietnam|🇻🇳|(^|[^A-Za-z])VN([^A-Za-z]|$)"),
-    ("🇹🇭 泰国", r"泰国|Thailand|🇹🇭|(^|[^A-Za-z])TH([^A-Za-z]|$)"),
-    ("🇲🇾 马来西亚", r"马来西亚|Malaysia|🇲🇾|(^|[^A-Za-z])MY([^A-Za-z]|$)"),
-    ("🇵🇭 菲律宾", r"菲律宾|Philippines|🇵🇭|(^|[^A-Za-z])PH([^A-Za-z]|$)"),
-    ("🇮🇩 印尼", r"印度尼西亚|Indonesia|🇮🇩|(^|[^A-Za-z])ID([^A-Za-z]|$)"),
-    ("🇮🇱 以色列", r"以色列|Israel|🇮🇱|(^|[^A-Za-z])IL([^A-Za-z]|$)"),
-    ("🇹🇷 土耳其", r"土耳其|Turkey|🇹🇷|(^|[^A-Za-z])TR([^A-Za-z]|$)"),
-    ("🇸🇪 瑞典", r"瑞典|Sweden|🇸🇪|(^|[^A-Za-z])SE([^A-Za-z]|$)"),
-    ("🇨🇭 瑞士", r"瑞士|Switzerland|🇨🇭|(^|[^A-Za-z])CH([^A-Za-z]|$)"),
-    ("🇮🇹 意大利", r"意大利|Italy|🇮🇹|(^|[^A-Za-z])IT([^A-Za-z]|$)"),
-    ("🇪🇸 西班牙", r"西班牙|Spain|🇪🇸|(^|[^A-Za-z])ES([^A-Za-z]|$)"),
-    ("🇵🇱 波兰", r"波兰|Poland|🇵🇱|(^|[^A-Za-z])PL([^A-Za-z]|$)"),
-    ("🇦🇹 奥地利", r"奥地利|Austria|🇦🇹|(^|[^A-Za-z])AT([^A-Za-z]|$)"),
-    ("🇧🇪 比利时", r"比利时|Belgium|🇧🇪|(^|[^A-Za-z])BE([^A-Za-z]|$)"),
-    ("🇨🇿 捷克", r"捷克|Czech|🇨🇿|(^|[^A-Za-z])CZ([^A-Za-z]|$)"),
-    ("🇫🇮 芬兰", r"芬兰|Finland|🇫🇮|(^|[^A-Za-z])FI([^A-Za-z]|$)"),
-    ("🇺🇦 乌克兰", r"乌克兰|Ukraine|🇺🇦|(^|[^A-Za-z])UA([^A-Za-z]|$)"),
-    ("🇭🇷 克罗地亚", r"克罗地亚|Croatia|🇭🇷|(^|[^A-Za-z])HR([^A-Za-z]|$)"),
-    ("🇱🇹 立陶宛", r"立陶宛|Lithuania|🇱🇹|(^|[^A-Za-z])LT([^A-Za-z]|$)"),
-]
+NOISE_PATTERN = r"流量|剩余|过期|到期|有效期|官网|订阅|套餐|机场|公告|说明|官方电报|t\.me/|traffic|expire|expiration|website|subscribe|subscription|quota"
 SPECIAL_REFS = {"DIRECT", "REJECT", "PASS", "GLOBAL", "COMPATIBILITY"}
 KEY_FIELDS = ("server", "port", "type", "uuid", "password", "cipher", "tls", "sni", "servername", "network", "path", "host", "ws-opts", "grpc-opts", "alpn", "client-fingerprint", "flow", "plugin", "plugin-opts", "transport", "obfs", "obfs-host", "up", "down", "skip-cert-verify")
 
@@ -65,12 +42,38 @@ def clean_name(value: object) -> str:
     return value[:180] or "node"
 
 
-def country_group(name: str, hint: str = "") -> str:
-    haystack = f"{hint} | {name}" if hint else name
-    for label, pattern in COUNTRIES:
-        if re.search(pattern, haystack, re.I):
-            return label
-    return "🌐 其他地区"
+def normalize_node(raw: dict) -> dict:
+    """Normalize YAML scalars without changing the node's connection data."""
+    node = dict(raw)
+    for field in ("username", "password"):
+        if field in node:
+            if node[field] is None:
+                node.pop(field)
+            elif not isinstance(node[field], str):
+                node[field] = str(node[field])
+    for field in ("uuid", "alterId", "alter-id", "servername", "sni", "cipher"):
+        if field in node:
+            if node[field] is None:
+                node.pop(field)
+            elif not isinstance(node[field], str):
+                node[field] = str(node[field])
+    return node
+
+
+def source_code(raw: dict, source: dict, geo: GeoClassifier | None = None) -> str:
+    return hint_code(source) or country_from_name(clean_name(raw.get("name"))) or (geo.country(str(raw.get("server", ""))) if geo else "")
+
+
+def marker(code: str) -> str:
+    return f"[{code}] " if code else ""
+
+
+def residential_prefix(source: dict) -> str:
+    return "🏠 " if is_residential(source) else ""
+
+
+def classified_base_url() -> str:
+    return "https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers"
 
 
 def fetch_bytes(url: str) -> bytes:
@@ -144,11 +147,6 @@ def provider_url(source: dict) -> str:
     return source["url"]
 
 
-def provider_prefix(source: dict) -> str:
-    hint = source.get("country_hint")
-    return f"{source['key']} | {hint} | " if hint else f"{source['key']} | "
-
-
 def base_config() -> dict:
     return {
         "mode": "rule",
@@ -210,26 +208,63 @@ def make_groups(provider_names: list[str]) -> list[dict]:
     return groups
 
 
-def build_dynamic(sources: list[dict], fallbacks: dict[str, list[dict]] | None = None) -> dict:
+def build_dynamic(
+    sources: list[dict],
+    fallbacks: dict[str, list[dict]] | None = None,
+    classification: dict[str, dict] | None = None,
+    embed_classified: bool = False,
+) -> dict:
     fallbacks = fallbacks or {}
+    classification = classification or {}
     providers = {}
+    classified_providers = []
+    normal_classified = []
+    residential_classified = []
     for source in sources:
+        key = source["key"]
+        residential = is_residential(source)
         entry = {
             "type": "http",
             "url": provider_url(source),
             "interval": max(300, int(float(source.get("interval_seconds", 86400)))),
-            "path": f"./providers/{source['key']}.yaml",
+            "path": f"./providers/{key}.yaml",
             "health-check": {"enable": True, "url": TEST_URL, "interval": 300},
-            "override": {"additional-prefix": provider_prefix(source)},
+            "override": {"additional-prefix": f"{residential_prefix(source)}{key} | "},
         }
         if source.get("aggregate_filter"):
             entry["filter"] = source["aggregate_filter"]
-        if fallbacks.get(source["key"]):
-            entry["payload"] = fallbacks[source["key"]]
-        providers[source["key"]] = entry
+        if fallbacks.get(key):
+            entry["payload"] = fallbacks[key]
+        providers[key] = entry
+        classified_key = f"{key}-classified"
+        classified = {
+            "type": "http",
+            "url": classification.get(key, {}).get("classified_url", f"{classified_base_url()}/{key}.yaml"),
+            "interval": max(300, int(float(source.get("interval_seconds", 86400)))),
+            "path": f"./providers/classified/{key}.yaml",
+            "health-check": {"enable": True, "url": TEST_URL, "interval": 300},
+        }
+        payload = classification.get(key, {}).get("classified_payload")
+        if payload:
+            classified["payload"] = payload
+        providers[classified_key] = classified
+        classified_providers.append(classified_key)
+        (residential_classified if residential else normal_classified).append(classified_key)
     cfg = base_config()
+    if embed_classified:
+        # Local pre-release runtime verification. The published HTTP form
+        # above remains the production configuration.
+        for source in sources:
+            key = source["key"]
+            if classification.get(key, {}).get("classified_payload"):
+                entry = dict(providers[f"{key}-classified"])
+                entry["type"] = "inline"
+                entry["payload"] = classification[key]["classified_payload"]
+                for field in ("url", "interval", "path"):
+                    entry.pop(field, None)
+                providers[f"{key}-classified"] = entry
     cfg["proxy-providers"] = providers
-    cfg["proxy-groups"] = make_groups(list(providers))
+    cfg["proxy-groups"] = make_groups(classified_providers, normal_classified, residential_classified, classification)
     cfg["rules"] = ["GEOIP,CN,DIRECT", "MATCH,🧭 节点总控"]
     return cfg
 
@@ -276,12 +311,64 @@ def transform_source_groups(source: dict, raw_groups: object, node_map: dict[str
     return result
 
 
-def build_flattened(sources: list[dict], cache_dir: Path | None, fallbacks: dict[str, list[dict]] | None = None) -> tuple[dict, list[dict]]:
+def exact_names_filter(names: list[str]) -> str:
+    return "^(?:" + "|".join(re.escape(name) for name in sorted(set(names))) + ")$"
+
+
+def make_groups(
+    classified_providers: list[str],
+    normal_classified: list[str],
+    residential_classified: list[str],
+    classification: dict[str, dict],
+) -> list[dict]:
+    groups = [
+        {"name": "🚀 自动选择", "type": "url-test", "use": normal_classified, "url": TEST_URL, "interval": 300, "tolerance": 50, "exclude-filter": NOISE_PATTERN},
+        {"name": "🌍 全部节点", "type": "select", "proxies": ["🚀 自动选择", "🏠 住宅"], "use": classified_providers, "exclude-filter": NOISE_PATTERN},
+    ]
+    country_codes = sorted({code for source in classification.values() for code in source.get("country_codes", [])}, key=lambda code: country_label(code))
+    residential_codes = sorted({code for key, source in classification.items() if source.get("residential") for code in source.get("country_codes", [])}, key=lambda code: country_label(code, True))
+    groups.append({
+        "name": "🏠 住宅",
+        "type": "select",
+        "use": residential_classified,
+        "proxies": [country_label(code, True) for code in residential_codes],
+        "exclude-filter": NOISE_PATTERN,
+    })
+    for residential, codes in [(False, country_codes), (True, residential_codes)]:
+        for code in codes:
+            use = residential_classified if residential else normal_classified
+            if not use:
+                continue
+            groups.append({
+                "name": country_label(code, residential),
+                "type": "url-test",
+                "use": use,
+                "url": TEST_URL,
+                "interval": 300,
+                "tolerance": 50,
+                "exclude-filter": NOISE_PATTERN,
+                "filter": country_filter(code),
+            })
+    groups.insert(0, {
+        "name": "🧭 节点总控",
+        "type": "select",
+        "proxies": ["🚀 自动选择", "🌍 全部节点", "🏠 住宅", *[country_label(code) for code in country_codes], *[country_label(code, True) for code in residential_codes]],
+    })
+    return groups
+
+
+def build_flattened(
+    sources: list[dict],
+    cache_dir: Path | None,
+    fallbacks: dict[str, list[dict]] | None = None,
+    geo: GeoClassifier | None = None,
+) -> tuple[dict, list[dict], dict[str, dict]]:
     fallbacks = fallbacks or {}
     nodes: list[dict] = []
+    classified_nodes: dict[str, list[dict]] = defaultdict(list)
     status: list[dict] = []
-    seen: set[str] = set()
-    by_country: dict[str, list[str]] = defaultdict(list)
+    by_country: dict[tuple[str, bool], list[str]] = defaultdict(list)
+    classification: dict[str, dict] = {}
 
     for source in sources:
         document, fetch_status = load_source(source, cache_dir, fallbacks.get(source["key"]))
@@ -293,14 +380,41 @@ def build_flattened(sources: list[dict], cache_dir: Path | None, fallbacks: dict
             "candidate_nodes": 0,
             "skipped_invalid": 0,
             "skipped_dependencies": 0,
+            "residential": is_residential(source),
+            "country_counts": {},
+            "unresolved_without_country": 0,
             **fetch_status,
         }
+        classification[source["key"]] = {"source": source, "residential": is_residential(source), "name_codes": [], "country_codes": [], "by_code": {}, "geo_names": [], "unresolved_names": []}
         if not fetch_status["ok"]:
             row["error"] = "; ".join(fetch_status["errors"])[-1000:]
             status.append(row)
             continue
 
+        # Keep independently managed subscriptions independent. The same
+        # proxy can occur in multiple sources without erasing a whole source.
+        seen: set[str] = set()
         raw_nodes = [x for x in document.get("proxies", []) if valid_node(x)]
+        if geo:
+            geo.prepare({str(x.get("server", "")) for x in raw_nodes if not source_code(x, source)})
+        info = classification[source["key"]]
+        for raw in raw_nodes:
+            code = source_code(raw, source, geo)
+            if not code or code not in BY_CODE:
+                info["unresolved_names"].append(clean_name(raw.get("name")))
+                continue
+            info["country_codes"].append(code)
+            if hint_code(source) or country_from_name(clean_name(raw.get("name"))):
+                info["name_codes"].append(code)
+            else:
+                info["by_code"].setdefault(code, []).append(clean_name(raw.get("name")))
+                info["geo_names"].append(clean_name(raw.get("name")))
+        row["unresolved_without_country"] = len(info["unresolved_names"])
+        for key in ("country_codes", "name_codes"):
+            info[key] = sorted(set(info[key]))
+        for key in ("geo_names", "unresolved_names"):
+            info[key] = sorted(set(info[key]))
+        row["country_counts"] = {code: info["by_code"].get(code, []).__len__() for code in info["country_codes"]}
         row["candidate_nodes"] = len(raw_nodes)
         row["skipped_invalid"] = len(document.get("proxies", [])) - len(raw_nodes)
         raw_groups = document.get("proxy-groups", [])
@@ -308,6 +422,8 @@ def build_flattened(sources: list[dict], cache_dir: Path | None, fallbacks: dict
         candidate_names = {clean_name(x.get("name")) for x in raw_nodes}
         accepted_raw = []
         for raw in raw_nodes:
+            if clean_name(raw.get("name")) in info["unresolved_names"]:
+                continue
             refs = [raw.get("dialer-proxy"), raw.get("proxy")]
             missing = [x for x in refs if isinstance(x, str) and x not in SPECIAL_REFS and x not in candidate_names]
             if missing:
@@ -319,19 +435,17 @@ def build_flattened(sources: list[dict], cache_dir: Path | None, fallbacks: dict
         used_names: set[str] = set()
         for raw in accepted_raw:
             original = clean_name(raw.get("name"))
-            final = f"{source['key']} | {original}"
-            if final in used_names:
-                suffix = 2
-                while f"{final} ({suffix})" in used_names:
-                    suffix += 1
-                final = f"{final} ({suffix})"
-            used_names.add(final)
-            node_map.setdefault(original, final)
-
-        for raw in accepted_raw:
-            original = clean_name(raw.get("name"))
-            node = dict(raw)
-            node["name"] = node_map[original]
+            node = normalize_node(raw)
+            current_code = source_code(raw, source, geo)
+            final = f"{residential_prefix(source)}{marker(current_code)}{source['key']} | {original}"
+            suffix = 2
+            unique_final = final
+            while unique_final in used_names:
+                unique_final = f"{final} ({suffix})"
+                suffix += 1
+            used_names.add(unique_final)
+            node_map.setdefault(original, unique_final)
+            node["name"] = unique_final
             for field in ("dialer-proxy", "proxy"):
                 if field in node:
                     node[field] = rename_ref(node[field], node_map, {n: f"{source['key']} | {n}" for n in group_names if n not in SPECIAL_REFS})
@@ -340,25 +454,39 @@ def build_flattened(sources: list[dict], cache_dir: Path | None, fallbacks: dict
                 continue
             seen.add(key)
             nodes.append(node)
-            by_country[country_group(node["name"], source.get("country_hint", ""))].append(node["name"])
+            classified_node = dict(node)
+            classified_nodes[source["key"]].append(classified_node)
+            by_country[(current_code, is_residential(source))].append(node["name"])
             row["nodes"] += 1
 
         status.append(row)
 
     all_names = [n["name"] for n in nodes]
+    normal_names = [n["name"] for n in nodes if not n["name"].startswith("🏠 ")]
+    residential_names = [n["name"] for n in nodes if n["name"].startswith("🏠 ")]
+    country_codes = sorted({code for code, residential in by_country if not residential}, key=lambda code: country_label(code))
+    residential_codes = sorted({code for code, residential in by_country if residential}, key=lambda code: country_label(code, True))
     groups = [
-        {"name": "🧭 节点总控", "type": "select", "proxies": ["🚀 自动选择", "🌍 全部节点", *[x[0] for x in COUNTRIES], "🌐 其他地区"]},
-        {"name": "🚀 自动选择", "type": "url-test", "proxies": all_names, "url": TEST_URL, "interval": 300, "tolerance": 50, "exclude-filter": NOISE_PATTERN},
-        {"name": "🌍 全部节点", "type": "select", "proxies": ["🚀 自动选择", *all_names]},
+        {"name": "🧭 节点总控", "type": "select", "proxies": ["🚀 自动选择", "🌍 全部节点", "🏠 住宅", *[country_label(code) for code in country_codes], *[country_label(code, True) for code in residential_codes]]},
+        {"name": "🚀 自动选择", "type": "url-test", "proxies": normal_names, "url": TEST_URL, "interval": 300, "tolerance": 50},
+        {"name": "🌍 全部节点", "type": "select", "proxies": ["🚀 自动选择", "🏠 住宅", *all_names]},
+        {"name": "🏠 住宅", "type": "select", "proxies": [*[country_label(code, True) for code in residential_codes], *residential_names]},
     ]
-    for label, _ in COUNTRIES:
-        groups.append({"name": label, "type": "url-test", "proxies": by_country.get(label, []), "url": TEST_URL, "interval": 300, "tolerance": 50})
-    groups.append({"name": "🌐 其他地区", "type": "url-test", "proxies": by_country.get("🌐 其他地区", []), "url": TEST_URL, "interval": 300, "tolerance": 50})
+    for residential, codes in [(False, country_codes), (True, residential_codes)]:
+        for code in codes:
+            groups.append({"name": country_label(code, residential), "type": "url-test", "proxies": by_country[(code, residential)], "url": TEST_URL, "interval": 300, "tolerance": 50})
     cfg = base_config()
     cfg["proxies"] = nodes
     cfg["proxy-groups"] = groups
     cfg["rules"] = ["GEOIP,CN,DIRECT", "MATCH,🧭 节点总控"]
-    return cfg, status
+    cfg["classified-providers"] = {source["key"]: classified_nodes[source["key"]] for source in sources}
+    for key, source in classification.items():
+        source["country_codes"] = sorted({
+            match.group(1)
+            for node in cfg["classified-providers"][key]
+            if (match := re.match(r"^(?:🏠 )?\[([A-Z]{2})\] ", node["name"]))
+        })
+    return cfg, status, classification
 
 
 def main() -> None:
@@ -369,6 +497,9 @@ def main() -> None:
     parser.add_argument("--status-output", default="output/flclash-aggregate-status.json")
     parser.add_argument("--cache-dir", default=".cache/flclash-sources")
     parser.add_argument("--fallbacks", default="fallbacks-flclash.json")
+    parser.add_argument("--geoip-database", default="GeoLite2-Country.mmdb")
+    parser.add_argument("--geo-cache", default=".cache/flclash-geo.json")
+    parser.add_argument("--classified-base-url", default="https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers")
     parser.add_argument("--min-nodes", type=int, default=200)
     args = parser.parse_args()
 
@@ -381,8 +512,21 @@ def main() -> None:
     if cache_dir is not None:
         cache_dir.mkdir(parents=True, exist_ok=True)
 
-    dynamic = build_dynamic(sources, fallbacks)
-    flattened, status = build_flattened(sources, cache_dir, fallbacks)
+    geo = GeoClassifier((root / args.geoip_database).resolve(), (root / args.geo_cache).resolve())
+    try:
+        flattened, status, classification = build_flattened(sources, cache_dir, fallbacks, geo)
+    finally:
+        geo.close()
+    classification_views = flattened.pop("classified-providers")
+    for source in sources:
+        key = source["key"]
+        info = classification[key]
+        info["classified_payload"] = classification_views[key]
+        if key not in fallbacks:
+            info["classified_url"] = f"{args.classified_base_url.rstrip('/')}/{key}.yaml"
+        document = {"proxies": classification_views[key]}
+        atomic_write(root / "classified-providers" / f"{key}.yaml", yaml.safe_dump(document, allow_unicode=True, sort_keys=False))
+    dynamic = build_dynamic(sources, fallbacks, classification)
     status_payload = {
         "generated_at_utc": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
         "source_count": len(sources),
@@ -392,6 +536,13 @@ def main() -> None:
         "payload_fallback_sources": sum(1 for row in status if row.get("fetch") == "payload"),
         "cache_fallback_sources": sum(1 for row in status if row.get("fetch") == "cache"),
         "node_count": len(flattened.get("proxies", [])),
+        "country_counts": {
+            group["name"]: len(group.get("proxies", []))
+            for group in flattened["proxy-groups"]
+            if group.get("type") == "url-test" and group["name"] not in {"🚀 自动选择"}
+        },
+        "residential_countries": [group["name"] for group in flattened["proxy-groups"] if group["name"].startswith("🏠 ")],
+        "unresolved_without_country": sum(row.get("unresolved_without_country", 0) for row in status),
         "sources": status,
     }
     atomic_write(root / args.status_output, json.dumps(status_payload, ensure_ascii=False, indent=2) + "\n")

@@ -1,36 +1,37 @@
 # FlClash 节点聚合
 
-这个仓库在保留原有 VPN Gate 更新的同时，增加一套公开 FlClash 聚合配置。
+这个仓库在保留原有 VPN Gate 每小时更新的同时，生成按国家分类的 FlClash/Mihomo 聚合订阅。
 
 ## 导入地址
 
-动态聚合配置
+动态聚合：`https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/flclash-aggregate.yaml`
 
-`https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/flclash-aggregate.yaml`
+扁平快照：`https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/output/flclash-aggregate.yaml`
 
-扁平快照
-
-`https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/output/flclash-aggregate.yaml`
-
-动态配置适合 FlClash 和 Mihomo。每个公开源都保留为独立 `proxy-provider`，更新周期为 24 小时。原始 FlClash URL 订阅不会被删除，它们原有的自动更新设置也保持不变；本机聚合中的各个源还会由核心按同一 URL 每 24 小时刷新。
-
-扁平快照适合只支持单文件节点列表的客户端，由 GitHub Actions 每 6 小时重新抓取。构建会保留最近一次成功抓取的源缓存，单个源临时失效时不会清空整份快照。
+动态聚合适用于 FlClash/Mihomo，优先使用这个地址。扁平快照适用于只支持单文件节点列表的客户端。
 
 ## 分组
 
 - `🧭 节点总控` 是规则出口，`MATCH` 已指向这里
-- `🚀 自动选择` 汇总所有 provider 并按延迟测速
+- `🚀 自动选择` 是普通节点的延迟测速组
 - `🌍 全部节点` 可以手动选择自动组或具体节点
-- 国家组按国家关键词、旗帜和国家代码分类
-- `🌐 其他地区` 收纳没有识别到国家的节点
+- `🏠 住宅` 汇总住宅节点，再按国家细分，例如 `🏠 日本`、`🏠 香港`、`🏠 台灣`
+- 普通国家组为 `旗帜 国家名`，例如 `🇯🇵 日本`
+- 分类目录包含 250 个国家/地区，实际只显示当前有节点的国家/地区
+- 不生成 `🌐 其他地区`。无法确定国家的节点单独记录在状态中，不放入错误国家组
+
+节点名称、旗帜和完整国家名优先；名称不含国家时，使用服务器 IP、域名解析和 GeoLite2 Country，本地 GeoIP 无结果时补充 ipwho.is 查询。VPN Gate 官方 `CountryShort` 体现在 `JP-家宽-*`、`KR-家宽-*` 等前缀中。`SS-007` 等协议名不会识别为南苏丹。
 
 ## 更新流程
 
 - 本机原订阅的自动更新开关和 24 小时周期保持不变
-- 本机聚合中的 46 个 HTTP provider 由核心独立按 24 小时周期更新
-- 公开动态配置由 GitHub Actions 每 6 小时刷新文件和源状态
+- 每个原始源和每个公开分类源都有独立 HTTP provider，周期均为 86400 秒
+- GitHub Actions 每 6 小时重新抓取公开源、识别国家并更新 `classified-providers/`
+- 原有 VPN Gate 每小时任务继续运行，原订阅逻辑不改
+- 私有自用源只在本机生成分类 provider，不写入公开仓库；本机定时任务负责刷新和合并
 - `output/flclash-aggregate-status.json` 记录每个源的抓取方式、节点数和失败原因
 - 失败保护要求最终快照至少有 200 个节点，低于阈值时不替换旧输出
+- 发布前运行分类回归测试，并用 Mihomo `-t` 验证动态和扁平配置
 
 ## 本次交接范围
 
