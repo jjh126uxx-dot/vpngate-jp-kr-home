@@ -35,7 +35,7 @@ def validate_country_layout(config: dict) -> None:
         assert len(group["proxies"]) >= 1 and "自动选择" in group["proxies"][0], name
         auto = groups[group["proxies"][0]]
         assert auto["type"] == "url-test" and auto["hidden"] is True, name
-        assert auto["interval"] == 300 and auto["tolerance"] == 50, name
+        assert auto["interval"] == 300 and auto["tolerance"] == 0, name
         # The explicit code marker is the source of truth for country filters.
         if "filter" in group:
             assert auto.get("filter") == group["filter"], name
@@ -50,6 +50,9 @@ def validate_country_layout(config: dict) -> None:
         codes.append(code)
     assert codes == sort_country_codes(codes), "ordinary countries are not in Asia-Pacific-first order"
     assert codes[0] in {"CN", "TW", "HK", "MO", "JP", "KR", "KP", "SG", "MY", "TH", "VN", "PH", "ID", "BN", "KH", "LA", "MM", "TL", "IN", "LK", "BD", "NP", "BT", "MV", "PK", "AF", "MN", "KZ", "KG", "TJ", "TM", "UZ", "AU", "NZ"}
+    assert groups["🚀 自动选择"]["tolerance"] == 0
+    assert residential_auto["interval"] == 300 and residential_auto["tolerance"] == 0
+    residential_codes = []
     for name in control:
         if not name.startswith("🏠 ") or name == "🏠 住宅":
             continue
@@ -58,17 +61,22 @@ def validate_country_layout(config: dict) -> None:
         assert group["proxies"][0] == f"{name} · 自动选择", name
         auto = groups[group["proxies"][0]]
         assert auto["type"] == "url-test" and auto["hidden"] is True, name
-        assert auto["interval"] == 300 and auto["tolerance"] == 50, name
+        assert auto["interval"] == 300 and auto["tolerance"] == 0, name
         if "use" in group:
             assert auto.get("use") == group["use"], name
         else:
             assert auto.get("proxies") == group["proxies"][1:], name
         assert auto.get("filter") == group.get("filter"), name
         if "filter" in group:
-            assert group["filter"] == country_filter(next(code for code in BY_CODE if country_label(code, True) == name)), name
+            code = next(code for code in BY_CODE if country_label(code, True) == name)
+            assert group["filter"] == country_filter(code), name
         else:
-            expected = [proxy for proxy in config["proxies"] if proxy["name"].startswith(f"🏠 [{next(code for code in BY_CODE if country_label(code, True) == name)}] ")]
+            code = next(code for code in BY_CODE if country_label(code, True) == name)
+            expected = [proxy for proxy in config["proxies"] if proxy["name"].startswith(f"🏠 [{code}] ")]
             assert [proxy["name"] for proxy in expected] == group["proxies"][1:], name
+        residential_codes.append(code)
+    assert residential_codes == sort_country_codes(residential_codes), "residential countries are not in Asia-Pacific-first order"
+    assert not any(group["name"].count(" · 自动选择") > 1 for group in config["proxy-groups"]), "nested automatic-selection groups are not allowed"
 
 
 def validate_dynamic(path: Path) -> dict:

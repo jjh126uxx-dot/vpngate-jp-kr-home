@@ -159,12 +159,27 @@ class CountryClassificationTests(unittest.TestCase):
                 auto = by_name[auto_name]
                 self.assertEqual(auto["type"], "url-test")
                 self.assertTrue(auto["hidden"])
+                self.assertEqual(auto["tolerance"], 0)
+                self.assertEqual(auto["interval"], 300)
                 if label == "🏠 台灣":
                     self.assertEqual(auto["filter"], geo.country_filter("TW"))
                     self.assertEqual(auto["use"], ["home-classified"])
                 if label == "🏠 住宅":
                     self.assertNotIn("one-classified", auto["use"])
                     self.assertEqual(auto["use"], ["home-classified"])
+
+    def test_residential_countries_use_asia_pacific_first_order(self):
+        classification = {
+            "us-home": {"country_codes": ["US"], "residential": True},
+            "de-home": {"country_codes": ["DE"], "residential": True},
+            "jp-home": {"country_codes": ["JP"], "residential": True},
+            "tw-home": {"country_codes": ["TW"], "residential": True},
+        }
+        providers = [f"{key}-classified" for key in classification]
+        groups = build.make_groups(providers, [], providers, classification)
+        by_name = {group["name"]: group for group in groups}
+        residential = [name for name in by_name["🏠 住宅"]["proxies"][1:] if name in by_name]
+        self.assertEqual(residential, ["🏠 台灣", "🏠 日本", "🏠 德国", "🏠 美国"])
 
     def test_original_source_still_refreshes_from_its_own_url(self):
         source = {
