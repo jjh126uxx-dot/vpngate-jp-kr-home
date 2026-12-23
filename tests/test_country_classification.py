@@ -106,11 +106,30 @@ class CountryClassificationTests(unittest.TestCase):
         self.assertEqual(auto["use"], ["one-classified"])
         self.assertEqual(auto["filter"], geo.country_filter("JP"))
         self.assertEqual(japan["filter"], auto["filter"])
+        self.assertEqual(japan["use"], ["one-classified"])
         self.assertEqual(by_name["🏠 台灣"]["type"], "url-test")
         self.assertNotIn("hidden", by_name["🏠 台灣"])
         control = by_name["🧭 节点总控"]["proxies"]
         self.assertLess(control.index("🇯🇵 日本"), control.index("🇺🇸 美国"))
         self.assertTrue(all(" · 自动选择" not in name for name in control))
+
+    def test_country_groups_only_expand_sources_containing_that_country(self):
+        classification = {
+            "japan": {"country_codes": ["JP"], "residential": False},
+            "america": {"country_codes": ["US"], "residential": False},
+            "home": {"country_codes": ["JP"], "residential": True},
+        }
+        groups = build.make_groups(
+            ["japan-classified", "america-classified", "home-classified"],
+            ["japan-classified", "america-classified"],
+            ["home-classified"],
+            classification,
+        )
+        by_name = {group["name"]: group for group in groups}
+        self.assertEqual(by_name["🇯🇵 日本 · 自动选择"]["use"], ["japan-classified"])
+        self.assertEqual(by_name["🇯🇵 日本"]["use"], ["japan-classified"])
+        self.assertEqual(by_name["🇺🇸 美国"]["use"], ["america-classified"])
+        self.assertEqual(by_name["🏠 日本"]["use"], ["home-classified"])
 
     def test_original_source_still_refreshes_from_its_own_url(self):
         source = {

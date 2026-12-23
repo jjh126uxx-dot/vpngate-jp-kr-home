@@ -57,6 +57,24 @@ def validate_dynamic(path: Path) -> dict:
     return {"groups": len(groups), "providers": len(providers), "residential_countries": [name for name in groups if name.startswith("🏠 ")]}
 
 
+def validate_local(path: Path) -> dict:
+    config = yaml.safe_load(path.read_text(encoding="utf-8"))
+    providers = config["proxy-providers"]
+    groups = {group["name"]: group for group in config["proxy-groups"]}
+    assert "🏠 住宅" in groups
+    assert not any("其他地区" in name for name in groups)
+    for name, provider in providers.items():
+        assert provider["type"] in {"http", "file"}, (name, provider.get("type"))
+        assert provider["interval"] == 86400, (name, provider.get("interval"))
+    for group in config["proxy-groups"]:
+        if "filter" in group:
+            re.compile(group["filter"])
+            assert "\\[" in group["filter"], group["name"]
+        assert len(group.get("use", [])) == len(set(group.get("use", []))), group["name"]
+    validate_country_layout(config)
+    return {"groups": len(groups), "providers": len(providers), "provider_refs": sum(len(group.get("use", [])) for group in config["proxy-groups"])}
+
+
 def validate_flat(path: Path) -> dict:
     config = yaml.safe_load(path.read_text(encoding="utf-8"))
     groups = {group["name"]: group for group in config["proxy-groups"]}
@@ -75,10 +93,15 @@ def validate_flat(path: Path) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("dynamic", type=Path)
-    parser.add_argument("flat", type=Path)
+    parser.add_argument("flat", type=Path, nargs="?")
+    parser.add_argument("--local", action="store_true")
     args = parser.parse_args()
-    print("dynamic:", validate_dynamic(args.dynamic))
-    print("flat:", validate_flat(args.flat))
+    if args.local:
+        print("local:", validate_local(args.dynamic))
+    else:
+        assert args.flat, "the flattened output path is required"
+        print("dynamic:", validate_dynamic(args.dynamic))
+        print("flat:", validate_flat(args.flat))
 
 
 if __name__ == "__main__":

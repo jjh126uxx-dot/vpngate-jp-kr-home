@@ -326,6 +326,14 @@ def make_groups(
     residential_classified: list[str],
     classification: dict[str, dict],
 ) -> list[dict]:
+    def providers_for_country(providers: list[str], code: str) -> list[str]:
+        """Keep each country group scoped to sources that actually contain it."""
+        return [
+            name
+            for name in providers
+            if code in classification.get(name.removesuffix("-classified"), {}).get("country_codes", [])
+        ]
+
     groups = [
         {"name": "🚀 自动选择", "type": "url-test", "use": normal_classified, "url": TEST_URL, "interval": 300, "tolerance": 50, "exclude-filter": NOISE_PATTERN},
         {"name": "🌍 全部节点", "type": "select", "proxies": ["🚀 自动选择", "🏠 住宅"], "use": classified_providers, "exclude-filter": NOISE_PATTERN},
@@ -341,7 +349,7 @@ def make_groups(
     })
     for residential, codes in [(False, country_codes), (True, residential_codes)]:
         for code in codes:
-            use = residential_classified if residential else normal_classified
+            use = providers_for_country(residential_classified if residential else normal_classified, code)
             if not use:
                 continue
             common = {
