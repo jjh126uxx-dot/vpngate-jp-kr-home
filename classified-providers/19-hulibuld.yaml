@@ -1,17 +1,13 @@
 proxies:
-- name: '[US] 19-hulibuld | US | tuic · 028a6f'
-  server: 179.254.94.184
-  port: 8444
+- name: '[JP] 19-hulibuld | ?? | vless · 00e349'
+  server: 172.111.146.64
+  port: 80
   udp: true
-  type: tuic
-  uuid: c6898f49-359a-4211-b2f2-dad8af91ecf8
-  password: bcbc51ba0a32e30cfd675ebfe9116db2
-  congestion-controller: bbr
-  udp-relay-mode: native
-  alpn:
-  - h3
-  skip-cert-verify: true
-  sni: www.bing.com
+  type: vless
+  uuid: 904f8ffa-4652-4076-8f2f-e586807840ec
+  network: ws
+  ws-opts:
+    path: /vless/
 - name: '[US] 19-hulibuld | US | vless · 02bccb'
   server: 159.89.87.21
   port: 28190
@@ -25,6 +21,19 @@ proxies:
     public-key: ZJRnFU-1s1JOnO8E9uZ7b00l1fPEh63fGRbdBANFRno
     short-id: ''
   client-fingerprint: chrome
+- name: '[JP] 19-hulibuld | JP | vless · 059e27'
+  server: 158.101.151.157
+  port: 443
+  udp: true
+  type: vless
+  uuid: 66171cbe-0b4b-4b24-99f6-d5a822f4dc9a
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.microsoft.com
+  reality-opts:
+    public-key: 99eQkMBHqOEKororOWKFlmH8M0o9VaVpV9w1vQIxhz8
+    short-id: 684c7531e599dec0
+  client-fingerprint: firefox
 - name: '[US] 19-hulibuld | ?? | ss · 0a4476'
   server: 200.102.179.179
   port: 8388
@@ -40,29 +49,19 @@ proxies:
   password: Qgzr9bt3Mk1I7JBPePZa1Q==
   skip-cert-verify: true
   sni: 8.209.253.145
-- name: '[US] 19-hulibuld | US | vless · 12bf64'
-  server: 38.145.220.193
-  port: 443
+- name: '[US] 19-hulibuld | US | vless · 12a86b'
+  server: 216.167.119.178
+  port: 40410
   udp: true
   type: vless
-  uuid: 07a4351f-f5c8-4739-b70a-f76c08c9c9a0
+  uuid: 0ef50eb6-5115-4809-8092-ae42e254aa83
   flow: xtls-rprx-vision
   tls: true
-  servername: www.cloudflare.com
+  servername: explore.amd.com
   reality-opts:
-    public-key: vVI2d7f6Kor_qq5G9dj9Mgl3uzN0aN9EVndPbP3y5GY
-    short-id: 446efed1ff571486
-  client-fingerprint: chrome
-- name: '[JP] 19-hulibuld | JP | vmess · 178ce1'
-  server: 82.47.148.8
-  port: 1270
-  udp: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
+    public-key: wjtEpjV0phpqGgcRiq6B4ReVdJfCxaVW-SHCQVBi4mw
+    short-id: d24288ca
+  client-fingerprint: firefox
 - name: '[TW] 19-hulibuld | 台灣 | vmess · 189407'
   server: 136.176.200.8
   port: 1270
@@ -86,6 +85,21 @@ proxies:
     public-key: Svl81isn16RPAFnjtmYw7A6TPnsEPLHuYYaJht65Rzc
     short-id: ''
   client-fingerprint: chrome
+- name: '[SG] 19-hulibuld | SG | hysteria2 · 1a498e'
+  server: 138.2.73.238
+  port: 50160
+  udp: true
+  type: hysteria2
+  password: f87376e17da040ed04c9665ce8972930
+  skip-cert-verify: true
+  sni: www.bing.com
+- name: '[HK] 19-hulibuld | HK | ss · 1b83d8'
+  server: hiking.vaelor.world
+  port: 35556
+  udp: true
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: d14d034b-7f14-4050-84a5-6781e0852f50
 - name: '[US] 19-hulibuld | 美国 | vless · 1c8c36'
   server: 34.31.250.243
   port: 49202
@@ -115,19 +129,19 @@ proxies:
   uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
   alterId: '0'
   cipher: auto
-- name: '[US] 19-hulibuld | US | vless · 2542ee'
-  server: 216.167.96.231
-  port: 40410
+- name: '[US] 19-hulibuld | US | vless · 2475bb'
+  server: 23.238.110.6
+  port: 443
   udp: true
   type: vless
-  uuid: 0ef50eb6-5115-4809-8092-ae42e254aa83
+  uuid: 052ff513-0ecd-42cd-b724-190fb42c67b4
   flow: xtls-rprx-vision
   tls: true
-  servername: explore.amd.com
+  servername: apple.com
   reality-opts:
-    public-key: wjtEpjV0phpqGgcRiq6B4ReVdJfCxaVW-SHCQVBi4mw
-    short-id: d24288ca
-  client-fingerprint: firefox
+    public-key: 1_CSS7nA3U8kSSv58ByLZ00QiWviEabgHdH6KpjwBTs
+    short-id: b53f8b8c
+  client-fingerprint: random
 - name: '[TW] 19-hulibuld | TW | ss · 2550cb'
   server: 136.176.200.18
   port: 19999
@@ -135,28 +149,57 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[JP] 19-hulibuld | JP | ss · 286f88'
-  server: 149.88.103.207
-  port: 19999
+- name: '[US] 19-hulibuld | US | vless · 287752'
+  server: 23.106.155.178
+  port: 802
+  udp: true
+  type: vless
+  uuid: 59ded0dc-106a-4c00-aef8-1d7a6ffb931c
+  tls: true
+  servername: mymi.zhmajcl.dpdns.org
+  client-fingerprint: random
+  network: ws
+  ws-opts:
+    path: /?mode=auto&direct&proxyip=kr.pelabetty.dpdns.org:50000&s5=iKWYjsymBc:vQGCDqyuLh@dj.757705.xyz:38381
+    headers:
+      Host: mymi.zhmajcl.dpdns.org
+- name: '[CA] 19-hulibuld | CA | ss · 2ff621'
+  server: 192.99.151.230
+  port: 8388
   udp: true
   type: ss
   cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[SG] 19-hulibuld | SG | ss · 30bbf2'
-  server: sg.sth-outline.giize.com
-  port: 1081
+  password: itzvpn@321
+- name: '[SG] 19-hulibuld | SG | vmess · 373e06'
+  server: 149.88.23.207
+  port: 18000
   udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: mXUlAb2kektPns0ThbCPmA
-- name: '[JP] 19-hulibuld | JP | hysteria2 · 40639a'
-  server: 8.211.175.236
-  port: 8443
+  type: vmess
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+- name: '[US] 19-hulibuld | US | vless · 3d5ba7'
+  server: 32.190.223.207
+  port: 443
   udp: true
-  type: hysteria2
-  password: u63SxILNwtrQZ7Y1ZrFaZfsA
+  type: vless
+  uuid: 1966b41c-2b1d-4377-96b4-be1fcf9d7adf
+  tls: true
+  servername: aws18-b40e.ir-learn.com
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /Cpanel/Api/Logs/key=0i1g2k5967pft1o6e2822fmv7edbdlr5y41ikxu3f0abqebej5xweuvlntkf1g22
+- name: '[DE] 19-hulibuld | 德国 | trojan · 3ef219'
+  server: sclass-c2.catcat321.com
+  port: 20003
+  udp: true
+  type: trojan
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  sni: hk.catxstar.com
   skip-cert-verify: true
-  sni: bing.com,jp,jp
 - name: '[JP] 19-hulibuld | JP | vless · 49effe'
   server: 31.76.91.98
   port: 443
@@ -177,6 +220,32 @@ proxies:
   type: trojan
   password: UX82473651
   sni: logical-kodiak.otter826.click
+- name: '[SG] 19-hulibuld | SG | vless · 4cca7a'
+  server: 163.128.98.245
+  port: 443
+  udp: true
+  type: vless
+  uuid: 999ccd5a-7f5d-4cd2-8686-176bb0dc507b
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.apple.com
+  reality-opts:
+    public-key: ttU-Vneu-8G5Msy0QXGSfzwRILjC-bdAKAzkqZQjZVM
+    short-id: f85930b7b7fd1b57
+  client-fingerprint: random
+- name: '[US] 19-hulibuld | US | vless · 4de108'
+  server: 45.144.112.55
+  port: 443
+  udp: true
+  type: vless
+  uuid: d65cc14c-f53f-4fe2-b262-97856601319c
+  flow: xtls-rprx-vision
+  tls: true
+  servername: yahoo.com
+  reality-opts:
+    public-key: e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg
+    short-id: c39cc7310a
+  client-fingerprint: chrome
 - name: '[JP] 19-hulibuld | JP | vmess · 5025c5'
   server: 161.33.20.255
   port: 8880
@@ -190,34 +259,6 @@ proxies:
     path: /e0856508-d693-450a-a099-455091dc4f25-vm
     headers:
       Host: 161.33.20.255
-- name: '[JP] 19-hulibuld | JP | ss · 5426a7'
-  server: 8.216.17.189
-  port: 5555
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: '123456'
-- name: '[SG] 19-hulibuld | SG | hysteria2 · 5629b1'
-  server: 138.2.73.238
-  port: 50160
-  udp: true
-  type: hysteria2
-  password: f87376e17da040ed04c9665ce8972930
-  skip-cert-verify: true
-  sni: 138.2.73.238,sg
-- name: '[JP] 19-hulibuld | 日本 | vmess · 584d90'
-  server: 168.110.63.247
-  port: 8081
-  udp: true
-  type: vmess
-  uuid: c3bde296-8e44-4b8c-a325-577d5b3cc7c8
-  alterId: '0'
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /vless
-    headers:
-      Host: 168.110.63.247
 - name: '[SG] 19-hulibuld | SG | ss · 58b3d8'
   server: 129.150.59.74
   port: 14384
@@ -225,19 +266,14 @@ proxies:
   type: ss
   cipher: 2022-blake3-aes-256-gcm
   password: sUR6Ny8Y6PSvHhl/DUxconwxg6VZyFdsdfaVCvEatJo=:7bTEhHgpErKiRjE1ega+H6pcpJsNLFB0CjQseujAHrA=
-- name: '[SG] 19-hulibuld | SG | vless · 5bdc0d'
-  server: 66.90.116.78
-  port: 443
+- name: '[SG] 19-hulibuld | SG | vmess · 5c7fa6'
+  server: 195.133.135.238
+  port: 10086
   udp: true
-  type: vless
-  uuid: 29fa207c-e157-4aac-b0fb-1eda28031788
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.apple.com
-  reality-opts:
-    public-key: 2dvgcrQcd_fUuwvazFFZDi-MfTApR90cxoWlNooJl3I
-    short-id: e148f71a25c7f167
-  client-fingerprint: firefox
+  type: vmess
+  uuid: b831381d-6324-4d53-ad4f-8cda48b30811
+  alterId: '0'
+  cipher: auto
 - name: '[KR] 19-hulibuld | KR | vless · 607dd5'
   server: 203.227.191.97
   port: 443
@@ -259,55 +295,69 @@ proxies:
   password: dHv013vydkcElOjBP24jhj
   sni: 107.174.218.92
   client-fingerprint: chrome
-- name: '[US] 19-hulibuld | US | vless · 62770b'
-  server: 23.238.110.6
+- name: '[JP] 19-hulibuld | JP | hysteria2 · 6a1183'
+  server: 8.211.175.236
+  port: 8443
+  udp: true
+  type: hysteria2
+  password: u63SxILNwtrQZ7Y1ZrFaZfsA
+  skip-cert-verify: true
+  sni: off,jp,jp,jp
+- name: '[SG] 19-hulibuld | SG | hysteria2 · 6bd117'
+  server: 168.138.161.153
+  port: 16435
+  udp: true
+  type: hysteria2
+  password: dca14e9f-0501-4b65-b740-b801c09fd80c
+  skip-cert-verify: false
+  sni: zaobasg.890718.xyz
+- name: '[US] 19-hulibuld | US | vless · 766b3f'
+  server: 44.227.253.200
   port: 443
   udp: true
   type: vless
-  uuid: 052ff513-0ecd-42cd-b724-190fb42c67b4
-  flow: xtls-rprx-vision
+  uuid: 1439cc9b-8906-45fc-aff0-205df9826cdf
   tls: true
-  servername: apple.com
-  reality-opts:
-    public-key: 1_CSS7nA3U8kSSv58ByLZ00QiWviEabgHdH6KpjwBTs
-    short-id: b53f8b8c
+  servername: aws99-11a7.ir-learn.com
+  alpn:
+  - http/1.1
   client-fingerprint: chrome
-- name: '[US] 19-hulibuld | US | ss · 6c3efd'
-  server: 135.148.42.13
-  port: 8388
+  network: ws
+  ws-opts:
+    path: /Cpanel/Api/Logs/key=lnspu70n21dxyww3i8ka654tpw7fl9i5u5fwsx585nm1fg7m3ndp60rnobzbqgl0
+- name: '[US] 19-hulibuld | US | hysteria2 · 78e77c'
+  server: 179.254.94.184
+  port: 8443
+  udp: true
+  type: hysteria2
+  password: 0b396097d052915ef304b40d2bda6a2d
+  skip-cert-verify: true
+  sni: 179.254.94.184
+- name: '[JP] 19-hulibuld | JP | vmess · 795250'
+  server: 82.47.148.6
+  port: 11371
+  udp: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+- name: '[TW] 19-hulibuld | TW | hysteria2 · 834d77'
+  server: 103.115.109.49
+  port: 443
+  udp: true
+  type: hysteria2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  skip-cert-verify: true
+  sni: 103.115.109.49
+- name: '[US] 19-hulibuld | US | ss · 840c6f'
+  server: 15.204.246.108
+  port: 8881
   udp: true
   type: ss
   cipher: aes-256-gcm
-  password: itzvpn@321
-- name: '[US] 19-hulibuld | US | vless · 8ba7e1'
-  server: 5.161.18.186
-  port: 443
-  udp: true
-  type: vless
-  uuid: 3c86ce8d-764e-4268-8271-2b6315919a4c
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.ya.ru
-  reality-opts:
-    public-key: TIsfOQUxVJdRqqUCH9v_8G2lVHH59z99BjMrjgfFj1M
-    short-id: 82ac653a007b1ae8
-  client-fingerprint: firefox
-- name: '[SG] 19-hulibuld | SG | trojan · 8d0652'
-  server: 43.156.36.253
-  port: 443
-  udp: true
-  type: trojan
-  password: WvH8ooM9hom4KOOJHFJz1x5umE0aV4R0
-  sni: tx-hy2
-  skip-cert-verify: true
-- name: '[KR] 19-hulibuld | KR | hysteria2 · 8e5c30'
-  server: 152-69-231-175.liao.kdns.fr
-  port: 50160
-  udp: true
-  type: hysteria2
-  password: 1beb216e3f60aea9555dae60d219a5ca
-  skip-cert-verify: true
-  sni: 'off'
+  password: kDWvXYZoTBcGkC4
 - name: '[US] 19-hulibuld | US | ss · 9ab96a'
   server: 173.244.56.9
   port: 443
@@ -315,27 +365,26 @@ proxies:
   type: ss
   cipher: aes-128-gcm
   password: shadowsocks
-- name: '[JP] 19-hulibuld | JP | trojan · 9bb2da'
-  server: 193.123.160.109
-  port: 8443
-  udp: true
-  type: trojan
-  password: F3NzMNuYnG7akU2mSlBY
-  sni: 193.123.160.109
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: '[US] 19-hulibuld | US | vless · 9cb822'
-  server: 162.35.101.177
+- name: '[SG] 19-hulibuld | SG | trojan · 9ae181'
+  server: 43.156.36.253
   port: 443
   udp: true
-  type: vless
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  tls: true
-  servername: 04535dt.us8.h1clayd.click
-  reality-opts:
-    public-key: UoS8qZ74hP_ECcncCz55lzvlcVss3R7VA0WYZE0YQCY
-    short-id: ba2a3dce62b99092
+  type: trojan
+  password: WvH8ooM9hom4KOOJHFJz1x5umE0aV4R0
+  sni: 43.156.36.253
+  skip-cert-verify: true
   client-fingerprint: chrome
+- name: '[JP] 19-hulibuld | JP | vmess · 9db477'
+  server: 168.138.43.75
+  port: 80
+  udp: true
+  type: vmess
+  uuid: 11c3627f-31e8-4695-dfbd-34076e2f1f5d
+  alterId: '0'
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /cctv13.m3u8
 - name: '[US] 19-hulibuld | US | vless · a42203'
   server: 15.204.97.219
   port: 23576
@@ -349,6 +398,13 @@ proxies:
     public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
     short-id: ''
   client-fingerprint: chrome
+- name: '[JP] 19-hulibuld | JP | ss · a698fb'
+  server: 8.211.174.60
+  port: 5555
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
 - name: '[US] 19-hulibuld | US | ss · a69e63'
   server: 138.197.89.234
   port: 28960
@@ -356,55 +412,42 @@ proxies:
   type: ss
   cipher: chacha20-ietf-poly1305
   password: DZRy4Q3QH0jUGfKFl2jDCZ
-- name: '[US] 19-hulibuld | US | vless · a79eca'
-  server: 5.34.178.120
-  port: 443
+- name: '[US] 19-hulibuld | US | vmess · a8e361'
+  server: 129.146.77.248
+  port: 39495
+  udp: true
+  type: vmess
+  uuid: f836c736-87fc-4fde-aabc-00857ecdff3e
+  alterId: '0'
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /cctv13.m3u8
+    headers:
+      Host: none
+- name: '[US] 19-hulibuld | US | vless · b0b33c'
+  server: 38.107.236.166
+  port: 8443
   udp: true
   type: vless
-  uuid: 23b848b7-93e5-4d96-b36d-ed704912e5b7
-  flow: xtls-rprx-vision
+  uuid: 48572af1-d091-457b-a86e-4a457e99927f
   tls: true
-  servername: www.cloudflare.com
-  reality-opts:
-    public-key: 4RaNuv9yehmcfpdzvRxCWWzEWERWzZSIHqcgg3l35Cw
-    short-id: e16bbf1a5bee2321
-  client-fingerprint: chrome
-- name: '[US] 19-hulibuld | ?? | vmess · a9e078'
-  server: 172.67.187.145
-  port: 80
-  udp: true
-  type: vmess
-  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
-  alterId: '0'
-  cipher: auto
+  servername: 3h-unitedstates3.09vpn.com
+  skip-cert-verify: true
   network: ws
   ws-opts:
-    path: /ws
+    path: /vless/
     headers:
-      Host: vmess.lbw666.dpdns.org
-- name: '[HK] 19-hulibuld | HK | vmess · ae1063'
-  server: 156.245.232.239
-  port: 35043
+      Host: 3h-unitedstates3.09vpn.com
+- name: '[SG] 19-hulibuld | 新加坡 | ss · b2303f'
+  server: meet.monohotel.world
+  port: 35345
   udp: true
-  type: vmess
-  uuid: b15e481d-17e4-41a8-84c2-23d4f0514d9a
-  alterId: '0'
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: www.pubgmobile.com
-- name: '[US] 19-hulibuld | US | vmess · b4fc40'
-  server: 84.17.41.2
-  port: 18000
-  udp: true
-  type: vmess
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: '0'
-  cipher: auto
-- name: '[JP] 19-hulibuld | JP | ss · b585b4'
-  server: 8.216.8.135
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: d14d034b-7f14-4050-84a5-6781e0852f50
+- name: '[JP] 19-hulibuld | JP | ss · b38aa6'
+  server: 8.209.249.205
   port: 5555
   udp: true
   type: ss
@@ -417,12 +460,20 @@ proxies:
   type: tuic
   uuid: 4aa8b639-21ab-45df-acf3-1b9f9a605e35
   password: alvin9999.com
-  congestion-controller: bbr
+  congestion-controller: cubic
   udp-relay-mode: native
   alpn:
   - h3
   skip-cert-verify: false
   sni: quick2.634570.xyz
+- name: '[KR] 19-hulibuld | KR | hysteria2 · ba9980'
+  server: 132.226.226.189
+  port: 50160
+  udp: true
+  type: hysteria2
+  password: 1671a252e2a97dc2bda4e515475931da
+  skip-cert-verify: true
+  sni: www.bing.com%2ckr
 - name: '[JP] 19-hulibuld | JP | trojan · bf017e'
   server: logical-kodiak.otter826.click
   port: 443
@@ -438,14 +489,6 @@ proxies:
   type: ss
   cipher: chacha20-ietf-poly1305
   password: G5p6ww4o67HB
-- name: '[TW] 19-hulibuld | TW | hysteria2 · c84957'
-  server: 103.115.109.49
-  port: 443
-  udp: true
-  type: hysteria2
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  skip-cert-verify: true
-  sni: https
 - name: '[JP] 19-hulibuld | JP | vmess · c92a05'
   server: 141.11.139.102
   port: 32515
@@ -467,13 +510,34 @@ proxies:
     public-key: 8eXftARun6KH38UZhuqIfPR1VF2DLS9RMBZEnF5k6To
     short-id: a3a578ab
   client-fingerprint: chrome
-- name: '[SG] 19-hulibuld | SG | hysteria2 · cab4b0'
-  server: zaobasg.890718.xyz
-  port: 16435
+- name: '[US] 19-hulibuld | US | vless · cbdd38'
+  server: saas.sin.fan
+  port: 443
   udp: true
-  type: hysteria2
-  password: dca14e9f-0501-4b65-b740-b801c09fd80c
-  skip-cert-verify: true
+  type: vless
+  uuid: 649781be-b5c8-431d-ba29-b535542d102c
+  tls: true
+  servername: 8a4cf836.ys1.ccwu.cc
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 8a4cf836.ys1.ccwu.cc
+- name: '[US] 19-hulibuld | US | vless · d15ce7'
+  server: 185.18.250.2
+  port: 443
+  udp: true
+  type: vless
+  uuid: b792e0ce-39c4-4d50-b83f-9080139bf3e0
+  tls: true
+  servername: worker3.najefe48575.workers.dev
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /ZSwEHuFy9lC7zgDp
+    headers:
+      Host: worker3.najefe48575.workers.dev
 - name: '[JP] 19-hulibuld | JP | hysteria2 · d1eaea'
   server: 185.184.223.135
   port: 443
@@ -482,19 +546,6 @@ proxies:
   password: 9df5fd4683520f3ca1b87bf140efd3e3
   skip-cert-verify: true
   sni: 'off'
-- name: '[SG] 19-hulibuld | SG | vless · d3956c'
-  server: 163.128.98.245
-  port: 443
-  udp: true
-  type: vless
-  uuid: 999ccd5a-7f5d-4cd2-8686-176bb0dc507b
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.apple.com
-  reality-opts:
-    public-key: ttU-Vneu-8G5Msy0QXGSfzwRILjC-bdAKAzkqZQjZVM
-    short-id: f85930b7b7fd1b57
-  client-fingerprint: safari
 - name: '[CA] 19-hulibuld | CA | ss · d5650d'
   server: 134.195.198.163
   port: 443
@@ -502,23 +553,17 @@ proxies:
   type: ss
   cipher: chacha20-ietf-poly1305
   password: PmCqK98WqhSC
-- name: '[KR] 19-hulibuld | KR | vless · d95042'
-  server: 152.69.226.63
-  port: 25555
+- name: '[HK] 19-hulibuld | HK | vmess · dd4ee2'
+  server: 156.245.232.239
+  port: 35043
   udp: true
-  type: vless
-  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+  type: vmess
+  uuid: b15e481d-17e4-41a8-84c2-23d4f0514d9a
+  alterId: '0'
+  cipher: auto
   network: ws
   ws-opts:
     path: /
-- name: '[KR] 19-hulibuld | KR | hysteria2 · df6809'
-  server: 132.226.226.189
-  port: 50160
-  udp: true
-  type: hysteria2
-  password: 1671a252e2a97dc2bda4e515475931da
-  skip-cert-verify: true
-  sni: 132.226.226.189%2ckr
 - name: '[JP] 19-hulibuld | JP | vless · e29234'
   server: 116.206.93.33
   port: 443
@@ -545,6 +590,13 @@ proxies:
     public-key: fWP9KP0Wscz-lyLv3xq36KCSM6vdVtvG2zWu66wHZVs
     short-id: 147ee475565ba91c
   client-fingerprint: chrome
+- name: '[JP] 19-hulibuld | JP | ss · e59f50'
+  server: 82.47.148.27
+  port: 19999
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: '[US] 19-hulibuld | US | ss · e8e01d'
   server: 108.181.88.2
   port: 443
@@ -552,31 +604,6 @@ proxies:
   type: ss
   cipher: chacha20-ietf-poly1305
   password: 6yzcGxLalx0T
-- name: '[US] 19-hulibuld | ?? | vless · ea9f9b'
-  server: 3h-unitedstates1.09vpn.com
-  port: 80
-  udp: true
-  type: vless
-  uuid: 18cf8db1-9f86-43f7-baa0-382efb7f2dfa
-  network: ws
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: 3h-unitedstates1.09vpn.com
-- name: '[SG] 19-hulibuld | SG | vless · ec39a0'
-  server: 178.83.114.43
-  port: 52014
-  udp: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  skip-cert-verify: true
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: random
 - name: '[SG] 19-hulibuld | SG | vless · f6ed5d'
   server: 149.88.106.72
   port: 52014

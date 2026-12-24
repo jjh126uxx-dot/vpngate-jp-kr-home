@@ -1,12 +1,19 @@
 proxies:
-- name: '[PL] 24-share-daily | PL-HTTP-02 · 017e48'
+- name: '[US] 24-share-daily | UN-SS-03 · 00011c'
+  type: ss
+  server: 40.27.216.81
+  port: 19999
+  udp: true
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[PL] 24-share-daily | PL-HTTP-01 · 017e48'
   type: http
   server: 37.120.156.18
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-101 · 01f956'
+- name: '[RO] 24-share-daily | RO-HTTP-122 · 01f956'
   type: http
   server: 193.176.84.36
   port: 9002
@@ -29,14 +36,14 @@ proxies:
   reality-opts:
     public-key: U7ImjCYEBT1tWOuNwz06qezlLVXsXDkcwVUKfIwV6BM
     short-id: 3c32e1d148f1b29c
-- name: '[RO] 24-share-daily | RO-HTTP-06 · 02d29d'
+- name: '[RO] 24-share-daily | RO-HTTP-43 · 02d29d'
   type: http
   server: 193.176.84.32
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-171 · 03e0ad'
+- name: '[RO] 24-share-daily | RO-HTTP-147 · 03e0ad'
   type: http
   server: 193.176.84.26
   port: 9002
@@ -45,14 +52,7 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[NL] 24-share-daily | NL-HTTP-194 · 05a2bf'
-  type: http
-  server: 5.2.73.112
-  port: 443
-  udp: true
-  tls: true
-  skip-cert-verify: true
-- name: '[US] 24-share-daily | 美国-HTTP-02 · 060e6f'
+- name: '[US] 24-share-daily | 美国-HTTP-07 · 060e6f'
   type: http
   server: 181.215.52.40
   port: 443
@@ -66,28 +66,28 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[AL] 24-share-daily | UN-HTTP-05 · 07403a'
+- name: '[AL] 24-share-daily | UN-HTTP-08 · 07403a'
   type: http
   server: 87.120.103.242
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[AT] 24-share-daily | AT-HTTP-03 · 084849'
+- name: '[AT] 24-share-daily | AT-HTTP-02 · 084849'
   type: http
   server: 146.70.244.18
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[SG] 24-share-daily | SG-HTTP-41 · 085f9a'
+- name: '[SG] 24-share-daily | SG-HTTP-17 · 085f9a'
   type: http
   server: 154.26.138.236
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-47 · 08ae12'
+- name: '[US] 24-share-daily | US-HTTP-97 · 08ae12'
   type: http
   server: 138.199.35.219
   port: 9002
@@ -101,7 +101,7 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-10 · 09e945'
+- name: '[RO] 24-share-daily | RO-HTTP-24 · 09e945'
   type: http
   server: 193.176.84.23
   port: 9002
@@ -109,14 +109,47 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[NL] 24-share-daily | NL-HTTP-186 · 09eaf7'
+- name: '[NL] 24-share-daily | NL-HTTP-189 · 09eaf7'
   type: http
   server: 5.255.118.82
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[SG] 24-share-daily | SG-HTTP-17 · 0abebe'
+- name: '[US] 24-share-daily | UN-VMESS-07 · 0a022a'
+  type: vmess
+  server: 185.122.130.6
+  port: 11371
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+  alterId: '0'
+  cipher: auto
+  host: xmfhlpy.com
+- name: '[CA] 24-share-daily | CA-HTTP-03 · 0a4adb'
+  type: http
+  server: 23.169.224.34
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[SE] 24-share-daily | SE-VLESS-01 · 0a4d4c'
+  type: vless
+  server: 153.56.231.178
+  port: 443
+  udp: true
+  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
+  network: tcp
+  tls: true
+  servername: 6d0d3ct.se5.h1clayd.shop
+  client-fingerprint: random
+  host: 6d0d3ct.se5.h1clayd.shop
+  reality-opts:
+    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
+    short-id: 5d790b096b251cd7
+- name: '[SG] 24-share-daily | SG-HTTP-33 · 0abebe'
   type: http
   server: 154.26.138.240
   port: 443
@@ -130,21 +163,21 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-90 · 0b8934'
+- name: '[US] 24-share-daily | US-HTTP-100 · 0b8934'
   type: http
   server: 138.199.35.210
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[CA] 24-share-daily | CA-HTTP-10 · 0b8baf'
+- name: '[CA] 24-share-daily | CA-HTTP-14 · 0b8baf'
   type: http
   server: 206.223.183.21
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-55 · 0be334'
+- name: '[RO] 24-share-daily | RO-HTTP-53 · 0be334'
   type: http
   server: 193.176.84.23
   port: 9002
@@ -152,14 +185,33 @@ proxies:
   tls: true
   sni: www.bing.com
   skip-cert-verify: true
-- name: '[ID] 24-share-daily | ID-HTTP-02 · 0ce965'
+- name: '[US] 24-share-daily | UN-VMESS-10 · 0c7988'
+  type: vmess
+  server: 38.64.138.138
+  port: 1270
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+  alterId: '0'
+  cipher: auto
+  host: xmfhlpy.com
+- name: '[ID] 24-share-daily | ID-HTTP-01 · 0ce965'
   type: http
   server: 103.87.68.50
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-238 · 0f8005'
+- name: '[US] 24-share-daily | US-HTTP-129 · 0dea74'
+  type: http
+  server: 149.88.21.129
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[RO] 24-share-daily | RO-HTTP-125 · 0f8005'
   type: http
   server: 193.176.84.21
   port: 9002
@@ -167,7 +219,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[US] 24-share-daily | US-HTTP-98 · 105c14'
+- name: '[US] 24-share-daily | US-HTTP-87 · 105c14'
   type: http
   server: 138.199.35.210
   port: 9002
@@ -175,14 +227,21 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[SG] 24-share-daily | SG-HTTP-04 · 1111fa'
+- name: '[ZA] 24-share-daily | ZA-HTTP-03 · 108073'
+  type: http
+  server: 197.242.155.133
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[SG] 24-share-daily | SG-HTTP-06 · 1111fa'
   type: http
   server: 154.26.139.24
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-09 · 111f6a'
+- name: '[US] 24-share-daily | US-HTTP-62 · 111f6a'
   type: http
   server: 138.199.35.218
   port: 9002
@@ -191,7 +250,19 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[NL] 24-share-daily | NL-HTTP-109 · 11e3c4'
+- name: '[SG] 24-share-daily | UN-VMESS-22 · 117395'
+  type: vmess
+  server: 178.83.114.42
+  port: 11371
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+  alterId: '0'
+  cipher: auto
+  host: xmfhlpy.com
+- name: '[NL] 24-share-daily | NL-HTTP-29 · 11e3c4'
   type: http
   server: 84.17.47.146
   port: 9002
@@ -200,14 +271,14 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[NL] 24-share-daily | NL-HTTP-58 · 1202c8'
+- name: '[NL] 24-share-daily | NL-HTTP-54 · 1202c8'
   type: http
   server: 51.159.225.197
   port: 19362
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-54 · 121608'
+- name: '[US] 24-share-daily | US-HTTP-98 · 121608'
   type: http
   server: 138.199.35.198
   port: 9002
@@ -217,21 +288,21 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[RO] 24-share-daily | RO-HTTP-84 · 121d98'
+- name: '[RO] 24-share-daily | RO-HTTP-141 · 121d98'
   type: http
   server: 193.176.84.36
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-01 · 1248a9'
+- name: '[US] 24-share-daily | US-HTTP-53 · 1248a9'
   type: http
   server: 138.199.35.205
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-140 · 13035e'
+- name: '[RO] 24-share-daily | RO-HTTP-162 · 13035e'
   type: http
   server: 193.176.84.24
   port: 9002
@@ -239,21 +310,21 @@ proxies:
   tls: true
   sni: www.bing.com
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-48 · 159e35'
+- name: '[US] 24-share-daily | US-HTTP-40 · 159e35'
   type: http
   server: 138.199.35.198
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[NL] 24-share-daily | NL-HTTP-13 · 16421a'
+- name: '[NL] 24-share-daily | NL-HTTP-50 · 16421a'
   type: http
   server: 84.17.47.124
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[PT] 24-share-daily | PT-HTTP-02 · 16915d'
+- name: '[PT] 24-share-daily | PT-HTTP-03 · 16915d'
   type: http
   server: 149.22.86.1
   port: 443
@@ -261,7 +332,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[NL] 24-share-daily | NL-HTTP-28 · 172ff4'
+- name: '[NL] 24-share-daily | NL-HTTP-35 · 172ff4'
   type: http
   server: 84.17.47.125
   port: 9002
@@ -270,7 +341,7 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[RO] 24-share-daily | RO-HTTP-224 · 187779'
+- name: '[RO] 24-share-daily | RO-HTTP-46 · 187779'
   type: http
   server: 193.176.84.32
   port: 9002
@@ -278,21 +349,21 @@ proxies:
   tls: true
   sni: www.bing.com
   skip-cert-verify: true
-- name: '[CZ] 24-share-daily | CZ-HTTP-03 · 194e23'
+- name: '[CZ] 24-share-daily | CZ-HTTP-01 · 194e23'
   type: http
   server: 185.216.35.130
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-141 · 1975c5'
+- name: '[RO] 24-share-daily | RO-HTTP-190 · 1975c5'
   type: http
   server: 193.176.84.16
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-172 · 19e3a5'
+- name: '[RO] 24-share-daily | RO-HTTP-142 · 19e3a5'
   type: http
   server: 193.176.84.22
   port: 9002
@@ -300,7 +371,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[SG] 24-share-daily | SG-HTTP-14 · 1aaad4'
+- name: '[SG] 24-share-daily | SG-HTTP-22 · 1aaad4'
   type: http
   server: 154.26.139.27
   port: 443
@@ -314,28 +385,21 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[AU] 24-share-daily | AU-HTTP-09 · 1b2927'
+- name: '[AU] 24-share-daily | AU-HTTP-10 · 1b2927'
   type: http
   server: 103.137.14.34
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[HK] 24-share-daily | HK-SS-07 · 1b83d8'
-  type: ss
-  server: hiking.vaelor.world
-  port: 35556
-  udp: true
-  cipher: chacha20-ietf-poly1305
-  password: d14d034b-7f14-4050-84a5-6781e0852f50
-- name: '[SE] 24-share-daily | SE-HTTP-04 · 1bbe8a'
+- name: '[SE] 24-share-daily | SE-HTTP-01 · 1bbe8a'
   type: http
   server: 146.70.242.146
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-13 · 1c55b6'
+- name: '[RO] 24-share-daily | RO-HTTP-08 · 1c55b6'
   type: http
   server: 193.176.84.39
   port: 9002
@@ -349,6 +413,38 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
+- name: '[US] 24-share-daily | UN-VMESS-08 · 1d18ce'
+  type: vmess
+  server: 173.232.182.170
+  port: 1270
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+  alterId: '0'
+  cipher: auto
+  host: xmfhlpy.com
+- name: '[KR] 24-share-daily | UN-VLESS-01 · 1dd84d'
+  type: vless
+  server: 152.69.226.63
+  port: 25555
+  udp: true
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+  network: ws
+  tls: false
+- name: '[US] 24-share-daily | UN-VMESS-12 · 1e4bbf'
+  type: vmess
+  server: 140.150.199.18
+  port: 1270
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+  alterId: '0'
+  cipher: auto
+  host: xmfhlpy.com
 - name: '[ZA] 24-share-daily | ZA-HTTP-02 · 1ebc5b'
   type: http
   server: 165.73.248.90
@@ -363,21 +459,28 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[SG] 24-share-daily | SG-HTTP-06 · 1fdea5'
+- name: '[LU] 24-share-daily | LU-HTTP-01 · 1f54d7'
+  type: http
+  server: 185.221.132.226
+  port: 9443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[SG] 24-share-daily | SG-HTTP-12 · 1fdea5'
   type: http
   server: 154.26.138.157
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[BG] 24-share-daily | BG-HTTP-01 · 217f5a'
+- name: '[BG] 24-share-daily | BG-HTTP-02 · 217f5a'
   type: http
   server: 109.204.88.17
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-19 · 2182b3'
+- name: '[US] 24-share-daily | US-HTTP-58 · 2182b3'
   type: http
   server: 138.199.35.205
   port: 9002
@@ -386,26 +489,14 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[US] 24-share-daily | UN-VMESS-01 · 2246b4'
-  type: vmess
-  server: 40.27.216.51
-  port: 11371
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  alterId: '0'
-  cipher: auto
-  host: xmfhlpy.com
-- name: '[AU] 24-share-daily | AU-HTTP-12 · 227deb'
+- name: '[AU] 24-share-daily | AU-HTTP-15 · 227deb'
   type: http
   server: 103.1.213.210
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-112 · 22b54c'
+- name: '[RO] 24-share-daily | RO-HTTP-109 · 22b54c'
   type: http
   server: 193.176.84.39
   port: 9002
@@ -413,42 +504,42 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[SG] 24-share-daily | SG-HTTP-05 · 237e11'
+- name: '[SG] 24-share-daily | SG-HTTP-31 · 237e11'
   type: http
   server: 154.26.138.246
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[GB] 24-share-daily | GB-HTTP-11 · 2396e6'
+- name: '[GB] 24-share-daily | GB-HTTP-12 · 2396e6'
   type: http
   server: 212.102.63.31
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[CA] 24-share-daily | CA-HTTP-22 · 23d6ba'
+- name: '[CA] 24-share-daily | CA-HTTP-23 · 23d6ba'
   type: http
   server: 3.99.110.253
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[JP] 24-share-daily | JP-HTTP-02 · 24f264'
+- name: '[JP] 24-share-daily | JP-HTTP-05 · 24f264'
   type: http
   server: 37.120.210.146
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-04 · 256a42'
+- name: '[RO] 24-share-daily | RO-HTTP-28 · 256a42'
   type: http
   server: 193.176.84.24
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-100 · 25ef85'
+- name: '[US] 24-share-daily | US-HTTP-88 · 25ef85'
   type: http
   server: 138.199.35.219
   port: 9002
@@ -457,7 +548,7 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[NL] 24-share-daily | NL-HTTP-192 · 26cca4'
+- name: '[NL] 24-share-daily | NL-HTTP-196 · 26cca4'
   type: http
   server: 82.196.9.7
   port: 443
@@ -473,35 +564,35 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-37 · 2820a9'
+- name: '[RO] 24-share-daily | RO-HTTP-15 · 2820a9'
   type: http
   server: 193.176.84.33
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[NL] 24-share-daily | NL-HTTP-149 · 288b8d'
+- name: '[NL] 24-share-daily | NL-HTTP-33 · 288b8d'
   type: http
   server: 84.17.47.123
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[AU] 24-share-daily | AU-HTTP-11 · 28b43e'
+- name: '[AU] 24-share-daily | AU-HTTP-09 · 28b43e'
   type: http
   server: 103.62.50.130
   port: 9443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-108 · 28b5f2'
+- name: '[US] 24-share-daily | US-HTTP-104 · 28b5f2'
   type: http
   server: 149.22.88.65
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[HK] 24-share-daily | HK-HTTP-08 · 28f963'
+- name: '[HK] 24-share-daily | HK-HTTP-07 · 28f963'
   type: http
   server: fan.240104.xyz
   port: 443
@@ -511,28 +602,28 @@ proxies:
   skip-cert-verify: false
   username: 'null'
   password: 'null'
-- name: '[SG] 24-share-daily | SG-HTTP-43 · 2904df'
+- name: '[SG] 24-share-daily | SG-HTTP-47 · 2904df'
   type: http
   server: 156.146.56.110
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[GB] 24-share-daily | GB-HTTP-10 · 29d1e7'
+- name: '[GB] 24-share-daily | GB-HTTP-11 · 29d1e7'
   type: http
   server: 212.102.63.61
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[NL] 24-share-daily | NL-HTTP-02 · 2a1df5'
+- name: '[NL] 24-share-daily | NL-HTTP-23 · 2a1df5'
   type: http
   server: 84.17.47.150
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-179 · 2a4d87'
+- name: '[RO] 24-share-daily | RO-HTTP-129 · 2a4d87'
   type: http
   server: 193.176.84.27
   port: 9002
@@ -540,21 +631,21 @@ proxies:
   tls: true
   sni: www.bing.com
   skip-cert-verify: true
-- name: '[SG] 24-share-daily | SG-HTTP-13 · 2a5d4e'
+- name: '[SG] 24-share-daily | SG-HTTP-01 · 2a5d4e'
   type: http
   server: 185.250.38.137
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-31 · 2a8517'
+- name: '[US] 24-share-daily | US-HTTP-54 · 2a8517'
   type: http
   server: 138.199.35.197
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[NL] 24-share-daily | NL-HTTP-10 · 2ab37a'
+- name: '[NL] 24-share-daily | NL-HTTP-14 · 2ab37a'
   type: http
   server: 84.17.47.148
   port: 9002
@@ -562,14 +653,14 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[SG] 24-share-daily | SG-HTTP-52 · 2b20e7'
+- name: '[SG] 24-share-daily | SG-HTTP-41 · 2b20e7'
   type: http
   server: 154.26.138.249
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-201 · 2b2c50'
+- name: '[RO] 24-share-daily | RO-HTTP-173 · 2b2c50'
   type: http
   server: 193.176.84.35
   port: 9002
@@ -579,7 +670,7 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[US] 24-share-daily | US-HTTP-51 · 2ce02f'
+- name: '[US] 24-share-daily | US-HTTP-52 · 2ce02f'
   type: http
   server: 138.199.35.205
   port: 9002
@@ -587,21 +678,21 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[US] 24-share-daily | US-HTTP-105 · 2d2c02'
+- name: '[US] 24-share-daily | US-HTTP-108 · 2d2c02'
   type: http
   server: 20.42.108.114
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[SG] 24-share-daily | 新加坡-HTTP-05 · 2df495'
+- name: '[SG] 24-share-daily | 新加坡-HTTP-03 · 2df495'
   type: http
   server: 172.64.69.89
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-170 · 2eeebf'
+- name: '[RO] 24-share-daily | RO-HTTP-07 · 2eeebf'
   type: http
   server: 193.176.84.21
   port: 9002
@@ -616,21 +707,14 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[HK] 24-share-daily | HK-SS-08 · 319d7f'
-  type: ss
-  server: hook-1.monohotel.world
-  port: 35552
-  udp: true
-  cipher: chacha20-ietf-poly1305
-  password: d14d034b-7f14-4050-84a5-6781e0852f50
-- name: '[FR] 24-share-daily | FR-HTTP-08 · 32e763'
+- name: '[FR] 24-share-daily | FR-HTTP-09 · 32e763'
   type: http
   server: 149.102.245.65
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-58 · 330cc0'
+- name: '[RO] 24-share-daily | RO-HTTP-232 · 330cc0'
   type: http
   server: 193.176.84.16
   port: 9002
@@ -639,7 +723,7 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[US] 24-share-daily | US-HTTP-18 · 335eda'
+- name: '[US] 24-share-daily | US-HTTP-08 · 335eda'
   type: http
   server: 138.199.35.206
   port: 9002
@@ -653,23 +737,14 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[SG] 24-share-daily | SG-HTTP-20 · 341db5'
+- name: '[SG] 24-share-daily | SG-HTTP-16 · 341db5'
   type: http
   server: 154.26.138.156
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-ANYTLS-01 · 34aa10'
-  type: anytls
-  server: usany01.anynew.world
-  port: 31125
-  udp: true
-  password: d14d034b-7f14-4050-84a5-6781e0852f50
-  client-fingerprint: chrome
-  sni: meta01.driftmara.com
-  skip-cert-verify: false
-- name: '[IT] 24-share-daily | UN-HTTP-08 · 34b23d'
+- name: '[IT] 24-share-daily | UN-HTTP-01 · 34b23d'
   type: http
   server: 185.183.105.130
   port: 443
@@ -677,7 +752,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[US] 24-share-daily | US-HTTP-11 · 34cb16'
+- name: '[US] 24-share-daily | US-HTTP-92 · 34cb16'
   type: http
   server: 138.199.35.209
   port: 9002
@@ -686,14 +761,14 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[US] 24-share-daily | US-HTTP-117 · 353667'
+- name: '[US] 24-share-daily | US-HTTP-149 · 353667'
   type: http
   server: 104.244.210.242
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-10 · 355045'
+- name: '[US] 24-share-daily | US-HTTP-59 · 355045'
   type: http
   server: 138.199.35.200
   port: 9002
@@ -702,7 +777,7 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[NL] 24-share-daily | NL-HTTP-03 · 362463'
+- name: '[NL] 24-share-daily | NL-HTTP-05 · 362463'
   type: http
   server: 84.17.47.123
   port: 9002
@@ -710,7 +785,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[US] 24-share-daily | US-HTTP-32 · 363aaf'
+- name: '[US] 24-share-daily | US-HTTP-10 · 363aaf'
   type: http
   server: 138.199.35.216
   port: 9002
@@ -719,28 +794,14 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[US] 24-share-daily | UN-VLESS-01 · 3647b1'
-  type: vless
-  server: 112.121.184.194
-  port: 10002
-  udp: true
-  uuid: 3f66a75b-bea0-4ff7-9f3e-292186dea758
-  network: tcp
-  tls: true
-  servername: cloudflare.com
-  client-fingerprint: chrome
-  host: cloudflare.com
-  reality-opts:
-    public-key: Ar36unLg6MCbFSnbEoGRdgK9kgIH4p4GE5KYxRpg7DE
-    short-id: 9c131dce
-- name: '[PA] 24-share-daily | UN-HTTP-14 · 36907a'
+- name: '[PA] 24-share-daily | UN-HTTP-15 · 36907a'
   type: http
   server: 138.186.142.202
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-46 · 36cf94'
+- name: '[US] 24-share-daily | US-HTTP-102 · 36cf94'
   type: http
   server: 138.199.35.198
   port: 9002
@@ -759,7 +820,7 @@ proxies:
   skip-cert-verify: true
   username: testuser1
   password: e4b72b531a2d10900519
-- name: '[US] 24-share-daily | US-HTTP-81 · 37769a'
+- name: '[US] 24-share-daily | US-HTTP-96 · 37769a'
   type: http
   server: 138.199.35.215
   port: 9002
@@ -768,7 +829,7 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[JP] 24-share-daily | JP-HTTP-04 · 37b3b0'
+- name: '[JP] 24-share-daily | JP-HTTP-01 · 37b3b0'
   type: http
   server: 37.120.210.66
   port: 443
@@ -789,14 +850,14 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-75 · 391327'
+- name: '[RO] 24-share-daily | RO-HTTP-196 · 391327'
   type: http
   server: 193.176.84.40
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-92 · 3955ad'
+- name: '[US] 24-share-daily | US-HTTP-45 · 3955ad'
   type: http
   server: 138.199.35.204
   port: 9002
@@ -811,7 +872,7 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[JP] 24-share-daily | JP-HTTP-08 · 39d96a'
+- name: '[JP] 24-share-daily | JP-HTTP-02 · 39d96a'
   type: http
   server: fan.571589.xyz
   port: 443
@@ -819,24 +880,16 @@ proxies:
   tls: true
   sni: fan.571589.xyz
   skip-cert-verify: true
-- name: '[US] 24-share-daily | 美国-HTTP-24 · 3a3228'
+- name: '[US] 24-share-daily | 美国-HTTP-11 · 3a3228'
   type: http
   server: 181.215.52.6
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-62 · 3b5920'
-  type: http
-  server: 138.199.35.207
-  port: 9002
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  password: None
-- name: '[US] 24-share-daily | US-VMESS-01 · 3b72bc'
+- name: '[US] 24-share-daily | UN-VMESS-09 · 3af439'
   type: vmess
-  server: 45.43.206.168
+  server: 185.122.130.24
   port: 11371
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -846,28 +899,36 @@ proxies:
   alterId: '0'
   cipher: auto
   host: xmfhlpy.com
-- name: '[SG] 24-share-daily | SG-HTTP-19 · 3d0849'
+- name: '[US] 24-share-daily | US-HTTP-15 · 3b5920'
+  type: http
+  server: 138.199.35.207
+  port: 9002
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  password: None
+- name: '[US] 24-share-daily | UN-SS-01 · 3c2fe5'
+  type: ss
+  server: 82.102.30.34
+  port: 19999
+  udp: true
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[SG] 24-share-daily | SG-HTTP-11 · 3d0849'
   type: http
   server: 154.26.138.166
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[ID] 24-share-daily | ID-HTTP-01 · 3d2619'
-  type: http
-  server: 103.87.68.146
-  port: 443
-  udp: true
-  tls: true
-  skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-13 · 3dc176'
+- name: '[US] 24-share-daily | US-HTTP-51 · 3dc176'
   type: http
   server: 138.199.35.217
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-28 · 3deaf7'
+- name: '[US] 24-share-daily | US-HTTP-35 · 3deaf7'
   type: http
   server: 138.199.35.216
   port: 9002
@@ -875,14 +936,14 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[SG] 24-share-daily | SG-HTTP-10 · 3e0e27'
+- name: '[SG] 24-share-daily | SG-HTTP-24 · 3e0e27'
   type: http
   server: 154.26.139.14
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-101 · 3e6342'
+- name: '[US] 24-share-daily | US-HTTP-28 · 3e6342'
   type: http
   server: 138.199.35.219
   port: 9002
@@ -890,14 +951,14 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[US] 24-share-daily | US-HTTP-85 · 3ec93f'
+- name: '[US] 24-share-daily | US-HTTP-83 · 3ec93f'
   type: http
   server: 138.199.35.195
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-89 · 3edde1'
+- name: '[US] 24-share-daily | US-HTTP-93 · 3edde1'
   type: http
   server: 138.199.35.197
   port: 9002
@@ -905,7 +966,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[FR] 24-share-daily | FR-HTTP-02 · 3f8b19'
+- name: '[FR] 24-share-daily | FR-HTTP-01 · 3f8b19'
   type: http
   server: 103.82.101.43
   port: 443
@@ -913,7 +974,7 @@ proxies:
   tls: true
   sni: 76d1d3ecadca44efa2339867d7dfc9a1-8e928736d0f8dbdc.apache-iv.com
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-16 · 401f06'
+- name: '[US] 24-share-daily | US-HTTP-01 · 401f06'
   type: http
   server: 138.199.35.217
   port: 9002
@@ -922,7 +983,7 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[AU] 24-share-daily | AU-HTTP-10 · 402452'
+- name: '[AU] 24-share-daily | AU-HTTP-17 · 402452'
   type: http
   server: 103.1.212.242
   port: 443
@@ -936,21 +997,21 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[DE] 24-share-daily | DE-HTTP-12 · 408e90'
+- name: '[DE] 24-share-daily | DE-HTTP-14 · 408e90'
   type: http
   server: 158.173.154.1
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[NL] 24-share-daily | NL-HTTP-37 · 41c5c5'
+- name: '[NL] 24-share-daily | NL-HTTP-02 · 41c5c5'
   type: http
   server: 149.36.51.129
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-104 · 41ddc0'
+- name: '[RO] 24-share-daily | RO-HTTP-90 · 41ddc0'
   type: http
   server: 193.176.84.36
   port: 9002
@@ -958,7 +1019,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[RO] 24-share-daily | RO-HTTP-198 · 41eb6d'
+- name: '[RO] 24-share-daily | RO-HTTP-144 · 41eb6d'
   type: http
   server: 193.176.84.23
   port: 9002
@@ -967,35 +1028,34 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[US] 24-share-daily | US-HTTP-114 · 424471'
+- name: '[US] 24-share-daily | US-HTTP-107 · 424471'
   type: http
   server: 149.40.56.130
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-58 · 4252d3'
+- name: '[US] 24-share-daily | US-HTTP-41 · 4252d3'
   type: http
   server: 138.199.35.216
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[DE] 24-share-daily | DE-HTTP-01 · 42b488'
+- name: '[DE] 24-share-daily | DE-HTTP-16 · 42b488'
   type: http
   server: 87.249.132.97
   port: 9443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-152 · 42d7af'
+- name: '[US] 24-share-daily | 美国-HTTP-09 · 4330b2'
   type: http
-  server: fan.226278.xyz
+  server: 181.215.52.16
   port: 443
   udp: true
   tls: true
-  sni: fan.226278.xyz
-  skip-cert-verify: false
+  skip-cert-verify: true
 - name: '[NL] 24-share-daily | NL-HTTP-30 · 438d2d'
   type: http
   server: 84.17.47.148
@@ -1005,7 +1065,7 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[US] 24-share-daily | US-HTTP-26 · 440354'
+- name: '[US] 24-share-daily | US-HTTP-80 · 440354'
   type: http
   server: 138.199.35.219
   port: 9002
@@ -1015,21 +1075,33 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[HK] 24-share-daily | HK-SS-03 · 4440f3'
-  type: ss
-  server: hook-1.monohotel.world
-  port: 35553
+- name: '[US] 24-share-daily | US-HTTP-133 · 4406c1'
+  type: http
+  server: 149.34.248.65
+  port: 443
   udp: true
-  cipher: chacha20-ietf-poly1305
-  password: d14d034b-7f14-4050-84a5-6781e0852f50
-- name: '[US] 24-share-daily | US-HTTP-96 · 462bd6'
+  tls: true
+  skip-cert-verify: true
+- name: '[US] 24-share-daily | UN-VMESS-04 · 457a9c'
+  type: vmess
+  server: 176.126.194.42
+  port: 11371
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+  alterId: '0'
+  cipher: auto
+  host: xmfhlpy.com
+- name: '[US] 24-share-daily | US-HTTP-85 · 462bd6'
   type: http
   server: 138.199.35.199
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[DE] 24-share-daily | DE-HTTP-35 · 465b77'
+- name: '[DE] 24-share-daily | DE-HTTP-37 · 465b77'
   type: http
   server: 167.172.172.190
   port: 443
@@ -1038,21 +1110,21 @@ proxies:
   skip-cert-verify: true
   username: testuser1
   password: e4b72b531a2d10900519
-- name: '[RO] 24-share-daily | RO-HTTP-07 · 4681f4'
+- name: '[RO] 24-share-daily | RO-HTTP-11 · 4681f4'
   type: http
   server: 193.176.84.30
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | UN-HTTP-17 · 46ea22'
+- name: '[RO] 24-share-daily | UN-HTTP-18 · 46ea22'
   type: http
   server: 45.142.141.5
   port: 8443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-237 · 483cfb'
+- name: '[RO] 24-share-daily | RO-HTTP-167 · 483cfb'
   type: http
   server: 193.176.84.38
   port: 9002
@@ -1060,7 +1132,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[MX] 24-share-daily | MX-HTTP-01 · 484457'
+- name: '[MX] 24-share-daily | MX-HTTP-02 · 484457'
   type: http
   server: 45.134.9.41
   port: 443
@@ -1068,14 +1140,7 @@ proxies:
   tls: true
   sni: 991cc80f13caf81d3426ddebb2da7f49-240d6105b6ef86f0.apache-iv.com
   skip-cert-verify: true
-- name: '[SG] 24-share-daily | SG-SS-02 · 486f24'
-  type: ss
-  server: meet.monohotel.world
-  port: 35346
-  udp: true
-  cipher: chacha20-ietf-poly1305
-  password: d14d034b-7f14-4050-84a5-6781e0852f50
-- name: '[RO] 24-share-daily | RO-HTTP-125 · 491078'
+- name: '[RO] 24-share-daily | RO-HTTP-219 · 491078'
   type: http
   server: 193.176.84.35
   port: 9002
@@ -1083,21 +1148,28 @@ proxies:
   tls: true
   sni: www.bing.com
   skip-cert-verify: true
-- name: '[ES] 24-share-daily | ES-HTTP-06 · 49358d'
+- name: '[ES] 24-share-daily | ES-HTTP-04 · 49358d'
   type: http
   server: 82.102.17.178
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[PL] 24-share-daily | PL-HTTP-01 · 49fb3e'
+- name: '[MY] 24-share-daily | UN-SS-05 · 498002'
+  type: ss
+  server: 151.244.14.18
+  port: 19999
+  udp: true
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[PL] 24-share-daily | PL-HTTP-02 · 49fb3e'
   type: http
   server: 37.120.156.34
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-12 · 4aa5ee'
+- name: '[US] 24-share-daily | US-HTTP-61 · 4aa5ee'
   type: http
   server: 138.199.35.211
   port: 9002
@@ -1106,14 +1178,14 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[RO] 24-share-daily | RO-HTTP-02 · 4c1f52'
+- name: '[RO] 24-share-daily | RO-HTTP-01 · 4c1f52'
   type: http
   server: 193.176.84.27
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-20 · 4da6d1'
+- name: '[RO] 24-share-daily | RO-HTTP-04 · 4da6d1'
   type: http
   server: 193.176.84.25
   port: 9002
@@ -1128,14 +1200,14 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[GB] 24-share-daily | GB-HTTP-07 · 4f6348'
+- name: '[GB] 24-share-daily | GB-HTTP-03 · 4f6348'
   type: http
   server: 37.120.233.18
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-28 · 4fa450'
+- name: '[RO] 24-share-daily | RO-HTTP-101 · 4fa450'
   type: http
   server: 193.176.84.26
   port: 9002
@@ -1143,7 +1215,19 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[US] 24-share-daily | US-HTTP-14 · 51377a'
+- name: '[US] 24-share-daily | UN-VMESS-02 · 50b92c'
+  type: vmess
+  server: 176.126.194.26
+  port: 1270
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+  alterId: '0'
+  cipher: auto
+  host: xmfhlpy.com
+- name: '[US] 24-share-daily | US-HTTP-11 · 51377a'
   type: http
   server: 138.199.35.211
   port: 9002
@@ -1151,7 +1235,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[NL] 24-share-daily | NL-HTTP-87 · 5167f1'
+- name: '[NL] 24-share-daily | NL-HTTP-134 · 5167f1'
   type: http
   server: 185.246.153.42
   port: 443
@@ -1166,14 +1250,24 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[SG] 24-share-daily | SG-HTTP-16 · 5545ee'
+- name: '[SG] 24-share-daily | UN-VMESS-18 · 52d5b2'
+  type: vmess
+  server: 149.88.23.202
+  port: 18000
+  udp: true
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  network: tcp
+  tls: false
+  alterId: '0'
+  cipher: auto
+- name: '[SG] 24-share-daily | SG-HTTP-19 · 5545ee'
   type: http
   server: 154.26.138.216
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-24 · 559268'
+- name: '[US] 24-share-daily | US-HTTP-65 · 559268'
   type: http
   server: 138.199.35.202
   port: 9002
@@ -1182,7 +1276,7 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[US] 24-share-daily | US-HTTP-87 · 561721'
+- name: '[US] 24-share-daily | US-HTTP-72 · 561721'
   type: http
   server: 138.199.35.201
   port: 9002
@@ -1192,28 +1286,21 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[SG] 24-share-daily | SG-HTTP-53 · 564372'
-  type: http
-  server: 149.88.99.209
-  port: 9443
-  udp: true
-  tls: true
-  skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-65 · 56db9a'
+- name: '[US] 24-share-daily | US-HTTP-30 · 56db9a'
   type: http
   server: 138.199.35.201
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-77 · 5703d7'
+- name: '[US] 24-share-daily | US-HTTP-07 · 5703d7'
   type: http
   server: 138.199.35.202
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-06 · 582425'
+- name: '[US] 24-share-daily | US-HTTP-02 · 582425'
   type: http
   server: 138.199.35.202
   port: 9002
@@ -1223,13 +1310,6 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[HK] 24-share-daily | HK-SS-02 · 58c35c'
-  type: ss
-  server: hook-1.monohotel.world
-  port: 35551
-  udp: true
-  cipher: chacha20-ietf-poly1305
-  password: d14d034b-7f14-4050-84a5-6781e0852f50
 - name: '[HK] 24-share-daily | HK-HTTP-03 · 592e8c'
   type: http
   server: 149.40.54.129
@@ -1237,19 +1317,7 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[MX] 24-share-daily | UN-VMESS-04 · 5a16c3'
-  type: vmess
-  server: 151.242.20.8
-  port: 1270
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  alterId: '0'
-  cipher: auto
-  host: xmfhlpy.com
-- name: '[NL] 24-share-daily | NL-HTTP-188 · 5a870d'
+- name: '[NL] 24-share-daily | NL-HTTP-195 · 5a870d'
   type: http
   server: 82.196.9.7
   port: 443
@@ -1259,14 +1327,14 @@ proxies:
   skip-cert-verify: false
   username: testuser1
   password: e4b72b531a2d10900519
-- name: '[US] 24-share-daily | US-HTTP-36 · 5b665d'
+- name: '[US] 24-share-daily | US-HTTP-19 · 5b665d'
   type: http
   server: 138.199.35.208
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-71 · 5bc8f5'
+- name: '[RO] 24-share-daily | RO-HTTP-38 · 5bc8f5'
   type: http
   server: 193.176.84.17
   port: 9002
@@ -1274,33 +1342,21 @@ proxies:
   tls: true
   sni: www.bing.com
   skip-cert-verify: true
-- name: '[NL] 24-share-daily | NL-HTTP-34 · 5c3cad'
+- name: '[NL] 24-share-daily | NL-HTTP-08 · 5c3cad'
   type: http
   server: 84.17.47.147
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[DE] 24-share-daily | 德国-VMESS-03 · 5c6c4f'
-  type: vmess
-  server: 82.153.62.180
-  port: 1270
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  alterId: '0'
-  cipher: auto
-  host: xmfhlpy.com
-- name: '[RO] 24-share-daily | RO-HTTP-53 · 5d226f'
+- name: '[RO] 24-share-daily | RO-HTTP-37 · 5d226f'
   type: http
   server: 193.176.84.35
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-25 · 5d509b'
+- name: '[US] 24-share-daily | US-HTTP-21 · 5d509b'
   type: http
   server: 138.199.35.206
   port: 9002
@@ -1308,19 +1364,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[DE] 24-share-daily | 德国-VMESS-01 · 5e1ddb'
-  type: vmess
-  server: 82.153.62.98
-  port: 1270
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  alterId: '0'
-  cipher: auto
-  host: xmfhlpy.com
-- name: '[JP] 24-share-daily | JP-HTTP-01 · 5ec662'
+- name: '[JP] 24-share-daily | JP-HTTP-03 · 5ec662'
   type: http
   server: fan.587475.xyz
   port: 443
@@ -1328,7 +1372,7 @@ proxies:
   tls: true
   sni: fan.587475.xyz
   skip-cert-verify: false
-- name: '[US] 24-share-daily | US-HTTP-74 · 60020c'
+- name: '[US] 24-share-daily | US-HTTP-67 · 60020c'
   type: http
   server: 138.199.35.201
   port: 9002
@@ -1336,7 +1380,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[RO] 24-share-daily | RO-HTTP-235 · 60ca8c'
+- name: '[RO] 24-share-daily | RO-HTTP-215 · 60ca8c'
   type: http
   server: 193.176.84.33
   port: 9002
@@ -1345,7 +1389,19 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[SE] 24-share-daily | SE-HTTP-01 · 61779d'
+- name: '[US] 24-share-daily | UN-VMESS-16 · 6117d3'
+  type: vmess
+  server: 87.249.134.163
+  port: 11371
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+  alterId: '0'
+  cipher: auto
+  host: xmfhlpy.com
+- name: '[SE] 24-share-daily | SE-HTTP-02 · 61779d'
   type: http
   server: 146.70.242.130
   port: 443
@@ -1353,14 +1409,14 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[US] 24-share-daily | US-HTTP-27 · 617984'
+- name: '[US] 24-share-daily | US-HTTP-82 · 617984'
   type: http
   server: 138.199.35.215
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-159 · 61fb82'
+- name: '[RO] 24-share-daily | RO-HTTP-10 · 61fb82'
   type: http
   server: 193.176.84.38
   port: 9002
@@ -1370,7 +1426,7 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[US] 24-share-daily | US-HTTP-71 · 63d756'
+- name: '[US] 24-share-daily | US-HTTP-33 · 63d756'
   type: http
   server: 138.199.35.196
   port: 9002
@@ -1378,7 +1434,19 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[US] 24-share-daily | US-HTTP-59 · 644a10'
+- name: '[US] 24-share-daily | UN-VMESS-21 · 6417b4'
+  type: vmess
+  server: 176.116.32.6
+  port: 11371
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+  alterId: '0'
+  cipher: auto
+  host: xmfhlpy.com
+- name: '[US] 24-share-daily | US-HTTP-91 · 644a10'
   type: http
   server: 138.199.35.208
   port: 9002
@@ -1386,14 +1454,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[DE] 24-share-daily | DE-SS-01 · 65217f'
-  type: ss
-  server: 82.153.62.99
-  port: 19999
-  udp: true
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CH] 24-share-daily | CH-HTTP-01 · 65731f'
+- name: '[CH] 24-share-daily | CH-HTTP-02 · 65731f'
   type: http
   server: 37.120.213.210
   port: 9443
@@ -1401,28 +1462,28 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[US] 24-share-daily | US-HTTP-134 · 666a15'
+- name: '[US] 24-share-daily | US-HTTP-126 · 666a15'
   type: http
   server: 68.235.56.51
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-08 · 66d363'
+- name: '[US] 24-share-daily | US-HTTP-34 · 66d363'
   type: http
   server: 138.199.35.196
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[EC] 24-share-daily | UN-HTTP-07 · 68106c'
+- name: '[EC] 24-share-daily | UN-HTTP-14 · 68106c'
   type: http
   server: 38.165.231.71
   port: 9443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[JP] 24-share-daily | JP-HTTP-06 · 684c6d'
+- name: '[JP] 24-share-daily | JP-HTTP-04 · 684c6d'
   type: http
   server: fan.587475.xyz
   port: 443
@@ -1430,7 +1491,7 @@ proxies:
   tls: true
   sni: fan.587475.xyz
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-105 · 6863b3'
+- name: '[RO] 24-share-daily | RO-HTTP-31 · 6863b3'
   type: http
   server: 193.176.84.22
   port: 9002
@@ -1438,21 +1499,21 @@ proxies:
   tls: true
   sni: www.bing.com
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-130 · 688201'
+- name: '[US] 24-share-daily | US-HTTP-134 · 688201'
   type: http
   server: 68.235.56.59
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[BG] 24-share-daily | BG-HTTP-02 · 690b97'
+- name: '[BG] 24-share-daily | BG-HTTP-01 · 690b97'
   type: http
   server: 185.94.192.210
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-118 · 693515'
+- name: '[RO] 24-share-daily | RO-HTTP-202 · 693515'
   type: http
   server: 193.176.84.38
   port: 9002
@@ -1461,7 +1522,7 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[SG] 24-share-daily | SG-HTTP-27 · 696c78'
+- name: '[SG] 24-share-daily | SG-HTTP-38 · 696c78'
   type: http
   server: 154.26.138.229
   port: 443
@@ -1475,7 +1536,7 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[NL] 24-share-daily | NL-HTTP-24 · 69da19'
+- name: '[NL] 24-share-daily | NL-HTTP-17 · 69da19'
   type: http
   server: 84.17.47.149
   port: 9002
@@ -1483,21 +1544,21 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[US] 24-share-daily | US-HTTP-23 · 6aae84'
+- name: '[US] 24-share-daily | US-HTTP-24 · 6aae84'
   type: http
   server: 138.199.35.220
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[SE] 24-share-daily | 瑞典-HTTP-09 · 6bf971'
+- name: '[SE] 24-share-daily | 瑞典-HTTP-08 · 6bf971'
   type: http
   server: 77.221.136.60
   port: 8443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-190 · 6c07e1'
+- name: '[RO] 24-share-daily | RO-HTTP-243 · 6c07e1'
   type: http
   server: 193.176.84.26
   port: 9002
@@ -1505,7 +1566,7 @@ proxies:
   tls: true
   sni: www.bing.com
   skip-cert-verify: true
-- name: '[NL] 24-share-daily | NL-HTTP-137 · 6c9366'
+- name: '[NL] 24-share-daily | NL-HTTP-48 · 6c9366'
   type: http
   server: 103.97.88.154
   port: 443
@@ -1513,7 +1574,7 @@ proxies:
   tls: true
   sni: 4a8c2906c96058315dffbc2b0e7ff19b-98005bea43f9ac33.apache-iv.com
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-109 · 6d1da5'
+- name: '[RO] 24-share-daily | RO-HTTP-64 · 6d1da5'
   type: http
   server: 193.176.84.35
   port: 9002
@@ -1522,14 +1583,14 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[US] 24-share-daily | 美国-HTTP-08 · 6d5567'
+- name: '[US] 24-share-daily | 美国-HTTP-10 · 6d5567'
   type: http
   server: 181.215.52.101
   port: 9443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-95 · 6d791f'
+- name: '[US] 24-share-daily | US-HTTP-84 · 6d791f'
   type: http
   server: 138.199.35.210
   port: 9002
@@ -1538,7 +1599,7 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[RO] 24-share-daily | RO-HTTP-148 · 6d90a3'
+- name: '[RO] 24-share-daily | RO-HTTP-51 · 6d90a3'
   type: http
   server: 193.176.84.27
   port: 9002
@@ -1547,24 +1608,14 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[SG] 24-share-daily | SG-HTTP-60 · 6dd811'
+- name: '[SG] 24-share-daily | SG-HTTP-52 · 6dd811'
   type: http
   server: 103.107.198.242
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-138 · 6e0c1f'
-  type: http
-  server: 3a34a055-te8ao0-telzv3-4550.fmtdc1.sghuawei.com
-  port: 5443
-  udp: true
-  tls: true
-  sni: 3a34a055-te8ao0-telzv3-4550.fmtdc1.sghuawei.com
-  skip-cert-verify: true
-  username: 6286105c-fb6d-11ef-be96-f23c93136cb3
-  password: 6286105c-fb6d-11ef-be96-f23c93136cb3
-- name: '[US] 24-share-daily | US-HTTP-68 · 6ebb02'
+- name: '[US] 24-share-daily | US-HTTP-18 · 6ebb02'
   type: http
   server: 138.199.35.207
   port: 9002
@@ -1578,7 +1629,7 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[AU] 24-share-daily | AU-HTTP-15 · 70016b'
+- name: '[AU] 24-share-daily | AU-HTTP-07 · 70016b'
   type: http
   server: 103.62.50.130
   port: 443
@@ -1586,7 +1637,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[NL] 24-share-daily | NL-HTTP-48 · 719f36'
+- name: '[NL] 24-share-daily | NL-HTTP-72 · 719f36'
   type: http
   server: 185.246.153.28
   port: 443
@@ -1594,14 +1645,14 @@ proxies:
   tls: true
   sni: 4a8c2906c96058315dffbc2b0e7ff19b-0c66a58858a795df.apache-iv.com
   skip-cert-verify: true
-- name: '[CA] 24-share-daily | CA-HTTP-13 · 71b149'
+- name: '[CA] 24-share-daily | CA-HTTP-27 · 71b149'
   type: http
   server: 206.223.183.13
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-03 · 71c730'
+- name: '[RO] 24-share-daily | RO-HTTP-193 · 71c730'
   type: http
   server: 193.176.84.19
   port: 9002
@@ -1610,21 +1661,21 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[US] 24-share-daily | US-HTTP-121 · 72d51d'
+- name: '[US] 24-share-daily | US-HTTP-128 · 72d51d'
   type: http
   server: 167.88.60.226
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[SG] 24-share-daily | SG-HTTP-38 · 72e2bb'
+- name: '[SG] 24-share-daily | SG-HTTP-13 · 72e2bb'
   type: http
   server: 154.26.138.248
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[CZ] 24-share-daily | CZ-HTTP-02 · 7361d8'
+- name: '[CZ] 24-share-daily | CZ-HTTP-03 · 7361d8'
   type: http
   server: 185.216.35.130
   port: 443
@@ -1632,10 +1683,17 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[US] 24-share-daily | US-HTTP-21 · 73df08'
+- name: '[US] 24-share-daily | US-HTTP-16 · 73df08'
   type: http
   server: 138.199.35.204
   port: 9002
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[US] 24-share-daily | US-HTTP-161 · 742952'
+  type: http
+  server: 137.175.22.52
+  port: 443
   udp: true
   tls: true
   skip-cert-verify: true
@@ -1646,7 +1704,7 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[GB] 24-share-daily | GB-HTTP-08 · 75bfe7'
+- name: '[GB] 24-share-daily | GB-HTTP-09 · 75bfe7'
   type: http
   server: 212.102.63.1
   port: 443
@@ -1654,7 +1712,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[US] 24-share-daily | US-HTTP-69 · 76842b'
+- name: '[US] 24-share-daily | US-HTTP-56 · 76842b'
   type: http
   server: 138.199.35.215
   port: 9002
@@ -1662,7 +1720,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[RO] 24-share-daily | RO-HTTP-24 · 76c4fc'
+- name: '[RO] 24-share-daily | RO-HTTP-230 · 76c4fc'
   type: http
   server: 193.176.84.32
   port: 9002
@@ -1679,21 +1737,21 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[HK] 24-share-daily | HK-HTTP-06 · 778ccb'
+- name: '[HK] 24-share-daily | HK-HTTP-09 · 778ccb'
   type: http
   server: 146.70.9.226
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[NZ] 24-share-daily | NZ-HTTP-03 · 77ac7d'
+- name: '[NZ] 24-share-daily | NZ-HTTP-02 · 77ac7d'
   type: http
   server: 116.90.75.226
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[DE] 24-share-daily | DE-HTTP-29 · 7869c1'
+- name: '[DE] 24-share-daily | DE-HTTP-03 · 7869c1'
   type: http
   server: 149.36.50.129
   port: 443
@@ -1701,7 +1759,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[RO] 24-share-daily | RO-HTTP-222 · 7acf6a'
+- name: '[RO] 24-share-daily | RO-HTTP-107 · 7acf6a'
   type: http
   server: 193.176.84.29
   port: 9002
@@ -1715,26 +1773,14 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-120 · 7b754a'
+- name: '[US] 24-share-daily | US-HTTP-123 · 7b754a'
   type: http
   server: 167.88.60.242
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[CH] 24-share-daily | 瑞士-VMESS-02 · 7c67cd'
-  type: vmess
-  server: 82.153.233.71
-  port: 1270
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  alterId: '0'
-  cipher: auto
-  host: xmfhlpy.com
-- name: '[RO] 24-share-daily | RO-HTTP-25 · 7df4a3'
+- name: '[RO] 24-share-daily | RO-HTTP-84 · 7df4a3'
   type: http
   server: 193.176.84.20
   port: 9002
@@ -1742,7 +1788,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[SG] 24-share-daily | SG-HTTP-46 · 7dff2a'
+- name: '[SG] 24-share-daily | SG-HTTP-48 · 7dff2a'
   type: http
   server: 103.107.198.226
   port: 443
@@ -1756,21 +1802,21 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[GB] 24-share-daily | GB-HTTP-05 · 7f7d62'
+- name: '[GB] 24-share-daily | GB-HTTP-10 · 7f7d62'
   type: http
   server: 212.102.63.1
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[CH] 24-share-daily | CH-HTTP-03 · 7fa190'
+- name: '[CH] 24-share-daily | CH-HTTP-04 · 7fa190'
   type: http
   server: 31.7.62.50
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[FR] 24-share-daily | FR-HTTP-09 · 7fb5ef'
+- name: '[FR] 24-share-daily | FR-HTTP-02 · 7fb5ef'
   type: http
   server: 103.82.101.44
   port: 443
@@ -1778,14 +1824,14 @@ proxies:
   tls: true
   sni: f3a61d8406d537345747f99f8a281007-3f754ed5da1bba09.apache-iv.com
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-113 · 7fcb08'
+- name: '[US] 24-share-daily | US-HTTP-106 · 7fcb08'
   type: http
   server: 198.44.138.27
   port: 9443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-88 · 802392'
+- name: '[RO] 24-share-daily | RO-HTTP-61 · 802392'
   type: http
   server: 193.176.84.34
   port: 9002
@@ -1800,7 +1846,15 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[SG] 24-share-daily | SG-HTTP-28 · 81f1da'
+- name: '[BE] 24-share-daily | BE-HTTP-02 · 81da2a'
+  type: http
+  server: 146.70.123.98
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  password: None
+- name: '[SG] 24-share-daily | SG-HTTP-09 · 81f1da'
   type: http
   server: 154.26.138.186
   port: 443
@@ -1814,7 +1868,7 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-16 · 82966c'
+- name: '[RO] 24-share-daily | RO-HTTP-119 · 82966c'
   type: http
   server: 193.176.84.30
   port: 9002
@@ -1822,35 +1876,42 @@ proxies:
   tls: true
   sni: www.bing.com
   skip-cert-verify: true
-- name: '[SG] 24-share-daily | SG-HTTP-24 · 83625a'
+- name: '[SG] 24-share-daily | SG-HTTP-44 · 83625a'
   type: http
   server: 154.26.138.244
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[DE] 24-share-daily | DE-HTTP-21 · 83f1b8'
+- name: '[DE] 24-share-daily | DE-HTTP-22 · 83f1b8'
   type: http
   server: 185.44.107.166
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[SG] 24-share-daily | SG-HTTP-22 · 84348d'
+- name: '[SG] 24-share-daily | SG-HTTP-25 · 84348d'
   type: http
   server: 154.26.139.7
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[GB] 24-share-daily | GB-HTTP-06 · 85cf9e'
+- name: '[AU] 24-share-daily | AU-HTTP-16 · 84bf6e'
+  type: http
+  server: 103.107.197.146
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[GB] 24-share-daily | GB-HTTP-07 · 85cf9e'
   type: http
   server: 84.17.50.193
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-91 · 85f1bb'
+- name: '[US] 24-share-daily | US-HTTP-39 · 85f1bb'
   type: http
   server: 138.199.35.195
   port: 9002
@@ -1859,14 +1920,21 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[US] 24-share-daily | US-HTTP-05 · 86d6e4'
+- name: '[US] 24-share-daily | US-HTTP-14 · 86d6e4'
   type: http
   server: 138.199.35.203
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-99 · 87a14b'
+- name: '[BA] 24-share-daily | UN-HTTP-06 · 876e61'
+  type: http
+  server: 185.164.35.16
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[US] 24-share-daily | US-HTTP-130 · 87a14b'
   type: http
   server: fan.365747.xyz
   port: 443
@@ -1875,21 +1943,33 @@ proxies:
   sni: fan.365747.xyz
   skip-cert-verify: true
   username: bnVsbDpudWxs
-- name: '[RO] 24-share-daily | RO-HTTP-95 · 882203'
+- name: '[RO] 24-share-daily | RO-HTTP-16 · 882203'
   type: http
   server: 193.176.84.22
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[SG] 24-share-daily | SG-HTTP-03 · 8914af'
+- name: '[US] 24-share-daily | UN-VMESS-05 · 886580'
+  type: vmess
+  server: 45.43.206.114
+  port: 11371
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+  alterId: '0'
+  cipher: auto
+  host: xmfhlpy.com
+- name: '[SG] 24-share-daily | SG-HTTP-20 · 8914af'
   type: http
   server: 154.26.138.241
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-35 · 89c404'
+- name: '[RO] 24-share-daily | RO-HTTP-49 · 89c404'
   type: http
   server: 193.176.84.16
   port: 9002
@@ -1897,6 +1977,13 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
+- name: '[US] 24-share-daily | UN-SS-04 · 89d5f9'
+  type: ss
+  server: 152.233.17.99
+  port: 19999
+  udp: true
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: '[CA] 24-share-daily | CA-HTTP-15 · 89f027'
   type: http
   server: 206.223.183.16
@@ -1904,28 +1991,28 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-109 · 8a54e0'
+- name: '[US] 24-share-daily | US-HTTP-116 · 8a54e0'
   type: http
   server: 162.217.114.50
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[DE] 24-share-daily | DE-HTTP-09 · 8abce9'
+- name: '[DE] 24-share-daily | DE-HTTP-05 · 8abce9'
   type: http
   server: 213.109.163.119
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[FR] 24-share-daily | FR-HTTP-06 · 8ccddf'
+- name: '[FR] 24-share-daily | FR-HTTP-05 · 8ccddf'
   type: http
   server: 141.94.16.4
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[NL] 24-share-daily | NL-HTTP-104 · 8db2b0'
+- name: '[NL] 24-share-daily | NL-HTTP-103 · 8db2b0'
   type: http
   server: 51.159.225.196
   port: 23856
@@ -1934,28 +2021,28 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[HK] 24-share-daily | HK-SS-05 · 8e206e'
-  type: ss
-  server: hook-1.monohotel.world
-  port: 35550
+- name: '[NL] 24-share-daily | NL-HTTP-192 · 8f399f'
+  type: http
+  server: 161.129.60.66
+  port: 9443
   udp: true
-  cipher: chacha20-ietf-poly1305
-  password: d14d034b-7f14-4050-84a5-6781e0852f50
-- name: '[AU] 24-share-daily | AU-HTTP-02 · 903faf'
+  tls: true
+  skip-cert-verify: true
+- name: '[AU] 24-share-daily | AU-HTTP-05 · 903faf'
   type: http
   server: 103.77.232.74
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[GB] 24-share-daily | GB-HTTP-01 · 906b68'
+- name: '[GB] 24-share-daily | GB-HTTP-04 · 906b68'
   type: http
   server: 37.120.233.50
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-07 · 916f56'
+- name: '[US] 24-share-daily | US-HTTP-63 · 916f56'
   type: http
   server: 138.199.35.212
   port: 9002
@@ -1963,56 +2050,56 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[DE] 24-share-daily | DE-HTTP-26 · 93b960'
+- name: '[DE] 24-share-daily | DE-HTTP-29 · 93b960'
   type: http
   server: 193.233.75.115
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-30 · 93ff9e'
+- name: '[RO] 24-share-daily | RO-HTTP-29 · 93ff9e'
   type: http
   server: 193.176.84.21
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-86 · 94976b'
+- name: '[RO] 24-share-daily | RO-HTTP-158 · 94976b'
   type: http
   server: 193.176.84.18
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[CA] 24-share-daily | CA-HTTP-12 · 94b593'
+- name: '[CA] 24-share-daily | CA-HTTP-04 · 94b593'
   type: http
   server: 206.223.161.47
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[SG] 24-share-daily | SG-HTTP-36 · 9579df'
+- name: '[SG] 24-share-daily | SG-HTTP-42 · 9579df'
   type: http
   server: 156.146.56.97
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-135 · 95a0dc'
+- name: '[US] 24-share-daily | US-HTTP-117 · 95a0dc'
   type: http
   server: 12.202.180.10
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[AU] 24-share-daily | AU-HTTP-13 · 96e7e1'
+- name: '[AU] 24-share-daily | AU-HTTP-08 · 96e7e1'
   type: http
   server: 103.62.50.130
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[NL] 24-share-daily | NL-HTTP-121 · 97b9c3'
+- name: '[NL] 24-share-daily | NL-HTTP-143 · 97b9c3'
   type: http
   server: 84.17.47.146
   port: 9002
@@ -2028,14 +2115,21 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[MX] 24-share-daily | MX-HTTP-04 · 981e2b'
+- name: '[MX] 24-share-daily | MX-HTTP-03 · 981e2b'
   type: http
   server: 149.88.22.46
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-108 · 9a02b8'
+- name: '[US] 24-share-daily | US-HTTP-150 · 999774'
+  type: http
+  server: 137.175.22.96
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[RO] 24-share-daily | RO-HTTP-44 · 9a02b8'
   type: http
   server: 193.176.84.37
   port: 9002
@@ -2050,7 +2144,7 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-44 · 9a29e5'
+- name: '[US] 24-share-daily | US-HTTP-26 · 9a29e5'
   type: http
   server: 138.199.35.196
   port: 9002
@@ -2059,7 +2153,14 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[RO] 24-share-daily | RO-HTTP-40 · 9a8255'
+- name: '[US] 24-share-daily | UN-SS-02 · 9a42a2'
+  type: ss
+  server: 23.154.136.104
+  port: 19999
+  udp: true
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[RO] 24-share-daily | RO-HTTP-63 · 9a8255'
   type: http
   server: 193.176.84.30
   port: 9002
@@ -2068,21 +2169,21 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[CH] 24-share-daily | CH-HTTP-02 · 9b1671'
+- name: '[CH] 24-share-daily | CH-HTTP-01 · 9b1671'
   type: http
   server: 149.88.27.46
   port: 9443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-63 · 9b5888'
+- name: '[US] 24-share-daily | US-HTTP-17 · 9b5888'
   type: http
   server: 138.199.35.211
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-131 · 9bad09'
+- name: '[RO] 24-share-daily | RO-HTTP-86 · 9bad09'
   type: http
   server: 193.176.84.36
   port: 9002
@@ -2090,6 +2191,13 @@ proxies:
   tls: true
   sni: www.bing.com
   skip-cert-verify: true
+- name: '[HK] 24-share-daily | UN-SS-08 · 9bdcb6'
+  type: ss
+  server: 151.247.44.9
+  port: 19999
+  udp: true
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: '[EE] 24-share-daily | EE-HTTP-01 · 9bfab8'
   type: http
   server: 95.153.31.66
@@ -2097,21 +2205,45 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[FR] 24-share-daily | FR-HTTP-10 · 9cc089'
+- name: '[FR] 24-share-daily | FR-HTTP-13 · 9cc089'
   type: http
   server: 217.181.201.254
   port: 8090
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[SG] 24-share-daily | SG-HTTP-18 · 9f257c'
+- name: '[US] 24-share-daily | UN-VMESS-13 · 9d6df0'
+  type: vmess
+  server: 45.86.48.15
+  port: 11371
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  network: raw
+  tls: true
+  servername: xmfhlpy.com
+  alterId: '0'
+  cipher: auto
+  host: xmfhlpy.com
+- name: '[US] 24-share-daily | UN-VMESS-14 · 9e2754'
+  type: vmess
+  server: 40.27.216.26
+  port: 1270
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+  alterId: '0'
+  cipher: auto
+  host: xmfhlpy.com
+- name: '[SG] 24-share-daily | SG-HTTP-26 · 9f257c'
   type: http
   server: 154.26.139.29
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-66 · 9f5dec'
+- name: '[US] 24-share-daily | US-HTTP-04 · 9f5dec'
   type: http
   server: 138.199.35.207
   port: 9002
@@ -2139,14 +2271,7 @@ proxies:
   alterId: '0'
   cipher: auto
   host: xmfhlpy.com
-- name: '[US] 24-share-daily | US-SS-02 · a10f85'
-  type: ss
-  server: use.vaelor.world
-  port: 36113
-  udp: true
-  cipher: chacha20-ietf-poly1305
-  password: d14d034b-7f14-4050-84a5-6781e0852f50
-- name: '[US] 24-share-daily | US-HTTP-55 · a134d3'
+- name: '[US] 24-share-daily | US-HTTP-36 · a134d3'
   type: http
   server: 138.199.35.213
   port: 9002
@@ -2154,7 +2279,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[NL] 24-share-daily | NL-HTTP-187 · a1562a'
+- name: '[NL] 24-share-daily | NL-HTTP-188 · a1562a'
   type: http
   server: 5.255.118.82
   port: 443
@@ -2162,7 +2287,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[RO] 24-share-daily | RO-HTTP-78 · a1e900'
+- name: '[RO] 24-share-daily | RO-HTTP-66 · a1e900'
   type: http
   server: 193.176.84.33
   port: 9002
@@ -2170,64 +2295,78 @@ proxies:
   tls: true
   sni: www.bing.com
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-116 · a4f3b4'
+- name: '[NL] 24-share-daily | NL-HTTP-10 · a24837'
+  type: http
+  server: 149.36.51.129
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  password: None
+- name: '[US] 24-share-daily | US-HTTP-110 · a4f3b4'
   type: http
   server: 149.88.21.140
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-150 · a56c15'
-  type: http
-  server: fan.226278.xyz
-  port: 443
+- name: '[US] 24-share-daily | US-VLESS-01 · a64fcf'
+  type: vless
+  server: 112.121.184.194
+  port: 10002
   udp: true
+  uuid: 3f66a75b-bea0-4ff7-9f3e-292186dea758
+  network: tcp
   tls: true
-  sni: fan.226278.xyz
-  skip-cert-verify: true
-- name: '[CZ] 24-share-daily | CZ-HTTP-01 · a76e45'
+  servername: cloudflare.com
+  client-fingerprint: qq
+  host: cloudflare.com
+  reality-opts:
+    public-key: Ar36unLg6MCbFSnbEoGRdgK9kgIH4p4GE5KYxRpg7DE
+    short-id: 9c131dce
+- name: '[CZ] 24-share-daily | CZ-HTTP-02 · a76e45'
   type: http
   server: 185.216.35.66
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[DE] 24-share-daily | DE-HTTP-34 · a80f6c'
+- name: '[DE] 24-share-daily | DE-HTTP-28 · a80f6c'
   type: http
   server: 149.36.50.129
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-110 · a9ceab'
+- name: '[US] 24-share-daily | US-HTTP-145 · a9ceab'
   type: http
   server: 149.50.212.206
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[DE] 24-share-daily | DE-HTTP-02 · aa0c50'
+- name: '[DE] 24-share-daily | DE-HTTP-20 · aa0c50'
   type: http
   server: 159.69.94.125
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[HR] 24-share-daily | UN-HTTP-06 · abdbdb'
+- name: '[HR] 24-share-daily | UN-HTTP-09 · abdbdb'
   type: http
   server: 154.47.29.161
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[NL] 24-share-daily | NL-HTTP-184 · abeb78'
+- name: '[NL] 24-share-daily | NL-HTTP-68 · abeb78'
   type: http
   server: 84.17.47.126
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[NL] 24-share-daily | NL-HTTP-77 · ac605b'
+- name: '[NL] 24-share-daily | NL-HTTP-97 · ac605b'
   type: http
   server: 51.159.225.196
   port: 23856
@@ -2241,21 +2380,21 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[DE] 24-share-daily | DE-HTTP-16 · ad12b1'
+- name: '[DE] 24-share-daily | DE-HTTP-02 · ad12b1'
   type: http
   server: 87.249.132.97
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[AU] 24-share-daily | AU-HTTP-14 · ad3001'
+- name: '[AU] 24-share-daily | AU-HTTP-11 · ad3001'
   type: http
   server: 116.90.72.242
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[SE] 24-share-daily | SE-HTTP-07 · afdb06'
+- name: '[SE] 24-share-daily | SE-HTTP-08 · afdb06'
   type: http
   server: 79.142.77.63
   port: 443
@@ -2263,7 +2402,19 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[RO] 24-share-daily | RO-HTTP-156 · b042fc'
+- name: '[US] 24-share-daily | UN-VMESS-06 · afefa4'
+  type: vmess
+  server: 176.116.34.15
+  port: 11371
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+  alterId: '0'
+  cipher: auto
+  host: xmfhlpy.com
+- name: '[RO] 24-share-daily | RO-HTTP-151 · b042fc'
   type: http
   server: 193.176.84.27
   port: 9002
@@ -2271,7 +2422,19 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[US] 24-share-daily | US-HTTP-112 · b0ccd3'
+- name: '[US] 24-share-daily | UN-VMESS-03 · b07f9d'
+  type: vmess
+  server: 50.3.39.33
+  port: 11371
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+  alterId: '0'
+  cipher: auto
+  host: xmfhlpy.com
+- name: '[US] 24-share-daily | US-HTTP-121 · b0ccd3'
   type: http
   server: 162.243.146.243
   port: 443
@@ -2281,20 +2444,25 @@ proxies:
   skip-cert-verify: true
   username: testuser1
   password: e4b72b531a2d10900519
-- name: '[SG] 24-share-daily | SG-SS-01 · b2303f'
-  type: ss
-  server: meet.monohotel.world
-  port: 35345
-  udp: true
-  cipher: chacha20-ietf-poly1305
-  password: d14d034b-7f14-4050-84a5-6781e0852f50
-- name: '[GB] 24-share-daily | GB-HTTP-14 · b2f66f'
+- name: '[GB] 24-share-daily | GB-HTTP-05 · b2f66f'
   type: http
   server: 37.120.233.34
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
+- name: '[US] 24-share-daily | UN-VMESS-01 · b3321a'
+  type: vmess
+  server: 45.43.206.51
+  port: 11371
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+  alterId: '0'
+  cipher: auto
+  host: xmfhlpy.com
 - name: '[AU] 24-share-daily | AU-HTTP-03 · b33c61'
   type: http
   server: 103.77.234.210
@@ -2302,14 +2470,14 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-01 · b44656'
+- name: '[RO] 24-share-daily | RO-HTTP-09 · b44656'
   type: http
   server: 193.176.84.17
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-40 · b49bb5'
+- name: '[US] 24-share-daily | US-HTTP-73 · b49bb5'
   type: http
   server: 138.199.35.195
   port: 9002
@@ -2317,7 +2485,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[NL] 24-share-daily | NL-HTTP-113 · b4e8e9'
+- name: '[NL] 24-share-daily | NL-HTTP-86 · b4e8e9'
   type: http
   server: 84.17.47.147
   port: 9002
@@ -2327,7 +2495,7 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[RO] 24-share-daily | RO-HTTP-178 · b651da'
+- name: '[RO] 24-share-daily | RO-HTTP-05 · b651da'
   type: http
   server: 193.176.84.26
   port: 9002
@@ -2348,23 +2516,14 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[TW] 24-share-daily | TW-ANYTLS-01 · b80d1a'
-  type: anytls
-  server: rtifgjdr.df6h451rh.xin
-  port: 443
-  udp: true
-  password: 2902c46c8493
-  client-fingerprint: chrome
-  sni: rtifgjdr.df6h451rh.xin
-  skip-cert-verify: true
-- name: '[SG] 24-share-daily | SG-HTTP-29 · b89fd7'
+- name: '[SG] 24-share-daily | SG-HTTP-14 · b89fd7'
   type: http
   server: 154.26.138.78
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-155 · b92af3'
+- name: '[RO] 24-share-daily | RO-HTTP-20 · b92af3'
   type: http
   server: 193.176.84.25
   port: 9002
@@ -2372,7 +2531,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[RO] 24-share-daily | RO-HTTP-90 · b92f8f'
+- name: '[RO] 24-share-daily | RO-HTTP-179 · b92f8f'
   type: http
   server: 193.176.84.40
   port: 9002
@@ -2380,14 +2539,7 @@ proxies:
   tls: true
   sni: www.bing.com
   skip-cert-verify: true
-- name: '[HK] 24-share-daily | HK-SS-06 · b9d14a'
-  type: ss
-  server: hiking.vaelor.world
-  port: 35557
-  udp: true
-  cipher: chacha20-ietf-poly1305
-  password: d14d034b-7f14-4050-84a5-6781e0852f50
-- name: '[US] 24-share-daily | US-HTTP-45 · ba0938'
+- name: '[US] 24-share-daily | US-HTTP-75 · ba0938'
   type: http
   server: 138.199.35.197
   port: 9002
@@ -2396,7 +2548,7 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[GB] 24-share-daily | GB-HTTP-03 · ba16d5'
+- name: '[GB] 24-share-daily | GB-HTTP-01 · ba16d5'
   type: http
   server: 37.120.233.18
   port: 443
@@ -2404,21 +2556,21 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[SG] 24-share-daily | SG-HTTP-11 · bce432'
+- name: '[SG] 24-share-daily | SG-HTTP-04 · bce432'
   type: http
   server: 154.26.138.253
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[SG] 24-share-daily | SG-HTTP-02 · bcf012'
+- name: '[SG] 24-share-daily | SG-HTTP-10 · bcf012'
   type: http
   server: 82.102.25.50
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-52 · bd1644'
+- name: '[US] 24-share-daily | US-HTTP-49 · bd1644'
   type: http
   server: 138.199.35.200
   port: 9002
@@ -2426,7 +2578,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[RO] 24-share-daily | RO-HTTP-72 · bd3b29'
+- name: '[RO] 24-share-daily | RO-HTTP-48 · bd3b29'
   type: http
   server: 193.176.84.16
   port: 9002
@@ -2434,21 +2586,21 @@ proxies:
   tls: true
   sni: www.bing.com
   skip-cert-verify: true
-- name: '[RS] 24-share-daily | RS-HTTP-04 · bdfe27'
+- name: '[RS] 24-share-daily | RS-HTTP-03 · bdfe27'
   type: http
   server: 146.70.221.34
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-186 · be5ac2'
+- name: '[RO] 24-share-daily | RO-HTTP-59 · be5ac2'
   type: http
   server: 193.176.84.19
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[BE] 24-share-daily | BE-HTTP-02 · be78c1'
+- name: '[BE] 24-share-daily | BE-HTTP-01 · be78c1'
   type: http
   server: 146.70.176.242
   port: 443
@@ -2456,7 +2608,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[US] 24-share-daily | 美国-HTTP-11 · c02ed2'
+- name: '[US] 24-share-daily | 美国-HTTP-08 · c02ed2'
   type: http
   server: 181.215.52.6
   port: 9443
@@ -2470,26 +2622,14 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-VMESS-03 · c13035'
-  type: vmess
-  server: 104.247.222.35
-  port: 1270
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  alterId: '0'
-  cipher: auto
-  host: xmfhlpy.com
-- name: '[SG] 24-share-daily | SG-HTTP-01 · c18238'
+- name: '[SG] 24-share-daily | SG-HTTP-02 · c18238'
   type: http
   server: 82.102.25.210
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-114 · c1ba2b'
+- name: '[RO] 24-share-daily | RO-HTTP-163 · c1ba2b'
   type: http
   server: 193.176.84.40
   port: 9002
@@ -2498,27 +2638,13 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[HR] 24-share-daily | UN-HTTP-09 · c2a52c'
+- name: '[HR] 24-share-daily | UN-HTTP-10 · c2a52c'
   type: http
   server: 154.47.29.174
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-SS-01 · c2bf0e'
-  type: ss
-  server: use.vaelor.world
-  port: 36112
-  udp: true
-  cipher: chacha20-ietf-poly1305
-  password: d14d034b-7f14-4050-84a5-6781e0852f50
-- name: '[TW] 24-share-daily | TW-SS-01 · c30702'
-  type: ss
-  server: case.monohotel.world
-  port: 31342
-  udp: true
-  cipher: chacha20-ietf-poly1305
-  password: d14d034b-7f14-4050-84a5-6781e0852f50
 - name: '[GB] 24-share-daily | GB-HTTP-02 · c33297'
   type: http
   server: 37.120.233.34
@@ -2526,7 +2652,7 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[DE] 24-share-daily | DE-HTTP-05 · c37fa1'
+- name: '[DE] 24-share-daily | DE-HTTP-17 · c37fa1'
   type: http
   server: 158.173.154.2
   port: 9002
@@ -2549,7 +2675,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[RO] 24-share-daily | RO-HTTP-21 · c3dcbc'
+- name: '[RO] 24-share-daily | RO-HTTP-113 · c3dcbc'
   type: http
   server: 193.176.84.39
   port: 9002
@@ -2557,7 +2683,7 @@ proxies:
   tls: true
   sni: www.bing.com
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-57 · c46373'
+- name: '[US] 24-share-daily | US-HTTP-38 · c46373'
   type: http
   server: 138.199.35.220
   port: 9002
@@ -2565,7 +2691,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[RO] 24-share-daily | RO-HTTP-228 · c4807d'
+- name: '[RO] 24-share-daily | RO-HTTP-75 · c4807d'
   type: http
   server: 193.176.84.17
   port: 9002
@@ -2588,7 +2714,7 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-127 · c551cd'
+- name: '[US] 24-share-daily | US-HTTP-132 · c551cd'
   type: http
   server: 24.225.10.211
   port: 443
@@ -2603,14 +2729,14 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[RO] 24-share-daily | RO-HTTP-85 · c58ae6'
+- name: '[RO] 24-share-daily | RO-HTTP-155 · c58ae6'
   type: http
   server: 193.176.84.37
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[HK] 24-share-daily | HK-HTTP-07 · c5af1e'
+- name: '[HK] 24-share-daily | HK-HTTP-06 · c5af1e'
   type: http
   server: fan.240104.xyz
   port: 443
@@ -2618,7 +2744,19 @@ proxies:
   tls: true
   sni: fan.240104.xyz
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-67 · c6ce7b'
+- name: '[US] 24-share-daily | UN-VMESS-17 · c615a9'
+  type: vmess
+  server: 38.64.138.217
+  port: 1270
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+  alterId: '0'
+  cipher: auto
+  host: xmfhlpy.com
+- name: '[US] 24-share-daily | US-HTTP-12 · c6ce7b'
   type: http
   server: 138.199.35.206
   port: 9002
@@ -2627,7 +2765,7 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[RO] 24-share-daily | RO-HTTP-193 · c75d10'
+- name: '[RO] 24-share-daily | RO-HTTP-214 · c75d10'
   type: http
   server: 193.176.84.34
   port: 9002
@@ -2635,7 +2773,7 @@ proxies:
   tls: true
   sni: www.bing.com
   skip-cert-verify: true
-- name: '[US] 24-share-daily | UN-HTTP-01 · c77957'
+- name: '[US] 24-share-daily | UN-HTTP-03 · c77957'
   type: http
   server: 138.199.35.217
   port: 9002
@@ -2643,7 +2781,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[RO] 24-share-daily | RO-HTTP-26 · c7b3b9'
+- name: '[RO] 24-share-daily | RO-HTTP-218 · c7b3b9'
   type: http
   server: 193.176.84.29
   port: 9002
@@ -2651,35 +2789,42 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[SG] 24-share-daily | SG-HTTP-37 · c7e602'
+- name: '[SG] 24-share-daily | SG-HTTP-05 · c7e602'
   type: http
   server: 194.233.73.140
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[SE] 24-share-daily | SE-HTTP-02 · c8f2cf'
+- name: '[SE] 24-share-daily | SE-HTTP-03 · c8f2cf'
   type: http
   server: 146.70.242.130
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-29 · c9db6e'
+- name: '[US] 24-share-daily | US-HTTP-135 · c92574'
+  type: http
+  server: 50.184.176.222
+  port: 8090
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[RO] 24-share-daily | RO-HTTP-97 · c9db6e'
   type: http
   server: 193.176.84.38
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-11 · c9f90d'
+- name: '[RO] 24-share-daily | RO-HTTP-18 · c9f90d'
   type: http
   server: 193.176.84.20
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[NL] 24-share-daily | NL-HTTP-90 · cae29a'
+- name: '[NL] 24-share-daily | NL-HTTP-95 · cae29a'
   type: http
   server: 84.17.47.147
   port: 9002
@@ -2688,7 +2833,7 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[NL] 24-share-daily | NL-HTTP-07 · cb30b3'
+- name: '[NL] 24-share-daily | NL-HTTP-28 · cb30b3'
   type: http
   server: 103.97.88.154
   port: 443
@@ -2697,14 +2842,14 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[US] 24-share-daily | 美国-HTTP-03 · cc1ea0'
+- name: '[US] 24-share-daily | 美国-HTTP-02 · cc1ea0'
   type: http
   server: 181.215.52.40
   port: 9443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[NL] 24-share-daily | NL-HTTP-54 · cc8b42'
+- name: '[NL] 24-share-daily | NL-HTTP-117 · cc8b42'
   type: http
   server: 51.159.225.196
   port: 23856
@@ -2714,7 +2859,14 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[US] 24-share-daily | US-HTTP-22 · cce99f'
+- name: '[EC] 24-share-daily | UN-HTTP-13 · cce1ac'
+  type: http
+  server: 38.165.231.71
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[US] 24-share-daily | US-HTTP-68 · cce99f'
   type: http
   server: 138.199.35.214
   port: 9002
@@ -2722,7 +2874,19 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[RO] 24-share-daily | RO-HTTP-203 · cf4ba0'
+- name: '[US] 24-share-daily | UN-VMESS-19 · cdb2d7'
+  type: vmess
+  server: 188.208.51.15
+  port: 11371
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  network: raw
+  tls: true
+  servername: xmfhlpy.com
+  alterId: '0'
+  cipher: auto
+  host: xmfhlpy.com
+- name: '[RO] 24-share-daily | RO-HTTP-52 · cf4ba0'
   type: http
   server: 193.176.84.32
   port: 9002
@@ -2730,14 +2894,14 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[US] 24-share-daily | US-HTTP-142 · cf7815'
+- name: '[US] 24-share-daily | US-HTTP-143 · cf7815'
   type: http
   server: 192.34.83.226
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-15 · d05dd3'
+- name: '[US] 24-share-daily | US-HTTP-27 · d05dd3'
   type: http
   server: 138.199.35.214
   port: 9002
@@ -2746,28 +2910,21 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[US] 24-share-daily | US-HTTP-03 · d086cb'
+- name: '[US] 24-share-daily | US-HTTP-09 · d086cb'
   type: http
   server: 138.199.35.212
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[HK] 24-share-daily | HK-SS-01 · d08f63'
-  type: ss
-  server: auth-center.zzdy25.com
-  port: 37328
-  udp: true
-  cipher: chacha20-ietf-poly1305
-  password: d14d034b-7f14-4050-84a5-6781e0852f50
-- name: '[DE] 24-share-daily | DE-HTTP-31 · d08fcc'
+- name: '[DE] 24-share-daily | DE-HTTP-35 · d08fcc'
   type: http
   server: 176.94.74.21
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | UN-VMESS-03 · d0dbd5'
+- name: '[US] 24-share-daily | US-VMESS-01 · d0dbd5'
   type: vmess
   server: 185.215.132.8
   port: 1270
@@ -2779,14 +2936,14 @@ proxies:
   alterId: '0'
   cipher: auto
   host: xmfhlpy.com
-- name: '[US] 24-share-daily | 美国-HTTP-14 · d12015'
+- name: '[US] 24-share-daily | 美国-HTTP-26 · d12015'
   type: http
   server: 181.215.52.101
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[NL] 24-share-daily | NL-HTTP-185 · d16ff1'
+- name: '[NL] 24-share-daily | NL-HTTP-31 · d16ff1'
   type: http
   server: 185.140.209.235
   port: 443
@@ -2794,7 +2951,7 @@ proxies:
   tls: true
   sni: 482c8436a1f7c908b48a1757abb5dd79-ce85c45206570905.apache-iv.com
   skip-cert-verify: true
-- name: '[DE] 24-share-daily | DE-HTTP-30 · d190f8'
+- name: '[DE] 24-share-daily | DE-HTTP-38 · d190f8'
   type: http
   server: 167.172.172.190
   port: 443
@@ -2804,28 +2961,42 @@ proxies:
   skip-cert-verify: true
   username: testuser1
   password: e4b72b531a2d10900519
-- name: '[PT] 24-share-daily | PT-HTTP-01 · d20e61'
+- name: '[DE] 24-share-daily | DE-HTTP-34 · d1dbe8'
+  type: http
+  server: 149.36.50.1
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[PT] 24-share-daily | PT-HTTP-02 · d20e61'
   type: http
   server: 149.22.86.14
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[SG] 24-share-daily | SG-HTTP-44 · d356b7'
+- name: '[SG] 24-share-daily | SG-HTTP-28 · d356b7'
   type: http
   server: 154.26.138.239
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[SG] 24-share-daily | SG-HTTP-49 · d396dd'
+- name: '[UA] 24-share-daily | UN-SS-06 · d362c7'
+  type: ss
+  server: 178.93.231.18
+  port: 19999
+  udp: true
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[SG] 24-share-daily | SG-HTTP-50 · d396dd'
   type: http
   server: 154.26.139.23
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-126 · d3db60'
+- name: '[US] 24-share-daily | US-HTTP-115 · d3db60'
   type: http
   server: 216.107.139.82
   port: 443
@@ -2833,7 +3004,7 @@ proxies:
   tls: true
   sni: 991cc80f13caf81d3426ddebb2da7f49-92ff472ddc24e5b7.apache-iv.com
   skip-cert-verify: true
-- name: '[FR] 24-share-daily | FR-HTTP-13 · d44bf3'
+- name: '[FR] 24-share-daily | FR-HTTP-11 · d44bf3'
   type: http
   server: 149.102.245.65
   port: 443
@@ -2841,14 +3012,14 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[US] 24-share-daily | US-HTTP-72 · d49315'
+- name: '[US] 24-share-daily | US-HTTP-105 · d49315'
   type: http
   server: 198.54.133.235
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-69 · d4e14d'
+- name: '[RO] 24-share-daily | RO-HTTP-50 · d4e14d'
   type: http
   server: 193.176.84.24
   port: 9002
@@ -2856,7 +3027,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[RO] 24-share-daily | RO-HTTP-44 · d50eda'
+- name: '[RO] 24-share-daily | RO-HTTP-65 · d50eda'
   type: http
   server: 193.176.84.25
   port: 9002
@@ -2864,7 +3035,7 @@ proxies:
   tls: true
   sni: www.bing.com
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-127 · d5f4d7'
+- name: '[RO] 24-share-daily | RO-HTTP-55 · d5f4d7'
   type: http
   server: 193.176.84.40
   port: 9002
@@ -2872,7 +3043,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[RO] 24-share-daily | RO-HTTP-231 · d6d573'
+- name: '[RO] 24-share-daily | RO-HTTP-209 · d6d573'
   type: http
   server: 193.176.84.31
   port: 9002
@@ -2880,7 +3051,7 @@ proxies:
   tls: true
   sni: www.bing.com
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-157 · d7b122'
+- name: '[RO] 24-share-daily | RO-HTTP-108 · d7b122'
   type: http
   server: 193.176.84.17
   port: 9002
@@ -2888,6 +3059,18 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
+- name: '[US] 24-share-daily | UN-VMESS-11 · d7db9e'
+  type: vmess
+  server: 95.215.201.8
+  port: 1270
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+  alterId: '0'
+  cipher: auto
+  host: xmfhlpy.com
 - name: '[IS] 24-share-daily | IS-HTTP-01 · d8d8a2'
   type: http
   server: 185.165.170.1
@@ -2895,7 +3078,7 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[NL] 24-share-daily | UN-HTTP-03 · d90e47'
+- name: '[NL] 24-share-daily | UN-HTTP-07 · d90e47'
   type: http
   server: 84.17.47.150
   port: 9002
@@ -2904,14 +3087,21 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[MX] 24-share-daily | MX-HTTP-02 · d938b9'
+- name: '[MX] 24-share-daily | MX-HTTP-01 · d938b9'
   type: http
   server: 149.88.22.33
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-84 · da63f4'
+- name: '[US] 24-share-daily | US-HTTP-158 · da56ae'
+  type: http
+  server: 137.175.22.40
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[US] 24-share-daily | US-HTTP-23 · da63f4'
   type: http
   server: 138.199.35.199
   port: 9002
@@ -2920,7 +3110,7 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[RO] 24-share-daily | RO-HTTP-200 · db7e02'
+- name: '[RO] 24-share-daily | RO-HTTP-56 · db7e02'
   type: http
   server: 193.176.84.33
   port: 9002
@@ -2929,7 +3119,7 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: None
-- name: '[US] 24-share-daily | US-HTTP-41 · dd0c28'
+- name: '[US] 24-share-daily | US-HTTP-46 · dd0c28'
   type: http
   server: 138.199.35.199
   port: 9002
@@ -2937,28 +3127,36 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[US] 24-share-daily | US-HTTP-34 · de7975'
+- name: '[GR] 24-share-daily | GR-HTTP-04 · de000e'
+  type: http
+  server: 149.22.85.65
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  password: None
+- name: '[US] 24-share-daily | US-HTTP-79 · de7975'
   type: http
   server: 138.199.35.209
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-115 · dfa90b'
+- name: '[US] 24-share-daily | US-HTTP-109 · dfa90b'
   type: http
   server: 12.221.146.147
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[ES] 24-share-daily | ES-HTTP-01 · dfbdbc'
+- name: '[ES] 24-share-daily | ES-HTTP-02 · dfbdbc'
   type: http
   server: 130.195.250.18
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-104 · e0d719'
+- name: '[US] 24-share-daily | US-HTTP-99 · e0d719'
   type: http
   server: 138.199.35.220
   port: 9002
@@ -2974,13 +3172,6 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[TW] 24-share-daily | TW-SS-02 · e38a84'
-  type: ss
-  server: case.monohotel.world
-  port: 31341
-  udp: true
-  cipher: chacha20-ietf-poly1305
-  password: d14d034b-7f14-4050-84a5-6781e0852f50
 - name: '[IE] 24-share-daily | IE-HTTP-01 · e40ae7'
   type: http
   server: 149.88.96.1
@@ -2988,14 +3179,14 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-131 · e43d2f'
+- name: '[US] 24-share-daily | US-HTTP-139 · e43d2f'
   type: http
   server: 38.95.111.226
   port: 9443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-37 · e466bb'
+- name: '[US] 24-share-daily | US-HTTP-13 · e466bb'
   type: http
   server: 138.199.35.209
   port: 9002
@@ -3003,7 +3194,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[RO] 24-share-daily | RO-HTTP-232 · e48661'
+- name: '[RO] 24-share-daily | RO-HTTP-140 · e48661'
   type: http
   server: 193.176.84.20
   port: 9002
@@ -3011,30 +3202,21 @@ proxies:
   tls: true
   sni: www.bing.com
   skip-cert-verify: true
-- name: '[NL] 24-share-daily | NL-HTTP-45 · e5af66'
-  type: http
-  server: 185.140.209.235
-  port: 443
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  username: 'null'
-  password: 'null'
-- name: '[US] 24-share-daily | US-HTTP-151 · e5e8b1'
+- name: '[US] 24-share-daily | US-HTTP-78 · e5e8b1'
   type: http
   server: fan.365747.xyz
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-143 · e61263'
+- name: '[US] 24-share-daily | US-HTTP-146 · e61263'
   type: http
   server: 199.217.104.226
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[SE] 24-share-daily | SE-HTTP-08 · e6f430'
+- name: '[SE] 24-share-daily | SE-HTTP-09 · e6f430'
   type: http
   server: 79.142.77.63
   port: 443
@@ -3048,7 +3230,7 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-174 · e79b52'
+- name: '[RO] 24-share-daily | RO-HTTP-199 · e79b52'
   type: http
   server: 193.176.84.19
   port: 9002
@@ -3056,42 +3238,42 @@ proxies:
   tls: true
   sni: www.bing.com
   skip-cert-verify: true
-- name: '[SG] 24-share-daily | SG-HTTP-25 · e7dc59'
+- name: '[SG] 24-share-daily | SG-HTTP-36 · e7dc59'
   type: http
   server: 154.26.138.233
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-60 · e8250c'
+- name: '[US] 24-share-daily | US-HTTP-03 · e8250c'
   type: http
   server: 138.199.35.218
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[AU] 24-share-daily | AU-HTTP-06 · e8a324'
+- name: '[AU] 24-share-daily | AU-HTTP-04 · e8a324'
   type: http
   server: 103.108.95.226
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-30 · e972d6'
+- name: '[US] 24-share-daily | US-HTTP-06 · e972d6'
   type: http
   server: 138.199.35.214
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[ES] 24-share-daily | ES-HTTP-02 · eabcab'
+- name: '[ES] 24-share-daily | ES-HTTP-01 · eabcab'
   type: http
   server: 130.195.250.34
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-64 · eb3753'
+- name: '[RO] 24-share-daily | RO-HTTP-135 · eb3753'
   type: http
   server: 193.176.84.38
   port: 9002
@@ -3099,30 +3281,14 @@ proxies:
   tls: true
   sni: www.bing.com
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-147 · eb9a48'
-  type: http
-  server: 137.175.22.72
-  port: 443
-  udp: true
-  tls: true
-  skip-cert-verify: true
-- name: '[DE] 24-share-daily | DE-HTTP-22 · eb9cdf'
+- name: '[DE] 24-share-daily | DE-HTTP-15 · eb9cdf'
   type: http
   server: 158.173.154.4
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-ANYTLS-02 · ebd1dc'
-  type: anytls
-  server: usany01.anynew.world
-  port: 31126
-  udp: true
-  password: d14d034b-7f14-4050-84a5-6781e0852f50
-  client-fingerprint: chrome
-  sni: meta01.driftmara.com
-  skip-cert-verify: false
-- name: '[RO] 24-share-daily | RO-HTTP-188 · ec3121'
+- name: '[RO] 24-share-daily | RO-HTTP-207 · ec3121'
   type: http
   server: 193.176.84.30
   port: 9002
@@ -3130,7 +3296,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[RO] 24-share-daily | RO-HTTP-47 · edcc5f'
+- name: '[RO] 24-share-daily | RO-HTTP-03 · edcc5f'
   type: http
   server: 193.176.84.19
   port: 9002
@@ -3138,7 +3304,14 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[RO] 24-share-daily | RO-HTTP-96 · ef0183'
+- name: '[MX] 24-share-daily | UN-SS-07 · ee1089'
+  type: ss
+  server: 151.242.20.27
+  port: 19999
+  udp: true
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[RO] 24-share-daily | RO-HTTP-74 · ef0183'
   type: http
   server: 193.176.84.39
   port: 9002
@@ -3148,7 +3321,14 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[BR] 24-share-daily | BR-HTTP-04 · ef876c'
+- name: '[GR] 24-share-daily | GR-HTTP-03 · ef4902'
+  type: http
+  server: 149.22.85.65
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[BR] 24-share-daily | BR-HTTP-02 · ef876c'
   type: http
   server: 149.102.251.193
   port: 443
@@ -3165,14 +3345,14 @@ proxies:
   skip-cert-verify: true
   username: 0720c874-35e8-11ef-aa88-f23c913c8d2b
   password: 0720c874-35e8-11ef-aa88-f23c913c8d2b
-- name: '[RO] 24-share-daily | RO-HTTP-220 · f09086'
+- name: '[RO] 24-share-daily | RO-HTTP-221 · f09086'
   type: http
   server: 193.176.84.31
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-61 · f105ad'
+- name: '[US] 24-share-daily | US-HTTP-70 · f105ad'
   type: http
   server: 138.199.35.202
   port: 9002
@@ -3180,21 +3360,14 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[HK] 24-share-daily | HK-SS-04 · f155bd'
-  type: ss
-  server: auth-center.zzdy25.com
-  port: 37329
-  udp: true
-  cipher: chacha20-ietf-poly1305
-  password: d14d034b-7f14-4050-84a5-6781e0852f50
-- name: '[FR] 24-share-daily | FR-HTTP-11 · f16d5c'
+- name: '[FR] 24-share-daily | FR-HTTP-07 · f16d5c'
   type: http
   server: 82.66.235.221
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-45 · f1b228'
+- name: '[RO] 24-share-daily | RO-HTTP-156 · f1b228'
   type: http
   server: 193.176.84.34
   port: 9002
@@ -3208,42 +3381,54 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[SG] 24-share-daily | SG-HTTP-32 · f47675'
+- name: '[SG] 24-share-daily | SG-HTTP-03 · f47675'
   type: http
   server: 185.250.38.135
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[NL] 24-share-daily | NL-HTTP-17 · f4d963'
+- name: '[NL] 24-share-daily | NL-HTTP-11 · f4d963'
   type: http
   server: 84.17.47.149
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[PT] 24-share-daily | PT-HTTP-03 · f54a60'
+- name: '[PT] 24-share-daily | PT-HTTP-01 · f54a60'
   type: http
   server: 149.22.86.1
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[DE] 24-share-daily | DE-HTTP-04 · f73044'
+- name: '[JP] 24-share-daily | UN-VMESS-20 · f558ab'
+  type: vmess
+  server: 82.47.148.17
+  port: 1270
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+  alterId: '0'
+  cipher: auto
+  host: xmfhlpy.com
+- name: '[DE] 24-share-daily | DE-HTTP-06 · f73044'
   type: http
   server: 158.173.154.3
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-02 · f7e906'
+- name: '[US] 24-share-daily | US-HTTP-142 · f7e906'
   type: http
   server: 129.153.93.183
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-116 · f7ef8b'
+- name: '[RO] 24-share-daily | RO-HTTP-92 · f7ef8b'
   type: http
   server: 193.176.84.37
   port: 9002
@@ -3258,7 +3443,7 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[CH] 24-share-daily | CH-HTTP-04 · f849cb'
+- name: '[CH] 24-share-daily | CH-HTTP-03 · f849cb'
   type: http
   server: 31.7.62.50
   port: 443
@@ -3266,21 +3451,21 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[SE] 24-share-daily | SE-SS-01 · f93f71'
-  type: ss
-  server: 151.247.88.90
-  port: 19999
+- name: '[HK] 24-share-daily | UN-TROJAN-01 · f8764f'
+  type: trojan
+  server: 185.14.47.138
+  port: 443
   udp: true
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[US] 24-share-daily | US-HTTP-17 · f98af7'
+  password: UX82473651
+  sni: peaceful-lamprey.otter826.click
+- name: '[US] 24-share-daily | US-HTTP-05 · f98af7'
   type: http
   server: 138.199.35.200
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-48 · f9a832'
+- name: '[RO] 24-share-daily | RO-HTTP-13 · f9a832'
   type: http
   server: 193.176.84.31
   port: 9002
@@ -3288,7 +3473,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[RO] 24-share-daily | RO-HTTP-126 · fa05a8'
+- name: '[RO] 24-share-daily | RO-HTTP-23 · fa05a8'
   type: http
   server: 193.176.84.33
   port: 9002
@@ -3307,7 +3492,7 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[RO] 24-share-daily | RO-HTTP-128 · fa827e'
+- name: '[RO] 24-share-daily | RO-HTTP-184 · fa827e'
   type: http
   server: 193.176.84.31
   port: 9002
@@ -3316,7 +3501,7 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[US] 24-share-daily | US-HTTP-78 · faaf4c'
+- name: '[US] 24-share-daily | US-HTTP-71 · faaf4c'
   type: http
   server: 138.199.35.213
   port: 9002
@@ -3330,38 +3515,28 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[SG] 24-share-daily | 新加坡-HTTP-01 · fb78c1'
+- name: '[SG] 24-share-daily | 新加坡-HTTP-08 · fb78c1'
   type: http
   server: 172.64.68.89
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[NL] 24-share-daily | NL-HTTP-21 · fb86a0'
+- name: '[NL] 24-share-daily | NL-HTTP-07 · fb86a0'
   type: http
   server: 84.17.47.125
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 24-share-daily | US-HTTP-139 · fc3ebb'
+- name: '[US] 24-share-daily | US-HTTP-140 · fc3ebb'
   type: http
   server: 38.28.193.188
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[TW] 24-share-daily | TW-HTTP-01 · fd6983'
-  type: http
-  server: twmoon1-cdn-route.couldflare-cdn.com
-  port: 1443
-  udp: true
-  tls: true
-  sni: twmoon1-cdn-route.couldflare-cdn.com
-  skip-cert-verify: true
-  username: mrwdfNTD8M79LCukCieldrqZWqs=
-  password: exaxgqkKkd0TAMrCxeonWg==
-- name: '[JP] 24-share-daily | JP-HTTP-03 · fd8163'
+- name: '[JP] 24-share-daily | JP-HTTP-09 · fd8163'
   type: http
   server: jpgmo102-cdn-route.couldflare-cdn.com
   port: 443
@@ -3378,7 +3553,7 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[NL] 24-share-daily | NL-HTTP-197 · fd8518'
+- name: '[NL] 24-share-daily | NL-HTTP-142 · fd8518'
   type: http
   server: 51.159.225.196
   port: 23856
@@ -3386,7 +3561,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[US] 24-share-daily | US-HTTP-04 · fdbda7'
+- name: '[US] 24-share-daily | US-HTTP-47 · fdbda7'
   type: http
   server: 138.199.35.218
   port: 9002
@@ -3394,7 +3569,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[US] 24-share-daily | US-HTTP-35 · fde9be'
+- name: '[US] 24-share-daily | US-HTTP-25 · fde9be'
   type: http
   server: 138.199.35.198
   port: 9002
@@ -3402,7 +3577,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[RO] 24-share-daily | RO-HTTP-115 · fded12'
+- name: '[RO] 24-share-daily | RO-HTTP-233 · fded12'
   type: http
   server: 193.176.84.34
   port: 9002
@@ -3411,21 +3586,21 @@ proxies:
   skip-cert-verify: true
   username: 'null'
   password: 'null'
-- name: '[NL] 24-share-daily | NL-HTTP-05 · feb535'
+- name: '[NL] 24-share-daily | NL-HTTP-04 · feb535'
   type: http
   server: 84.17.47.148
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[DE] 24-share-daily | DE-HTTP-06 · ff4732'
+- name: '[DE] 24-share-daily | DE-HTTP-01 · ff4732'
   type: http
   server: 158.173.154.5
   port: 9002
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[DE] 24-share-daily | DE-HTTP-03 · ff5ef1'
+- name: '[DE] 24-share-daily | DE-HTTP-18 · ff5ef1'
   type: http
   server: 149.36.50.157
   port: 443
