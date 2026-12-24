@@ -1,0 +1,31 @@
+# Lightweight independent backup scheduler for cloud-aggregate.yaml.
+# GitHub's built-in `schedule` sometimes skips or delays a cron entry by hours under load.
+# This second workflow uses different cron times and triggers `update-cloud-aggregate.yml`
+# via workflow_dispatch so the full build + mihomo check + zero-loss audit pipeline runs.
+name: cloud-refresh-backup-trigger
+
+on:
+  schedule:
+    - cron: "12,54 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: cloud-refresh-backup-trigger
+  cancel-in-progress: false
+
+jobs:
+  trigger-main-pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Dispatch update-cloud-aggregate workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST repos/${{ github.repository }}/actions/workflows/update-cloud-aggregate.yml/dispatches \
+            -f ref=main \
+            -F inputs[use_local_snapshots]=true
