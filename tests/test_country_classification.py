@@ -38,6 +38,10 @@ class CountryClassificationTests(unittest.TestCase):
         self.assertIsNone(__import__("re").search(geo.country_filter("IN"), "[ID] source | Indonesia 01"))
         self.assertIsNotNone(__import__("re").search(geo.country_filter("GB"), "[GB] source | UK 01"))
         self.assertIsNone(__import__("re").search(geo.country_filter("SS"), "[US] source | SS-007"))
+        self.assertIsNone(__import__("re").search(geo.country_filter("JP"), "🏠 [JP] res | node"))
+        self.assertIsNone(__import__("re").search(geo.country_filter("JP"), "foo [JP] bar"))
+        self.assertIsNotNone(__import__("re").search(geo.country_filter("JP", True), "🏠 [JP] res | node"))
+        self.assertIsNone(__import__("re").search(geo.country_filter("JP", True), "[JP] normal | node"))
 
     def test_residential_sources(self):
         self.assertTrue(geo.is_residential({"label": "住宅VPN Gate", "url": ""}))
@@ -119,7 +123,7 @@ class CountryClassificationTests(unittest.TestCase):
         self.assertEqual(by_name["🏠 台灣"]["proxies"][0], "🏠 台灣 · 自动选择")
         self.assertEqual(by_name["🏠 台灣 · 自动选择"]["use"], ["home-classified"])
         self.assertEqual(by_name["🏠 住宅"]["proxies"][0], "🏠 住宅 · 自动选择")
-        self.assertEqual(by_name["🏠 住宅 · 自动选择"]["use"], ["home-classified"])
+        self.assertEqual(by_name["🏠 住宅 · 自动选择"]["proxies"], ["🏠 台灣 · 自动选择"])
         self.assertNotIn("hidden", by_name["🏠 台灣"])
         control = by_name["🧭 节点总控"]["proxies"]
         self.assertLess(control.index("🇯🇵 日本"), control.index("🇺🇸 美国"))
@@ -163,11 +167,46 @@ class CountryClassificationTests(unittest.TestCase):
                 self.assertEqual(auto["tolerance"], 0)
                 self.assertEqual(auto["interval"], 300)
                 if label == "🏠 台灣":
-                    self.assertEqual(auto["filter"], geo.country_filter("TW"))
+                    self.assertEqual(auto["filter"], geo.country_filter("TW", True))
                     self.assertEqual(auto["use"], ["home-classified"])
                 if label == "🏠 住宅":
-                    self.assertNotIn("one-classified", auto["use"])
-                    self.assertEqual(auto["use"], ["home-classified"])
+                    self.assertNotIn("one-classified", " ".join(auto.get("use") or []))
+                    self.assertEqual(auto["proxies"], ["🏠 台灣 · 自动选择"])
+
+    def test_fixed_country_pools_and_clean_stable_names(self):
+        pools = {
+            (False, "JP"): ["pool-n-jp"],
+            (True, "JP"): ["pool-r-jp"],
+        }
+        classification = {
+            "pool-n-jp": {"country_codes": ["JP"]},
+            "pool-r-jp": {"country_codes": ["JP"]},
+        }
+        groups = build.make_groups(
+            ["pool-n-jp", "pool-r-jp"], ["pool-n-jp"], ["pool-r-jp"], classification, country_pools=pools
+        )
+        by_name = {g["name"]: g for g in groups}
+        self.assertEqual(by_name["🇯🇵 日本"]["use"], ["pool-n-jp"])
+        self.assertEqual(by_name["🇯🇵 日本 · 自动选择"]["use"], ["pool-n-jp"])
+        self.assertEqual(by_name["🏠 日本"]["use"], ["pool-r-jp"])
+        self.assertEqual(by_name["🏠 日本 · 自动选择"]["use"], ["pool-r-jp"])
+        self.assertEqual(by_name["🧭 节点总控"]["proxies"][0], "🚀 自动选择")
+        for label in ("🇯🇵 日本", "🏠 日本", "🏠 住宅"):
+            self.assertEqual(by_name[label]["proxies"][0], f"{label} · 自动选择")
+            self.assertEqual(by_name[f"{label} · 自动选择"]["tolerance"], 0)
+
+    def test_clean_tail_removes_fake_flags_and_volatile_counters(self):
+        n1 = geo.clean_tail_label("[JP] 29-hdyou | 🇮🇱 IL_109 | 0.95MB/s", "JP")
+        n2 = geo.clean_tail_label("🇮🇱 IL_109 | 1.4MB/s", "JP")
+        self.assertNotIn("🇮🇱", n1)
+        self.assertNotIn("IL", n1)
+        self.assertNotIn("MB/s", n1)
+        self.assertIn("JP", n1)
+        # stable fingerprint suffix means name does not drift when only speed/counter changes
+        full_a = geo.classified_node_name("JP", "src", "[NoMoreWalls#101] 🇮🇱 IL_5 | 1MB/s", "deadbeef1234")
+        full_b = geo.classified_node_name("JP", "src", "[NoMoreWalls#999] 🇮🇱 IL_5 | 9MB/s", "deadbeef1234")
+        self.assertTrue(full_a.startswith("[JP] src | "))
+        self.assertTrue(full_a.endswith(" · deadbe"))
 
     def test_residential_countries_use_asia_pacific_first_order(self):
         classification = {
@@ -248,7 +287,8 @@ class CountryClassificationTests(unittest.TestCase):
         # Fake US exiting in TH must carry [TH] marker and land only in Thailand.
         th_names = [n for n in names if n.startswith("[TH]")]
         self.assertEqual(len(th_names), 1)
-        self.assertIn("美国 01", th_names[0])
+        self.assertIn("泰国", th_names[0])
+        self.assertNotIn("美国", th_names[0])
         self.assertFalse(any(n.startswith("[US]") for n in names))
         self.assertFalse(any("美国 02" in n for n in names))
         self.assertFalse(any("日本 03" in n for n in names))

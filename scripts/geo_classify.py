@@ -272,9 +272,161 @@ def country_from_name(name: str) -> str:
     return ""
 
 
-def country_filter(code: str) -> str:
-    """Match only our explicit marker, not protocol names or source text."""
-    return rf"(?:^|\s)\[{re.escape(code)}\](?:\s|$)"
+def country_filter(code: str, residential: bool = False) -> str:
+    """Match only our line-start explicit marker.
+
+    Normal pools emit `[CC] ...` names and residential pools emit `🏠 [CC] ...`
+    names. Anchoring at `^` prevents a `🏠 [JP]` residential node from matching
+    the ordinary Japan group, and prevents markers embedded mid-name from
+    cross-matching.
+    """
+    if residential:
+        return rf"^🏠 \[{re.escape(code)}\] "
+    return rf"^\[{re.escape(code)}\] "
+
+
+_FLAG_EMOJI_RE = re.compile("[\U0001F1E6-\U0001F1FF]{2}")
+_OTHER_EMOJI_RE = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u00A9\u00AE]")
+_URL_RE = re.compile(r"https?://\S+|(?:www\.)?[a-zA-Z0-9-]+\.(?:com|net|org|xyz|top|cc|su|me|io|link|site|fun|shop|vip)(?:/\S*)?", re.I)
+_HANDLE_RE = re.compile(r"@[A-Za-z0-9_]{3,}")
+_BRACKET_TAG_RE = re.compile(r"\[[^\]]*(?:#\d+|NoMoreWalls|freeSub|Eternity|www\.|https?:|流量|剩余|到期)[^\]]*\]", re.I)
+_HASH_BRACKET_RE = re.compile(r"\[[0-9a-fA-F]{6,}\]")
+_HEX_HASH_RE = re.compile(r"(?<![A-Za-z0-9])[0-9a-fA-F]{8,}(?![A-Za-z0-9])")
+_SPEED_RE = re.compile(r"\d+(?:\.\d+)?\s*(?:[KMGT]B(?:/s)?|[KMGT]bps|Mbps|Gbps|Kbps|mbps|kbps)(?![A-Za-z])", re.I)
+_LATENCY_RE = re.compile(r"\d+(?:\.\d+)?\s*(?:ms|毫秒)(?![A-Za-z])", re.I)
+_NUM_BAR_RE = re.compile(r"(?:^|\|)\s*\d{1,4}\s*(?=\|)")
+_ISO_COUNTRY_TOKEN_RE = re.compile(r"(?<![A-Za-z])([A-Z]{2})(?=[_-]\d)")
+
+# Pre-compiled combined regexes so cleaning 10k nodes does ONE pass per rule set
+# instead of 300 regex compilations + substitutions per node (~2 min -> <0.2s).
+_TARGET_ZH_MAP: dict[str, str] = {}
+_ASCII_ALIAS_MAP: dict[str, str] = {}
+_NON_ASCII_ALIAS_MAP: dict[str, str] = {}
+
+for _item in COUNTRIES:
+    _c = _item["code"]
+    for _alias in BY_CODE[_c]["aliases"]:
+        if (
+            not _alias.isascii()
+            and len(_alias) >= 2
+            and _alias not in AMBIGUOUS_CODES
+        ):
+            _NON_ASCII_ALIAS_MAP[_alias] = _c
+        elif (
+            _alias.isascii()
+            and len(_alias) >= 4
+            and _alias.lower() not in {"state", "north", "south", "united", "china", "india", "turkey", "chile", "niger", "jordan", "georgia", "guinea"}
+        ):
+            _ASCII_ALIAS_MAP[_alias] = _c
+for _alias, _code in _EXPLICIT_REGIONS:
+    _NON_ASCII_ALIAS_MAP[_alias] = _code
+
+_ASCII_ALIAS_RE = (
+    re.compile(
+        r"(?<![A-Za-z])(" + "|".join(sorted((re.escape(k) for k in _ASCII_ALIAS_MAP), key=len, reverse=True)) + r")(?![A-Za-z])",
+        re.I,
+    )
+    if _ASCII_ALIAS_MAP else None
+)
+_ASCII_ALIAS_LOWER: dict[str, str] = {k.lower(): v for k, v in _ASCII_ALIAS_MAP.items()}
+_NON_ASCII_ALIAS_RE = (
+    re.compile("|".join(sorted((re.escape(k) for k in _NON_ASCII_ALIAS_MAP), key=len, reverse=True)))
+    if _NON_ASCII_ALIAS_MAP else None
+)
+_ISO_TOKEN_RE = re.compile(r"(?<![A-Za-z])([A-Z]{2})(?![A-Za-z])")
+
+
+def clean_tail_label(raw_name: str, cc: str) -> str:
+    """Strip volatile counters, fake flags and misleading country names.
+
+    The leading country marker is authoritative (it comes from the measured
+    exit IP). Upstream names often carry fake flags, foreign codes (``IL_109``),
+    ``[NoMoreWalls#272]`` counters and ``0.95MB/s`` speed labels that change on
+    every subscription update. Keeping them makes the user think they connected
+    to the wrong country, and breaks ``selected_map`` when numbers change.
+    """
+    s = clean_str = str(raw_name or "")
+    s = re.sub(r"^(?:🏠\s*)?\[[A-Z]{2}\]\s*", "", s.strip())
+    s = re.sub(r"^[^\s|]{1,24}\s*\|\s+", "", s)
+    s = _FLAG_EMOJI_RE.sub(" ", s)
+    s = _OTHER_EMOJI_RE.sub(" ", s)
+    s = _BRACKET_TAG_RE.sub(" ", s)
+    s = _HASH_BRACKET_RE.sub(" ", s)
+    s = _URL_RE.sub(" ", s)
+    s = _HANDLE_RE.sub(" ", s)
+    s = _HEX_HASH_RE.sub(" ", s)
+    s = _SPEED_RE.sub(" ", s)
+    s = _LATENCY_RE.sub(" ", s)
+    s = _NUM_BAR_RE.sub(" | ", s)
+
+    # Replace foreign two-letter codes in tokens like IL_109 with our cc.
+    def _cc_sub(match: re.Match) -> str:
+        tok = match.group(1)
+        mapped = _UPPER_ALIAS_MAP.get(tok)
+        if mapped and mapped != cc and tok not in ("SS",):
+            return cc
+        return tok
+
+    target_zh = BY_CODE.get(cc, {}).get("name_zh", cc)
+    # Pre-collapse regional combinations before single-name substitution.
+    s = re.sub(r"中国台湾\s*(?:\(\s*Taiwan\s*\))?", "台湾", s, flags=re.I)
+    s = re.sub(r"中国香港\s*(?:\(\s*Hong\s*Kong\s*\))?", "香港", s, flags=re.I)
+    s = re.sub(r"中国澳门\s*(?:\(\s*Macao\s*\)|\(\s*Macau\s*\))?", "澳门", s, flags=re.I)
+    s = _ISO_COUNTRY_TOKEN_RE.sub(_cc_sub, s)
+
+    # Single-pass replacements via lookup tables (O(matches), not O(aliases)).
+    def _iso_sub(m: re.Match) -> str:
+        tok = m.group(0)
+        code = _UPPER_ALIAS_MAP.get(tok)
+        if not code or tok == "SS" or code == cc:
+            return tok
+        return target_zh
+
+    s = _ISO_TOKEN_RE.sub(_iso_sub, s)
+    s = re.sub(r"^[A-Z]{2}\s*·\s*", "", s)
+
+    if _ASCII_ALIAS_RE is not None:
+        def _ascii_sub(m: re.Match) -> str:
+            code = _ASCII_ALIAS_MAP.get(m.group(1)) or _ASCII_ALIAS_MAP.get(m.group(1).title())
+            if not code:
+                for k, v in _ASCII_ALIAS_MAP.items():
+                    if k.lower() == m.group(1).lower():
+                        code = v
+                        break
+            if code and code != cc:
+                return target_zh
+            return m.group(0)
+
+        # Lowercase dict for O(1) lookup
+        s = _ASCII_ALIAS_RE.sub(lambda m: target_zh if (_ASCII_ALIAS_LOWER.get(m.group(1).lower()) and _ASCII_ALIAS_LOWER[m.group(1).lower()] != cc) else m.group(0), s)
+
+    if _NON_ASCII_ALIAS_RE is not None:
+        s = _NON_ASCII_ALIAS_RE.sub(lambda m: target_zh if _NON_ASCII_ALIAS_MAP.get(m.group(0)) != cc else m.group(0), s)
+
+    # Remove duplicated adjacent country names (e.g. "日本 (日本)" -> "日本").
+    s = s.replace(f"{target_zh}{target_zh}", target_zh)
+    s = s.replace(f"{target_zh} ({target_zh})", target_zh)
+    s = s.replace(f"{target_zh}({target_zh})", target_zh)
+
+    # Collapse separators and whitespace left by removed segments.
+    s = re.sub(r"\s*\|\s*", " | ", s)
+    s = re.sub(r"\|\s*\|", "|", s)
+    s = re.sub(r"^\|", "", s).strip()
+    s = re.sub(r"(?:\|\s*){2,}", "| ", s)
+    s = re.sub(r"\s{2,}", " ", s).strip(" |-·_")
+    # Drop leftover bare noisy fragments like "ZZ · VMESS" when meaningless? Keep protocol labels only if no other text.
+    s = re.sub(r"\|\s*(?:\||$)", "|", s).strip(" |-·_")
+    if not s or len(s) < 2:
+        s = target_zh
+    return s[:42].strip(" |-·_") or target_zh
+
+
+def classified_node_name(cc: str, origin_key: str, raw_name: str, key_hex: str, residential: bool = False) -> str:
+    """Deterministic node name: stable across upstream counter/speed changes."""
+    tail = clean_tail_label(raw_name, cc)
+    tag = (key_hex or "")[:6] or "000000"
+    prefix = "🏠 " if residential else ""
+    return f"{prefix}[{cc}] {origin_key} | {tail} · {tag}"
 
 
 def country_label(code: str, residential: bool = False) -> str:

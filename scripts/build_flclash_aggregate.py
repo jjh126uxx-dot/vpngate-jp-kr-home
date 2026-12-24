@@ -25,6 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from geo_classify import (  # noqa: E402
     BY_CODE,
     GeoClassifier,
+    classified_node_name,
     country_filter,
     country_from_name,
     country_label,
@@ -34,6 +35,8 @@ from geo_classify import (  # noqa: E402
 )
 
 TEST_URL = "https://www.gstatic.com/generate_204"
+EXPECTED_STATUS = "204"
+CHECK_TIMEOUT = 5000
 NOISE_PATTERN = r"流量|剩余|过期|到期|有效期|官网|订阅|套餐|机场|公告|说明|官方电报|t\.me/|traffic|expire|expiration|website|subscribe|subscription|quota"
 SPECIAL_REFS = {"DIRECT", "REJECT", "PASS", "GLOBAL", "COMPATIBILITY"}
 KEY_FIELDS = ("server", "port", "type", "uuid", "password", "cipher", "tls", "sni", "servername", "network", "path", "host", "ws-opts", "grpc-opts", "alpn", "client-fingerprint", "flow", "plugin", "plugin-opts", "transport", "obfs", "obfs-host", "up", "down", "skip-cert-verify")
@@ -221,7 +224,7 @@ def build_dynamic(
             "url": provider_url(source),
             "interval": max(300, int(float(source.get("interval_seconds", 86400)))),
             "path": f"./providers/{key}.yaml",
-            "health-check": {"enable": True, "url": TEST_URL, "interval": 300},
+            "health-check": {"enable": True, "url": TEST_URL, "interval": 300, "timeout": CHECK_TIMEOUT, "expected-status": EXPECTED_STATUS, "lazy": True},
             "override": {"additional-prefix": f"{residential_prefix(source)}{key} | "},
         }
         if source.get("aggregate_filter"):
@@ -233,7 +236,7 @@ def build_dynamic(
             "url": classification.get(key, {}).get("classified_url", f"{classified_base_url()}/{key}.yaml"),
             "interval": max(300, int(float(source.get("interval_seconds", 86400)))),
             "path": f"./providers/classified/{key}.yaml",
-            "health-check": {"enable": True, "url": TEST_URL, "interval": 300},
+            "health-check": {"enable": True, "url": TEST_URL, "interval": 300, "timeout": CHECK_TIMEOUT, "expected-status": EXPECTED_STATUS, "lazy": True},
             "x-residential": residential,
         }
         providers[classified_key] = classified
@@ -324,14 +327,16 @@ def make_groups(
     normal_classified: list[str],
     residential_classified: list[str],
     classification: dict[str, dict],
+    country_pools: dict[tuple[bool, str], list[str]] | None = None,
 ) -> list[dict]:
-    def has_country(name: str, code: str) -> bool:
-        info = classification.get(name.removesuffix("-classified"), {})
-        return code in info.get("country_codes", [])
+    """Build stable groups where auto-selection is always first and category-scoped.
 
-    # Only providers that actually hold at least one verified node may be used
-    # by url-test/select groups: an empty provider pool makes mihomo fall back
-    # to COMPATIBLE (direct local egress).
+    When ``country_pools`` is supplied (keyed by ``(is_residential, code)``), each
+    country group and its hidden ``· 自动选择`` url-test group reference that
+    fixed pool list (or ``normal``/``res`` pools for 🏠 住宅). This keeps provider
+    membership static across routine refreshes: refreshing a pool only changes
+    node entries inside that file, never the group's provider topology.
+    """
     non_empty_normal = [
         p for p in normal_classified
         if classification.get(p.removesuffix("-classified"), {}).get("country_codes")
@@ -340,39 +345,83 @@ def make_groups(
         p for p in residential_classified
         if classification.get(p.removesuffix("-classified"), {}).get("country_codes")
     ]
+    # country_codes in ``classification`` keys is per-source; build set of active codes.
+    normal_code_set = {
+        code
+        for p in non_empty_normal
+        for code in classification.get(p.removesuffix("-classified"), {}).get("country_codes", [])
+    }
+    res_code_set = {
+        code
+        for p in non_empty_res
+        for code in classification.get(p.removesuffix("-classified"), {}).get("country_codes", [])
+    }
+    if country_pools is not None:
+        normal_code_set |= {code for (is_r, code), pools in country_pools.items() if not is_r and pools}
+        res_code_set |= {code for (is_r, code), pools in country_pools.items() if is_r and pools}
 
-    def providers_for_country(providers: list[str], code: str) -> list[str]:
-        return [name for name in providers if has_country(name, code)]
+    country_codes = sort_country_codes(normal_code_set)
+    residential_codes = sort_country_codes(res_code_set)
 
+    # Each top-level auto-test points at the per-category auto-test groups, so
+    # testing never expands into thousands of duplicate raw leaves at once.
+    normal_auto_children = [country_auto_name(c) for c in country_codes]
+    res_auto_children = [residential_auto_name(c) for c in residential_codes]
+    master_top = ["🚀 自动选择", "🌍 全部节点"] + (["🏠 住宅"] if residential_codes or non_empty_res else []) + country_codes_labels(country_codes) + country_codes_labels(residential_codes, True)
+    all_top = ["🚀 自动选择"] + (["🏠 住宅"] if residential_codes or non_empty_res else []) + country_codes_labels(country_codes) + country_codes_labels(residential_codes, True)
     groups = [
-        {"name": "🚀 自动选择", "type": "url-test", "use": non_empty_normal, "url": TEST_URL, "interval": 300, "tolerance": 0, "exclude-filter": NOISE_PATTERN},
-        {"name": "🌍 全部节点", "type": "select", "proxies": ["🚀 自动选择", "🏠 住宅"], "use": list(dict.fromkeys(non_empty_normal + non_empty_res)), "exclude-filter": NOISE_PATTERN},
-    ]
-    country_codes = sort_country_codes(code for p in non_empty_normal for code in classification.get(p.removesuffix("-classified"), {}).get("country_codes", []))
-    residential_codes = sort_country_codes(code for p in non_empty_res for code in classification.get(p.removesuffix("-classified"), {}).get("country_codes", []))
-    actual_normal_labels: list[str] = []
-    actual_res_labels: list[str] = []
-    residential_auto = residential_auto_name()
-    if non_empty_res:
-        groups.extend([{
-            "name": residential_auto,
+        {
+            "name": "🧭 节点总控",
+            "type": "select",
+            "proxies": master_top,
+        },
+        {
+            "name": "🚀 自动选择",
             "type": "url-test",
-            "hidden": True,
-            "use": non_empty_res,
+            "proxies": normal_auto_children,
             "url": TEST_URL,
             "interval": 300,
             "tolerance": 0,
-            "exclude-filter": NOISE_PATTERN,
-        }, {
+            "expected-status": EXPECTED_STATUS,
+            "empty-fallback": "REJECT",
+        },
+        {
+            "name": "🌍 全部节点",
+            "type": "select",
+            "proxies": all_top,
+            "use": list(dict.fromkeys(non_empty_normal + non_empty_res)),
+            "empty-fallback": "REJECT",
+        },
+        {
+            "name": residential_auto_name(),
+            "type": "url-test",
+            "hidden": True,
+            "proxies": res_auto_children,
+            "url": TEST_URL,
+            "interval": 300,
+            "tolerance": 0,
+            "expected-status": EXPECTED_STATUS,
+            "empty-fallback": "REJECT",
+        },
+        {
             "name": "🏠 住宅",
             "type": "select",
-            "use": non_empty_res,
-            "proxies": [residential_auto],
-            "exclude-filter": NOISE_PATTERN,
-        }])
+            "proxies": ([residential_auto_name(), *country_codes_labels(residential_codes, True)] if (residential_codes or non_empty_res) else ["🚀 自动选择"]),
+            "use": non_empty_res if non_empty_res else [],
+            "filter": r"^🏠 \[",
+            "empty-fallback": "REJECT",
+        },
+    ]
     for residential, codes in [(False, country_codes), (True, residential_codes)]:
         for code in codes:
-            use = providers_for_country(non_empty_res if residential else non_empty_normal, code)
+            if country_pools is not None and (residential, code) in country_pools:
+                use = list(country_pools[(residential, code)])
+            else:
+                src_pools = non_empty_res if residential else non_empty_normal
+                use = [
+                    name for name in src_pools
+                    if code in classification.get(name.removesuffix("-classified"), {}).get("country_codes", [])
+                ]
             if not use:
                 continue
             common = {
@@ -380,8 +429,9 @@ def make_groups(
                 "url": TEST_URL,
                 "interval": 300,
                 "tolerance": 0,
-                "exclude-filter": NOISE_PATTERN,
-                "filter": country_filter(code),
+                "expected-status": EXPECTED_STATUS,
+                "empty-fallback": "REJECT",
+                "filter": country_filter(code, residential),
             }
             auto_name = residential_auto_name(code) if residential else country_auto_name(code)
             groups.append({
@@ -395,25 +445,19 @@ def make_groups(
                 "type": "select",
                 "proxies": [auto_name],
                 "use": use,
-                "exclude-filter": NOISE_PATTERN,
-                "filter": country_filter(code),
+                "filter": country_filter(code, residential),
+                "empty-fallback": "REJECT",
             })
-            if residential:
-                actual_res_labels.append(country_label(code, True))
-            else:
-                actual_normal_labels.append(country_label(code))
+    present_names = {g["name"] for g in groups}
+    auto_names = {country_auto_name(c) for c in BY_CODE} | {residential_auto_name(c) for c in BY_CODE}
     for g in groups:
-        if g["name"] == "🏠 住宅":
-            g["proxies"] = [residential_auto, *actual_res_labels]
-    master_children = ["🚀 自动选择", "🌍 全部节点"]
-    if actual_res_labels or non_empty_res:
-        master_children.append("🏠 住宅")
-    groups.insert(0, {
-        "name": "🧭 节点总控",
-        "type": "select",
-        "proxies": [*master_children, *actual_normal_labels, *actual_res_labels],
-    })
+        if g.get("name") in {"🧭 节点总控", "🚀 自动选择", "🌍 全部节点", residential_auto_name(), "🏠 住宅"}:
+            g["proxies"] = [p for p in g["proxies"] if p not in auto_names or p in present_names]
     return groups
+
+
+def country_codes_labels(codes: list[str], residential: bool = False) -> list[str]:
+    return [country_label(c, residential) for c in codes]
 
 
 def is_residential_labelled(name: str) -> bool:
@@ -490,9 +534,9 @@ def build_flattened(
         row["skipped_invalid"] = len(all_doc_proxies) - len(raw_nodes)
         candidate_names = {clean_name(x.get("name")) for x in raw_nodes}
 
-        def _emit(node_base: dict, original: str, code: str, target_key: str, target_res: bool) -> None:
+        def _emit(node_base: dict, original: str, code: str, target_key: str, target_res: bool, key_hex: str | None = None) -> None:
             nonlocal seen
-            final = f"{'🏠 ' if target_res else ''}{marker(code)}{target_key} | {original}"
+            final = classified_node_name(code, target_key, original, key_hex or node_key(node_base), target_res)
             used = {n["name"] for n in classified_nodes[target_key]}
             suffix = 2
             unique_final = final
@@ -518,24 +562,31 @@ def build_flattened(
                         info["country_codes"].append(m.group(2))
                         row["nodes"] += 1
             else:
+                by_kh: dict[str, list[tuple[str, dict]]] = {}
                 for raw in raw_nodes:
-                    original = clean_name(raw.get("name"))
                     node = normalize_node(raw)
                     node.pop("dialer-proxy", None)
                     node.pop("proxy", None)
-                    arow = audit_results.get(node_key(node))
-                    if not arow or not arow.get("alive") or arow.get("country") not in BY_CODE:
-                        if arow is not None and not arow.get("alive"):
-                            row["skipped_dead_exit"] += 1
-                        else:
-                            row["skipped_unverified"] += 1
+                    by_kh.setdefault(node_key(node), []).append((clean_name(raw.get("name")), node))
+                for key_hex in sorted(by_kh):
+                    original, node = by_kh[key_hex][0]
+                    arow = audit_results.get(key_hex)
+                    if not arow or not arow.get("alive"):
+                        row["skipped_dead_exit" if arow is not None else "skipped_unverified"] += len(by_kh[key_hex])
                         continue
-                    code = arow["country"]
+                    code = arow.get("country")
+                    if arow.get("exit_ip") and geo is not None:
+                        mm_cc = geo.lookup_ip(str(arow["exit_ip"]))
+                        if mm_cc:
+                            code = mm_cc
+                    if code not in BY_CODE:
+                        row["skipped_unverified"] += len(by_kh[key_hex])
+                        continue
                     row["verified_exit_nodes"] += 1
                     if not res_source and is_residential_labelled(original) and residential_house_key and residential_house_key != key_src:
-                        deferred_residential.append((key_src, original, code, node))
+                        deferred_residential.append((key_src, original, code, dict(node, _kh=key_hex)))
                     else:
-                        _emit(node, original, code, key_src, res_source)
+                        _emit(node, original, code, key_src, res_source, key_hex)
             row["nodes"] = len(classified_nodes[key_src])
             info["country_codes"] = sorted(set(info["country_codes"]))
             row["country_counts"] = {c: len(set(info["by_code"].get(c, []))) for c in info["country_codes"]}
@@ -580,7 +631,7 @@ def build_flattened(
             original = clean_name(raw.get("name"))
             node = normalize_node(raw)
             current_code = source_code(raw, source, geo)
-            final = f"{residential_prefix(source)}{marker(current_code)}{key_src} | {original}"
+            final = classified_node_name(current_code, key_src, original, node_key(node), res_source)
             suffix = 2
             unique_final = final
             while unique_final in used_names:
@@ -605,7 +656,8 @@ def build_flattened(
     if deferred_residential and residential_house_key:
         used = {n["name"] for n in classified_nodes[residential_house_key]}
         for origin_key, original, code, node in deferred_residential:
-            final = f"🏠 [{code}] {origin_key} | {original}"
+            kh = node.pop("_kh", None) or node_key(node)
+            final = classified_node_name(code, origin_key, original, kh, True)
             suffix = 2
             unique_final = final
             while unique_final in used:
@@ -653,18 +705,28 @@ def build_flattened(
     country_codes = sort_country_codes(code for code, residential in by_country if not residential)
     residential_codes = sort_country_codes(code for code, residential in by_country if residential)
     residential_auto = residential_auto_name()
-    groups = [
-        {"name": "🧭 节点总控", "type": "select", "proxies": ["🚀 自动选择", "🌍 全部节点", "🏠 住宅", *[country_label(code) for code in country_codes], *[country_label(code, True) for code in residential_codes]]},
-        {"name": "🚀 自动选择", "type": "url-test", "proxies": normal_names, "url": TEST_URL, "interval": 300, "tolerance": 0},
-        {"name": "🌍 全部节点", "type": "select", "proxies": ["🚀 自动选择", "🏠 住宅", *all_names]},
-        {"name": residential_auto, "type": "url-test", "hidden": True, "proxies": residential_names, "url": TEST_URL, "interval": 300, "tolerance": 0},
-        {"name": "🏠 住宅", "type": "select", "proxies": [residential_auto, *[country_label(code, True) for code in residential_codes], *residential_names]},
-    ]
+    groups = []
+    normal_auto_children = [country_auto_name(c) for c in country_codes if by_country.get((c, False))]
+    res_auto_children = [residential_auto_name(c) for c in residential_codes if by_country.get((c, True))]
+    res_labels = [country_label(c, True) for c in residential_codes if by_country.get((c, True))]
+    n_labels = [country_label(c) for c in country_codes if by_country.get((c, False))]
+    top_children = ["🚀 自动选择", "🌍 全部节点"] + (["🏠 住宅"] if res_labels else []) + n_labels + res_labels
+    all_flat_children = ["🚀 自动选择"] + (["🏠 住宅"] if res_labels else []) + n_labels + res_labels
+    all_auto_children = normal_auto_children + res_auto_children
+    groups.extend([
+        {"name": "🧭 节点总控", "type": "select", "proxies": top_children},
+        {"name": "🚀 自动选择", "type": "url-test", "proxies": normal_auto_children or res_auto_children, "url": TEST_URL, "interval": 300, "tolerance": 0, "expected-status": EXPECTED_STATUS, "empty-fallback": "REJECT"},
+        {"name": "🌍 全部节点", "type": "select", "proxies": [*all_flat_children, *all_names]},
+        {"name": residential_auto, "type": "url-test", "hidden": True, "proxies": res_auto_children, "url": TEST_URL, "interval": 300, "tolerance": 0, "expected-status": EXPECTED_STATUS, "empty-fallback": "REJECT"},
+        {"name": "🏠 住宅", "type": "select", "proxies": ([residential_auto, *res_labels] if res_labels else ["🚀 自动选择"]), "empty-fallback": "REJECT"},
+    ])
     for residential, codes in [(False, country_codes), (True, residential_codes)]:
         for code in codes:
+            if not by_country.get((code, residential)):
+                continue
             auto_name = residential_auto_name(code) if residential else country_auto_name(code)
             pool = by_country[(code, residential)]
-            groups.append({"name": auto_name, "type": "url-test", "hidden": True, "proxies": pool, "url": TEST_URL, "interval": 300, "tolerance": 0})
+            groups.append({"name": auto_name, "type": "url-test", "hidden": True, "proxies": pool, "url": TEST_URL, "interval": 300, "tolerance": 0, "expected-status": EXPECTED_STATUS, "empty-fallback": "REJECT"})
             groups.append({"name": country_label(code, residential), "type": "select", "proxies": [auto_name, *pool]})
     cfg = base_config()
     cfg["proxies"] = nodes
