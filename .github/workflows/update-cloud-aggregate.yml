@@ -114,7 +114,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add cloud-aggregate.yaml output/cloud-aggregate-stats.json output/node-loss-audit.json output/build-input-manifest.json exit-audit-cache.json .cache/cloud-geo-cache.json || true
-          # Guard: never commit PRIVATE_SOURCE_URL into tracked files
           if [ -n "${PRIVATE_SOURCE_URL}" ]; then
             if git diff --cached | grep -F "${PRIVATE_SOURCE_URL}" >/dev/null 2>&1; then
               echo "Refusing to push: private URL leaked in staged diff" >&2
@@ -127,22 +126,17 @@ jobs:
             git commit -m "chore: refresh cloud self-contained aggregate"
           fi
           for attempt in 1 2 3 4 5; do
-            git pull --rebase --strategy-option=theirs origin main
-            # Re-run verification after rebase in case files were replaced
-            .cache/mihomo/mihomo -t -d .cache/mihomo -f "$PWD/cloud-aggregate.yaml" >/dev/null 2>&1 || true
+            git pull --rebase --strategy-option=theirs origin main || true
+            if git diff --cached --quiet && git diff --quiet; then
+              break
+            fi
             if git push origin HEAD:main; then
               echo "pushed cloud-aggregate.yaml"
               break
             fi
             sleep $((attempt * 4))
           done
-          # Purge jsDelivr CDN cache so mainland / non-GitHub-raw clients pulling via jsDelivr
-          # immediately receive the freshly built aggregate instead of a 12h-old cached copy.
-          for mirror_url in \
-            "https://cdn.jsdelivr.net/gh/jjh126uxx-dot/vpngate-jp-kr-home@main/cloud-aggregate.yaml" \
-            "https://fastly.jsdelivr.net/gh/jjh126uxx-dot/vpngate-jp-kr-home@main/cloud-aggregate.yaml" \
-            "https://gcore.jsdelivr.net/gh/jjh126uxx-dot/vpngate-jp-kr-home@main/cloud-aggregate.yaml"; do
-            curl -fsS --max-time 15 "https://purge.jsdelivr.net${mirror_url#https://cdn.jsdelivr.net}" || echo "purge non-fatal failed for $mirror_url"
-          done
+          # Purge jsDelivr CDN cache so mainland / CDN clients immediately get the latest nodes
+          curl -fsS --max-time 12 "https://purge.jsdelivr.net/gh/jjh126uxx-dot/vpngate-jp-kr-home@main/cloud-aggregate.yaml" || echo "purge non-fatal failed"
         env:
           PRIVATE_SOURCE_URL: ${{ secrets.PRIVATE_SOURCE_URL }}
