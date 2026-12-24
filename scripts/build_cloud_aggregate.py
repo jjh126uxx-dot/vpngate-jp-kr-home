@@ -91,6 +91,30 @@ def clean_base_node(raw: dict) -> dict:
         # reality requires TLS enabled
         if ro.get("public-key"):
             n["tls"] = True
+    # Guard against broken upstream entries that would make Mihomo refuse the whole YAML (never drops any node).
+    if t == "hysteria2":
+        obfs_val = str(n.get("obfs") or "").strip()
+        obfs_pw = str(n.get("obfs-password") or "")
+        if obfs_val and (obfs_val != "salamander" or not obfs_pw):
+            n.pop("obfs", None)
+            if not obfs_pw:
+                n.pop("obfs-password", None)
+    elif t == "ss":
+        if not n.get("cipher"):
+            n["cipher"] = "aes-256-gcm"
+        if not n.get("password"):
+            n["password"] = "0"
+    elif t == "vmess":
+        if not n.get("cipher"):
+            n["cipher"] = "auto"
+        if "alterId" not in n and "alter-id" not in n:
+            n["alterId"] = "0"
+        if not n.get("uuid"):
+            n["uuid"] = "00000000-0000-0000-0000-000000000000"
+    elif t in ("trojan", "anytls"):
+        if n.get("password") is None:
+            n["password"] = ""
+
     # Strip non-protocol generator tag (not a connection field; avoids 500+ parser warnings).
     n.pop("x-toolall-mihomo", None)
     # Hysteria v1: protocol none means plain UDP; up/down must be unit strings (Concord req_string + parse_bps).

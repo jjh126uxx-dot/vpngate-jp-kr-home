@@ -237,5 +237,20 @@ class CloudAggregateTests(unittest.TestCase):
         self.assertTrue(all(m.startswith("[JP] ") for m in jp_vis[1:]))
 
 
+    def test_broken_upstream_fields_never_break_mihomo_whole_file(self):
+        hy_bad = bca.clean_base_node({"name": "hy", "type": "hysteria2", "server": "1.2.3.4", "port": 443, "password": "p", "obfs": "salamander"})
+        self.assertNotIn("obfs", hy_bad)
+        hy_bad2 = bca.clean_base_node({"name": "hy2", "type": "hysteria2", "server": "1.2.3.4", "port": 443, "password": "p", "obfs": "http"})
+        self.assertNotIn("obfs", hy_bad2)
+        hy_ok = bca.clean_base_node({"name": "hy3", "type": "hysteria2", "server": "1.2.3.4", "port": 443, "password": "p", "obfs": "salamander", "obfs-password": "secret"})
+        self.assertEqual(hy_ok["obfs"], "salamander")
+        self.assertEqual(hy_ok["obfs-password"], "secret")
+        ss_n = bca.clean_base_node({"name": "ss", "type": "ss", "server": "1.2.3.4", "port": 8388})
+        self.assertEqual(ss_n["cipher"], "aes-256-gcm")
+        self.assertTrue(ss_n["password"])
+        vm_n = bca.clean_base_node({"name": "vm", "type": "vmess", "server": "1.2.3.4", "port": 443, "uuid": "04812b68-47ad-48ee-b96d-ab9127679634"})
+        self.assertEqual(vm_n["cipher"], "auto")
+        self.assertEqual(vm_n["alterId"], "0")
+
 if __name__ == "__main__":
     unittest.main()
