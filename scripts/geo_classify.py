@@ -314,7 +314,7 @@ for _item in COUNTRIES:
             _NON_ASCII_ALIAS_MAP[_alias] = _c
         elif (
             _alias.isascii()
-            and len(_alias) >= 4
+            and len(_alias) >= 3
             and _alias.lower() not in {"state", "north", "south", "united", "china", "india", "turkey", "chile", "niger", "jordan", "georgia", "guinea"}
         ):
             _ASCII_ALIAS_MAP[_alias] = _c

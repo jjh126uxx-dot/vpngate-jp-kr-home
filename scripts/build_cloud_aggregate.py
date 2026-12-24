@@ -240,7 +240,7 @@ def build_cloud_groups(all_nodes: list[dict], meta_by_name: dict[str, tuple[bool
     res_labels = [country_label(c, True) for c in res_codes]
     norm_labels = [country_label(c, False) for c in normal_codes]
 
-    top_auto_children = normal_auto_groups or (res_auto_groups if not normal_auto_groups else [])
+    top_auto_children = normal_auto_groups or res_auto_groups
     master_children = ["🚀 自动选择", "🌍 全部节点"] + (["🏠 住宅"] if res_codes else []) + norm_labels + res_labels
     all_children = ["🚀 自动选择"] + (["🏠 住宅"] if res_codes else []) + norm_labels + res_labels + all_leaf_names
 
