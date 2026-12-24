@@ -252,5 +252,23 @@ class CloudAggregateTests(unittest.TestCase):
         self.assertEqual(vm_n["cipher"], "auto")
         self.assertEqual(vm_n["alterId"], "0")
 
+    def test_null_fields_stripped_from_provider_payloads_for_mihomo(self):
+        raw = {'name': 'null-test', 'type': 'vmess', 'server': '1.2.3.4', 'port': 443, 'uuid': '04812b68-47ad-48ee-b96d-ab9127679634', 'cipher': 'auto', 'alterId': 0, 'network': 'ws', 'ws-opts': {'path': '/ws', 'headers': {'Host': None, 'X-Keep': 'yes'}}, 'auth': None, 'sni': None}
+        cleaned = bca.clean_base_node(raw)
+        def assert_no_none(v):
+            if isinstance(v, dict):
+                assert all(x is not None for x in v.values()), v
+                for x in v.values(): assert_no_none(x)
+            elif isinstance(v, list):
+                assert all(x is not None for x in v), v
+                for x in v: assert_no_none(x)
+        assert_no_none(cleaned)
+        self.assertNotIn("auth", cleaned)
+        self.assertEqual(cleaned["ws-opts"]["headers"], {"X-Keep": "yes"})
+        cfg = bca.build_from_documents([({"key": "nk", "label": "N"}, {"proxies": [raw]}, "t")], {})
+        for pdef in cfg["proxy-providers"].values():
+            for item in pdef["payload"]:
+                assert_no_none(item)
+
 if __name__ == "__main__":
     unittest.main()

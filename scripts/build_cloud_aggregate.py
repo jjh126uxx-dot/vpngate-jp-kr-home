@@ -75,6 +75,13 @@ BANNER_NAME_RE = re.compile(
 )
 
 
+def _strip_nulls(value: Any) -> Any:
+    if isinstance(value, dict):
+        return {k: _strip_nulls(v) for k, v in value.items() if v is not None}
+    if isinstance(value, list):
+        return [_strip_nulls(v) for v in value if v is not None]
+    return value
+
 def clean_base_node(raw: dict) -> dict:
     n = build.normalize_node(raw)
     # Remove informational/provider metadata keys that do not belong to standalone inline outbounds
@@ -134,6 +141,7 @@ def clean_base_node(raw: dict) -> dict:
             if plain is not None and str(plain) != "":
                 n["auth-str"] = str(plain)
         n.pop("auth_str", None)
+    n = _strip_nulls(n)
     return n
 
 def is_info_entry(raw: dict) -> bool:
