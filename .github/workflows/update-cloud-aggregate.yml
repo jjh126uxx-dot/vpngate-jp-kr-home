@@ -113,7 +113,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add cloud-aggregate.yaml output/cloud-aggregate-stats.json output/node-loss-audit.json output/build-input-manifest.json exit-audit-cache.json .cache/cloud-geo-cache.json || true
+          git add cloud-aggregate.yaml output/cloud-aggregate-stats.json output/node-loss-audit.json output/build-input-manifest.json exit-audit-cache.json || true
+          git add -f .cache/cloud-geo-cache.json || true
           if [ -n "${PRIVATE_SOURCE_URL}" ]; then
             if git diff --cached | grep -F "${PRIVATE_SOURCE_URL}" >/dev/null 2>&1; then
               echo "Refusing to push: private URL leaked in staged diff" >&2
@@ -125,17 +126,18 @@ jobs:
           else
             git commit -m "chore: refresh cloud self-contained aggregate"
           fi
+          # Rebase onto latest main FIRST, then ALWAYS push committed commit (never break on clean tree).
           for attempt in 1 2 3 4 5; do
-            git pull --rebase --strategy-option=theirs origin main || true
-            if git diff --cached --quiet && git diff --quiet; then
-              break
-            fi
+            git pull --rebase --strategy-option=theirs origin main || git rebase --abort || true
             if git push origin HEAD:main; then
-              echo "pushed cloud-aggregate.yaml"
+              echo pushed-cloud-aggregate
               break
             fi
+            echo retry-push-attempt $attempt
             sleep $((attempt * 4))
           done
+          git fetch origin main
+          git merge-base --is-ancestor HEAD origin/main && echo verified-on-remote-main
           # Purge jsDelivr CDN cache so mainland / CDN clients immediately get the latest nodes
           curl -fsS --max-time 12 "https://purge.jsdelivr.net/gh/jjh126uxx-dot/vpngate-jp-kr-home@main/cloud-aggregate.yaml" || echo "purge non-fatal failed"
         env:

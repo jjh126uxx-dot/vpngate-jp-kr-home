@@ -232,6 +232,24 @@ def trigger_cloud_action(reason: str = "local-subscriptions-updated") -> None:
         log(f"dispatch failed (non-fatal): {exc}")
 
 
+MIHOMO_PRECHECK_BINARIES = [Path('C:/Users/Administrator/Documents/Codex/2026-12-23/socks5-30-https-raw-githubusercontent-com-2/radarhub-import/mihomo/mihomo-windows-amd64.exe')]
+
+
+def local_mihomo_precheck(yaml_text: str) -> None:
+    exe = next((p for p in MIHOMO_PRECHECK_BINARIES if p.exists()), None)
+    if exe is None:
+        return
+    tmp_dir = Path(tempfile.mkdtemp(prefix='mihomo-gate-', dir='I:/flclash-tmp' if Path('I:/flclash-tmp').exists() else None))
+    try:
+        cfg_path = tmp_dir / 'config.yaml'
+        cfg_path.write_text(yaml_text, encoding='utf-8')
+        proc = subprocess.run([str(exe), '-t', '-d', str(tmp_dir), '-f', str(cfg_path)], capture_output=True, text=True, timeout=60)
+        if proc.returncode != 0:
+            raise AssertionError('local mihomo -t precheck FAILED; refusing push: ' + proc.stdout[-600:] + proc.stderr[-300:])
+        log('local mihomo -t precheck PASS')
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+
 def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
     started = time.time()
     source_docs, branch_snaps = read_local_source_snapshots()
@@ -252,6 +270,7 @@ def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
             if isinstance(v, str):
                 assert not re.search(r"[?&](?:token|api_key|access_token)=", v, re.I), "token-like query param in node"
 
+    local_mihomo_precheck(yaml_text)
     digest = __import__("hashlib").sha256(yaml_text.encode("utf-8")).hexdigest()
     prev_state = {}
     if STATE_FILE.exists():
