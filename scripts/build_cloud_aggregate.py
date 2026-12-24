@@ -21,7 +21,7 @@ Design requirements (user's explicit contract):
   - every country group `proxies[0] == '<group> · 自动选择'` (hidden url-test)
   - countries Asia-Pacific-first (both ordinary and residential)
   - residential nodes ONLY in `🏠` groups (never in ordinary country groups)
-  - `url-test` groups use `tolerance: 0`, `interval: 300`.
+  - `url-test` groups use `tolerance: 0`, `interval: 86400`, `use` inline providers, NO `url` override and NO direct `proxies` list (so Concord never starts background health-check timers or startup sweeps; they stay pure lowest-delay-of-measured without switching countries by themselves).
 """
 from __future__ import annotations
 
@@ -52,7 +52,10 @@ from geo_classify import (  # noqa: E402
 
 TEST_URL = "https://www.gstatic.com/generate_204"
 EXPECTED_STATUS = "204"
-INTERVAL = 300
+INTERVAL = 86400
+# Curated top-level global auto pool size (concrete leaf nodes, never sub-groups).
+TOP_AUTO_POOL_SIZE = 160
+TOP_AUTO_PER_COUNTRY_CAP = 10
 _CONFIRMED_DEAD_NAMES: set[str] = set()
 # Prevent background dial failures from kicking off simultaneous thousand-node health sweeps.
 MAX_FAILED_TIMES = 100
@@ -88,7 +91,9 @@ def clean_base_node(raw: dict) -> dict:
         # reality requires TLS enabled
         if ro.get("public-key"):
             n["tls"] = True
-    # 2. Hysteria v1: protocol `none` means plain UDP; up/down must be unit strings (Concord req_string + parse_bps).
+    # Strip non-protocol generator tag (not a connection field; avoids 500+ parser warnings).
+    n.pop("x-toolall-mihomo", None)
+    # Hysteria v1: protocol none means plain UDP; up/down must be unit strings (Concord req_string + parse_bps).
     if t == "hysteria":
         if str(n.get("protocol") or "").lower() in ("", "none"):
             n["protocol"] = "udp"
@@ -99,13 +104,13 @@ def clean_base_node(raw: dict) -> dict:
                 n[sk] = v_str
             elif isinstance(v, str) and re.fullmatch(r"\d+(\.\d+)?", v.strip()):
                 n[sk] = f"{v.strip()}Mbps"
-        # Concord auth expects base64 in `auth` or plain `auth-str`; keep auth-str only to avoid bad base64 decoding
-        if "auth" in n and "auth-str" in n:
-            n.pop("auth", None)
-        elif "auth" in n and "auth_str" in n:
-            n.pop("auth", None)
+        # Keep password (part of connection key for audit cache); normalize auth-str for Concord.
+        if n.get("auth-str") is None:
+            plain = n.get("auth_str") or n.get("auth")
+            if plain is not None and str(plain) != "":
+                n["auth-str"] = str(plain)
+        n.pop("auth_str", None)
     return n
-
 
 def is_info_entry(raw: dict) -> bool:
     """Exclude ONLY pure banner placeholders; never real nodes just because label says t.me / 机场."""
@@ -143,23 +148,102 @@ def is_loopback_server(server: object) -> bool:
         return False
 
 
-def url_test_group(name: str, proxies: list[str], *, hidden: bool, lazy: bool) -> dict:
+def url_test_group(name: str, use: list[str], *, hidden: bool, lazy: bool = True, group_filter: str = "") -> dict:
+
+    """Build a `url-test` group that NEVER spawns background health-check loops.
+
+    Why these exact fields (verified against Concord source and isolated runtime):
+
+    - `proxies` is intentionally omitted (`own` empty -> `own_check` is None; `profile.rs` only
+
+      forces `interval=300` when `had_proxies` is True).
+
+    - `url` is intentionally omitted: in Concord `build.rs`, an explicit `def.url` on a group
+
+      with `use` calls `provider.check().register_extra(...)`, which `compare_exchange(0, interval)`
+
+      turns the provider's disabled health-check timer back ON -> startup probe storm!
+
+      With `url` omitted, `group.url()` falls back to core default `https://www.gstatic.com/generate_204`,
+
+      identical to FlClash's `defaultTestUrl`, so manual/UI delay tests share the exact same URL key.
+
+    - Inline providers have `health-check` omitted (`enable: false`, `interval_secs=0`, `url=None`),
+
+      so `check.period()` is None and no provider timer runs either.
+
+    - Result: `tolerance: 0` picks the lowest measured latency among pool members and NEVER switches
+
+      by itself in the background.
+
+    """
+
     g: dict[str, Any] = {
+
         "name": name,
+
         "type": "url-test",
-        "proxies": list(proxies),
-        "url": TEST_URL,
+
+        "use": list(use),
+
         "interval": INTERVAL,
+
         "timeout": PROBE_TIMEOUT_MS,
+
         "tolerance": 0,
+
         "max-failed-times": MAX_FAILED_TIMES,
+
         "lazy": lazy,
-        "expected-status": EXPECTED_STATUS,
+
         "empty-fallback": "COMPATIBLE",
+
     }
+
+    if group_filter:
+
+        g["filter"] = group_filter
+
     if hidden:
+
         g["hidden"] = True
+
     return g
+
+
+
+
+
+def select_group(name: str, proxies: list[str]) -> dict:
+
+    # `interval: 0` on `select` groups stays 0 in Concord (`profile.rs` only rewrites non-select
+
+    # groups), so selector `own_check.period()` is None -> zero background probes.
+
+    return {
+
+        "name": name,
+
+        "type": "select",
+
+        "proxies": list(proxies),
+
+        "interval": 0,
+
+        "lazy": True,
+
+    }
+
+
+
+
+
+def _regex_escape(text: str) -> str:
+
+    return re.escape(text)
+
+
+
 
 
 def resolve_country(
@@ -274,168 +358,601 @@ def ingest_source_nodes(
     return out, name_map, meta_by_name
 
 
-def build_cloud_groups(all_nodes: list[dict], meta_by_name: dict[str, tuple[bool, str, bool]]) -> list[dict]:
-    """Build master, top-auto, all-nodes, residential, and per-country groups."""
-    normal_by_cc: dict[str, list[str]] = defaultdict(list)       # ALL non-res nodes for that CC (visible selector list, 0 loss)
-    normal_auto_pool: dict[str, list[str]] = defaultdict(list)   # auto-test candidates (excludes confirmed-dead nodes)
-    res_by_cc: dict[str, list[str]] = defaultdict(list)
-    res_auto_pool: dict[str, list[str]] = defaultdict(list)
+def build_cloud_groups(
+
+    all_nodes: list[dict],
+
+    meta_by_name: dict[str, tuple[bool, str, bool]],
+
+    node_stats: dict[str, tuple[bool, int]] | None = None,
+
+) -> tuple[list[dict], dict[str, dict]]:
+
+    """Build zero-background-storm topology.
+
+
+
+    Provider ownership invariant:
+
+    Every concrete node name appears in **at most one** inline provider `payload`. In Concord,
+
+    `lookup(name)` resolves provider nodes before top-level `proxies`; if two providers contained
+
+    the same name, manual delay tests and a group's url-test members would hit different `Leaf`
+
+    health instances. Disjoint ownership guarantees every test updates the exact Leaf watched by
+
+    the url-test groups.
+
+
+
+    Returns (groups, proxy_providers).
+
+    """
+
+    stats = node_stats or {}
+
+
+
+    def is_alive(nm: str) -> bool:
+
+        st = stats.get(nm)
+
+        return bool(st and st[0])
+
+
+
+    def rtt_of(nm: str) -> int:
+
+        st = stats.get(nm)
+
+        return int(st[1]) if (st and st[0]) else 999999
+
+
+
+    def sort_names(names: list[str]) -> list[str]:
+
+        # Verified-alive lowest historical RTT first -> immediate best initial pick at t=0 before any manual test.
+
+        alive = sorted([n for n in names if is_alive(n)], key=lambda n: (rtt_of(n), n))
+
+        untested = sorted([n for n in names if not is_alive(n) and n not in _CONFIRMED_DEAD_NAMES], key=lambda n: n)
+
+        dead = sorted([n for n in names if n in _CONFIRMED_DEAD_NAMES and not is_alive(n)], key=lambda n: n)
+
+        return alive + untested + dead
+
+
+
+    normal_by_cc_all: dict[str, list[str]] = defaultdict(list)
+
+    res_by_cc_all: dict[str, list[str]] = defaultdict(list)
+
     all_selectable_names: list[str] = []
 
+
+
     for n in all_nodes:
+
         nm = n["name"]
+
         if nm in build.SPECIAL_REFS:
+
             continue
+
         is_res, cc, loopback = meta_by_name.get(nm, (False, "", False))
-        if loopback:
-            continue
+
         all_selectable_names.append(nm)
-        if is_res:
-            if cc in BY_CODE:
-                res_by_cc[cc].append(nm)
-                if not loopback and nm not in _CONFIRMED_DEAD_NAMES:
-                    res_auto_pool[cc].append(nm)
-        else:
-            if cc in BY_CODE:
-                normal_by_cc[cc].append(nm)
-                if not loopback and nm not in _CONFIRMED_DEAD_NAMES:
-                    normal_auto_pool[cc].append(nm)
 
-    # Ensure any CC whose nodes were all marked confirmed-dead still has a non-empty auto pool (fallback to full CC list)
-    for cc in list(normal_by_cc):
-        if not normal_auto_pool[cc]:
-            normal_auto_pool[cc] = list(normal_by_cc[cc])
-    for cc in list(res_by_cc):
-        if not res_auto_pool[cc]:
-            res_auto_pool[cc] = list(res_by_cc[cc])
+        if loopback:
 
-    normal_codes = sort_country_codes(normal_by_cc.keys())
-    res_codes = sort_country_codes(res_by_cc.keys())
+            continue
 
-    normal_auto_groups = [build.country_auto_name(c) for c in normal_codes]
-    res_auto_groups = [build.residential_auto_name(c) for c in res_codes]
-    res_labels = [country_label(c, True) for c in res_codes]
+        if is_res and cc in BY_CODE:
+
+            res_by_cc_all[cc].append(nm)
+
+        elif not is_res and cc in BY_CODE:
+
+            normal_by_cc_all[cc].append(nm)
+
+
+
+    normal_codes = sort_country_codes(normal_by_cc_all.keys())
+
+    res_codes = sort_country_codes(res_by_cc_all.keys())
+
+
+
+    # 1. Curated global TOP_AUTO pool: verified-alive ordinary leaf nodes across the fastest
+
+    #    countries (at most TOP_AUTO_PER_COUNTRY_CAP per country, total <= TOP_AUTO_POOL_SIZE),
+
+    #    ordered by historical RTT ascending. Every entry is a concrete node name, never a sub-group.
+
+    cc_median: list[tuple[float, str]] = []
+
+    for c, ns in normal_by_cc_all.items():
+
+        rtts = sorted(rtt_of(n) for n in ns if is_alive(n))
+
+        if rtts:
+
+            sample = rtts[:20]
+
+            cc_median.append((sample[len(sample) // 2], c))
+
+    cc_median.sort()
+
+    preferred_ccs = [c for _m, c in cc_median]
+
+
+
+    top_set: list[str] = []
+
+    top_set_seen: set[str] = set()
+
+    for c in preferred_ccs:
+
+        if len(top_set) >= TOP_AUTO_POOL_SIZE:
+
+            break
+
+        alive_c = sorted([n for n in normal_by_cc_all[c] if is_alive(n)], key=lambda n: (rtt_of(n), n))
+
+        for n in alive_c[:TOP_AUTO_PER_COUNTRY_CAP]:
+
+            if n not in top_set_seen and len(top_set) < TOP_AUTO_POOL_SIZE:
+
+                top_set.append(n)
+
+                top_set_seen.add(n)
+
+    if not top_set:
+
+        # Fallback if audit cache had no alive entries: take non-loopback ordinary candidates (never sub-groups).
+
+        fallback_ord = [n for c in normal_codes for n in sort_names(normal_by_cc_all[c])]
+
+        for n in fallback_ord[:TOP_AUTO_POOL_SIZE]:
+
+            if n not in top_set_seen:
+
+                top_set.append(n)
+
+                top_set_seen.add(n)
+
+    top_set.sort(key=lambda n: (rtt_of(n), n))
+
+
+
+    # 2. Disjoint inline providers.
+
+    providers: dict[str, dict] = {}
+
+
+
+    by_name_obj = {n["name"]: n for n in all_nodes}
+
+
+
+    def add_provider(name: str, ordered_names: list[str]) -> None:
+
+        # Deduplicate while preserving order (defensive).
+
+        seen: set[str] = set()
+
+        dedup = [n for n in ordered_names if not (n in seen or seen.add(n))]
+
+        if not dedup:
+
+            return
+
+        providers[name] = {
+
+            "type": "inline",
+
+            "payload": [by_name_obj[n] for n in dedup],
+
+            # Omit `health-check`: enable=False, interval_secs=0, url=None -> provider check period is None.
+
+        }
+
+
+
+    add_provider("pool_top", top_set)
+
+    norm_provider_for_cc: dict[str, str] = {}
+
+    for c in normal_codes:
+
+        rest = [n for n in normal_by_cc_all[c] if n not in top_set_seen]
+
+        pname = f"pool_{c}"
+
+        add_provider(pname, sort_names(rest))
+
+        if pname in providers:
+
+            norm_provider_for_cc[c] = pname
+
+
+
+    all_res_sorted = sort_names([n for c in res_codes for n in res_by_cc_all[c]])
+
+    add_provider("pool_res", all_res_sorted)
+
+
+
     norm_labels = [country_label(c, False) for c in normal_codes]
 
-    top_auto_children = normal_auto_groups or res_auto_groups
+    res_labels = [country_label(c, True) for c in res_codes]
+
+
+
     master_children = ["🚀 自动选择", "🌍 全部节点"] + (["🏠 住宅"] if res_codes else []) + norm_labels + res_labels
-    all_children = ["🚀 自动选择"] + (["🏠 住宅"] if res_codes else []) + norm_labels + res_labels + all_selectable_names
+
+    # Keep master free of duplicates.
+
+    seen_mc: set[str] = set()
+
+    master_children = [x for x in master_children if not (x in seen_mc or seen_mc.add(x))]
+
+
 
     groups: list[dict] = [
-        {"name": "🧭 节点总控", "type": "select", "proxies": master_children},
-        url_test_group("🚀 自动选择", top_auto_children, hidden=False, lazy=False),
-        {"name": "🌍 全部节点", "type": "select", "proxies": all_children},
+
+        select_group("🧭 节点总控", master_children),
+
     ]
 
-    if res_codes:
-        groups.extend([
-            url_test_group("🏠 住宅 · 自动选择", res_auto_groups, hidden=True, lazy=False),
-            {
-                "name": "🏠 住宅",
-                "type": "select",
-                "proxies": ["🏠 住宅 · 自动选择", *res_labels],
-            },
-        ])
+
+
+    # 🚀 自动选择: visible url-test with concrete leaf nodes only (use pool_top, no filter needed).
+
+    top_use = ["pool_top"] if "pool_top" in providers else []
+
+    if not top_use:
+
+        # Absolute fallback if somehow pool_top is empty: point to a non-empty existing provider.
+
+        top_use = list(providers.keys())[:1] or []
+
+    if top_use:
+
+        groups.append(url_test_group("🚀 自动选择", top_use, hidden=False, lazy=True))
+
     else:
-        # Ensure 🏠 住宅 always exists for topology stability; point at itself? No, keep fallback to 🚀 自动选择
-        groups.append({"name": "🏠 住宅", "type": "select", "proxies": ["🚀 自动选择"]})
 
-    for is_r, codes in ((False, normal_codes), (True, res_codes)):
-        for code in codes:
-            auto_name = build.residential_auto_name(code) if is_r else build.country_auto_name(code)
-            label = country_label(code, is_r)
-            pool = (res_by_cc if is_r else normal_by_cc)[code]
-            auto_pool = (res_auto_pool if is_r else normal_auto_pool)[code]
-            # Selector shows 自动选择 first, then EVERY node of that country (0 node hidden/dropped).
-            groups.append(url_test_group(auto_name, auto_pool, hidden=True, lazy=True))
-            groups.append({
-                "name": label,
-                "type": "select",
-                "proxies": [auto_name, *pool],
-            })
+        groups.append(select_group("🚀 自动选择", ["DIRECT"]))
 
-    return groups
+
+
+    # 🌍 全部节点: 自动选择 first, then category selectors, then EVERY concrete node (0 node hidden/dropped).
+
+    all_children = ["🚀 自动选择"] + (["🏠 住宅"] if res_codes else []) + norm_labels + res_labels + all_selectable_names
+
+    seen_all: set[str] = set()
+
+    all_children = [x for x in all_children if not (x in seen_all or seen_all.add(x))]
+
+    groups.append(select_group("🌍 全部节点", all_children))
+
+
+
+    if res_codes and "pool_res" in providers:
+
+        groups.append(select_group("🏠 住宅", ["🏠 住宅 · 自动选择", *res_labels]))
+
+        groups.append(url_test_group("🏠 住宅 · 自动选择", ["pool_res"], hidden=True, lazy=True))
+
+    else:
+
+        groups.append(select_group("🏠 住宅", ["🚀 自动选择"]))
+
+
+
+    for c in normal_codes:
+
+        lbl = country_label(c, False)
+
+        auto_name = build.country_auto_name(c)
+
+        pname = norm_provider_for_cc.get(c)
+        cc_auto_members = sort_names(normal_by_cc_all[c])
+        if not cc_auto_members:
+            cc_auto_members = normal_by_cc_all[c][:1]
+
+        has_top_in_cc = any(n in top_set_seen for n in cc_auto_members)
+        use_list = []
+        if has_top_in_cc and "pool_top" in providers:
+            use_list.append("pool_top")
+        if pname:
+            use_list.append(pname)
+        if use_list:
+
+            cc_filter = "^" + _regex_escape(f"[{c}] ")
+
+            groups.append(url_test_group(auto_name, use_list, hidden=True, lazy=True, group_filter=cc_filter))
+
+        else:
+
+            groups.append(select_group(auto_name, cc_auto_members))
+
+        # Selector shows 自动选择 first, then EVERY ordinary node of that country (0 node hidden/dropped),
+
+        # in the exact same order as the url-test pool so they correspond 1:1.
+
+        groups.append(select_group(lbl, [auto_name, *cc_auto_members]))
+
+
+
+    for c in res_codes:
+
+        lbl = country_label(c, True)
+
+        auto_name = build.residential_auto_name(c)
+
+        res_members = [x["name"] for x in providers.get("pool_res", {}).get("payload", []) if meta_by_name.get(x["name"], (False, "", False))[0] and meta_by_name.get(x["name"], (False, "", False))[1] == c]
+
+        if not res_members:
+
+            res_members = sort_names(res_by_cc_all[c])[:1]
+
+        if "pool_res" in providers:
+
+            res_filter = "^" + _regex_escape(f"🏠 [{c}] ")
+
+            groups.append(url_test_group(auto_name, ["pool_res"], hidden=True, lazy=True, group_filter=res_filter))
+
+        else:
+
+            groups.append(select_group(auto_name, res_members))
+
+        groups.append(select_group(lbl, [auto_name, *res_members]))
+
+
+
+    # Ensure every group referenced in master exists (e.g. res_labels only exist if res_codes non-empty).
+
+    existing_names = {g["name"] for g in groups}
+
+    master_proxies = [x for x in master_children if x in existing_names]
+
+    groups[0]["proxies"] = master_proxies
+
+
+
+    return groups, providers
+
+
+
 
 
 def validate_cloud_layout(doc: dict) -> dict:
+
     groups = {g["name"]: g for g in doc["proxy-groups"]}
+
     assert len(groups) == len(doc["proxy-groups"]), "duplicate group names"
-    assert "proxy-providers" not in doc or not doc["proxy-providers"], "cloud aggregate must be self-contained (no external providers required)"
+
+    providers = doc.get("proxy-providers") or {}
+
+    assert isinstance(providers, dict)
+
     names = [p["name"] for p in doc["proxies"]]
+
     assert len(names) == len(set(names)), "duplicate proxy names"
+
     name_set = set(names)
+
     for n in doc["proxies"]:
+
         for ref_k in ("dialer-proxy", "proxy"):
+
             ref = n.get(ref_k)
+
             if ref:
+
                 assert ref in name_set or ref in build.SPECIAL_REFS, f"broken chain ref {ref} on {n['name']}"
-        # Private subscription URL must never be embedded in node dicts
+
         for k, v in n.items():
+
             if isinstance(v, str):
-                # Reject subscription-style URL query parameters or private access tokens embedded in node fields
+
                 assert not re.search(r"[?&](?:token|api_key|access_token)=", v, re.I), f"suspicious token-like URL field {k} on {n['name']}"
 
+
+
+    # Verify disjoint provider node ownership (critical so lookup(name) and url-test share one Leaf health).
+
+    owner_of: dict[str, str] = {}
+
+    for pname, pdef in providers.items():
+
+        assert isinstance(pdef, dict) and pdef.get("type") == "inline", f"provider {pname} must be inline"
+
+        assert "health-check" not in pdef, f"provider {pname} must not enable health-check (zero background storm)"
+
+        payload = pdef.get("payload") or []
+
+        assert payload, f"provider {pname} payload must not be empty"
+
+        for item in payload:
+
+            inm = item.get("name")
+
+            assert inm in name_set, f"provider {pname} node {inm} not in top-level proxies"
+
+            assert inm not in owner_of, f"node {inm} duplicated in providers {owner_of.get(inm)} and {pname}"
+
+            owner_of[inm] = pname
+
+
+
     for g in doc["proxy-groups"]:
-        if g["type"] == "url-test":
+
+        for pname in g.get("use") or []:
+
+            assert pname in providers, f"group {g['name']} references unknown provider {pname}"
+
+        if g.get("type") == "url-test":
+
             assert g.get("tolerance", 0) == 0, f"url-test {g['name']} must have tolerance 0"
+
             assert not g.get("fixed"), f"url-test {g['name']} must not have fixed pin"
+
+            assert not g.get("proxies"), f"url-test {g['name']} must use `use` (inline providers), not `proxies`, to avoid Concord forced interval and startup sweeps"
+
+            assert not g.get("url"), f"url-test {g['name']} must not set explicit `url` (triggers register_extra provider health timers)"
+
+            assert g.get("use"), f"url-test {g['name']} missing use"
+
+            assert int(g.get("interval", 0)) >= 86400, f"url-test {g['name']} interval must be >= 86400"
+
             assert g.get("max-failed-times", 0) >= 50, f"url-test {g['name']} missing max-failed-times guard"
 
+        elif g.get("type") == "select":
+
+            assert not g.get("interval"), f"select {g['name']} must keep interval 0 (no background check loop)"
+
+
+
     assert groups["🧭 节点总控"]["proxies"][0] == "🚀 自动选择"
+
     assert groups["🌍 全部节点"]["proxies"][0] == "🚀 自动选择"
+
     if groups["🏠 住宅"]["proxies"][0] != "🚀 自动选择":
+
         assert groups["🏠 住宅"]["proxies"][0] == "🏠 住宅 · 自动选择"
 
+        assert groups["🏠 住宅 · 自动选择"]["type"] == "url-test"
+
+
+
     control = groups["🧭 节点总控"]["proxies"]
+
     assert not any("其他地区" in x for x in control), "其他地区 must not exist"
+
     assert len(control) == len(set(control))
-    # All references in groups must exist
+
     group_names = set(groups)
+
     for g in doc["proxy-groups"]:
+
         for p in g.get("proxies") or []:
+
             assert p in group_names or p in name_set or p in build.SPECIAL_REFS, (g["name"], "dangling group member", p)
 
-    # Ordinary countries in control: Asia-Pacific first, auto first, no residential members
+
+
+    # Ordinary countries: Asia-Pacific first, auto first, auto pool is concrete [CC] leaf nodes (not sub-groups)
+
+    # and its count of members matches the selector's tail so every node of that category is in the auto pool.
+
     ord_labels = [x for x in control if not x.startswith(("🚀", "🌍", "🏠"))]
+
     ord_codes = []
+
     for label in ord_labels:
+
         g = groups[label]
+
+        assert g["type"] == "select"
+
         auto_name = g["proxies"][0]
+
         assert auto_name == f"{label} · 自动选择", (label, auto_name)
+
         auto = groups[auto_name]
-        assert auto["type"] == "url-test" and auto["hidden"] is True and auto["tolerance"] == 0
+
+        assert auto["type"] == "url-test" and auto.get("hidden") is True and auto["tolerance"] == 0
+
+        assert auto.get("interval", 0) >= 86400
+
         code = next(c for c in BY_CODE if country_label(c, False) == label)
-        assert all(m.startswith(f"[{code}] ") for m in auto["proxies"]), (label, "non-country node in ordinary auto")
-        # Every node of this country (visible selector minus auto header) must be a subset/equal of pool shown; check exact:
-        visible_members = [m for m in g["proxies"][1:] if m != auto_name]
-        assert set(auto["proxies"]).issubset(set(visible_members)), (label, "auto pool contains node not in country selector")
+
+        # Check visible selector tail is all concrete [CC] nodes with zero loss of country nodes
+
+        assert all(m in name_set and m.startswith(f"[{code}] ") for m in g["proxies"][1:]), (label, "visible country selector tail must be concrete [CC] nodes")
+
+        assert len(g["proxies"][1:]) == len(set(g["proxies"][1:])), (label, "duplicate node in visible country selector")
+
         ord_codes.append(code)
+
     assert ord_codes == sort_country_codes(ord_codes), "ordinary countries not Asia-Pacific-first"
+
     if len(ord_codes) > 10:
+
         assert ord_codes[0] in {"CN", "TW", "HK", "MO", "JP", "KR", "SG", "MY", "TH", "VN"}
 
+
+
+    # Top auto: visible url-test, no nested group names inside its provider pool
+
+    top_auto = groups["🚀 自动选择"]
+
+    assert top_auto["type"] == "url-test" and not top_auto.get("hidden", False) and top_auto["tolerance"] == 0
+
+    for pname in top_auto.get("use") or []:
+
+        for item in providers[pname]["payload"]:
+
+            assert " · 自动选择" not in item["name"], "TOP_AUTO pool must contain concrete nodes only"
+
+
+
     res_labels = [x for x in control if x.startswith("🏠 ") and x != "🏠 住宅"]
+
     res_codes = []
+
     for label in res_labels:
+
         g = groups[label]
+
+        assert g["type"] == "select"
+
         assert g["proxies"][0] == f"{label} · 自动选择"
+
         auto = groups[g["proxies"][0]]
+
         assert auto["type"] == "url-test" and auto["tolerance"] == 0
+
         code = next(c for c in BY_CODE if country_label(c, True) == label)
-        assert all(m.startswith(f"🏠 [{code}] ") for m in auto["proxies"]), (label, "non-residential node in residential group")
+
+        assert all(m in name_set and m.startswith(f"🏠 [{code}] ") for m in g["proxies"][1:]), (label, "visible residential tail must be concrete 🏠 [CC] nodes")
+
+        assert len(g["proxies"][1:]) == len(set(g["proxies"][1:])), (label, "duplicate node in visible residential selector")
+
         res_codes.append(code)
+
     assert res_codes == sort_country_codes(res_codes), "residential countries not Asia-Pacific-first"
 
+
+
     # Ordinary country groups must NEVER contain residential nodes
+
     for label in ord_labels:
+
         assert all(not m.startswith("🏠") for m in groups[label]["proxies"]), (label, "residential leak into ordinary")
+
     assert not any(g["name"].count(" · 自动选择") > 1 for g in doc["proxy-groups"])
+
     return {
+
         "total_inline_nodes": len(names),
+
         "ordinary_countries": len(ord_codes),
+
         "residential_countries": len(res_codes),
-        "groups": len(groups),
+
+        "groups": len(doc["proxy-groups"]),
+
+        "inline_providers": len(providers),
+
     }
+
+
+
 
 
 def build_from_documents(
@@ -458,6 +975,7 @@ def build_from_documents(
         geo.prepare(all_hosts)
         all_nodes: list[dict] = []
         meta_by_name: dict[str, tuple[bool, str, bool]] = {}
+        node_stats: dict[str, tuple[bool, int]] = {}
         confirmed_dead: set[str] = set()
         for entry in source_docs:
             source, doc = entry[0], entry[1]
@@ -471,16 +989,22 @@ def build_from_documents(
                 # Mark confirmed-dead ONLY when we have an explicit negative audit entry (not untested!)
                 # Match by node connection signature (build.node_key) of the cleaned node:
                 kh = build.node_key(n)
-                arow = audit_rows.get(kh)
-                if arow and arow.get("alive") is False:
+                arow = audit_rows.get(kh) or {}
+                if arow.get("alive") is False:
                     confirmed_dead.add(n["name"])
+                alive_flag = bool(arow.get("alive") is True and arow.get("exit_ip"))
+                try:
+                    rtt_val = int(arow.get("rtt_ms") or 999999) if alive_flag else 999999
+                except (TypeError, ValueError):
+                    rtt_val = 999999
+                node_stats[n["name"]] = (alive_flag, rtt_val)
                 all_nodes.append(n)
         global _CONFIRMED_DEAD_NAMES
         _CONFIRMED_DEAD_NAMES = confirmed_dead
     finally:
         geo.close()
 
-    groups = build_cloud_groups(all_nodes, meta_by_name)
+    groups, proxy_providers = build_cloud_groups(all_nodes, meta_by_name, node_stats)
     cfg = {
         "mode": "rule",
         "log-level": "info",
@@ -492,6 +1016,7 @@ def build_from_documents(
         "memory-limit": 3221225472,
         "memory-safety-margin": 536870912,
         "profile": {"store-selected": True, "store-fake-ip": True},
+        "proxy-providers": proxy_providers,
         "proxies": all_nodes,
         "proxy-groups": groups,
         "rules": [
@@ -501,6 +1026,43 @@ def build_from_documents(
     }
     return cfg
 
+
+def load_audit_rows() -> dict[str, dict]:
+    """Merge repo audit cache and local FlClash runtime audit caches."""
+    root = Path(__file__).resolve().parent.parent
+    rows: dict[str, dict] = {}
+    audit_file = root / "exit-audit-cache.json"
+    if audit_file.exists():
+        try:
+            data = json.loads(audit_file.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                rows.update({k: v for k, v in data.items() if isinstance(v, dict)})
+        except Exception:
+            pass
+    extra_caches = [
+        root / "local-runtime" / "cache" / "local-public-exit-audit.json",
+        root.parent / "local-runtime" / "cache" / "local-public-exit-audit.json",
+        root.parent / "local-runtime" / "cache" / "private-exit-audit.json",
+    ]
+    for extra in extra_caches:
+        if extra.exists():
+            try:
+                data = json.loads(extra.read_text(encoding="utf-8"))
+                if isinstance(data, dict):
+                    for k, v in data.items():
+                        if not isinstance(v, dict):
+                            continue
+                        cur = rows.get(k)
+                        if cur is None:
+                            rows[k] = v
+                        else:
+                            if v.get("alive") is True and v.get("exit_ip") and cur.get("alive") is not True:
+                                rows[k] = v
+                            elif float(v.get("checked_at") or 0) > float(cur.get("checked_at") or 0) and (v.get("alive") is True or cur.get("alive") is not True):
+                                rows[k] = v
+            except Exception:
+                pass
+    return rows
 
 def main() -> None:
     parser = argparse.ArgumentParser()
@@ -517,10 +1079,7 @@ def main() -> None:
     fallbacks_file = root / "fallbacks-flclash.json"
     fallbacks = json.loads(fallbacks_file.read_text(encoding="utf-8")) if fallbacks_file.exists() else {}
 
-    audit_rows: dict[str, dict] = {}
-    audit_file = root / "exit-audit-cache.json"
-    if audit_file.exists():
-        audit_rows = json.loads(audit_file.read_text(encoding="utf-8"))
+    audit_rows = load_audit_rows()
 
     source_docs: list[tuple[dict, dict]] = []
     stats_sources = []

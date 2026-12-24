@@ -30,8 +30,9 @@ class CloudAggregateTests(unittest.TestCase):
         self.assertEqual(groups["🏠 住宅"]["proxies"][0], "🏠 住宅 · 自动选择")
         jp = groups["🇯🇵 日本"]
         self.assertTrue(all(n.startswith("[JP] ") for n in jp["proxies"][1:]))
-        res_tw_auto = groups["🏠 台灣 · 自动选择"]
-        self.assertTrue(all(n.startswith("🏠 ") for n in res_tw_auto["proxies"]))
+        res_tw_vis = groups["🏠 台灣"]
+        self.assertTrue(all(n.startswith("🏠 ") for n in res_tw_vis["proxies"][1:]))
+        self.assertEqual(res_tw_vis["proxies"][0], "🏠 台灣 · 自动选择")
         for g in cfg["proxy-groups"]:
             self.assertNotIn("其他地区", g["name"])
 
@@ -86,10 +87,154 @@ class CloudAggregateTests(unittest.TestCase):
         jp_members = groups["🇯🇵 日本"]["proxies"]
         self.assertEqual(len(jp_members), 2)  # auto group + ordinary_jp
         self.assertTrue(all(not m.startswith("🏠") for m in jp_members))
-        self.assertFalse(any("HY-LOCAL" in m for m in groups["🚀 自动选择"]["proxies"]))
+        self.assertFalse(any("HY-LOCAL" in item["name"] for pname in groups["🚀 自动选择"].get("use", []) for item in cfg["proxy-providers"][pname]["payload"]))
         self.assertTrue(groups["🇯🇵 日本 · 自动选择"]["lazy"] is True)
-        self.assertFalse(groups["🚀 自动选择"]["lazy"])
+        self.assertTrue(groups["🚀 自动选择"]["lazy"] is True)
         self.assertGreaterEqual(cfg.get("memory-limit", 0), 1_000_000_000)
+
+
+
+    def test_zero_storm_url_test_and_flat_auto_pools(self):
+
+        # Build enough ordinary nodes across JP/HK/US so pools exist
+
+        nodes = []
+
+        for i in range(30):
+
+            nodes.append({"name": f"🇯🇵 日本节点{i:02d}", "type": "ss", "server": f"203.0.113.{i+1}", "port": 8388, "cipher": "aes-256-gcm", "password": "p"})
+
+            nodes.append({"name": f"🇭🇰 香港节点{i:02d}", "type": "ss", "server": f"198.51.100.{i+1}", "port": 8388, "cipher": "aes-256-gcm", "password": "p"})
+
+        cfg = bca.build_from_documents([({"key": "srcX", "label": "普通"}, {"proxies": nodes}, "t")], {})
+
+        info = bca.validate_cloud_layout(cfg)
+
+        self.assertEqual(info["total_inline_nodes"], 60)
+
+        groups = {g["name"]: g for g in cfg["proxy-groups"]}
+
+        providers = cfg["proxy-providers"]
+
+        group_names = set(groups)
+
+
+
+        # 1. All url-test groups: no url override, no proxies list, use inline providers, interval >= 86400, tolerance 0
+
+        for g in cfg["proxy-groups"]:
+
+            if g["type"] == "url-test":
+
+                self.assertNotIn("url", g, g["name"])
+
+                self.assertNotIn("proxies", g, g["name"])
+
+                self.assertTrue(g.get("use"))
+
+                self.assertGreaterEqual(g["interval"], 86400)
+
+                self.assertEqual(g["tolerance"], 0)
+
+                self.assertFalse(g.get("fixed"))
+
+            elif g["type"] == "select":
+
+                self.assertEqual(g.get("interval", 0), 0)
+
+
+
+        # 2. TOP_AUTO pool contains ONLY concrete node names (never any group names / 自动选择)
+
+        top_members = []
+
+        for pname in groups["🚀 自动选择"]["use"]:
+
+            top_members.extend(item["name"] for item in providers[pname]["payload"])
+
+        self.assertTrue(top_members)
+
+        self.assertTrue(all(m not in group_names for m in top_members))
+
+        self.assertTrue(all(" · 自动选择" not in m for m in top_members))
+
+
+
+        # 3. Disjoint provider ownership
+
+        seen = set()
+
+        for pdef in providers.values():
+
+            for item in pdef["payload"]:
+
+                self.assertNotIn(item["name"], seen)
+
+                seen.add(item["name"])
+
+            self.assertNotIn("health-check", pdef)
+
+
+
+        # 4. Every ordinary node with a country appears in its country visible selector (0 loss)
+
+        all_vis = []
+
+        for gname, g in groups.items():
+
+            if g["type"] == "select" and not gname.startswith(("🧭", "🏠", "🚀")) and gname != "🌍 全部节点":
+
+                self.assertTrue(gname.endswith("自动选择") is False)
+
+                all_vis.extend(g["proxies"][1:])
+
+        self.assertEqual(len(all_vis), 60)
+
+        self.assertEqual(set(all_vis), {n["name"] for n in cfg["proxies"]})
+
+
+
+    def test_country_auto_and_selector_membership_match(self):
+
+        nodes = [
+
+            {"name": "🇯🇵 日本A", "type": "ss", "server": "203.0.113.101", "port": 8388, "cipher": "aes-256-gcm", "password": "p"},
+
+            {"name": "🇯🇵 日本B", "type": "ss", "server": "203.0.113.102", "port": 8388, "cipher": "aes-256-gcm", "password": "p"},
+
+            {"name": "🇯🇵 家宽C", "type": "ss", "server": "203.0.113.103", "port": 8388, "cipher": "aes-256-gcm", "password": "p"},
+
+        ]
+
+        cfg = bca.build_from_documents([({"key": "s", "label": "普通"}, {"proxies": nodes}, "t")], {})
+
+        bca.validate_cloud_layout(cfg)
+
+        groups = {g["name"]: g for g in cfg["proxy-groups"]}
+
+        providers = cfg["proxy-providers"]
+
+        jp_vis = groups["🇯🇵 日本"]["proxies"]
+
+        # Compute what JP auto url-test will yield (use order then filter)
+
+        jp_auto = groups["🇯🇵 日本 · 自动选择"]
+
+        expected_auto = []
+
+        for pname in jp_auto["use"]:
+
+            for item in providers[pname]["payload"]:
+
+                import re as _re
+
+                if _re.search(jp_auto.get("filter", ""), item["name"]) and item["name"] not in expected_auto:
+
+                    expected_auto.append(item["name"])
+
+        self.assertEqual(jp_vis[1:], expected_auto)
+
+        self.assertTrue(all(m.startswith("[JP] ") for m in jp_vis[1:]))
 
 
 if __name__ == "__main__":

@@ -235,21 +235,7 @@ def trigger_cloud_action(reason: str = "local-subscriptions-updated") -> None:
 def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
     started = time.time()
     source_docs, branch_snaps = read_local_source_snapshots()
-    audit_rows = {}
-    audit_file = REPO / "exit-audit-cache.json"
-    if audit_file.exists():
-        audit_rows = json.loads(audit_file.read_text(encoding="utf-8"))
-    # Merge local FlClashCore audit cache for extra exit IP accuracy (country only; never filters)
-    loc_audit = DATA.parent / ".."  # unused
-    local_rt_cache = Path(__file__).resolve().parent / "local-runtime" / "cache" / "local-public-exit-audit.json"
-    if local_rt_cache.exists():
-        try:
-            for k, v in json.loads(local_rt_cache.read_text(encoding="utf-8")).items():
-                if isinstance(v, dict) and v.get("alive") and v.get("exit_ip"):
-                    audit_rows.setdefault(k, v)
-        except Exception:
-            pass
-
+    audit_rows = bca.load_audit_rows()
     cfg = bca.build_from_documents(source_docs, audit_rows, geo_cache_dir=REPO / ".cache")
     info = bca.validate_cloud_layout(cfg)
     # Hard gate: verify NO real node from any of the source snapshots is missing in cloud yaml.
