@@ -326,6 +326,15 @@ def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
         result["commit_sha"] = (resp or {}).get("commit", {}).get("sha", "")
         log(f"pushed {path_repo} via GitHub API: status={st} commit={result['commit_sha'][:10]}")
 
+        # Purge jsDelivr CDN cache immediately so CDN links serve the new commit right away
+        try:
+            purge_url = 'https://purge.jsdelivr.net/gh/jjh126uxx-dot/vpngate-jp-kr-home@main/cloud-aggregate.yaml'
+            purge_req = urllib.request.Request(purge_url, headers={"User-Agent": "FlClash-Cloud-Sync"})
+            with urllib.request.urlopen(purge_req, timeout=20) as pr:
+                _ = pr.read()
+            log("purged jsDelivr CDN cache")
+        except Exception as exc:
+            log("jsDelivr purge non-fatal: " + str(exc))
         push_snapshots_branch(branch_snaps)
         result["snapshots_pushed"] = True
         trigger_cloud_action()
