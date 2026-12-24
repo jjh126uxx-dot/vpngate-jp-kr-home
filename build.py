@@ -23,6 +23,7 @@ import os
 import re
 import socket
 import sys
+import time
 import urllib.request
 
 SOURCES = [
@@ -142,16 +143,34 @@ def valid(o):
 
 
 def ipcheck(ips):
-    """One batch request to ip-api (free tier is rate-limited per IP)."""
-    payload = json.dumps(
-        [{"query": ip, "fields": "query,proxy,hosting,isp,countryCode"} for ip in ips]
-    ).encode()
-    req = urllib.request.Request(
-        "http://ip-api.com/batch", data=payload,
-        headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0"},
-    )
-    results = json.load(urllib.request.urlopen(req, timeout=20))
-    return {r["query"]: r for r in results if r.get("query")}
+    """Batch requests to ip-api (max 100 IPs per request; rate-limited)."""
+    unique = list(dict.fromkeys(ips))
+    checked = {}
+    last_err = None
+    for start in range(0, len(unique), 100):
+        chunk = unique[start:start + 100]
+        payload = json.dumps(
+            [{"query": ip, "fields": "query,proxy,hosting,isp,countryCode"} for ip in chunk]
+        ).encode()
+        for attempt in range(4):  # initial try + 3 retries
+            try:
+                req = urllib.request.Request(
+                    "http://ip-api.com/batch", data=payload,
+                    headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0"},
+                )
+                results = json.load(urllib.request.urlopen(req, timeout=20))
+                checked.update({r["query"]: r for r in results if r.get("query")})
+                break
+            except Exception as err:
+                last_err = err
+                print(f"ip-api batch failed (attempt {attempt + 1}/4): {err}")
+                if attempt < 3:
+                    time.sleep((5, 10, 15)[attempt])
+        if start + 100 < len(unique):
+            time.sleep(1)
+    if unique and not checked and last_err is not None:
+        raise last_err
+    return checked
 
 
 def tcp_alive(server, port):
