@@ -26,6 +26,13 @@ proxies:
   server: 185.122.130.27
   type: ss
   udp: true
+- name: '[MY] 37-xifan001 | 004 | 652ms | 个人 P8 | 🇲🇾MY 个人 / 58.26.247.226:443'
+  type: http
+  server: 58.26.247.226
+  port: 443
+  tls: true
+  skip-cert-verify: true
+  udp: true
 - cipher: aes-256-gcm
   name: '[GB] 37-xifan001 | 005 | 672ms | 个人 P8 | 🇺🇸US_5/3.6MB/s'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -40,6 +47,13 @@ proxies:
   sub_tag: R002-260618
   type: socks5
   username: route164JIa2CBPxfy
+  udp: true
+- name: '[IN] 37-xifan001 | 007 | 788ms | 个人 P8 | 🇮🇳IN 个人 /'
+  type: http
+  server: 103.1.100.17
+  port: 443
+  tls: true
+  skip-cert-verify: true
   udp: true
 - cipher: aes-256-gcm
   name: '[MX] 37-xifan001 | 008 | 888ms | 个人 P8 | 🇲🇽 墨西哥 / MEX #1'
@@ -126,6 +140,32 @@ proxies:
   type: socks5
   username: user2523
   udp: true
+- name: '[IN] 37-xifan001 | 019 | 1105ms | 个人 P8 | 🇮🇳IN 个人'
+  type: http
+  server: 161.248.65.133
+  port: 443
+  tls: true
+  skip-cert-verify: true
+  udp: true
+- name: '[US] 37-xifan001 | 020 | 1173ms | 个人 P8 | ProxyPool / 🇺🇸 美国 / USA 2'
+  server: usir.vgs.net.tr
+  port: 443
+  type: vless
+  uuid: b9e92e24-c983-4e6d-9b9f-f36fc8d29ee7
+  tls: true
+  alpn:
+  - h2
+  - http/1.1
+  encryption: mlkem768x25519plus.native.0rtt.LwKhz4TCnv9sz8Rwkf8MP7dn9SQVb7MYNIWF9QcCsAc
+  servername: digikala.vgs.net.tr
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /requestdatasources
+    host: usir.vgs.net.tr
+    mode: auto
+    x-padding-bytes: 100-1000
+  udp: true
 - name: '[US] 37-xifan001 | 021 | 1225ms | 个人 P8 | 🇺🇸US 机房 / 142.0.139.121:443'
   type: http
   server: 142.0.139.121
@@ -136,6 +176,13 @@ proxies:
 - name: '[US] 37-xifan001 | 022 | 1291ms | 个人 P8 | 个人 seed34'
   type: http
   server: 142.0.139.120
+  port: 443
+  tls: true
+  skip-cert-verify: true
+  udp: true
+- name: '[IT] 37-xifan001 | 023 | 1308ms | 个人 P8 | 🇮🇹IT 机房 / 138.66.65.52:443'
+  type: http
+  server: 138.66.65.52
   port: 443
   tls: true
   skip-cert-verify: true
@@ -174,6 +221,13 @@ proxies:
   tls: true
   skip-cert-verify: true
   udp: true
+- name: '[IT] 37-xifan001 | 027 | 1416ms | 个人 P8 | 🇮🇹IT 机房'
+  type: http
+  server: 138.66.66.229
+  port: 443
+  tls: true
+  skip-cert-verify: true
+  udp: true
 - name: '[VN] 37-xifan001 | 028 | 1436ms | 个人 P8 | 🇻🇳VN_4/308KB/s/R002-260618 [512d96c4dc75]'
   password: 480w0Yy4
   port: 62000
@@ -202,6 +256,13 @@ proxies:
   port: 62000
   username: KUs4xRXd
   password: 480w0Yy4
+  udp: true
+- name: '[IT] 37-xifan001 | 032 | 1542ms | 个人 P8 | 🇮🇹IT 个人 /'
+  type: http
+  server: 93.63.43.131
+  port: 443
+  tls: true
+  skip-cert-verify: true
   udp: true
 - name: '[TH] 37-xifan001 | 033 | 1567ms | 个人 P8 | TH - zhuhai.uk 02'
   type: socks5
@@ -240,12 +301,40 @@ proxies:
   username: qT46DZLv
   password: jHsK2gqs
   udp: true
+- name: '[IT] 37-xifan001 | 038 | 1694ms | 个人 P8 | 🇮🇹IT 个人'
+  type: http
+  server: 83.103.36.213
+  port: 443
+  tls: true
+  skip-cert-verify: true
+  udp: true
+- name: '[IN] 37-xifan001 | 040 | 1716ms | 个人 P8 | 🇮🇳IN 个人'
+  type: http
+  server: 161.248.64.25
+  port: 443
+  tls: true
+  skip-cert-verify: true
+  udp: true
+- name: '[IT] 37-xifan001 | 041 | 1731ms | 个人 P8 | 🇮🇹IT 机房'
+  type: http
+  server: 138.66.66.136
+  port: 443
+  tls: true
+  skip-cert-verify: true
+  udp: true
 - name: '[US] 37-xifan001 | 042 | 1793ms | 个人 P8 | US - zhuhai.uk 03'
   type: http
   server: 24.225.10.211
   port: 443
   tls: true
   sni: 24.225.10.211
+  skip-cert-verify: true
+  udp: true
+- name: '[CW] 37-xifan001 | 043 | 1921ms | 个人 P8 | 🇨🇼CW 个人 / 190.112.224.179:443'
+  type: http
+  server: 190.112.224.179
+  port: 443
+  tls: true
   skip-cert-verify: true
   udp: true
 - name: '[US] 37-xifan001 | 044 | 2078ms | 个人 P8 | 个人 seed8'
@@ -262,6 +351,13 @@ proxies:
   tls: true
   skip-cert-verify: true
   udp: true
+- name: '[ZA] 37-xifan001 | 048 | 3004ms | 个人 P8 | 🇿🇦ZA 机房 / 196.21.187.115:443'
+  type: http
+  server: 196.21.187.115
+  port: 443
+  tls: true
+  skip-cert-verify: true
+  udp: true
 - name: '[US] 37-xifan001 | 049 | 3485ms | 个人 P8 | US - zhuhai.uk 07'
   type: http
   server: 50.184.176.222
@@ -273,6 +369,13 @@ proxies:
 - name: '[US] 37-xifan001 | 050 | 1848ms | 个人 P16 | 🇺🇸US 个人 / 166.141.149.232:9443'
   type: http
   server: 166.141.149.232
+  port: 9443
+  tls: true
+  skip-cert-verify: true
+  udp: true
+- name: '[US] 37-xifan001 | 051 | 2489ms | 个人 P16 | 🇺🇸US 个人'
+  type: http
+  server: 166.143.240.79
   port: 9443
   tls: true
   skip-cert-verify: true
@@ -392,6 +495,13 @@ proxies:
   reality-opts:
     public-key: U7ImjCYEBT1tWOuNwz06qezlLVXsXDkcwVUKfIwV6BM
     short-id: 3c32e1d148f1b29c
+- name: '[GB] 37-xifan001 | 065 | 2078ms | 机房 P42 | 🇬🇧GB 个人'
+  type: http
+  server: 152.71.251.13
+  port: 443
+  tls: true
+  skip-cert-verify: true
+  udp: true
 - name: '[MX] 37-xifan001 | 066 | 2171ms | 机房 P42 | 🇲🇽MX_1/138KB/s/R002-260618 [63f0b2515df4]'
   password: DJy1T0dt
   port: 42000
@@ -924,6 +1034,13 @@ proxies:
   sub_tag: R002-260618
   tls: true
   type: http
+  udp: true
+- name: '[IT] 37-xifan001 | 134 | 1242ms | 机房 P78 | 🇮🇹IT 个人'
+  type: http
+  server: 195.231.110.164
+  port: 443
+  tls: true
+  skip-cert-verify: true
   udp: true
 - name: '[RO] 37-xifan001 | 135 | 1245ms | 机房 P78 | 🇷🇴RO_23/674KB/s [dc46a9626177]'
   port: 9002
