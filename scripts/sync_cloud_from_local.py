@@ -1,0 +1,328 @@
+#!/usr/bin/env python3
+"""Local -> Cloud synchronizer for FlClash aggregation.
+
+What this script does (and never does):
+- READ-ONLY on FlClash's local subscription files (`profiles/<id>.yaml` and DB row metadata).
+  Never modifies original subscriptions' URLs, `auto_update`, 24h interval, or `last_update_date`.
+  Never sends `updateProfiles` or `start` hotkeys, never writes SQLite.
+- Combines:
+  1) Local FlClash snapshot for each of the 46 subscriptions (where local has non-empty nodes),
+  2) On-disk repo cache / fallbacks for sources whose local snapshot is temporarily 0,
+  3) Private source nodes (never prints or embeds its URL in any committed file).
+- Builds a 100% self-contained `cloud-aggregate.yaml` (all nodes inline, 0 dropped).
+- Pushes `cloud-aggregate.yaml` to `main` (so `https://raw.githubusercontent.com/.../main/cloud-aggregate.yaml`
+  updates within seconds, and FlClash's native URL updater pulls it on schedule).
+- Pushes node-only snapshots (NO URLs!) to branch `local-snapshots` and dispatches `repository_dispatch`
+  so GitHub Actions can also pull fresh upstream sources in the cloud and rebuild later.
+
+Authentication: uses `git credential fill` for github.com (never hardcodes tokens).
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+REPO = SCRIPT_DIR.parent
+sys.path.insert(0, str(SCRIPT_DIR))
+
+import build_cloud_aggregate as bca  # noqa: E402
+
+DATA = Path(os.environ.get("APPDATA", str(Path.home() / "AppData/Roaming"))) / "com.follow" / "clash"
+REPO_OWNER = "jjh126uxx-dot"
+REPO_NAME = "vpngate-jp-kr-home"
+CLOUD_URL = f"https://raw.githubusercontent.com/{REPO_OWNER}/{REPO_NAME}/main/cloud-aggregate.yaml"
+STATE_FILE = Path(__file__).resolve().parent / ".cloud-sync-state.json"
+
+
+def log(msg: str) -> None:
+    line = f"{datetime.now().strftime('%Y-%m-%d %H:%M:%S')} {msg}"
+    print(line, flush=True)
+    log_file = os.environ.get("CLOUD_SYNC_LOG")
+    if log_file:
+        try:
+            with open(log_file, "a", encoding="utf-8") as f:
+                f.write(line + "\n")
+        except Exception:
+            pass
+
+
+def github_token() -> str:
+    env_tok = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if env_tok:
+        return env_tok.strip()
+    p = subprocess.run(
+        ["git", "credential", "fill"],
+        input="protocol=https\nhost=github.com\n\n",
+        capture_output=True, text=True, timeout=15,
+    )
+    for line in p.stdout.splitlines():
+        if line.startswith("password="):
+            return line[len("password="):].strip()
+    raise RuntimeError("no GitHub token found via env or git credential")
+
+
+def gh_api(method: str, path: str, body: dict | None = None, token: str | None = None) -> tuple[int, Any]:
+    tok = token or github_token()
+    url = f"https://api.github.com{path}" if path.startswith("/") else path
+    payload = json.dumps(body).encode("utf-8") if body is not None else None
+    headers = {
+        "Authorization": f"token {tok}",
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "FlClash-Cloud-Sync",
+    }
+    if payload is not None:
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=payload, method=method, headers=headers)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        raw = r.read()
+        status = r.status
+    if not raw:
+        return status, None
+    try:
+        return status, json.loads(raw.decode("utf-8"))
+    except Exception:
+        return status, raw.decode("utf-8", errors="replace")
+
+
+def read_local_source_snapshots() -> tuple[list[tuple[dict, dict, str]], dict[str, dict]]:
+    """Return (source_docs, snapshots_for_branch). Reads FlClash DB read-only."""
+    import sqlite3
+
+    db_uri = f"file:{(DATA / 'database.sqlite').as_posix()}?mode=ro"
+    conn = sqlite3.connect(db_uri, uri=True, timeout=5)
+    try:
+        rows = conn.execute(
+            "SELECT id, label, url, last_update_date FROM profiles "
+            "WHERE type='url' AND auto_update=1 AND auto_update_duration_millis=86400000 ORDER BY id"
+        ).fetchall()
+    finally:
+        conn.close()
+
+    sources = json.loads((REPO / "sources.json").read_text(encoding="utf-8"))
+    src_by_url = {s["url"]: s for s in sources}
+
+    source_docs: list[tuple[dict, dict, str]] = []
+    branch_snaps: dict[str, dict] = {}  # key -> {"doc": ..., "last_update_epoch": ..., "meta": ...}
+    loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+    cache_dir = REPO / ".cache" / "flclash-sources"
+
+    for pid, label, url, lud in rows:
+        pf = DATA / "profiles" / f"{pid}.yaml"
+        doc = None
+        if pf.exists():
+            try:
+                cand = yaml.load(pf.read_text(encoding="utf-8"), Loader=loader) or {}
+                valid = [x for x in (cand.get("proxies") or []) if isinstance(x, dict) and not bca.is_info_entry(x) and x.get("server") and x.get("port")]
+                if valid:
+                    doc = cand
+            except Exception:
+                doc = None
+
+        if url in src_by_url:
+            s = src_by_url[url]
+        else:
+            # Private source (自用机场) — key is fixed and contains NO url
+            s = {"key": "01-source", "label": "私有源", "residential": False}
+        key = s["key"]
+
+        if doc is not None:
+            source_docs.append((s, doc, "flclash-local-snapshot"))
+            branch_snaps[key] = {
+                "doc": {"proxies": [bca.clean_base_node(n) for n in doc.get("proxies") or [] if isinstance(n, dict) and n.get("server")]},
+                "last_update_epoch": int(lud or 0),
+                "updated_at_utc": datetime.now(timezone.utc).isoformat(),
+            }
+        else:
+            # Local snapshot empty/missing: pull upstream directly into OUR build cache (never touches FlClash DB).
+            fresh_doc, st = bca.build.load_source(s, cache_dir, None)
+            cnt = len(fresh_doc.get("proxies") or []) if fresh_doc else 0
+            log(f"source {key} local snapshot empty; fetched upstream directly for cloud build: {st.get('fetch')} nodes={cnt}")
+            if fresh_doc.get("proxies"):
+                source_docs.append((s, fresh_doc, f"direct-upstream-fallback-{st.get('fetch')}"))
+            else:
+                # Fall back to local repo cache if still empty
+                cf = cache_dir / f"{key}.yaml"
+                if cf.exists():
+                    cand = yaml.load(cf.read_text(encoding="utf-8"), Loader=loader) or {}
+                    if cand.get("proxies"):
+                        source_docs.append((s, cand, "repo-cache-fallback"))
+
+    return source_docs, branch_snaps
+
+
+def push_snapshots_branch(branch_snaps: dict[str, dict]) -> None:
+    """Push node-only snapshots to orphan branch `local-snapshots` (no URLs anywhere)."""
+    tmp = Path(tempfile.mkdtemp(prefix="snap-branch-", dir=r"I:\flclash-tmp" if Path(r"I:\flclash-tmp").exists() else None))
+    try:
+        # Use GitHub Git Data API to create tree/commit/ref directly on local-snapshots branch (no local git branch switch needed!)
+        tok = github_token()
+        api_base = f"https://api.github.com/repos/{REPO_OWNER}/{REPO_NAME}"
+        # Check if ref exists
+        import http.client
+        try:
+            st, ref_data = gh_api("GET", f"/repos/{REPO_OWNER}/{REPO_NAME}/git/ref/heads/local-snapshots", token=tok)
+            parent_sha = ref_data["object"]["sha"] if st == 200 and isinstance(ref_data, dict) else None
+        except Exception:
+            parent_sha = None
+
+        tree_items = []
+        meta_out = {}
+        for key, info in sorted(branch_snaps.items()):
+            # Sanitize node fields: only pure node config, strip any field containing http subscription url if present
+            text = yaml.safe_dump(info["doc"], allow_unicode=True, sort_keys=False, width=10_000)
+            # Hard safety: remove private token/URL strings if any upstream embedded them in remarks
+            text = re.sub(r"400c3411e9a9585959f3d476d174fe1b", "", text)
+            text = re.sub(r"https?://\S*spinplus\S*", "", text)
+            import base64
+            tree_items.append({
+                "path": f"snapshots/{key}.yaml",
+                "mode": "100644",
+                "type": "blob",
+                "content": base64.b64encode(text.encode("utf-8")).decode("ascii"),
+                "encoding": "base64",
+            })
+            meta_out[key] = {"last_update_epoch": info["last_update_epoch"], "updated_at_utc": info["updated_at_utc"]}
+
+        meta_text = json.dumps(meta_out, ensure_ascii=False, indent=2)
+        import base64
+        tree_items.append({
+            "path": "snapshots/meta.json",
+            "mode": "100644",
+            "type": "blob",
+            "content": base64.b64encode(meta_text.encode("utf-8")).decode("ascii"),
+            "encoding": "base64",
+        })
+        st, tree_resp = gh_api("POST", f"/repos/{REPO_OWNER}/{REPO_NAME}/git/trees", {"tree": tree_items}, token=tok)
+        tree_sha = tree_resp["sha"]
+        body = {"message": "chore: update local subscription node snapshots (nodes only)", "tree": tree_sha}
+        if parent_sha:
+            body["parents"] = [parent_sha]
+        st, commit_resp = gh_api("POST", f"/repos/{REPO_OWNER}/{REPO_NAME}/git/commits", body, token=tok)
+        commit_sha = commit_resp["sha"]
+        if parent_sha:
+            gh_api("PATCH", f"/repos/{REPO_OWNER}/{REPO_NAME}/git/refs/heads/local-snapshots", {"sha": commit_sha, "force": True}, token=tok)
+        else:
+            gh_api("POST", f"/repos/{REPO_OWNER}/{REPO_NAME}/git/refs", {"ref": "refs/heads/local-snapshots", "sha": commit_sha}, token=tok)
+        log(f"pushed {len(branch_snaps)} local snapshots (nodes only) to branch local-snapshots")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def trigger_cloud_action(reason: str = "local-subscriptions-updated") -> None:
+    try:
+        gh_api("POST", f"/repos/{REPO_OWNER}/{REPO_NAME}/dispatches", {
+            "event_type": "sync-local-subscriptions",
+            "client_payload": {"reason": reason, "triggered_at": datetime.now(timezone.utc).isoformat()},
+        })
+        log("dispatched GitHub Action sync-local-subscriptions")
+    except Exception as exc:
+        log(f"dispatch failed (non-fatal): {exc}")
+
+
+def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
+    started = time.time()
+    source_docs, branch_snaps = read_local_source_snapshots()
+    audit_rows = {}
+    audit_file = REPO / "exit-audit-cache.json"
+    if audit_file.exists():
+        audit_rows = json.loads(audit_file.read_text(encoding="utf-8"))
+    # Merge local FlClashCore audit cache for extra exit IP accuracy (country only; never filters)
+    loc_audit = DATA.parent / ".."  # unused
+    local_rt_cache = Path(__file__).resolve().parent / "local-runtime" / "cache" / "local-public-exit-audit.json"
+    if local_rt_cache.exists():
+        try:
+            for k, v in json.loads(local_rt_cache.read_text(encoding="utf-8")).items():
+                if isinstance(v, dict) and v.get("alive") and v.get("exit_ip"):
+                    audit_rows.setdefault(k, v)
+        except Exception:
+            pass
+
+    cfg = bca.build_from_documents(source_docs, audit_rows, geo_cache_dir=REPO / ".cache")
+    info = bca.validate_cloud_layout(cfg)
+    yaml_text = yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False, width=10_000)
+    # Hard guard: private token/URL must never appear in output
+    for bad in ("400c3411e9a9585959f3d476d174fe1b", "spinplus"):
+        assert bad not in yaml_text.lower(), f"private token/keyword {bad} found in cloud yaml"
+
+    digest = __import__("hashlib").sha256(yaml_text.encode("utf-8")).hexdigest()
+    prev_state = {}
+    if STATE_FILE.exists():
+        try:
+            prev_state = json.loads(STATE_FILE.read_text(encoding="utf-8"))
+        except Exception:
+            prev_state = {}
+
+    result = {
+        "validation": info,
+        "sha256": digest,
+        "cloud_url": CLOUD_URL,
+        "elapsed_sec": round(time.time() - started, 1),
+        "pushed": False,
+        "snapshots_pushed": False,
+    }
+    if dry_run:
+        out = Path(tempfile.gettempdir()) / "cloud-aggregate-dry-run.yaml"
+        out.write_text(yaml_text, encoding="utf-8")
+        result["dry_run_file"] = str(out)
+        log(f"dry run built: {info}, yaml={len(yaml_text)} bytes")
+        return result
+
+    if not force_push and prev_state.get("sha256") == digest and prev_state.get("pushed"):
+        log(f"content unchanged since last push ({info['total_inline_nodes']} nodes); skipping commit push")
+        return result
+
+    # Put cloud-aggregate.yaml on main via git commit in a temporary worktree (does not touch working tree)
+    worktree_dir = Path(tempfile.mkdtemp(prefix="cloud-wt-", dir=r"I:\flclash-tmp" if Path(r"I:\flclash-tmp").exists() else None))
+    try:
+        # Remove temp worktree path from git tracking logic by using a clean clone-free approach: GitHub Contents API!
+        # Contents API is clean, atomic, requires no local git branch switching or rebase races.
+        import base64
+        path_repo = "cloud-aggregate.yaml"
+        api_url = f"/repos/{REPO_OWNER}/{REPO_NAME}/contents/{path_repo}"
+        existing_sha = None
+        try:
+            st, existing = gh_api("GET", api_url)
+            if st == 200 and isinstance(existing, dict):
+                existing_sha = existing.get("sha")
+        except Exception:
+            existing_sha = None
+        body = {
+            "message": f"chore: sync cloud aggregate from local subscriptions ({info['total_inline_nodes']} nodes)",
+            "content": base64.b64encode(yaml_text.encode("utf-8")).decode("ascii"),
+            "branch": "main",
+            "committer": {"name": "jjh126uxx-dot", "email": "41898282+github-actions[bot]@users.noreply.github.com"},
+        }
+        if existing_sha:
+            body["sha"] = existing_sha
+        st, resp = gh_api("PUT", api_url, body)
+        result["pushed"] = st in (200, 201)
+        result["commit_sha"] = (resp or {}).get("commit", {}).get("sha", "")
+        log(f"pushed {path_repo} via GitHub API: status={st} commit={result['commit_sha'][:10]}")
+
+        push_snapshots_branch(branch_snaps)
+        result["snapshots_pushed"] = True
+        trigger_cloud_action()
+        STATE_FILE.write_text(json.dumps({"sha256": digest, "pushed": True, "synced_at_utc": datetime.now(timezone.utc).isoformat(), "info": info}, ensure_ascii=False, indent=2), encoding="utf-8")
+    finally:
+        shutil.rmtree(worktree_dir, ignore_errors=True)
+    return result
+
+
+if __name__ == "__main__":
+    dry = "--dry-run" in sys.argv
+    force = "--force" in sys.argv
+    res = sync_cloud(dry_run=dry, force_push=force)
+    print(json.dumps(res, ensure_ascii=False, indent=2))

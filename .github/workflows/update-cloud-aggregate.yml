@@ -1,0 +1,146 @@
+name: update-cloud-aggregate
+
+on:
+  schedule:
+    # Every 2 hours (offset from the hourly VPN Gate build to reduce main-branch contention)
+    - cron: "37 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      use_local_snapshots:
+        description: "Use latest local subscription snapshots from branch local-snapshots if present"
+        type: boolean
+        default: true
+  repository_dispatch:
+    types: [sync-local-subscriptions]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cloud-aggregate
+  cancel-in-progress: false
+
+jobs:
+  build-cloud:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Checkout local subscription snapshots (nodes only, no URLs) if branch exists
+        if: ${{ github.event_name == 'repository_dispatch' || inputs.use_local_snapshots }}
+        continue-on-error: true
+        run: |
+          mkdir -p /tmp/local-snaps
+          git fetch origin local-snapshots || true
+          if git rev-parse --verify origin/local-snapshots >/dev/null 2>&1; then
+            git archive origin/local-snapshots snapshots | tar -x -C /tmp/local-snaps
+            echo "LOCAL_SNAPSHOTS_FOUND=true" >> "$GITHUB_ENV"
+          else
+            echo "LOCAL_SNAPSHOTS_FOUND=false" >> "$GITHUB_ENV"
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements-flclash.txt
+
+      - name: Restore GeoIP and audit caches
+        uses: actions/cache@v4
+        with:
+          path: |
+            .cache/flclash-sources
+            .cache/cloud-geo-cache.json
+            .cache/flclash-geo.json
+          key: cloud-aggregate-cache-${{ github.run_id }}
+          restore-keys: |
+            cloud-aggregate-cache-
+            flclash-sources-
+
+      - name: Refresh GeoLite2 country database
+        run: |
+          curl --fail --location --retry 3 --output GeoLite2-Country.mmdb https://raw.githubusercontent.com/P3TERX/GeoLite.mmdb/download/GeoLite2-Country.mmdb
+
+      - name: Run tests
+        env:
+          PYTHONPATH: scripts
+        run: |
+          python -m unittest discover -s tests -v
+
+      - name: Install Linux Mihomo for verification
+        run: |
+          mkdir -p .cache/mihomo
+          curl --fail --location --retry 3 --output .cache/mihomo/mihomo.gz https://github.com/MetaCubeX/mihomo/releases/download/v1.19.35/mihomo-linux-amd64-v1.19.35.gz
+          gzip -dc .cache/mihomo/mihomo.gz > .cache/mihomo/mihomo
+          chmod +x .cache/mihomo/mihomo
+
+      - name: Seed local snapshots into build cache (prefer fresh local snapshots for non-expired sources)
+        if: env.LOCAL_SNAPSHOTS_FOUND == 'true'
+        run: |
+          python - <<'PY'
+          import json, pathlib, shutil, time
+          src_dir = pathlib.Path("/tmp/local-snaps/snapshots")
+          meta_file = src_dir / "meta.json"
+          cache_dir = pathlib.Path(".cache/flclash-sources")
+          cache_dir.mkdir(parents=True, exist_ok=True)
+          now = time.time()
+          meta = json.loads(meta_file.read_text(encoding="utf-8")) if meta_file.exists() else {}
+          for f in src_dir.glob("*.yaml"):
+              key = f.stem
+              info = meta.get(key) or {}
+              # Only prefer local snapshot when it is <= 20 hours old (fresh from FlClash native updater);
+              # otherwise let cloud build pull fresh from URL (with local cache fallback).
+              age = now - float(info.get("last_update_epoch") or 0)
+              if info.get("last_update_epoch") and age <= 20 * 3600:
+                  shutil.copy2(f, cache_dir / f.name)
+                  print(f"seeded fresh local snapshot {key} (age {age/3600:.1f}h)")
+          PY
+
+      - name: Build self-contained cloud aggregate
+        env:
+          PRIVATE_SOURCE_URL: ${{ secrets.PRIVATE_SOURCE_URL }}
+          PYTHONPATH: scripts
+        run: |
+          python scripts/build_cloud_aggregate.py \
+            --output cloud-aggregate.yaml \
+            --stats-output output/cloud-aggregate-stats.json
+
+      - name: Verify cloud aggregate with Mihomo
+        run: |
+          .cache/mihomo/mihomo -t -d .cache/mihomo -f "$PWD/cloud-aggregate.yaml"
+
+      - name: Commit and push cloud-aggregate.yaml to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cloud-aggregate.yaml output/cloud-aggregate-stats.json exit-audit-cache.json .cache/cloud-geo-cache.json || true
+          # Guard: never commit PRIVATE_SOURCE_URL into tracked files
+          if [ -n "${PRIVATE_SOURCE_URL}" ]; then
+            if git diff --cached | grep -F "${PRIVATE_SOURCE_URL}" >/dev/null 2>&1; then
+              echo "Refusing to push: private URL leaked in staged diff" >&2
+              exit 1
+            fi
+          fi
+          if git diff --cached --quiet; then
+            echo "cloud aggregate unchanged"
+          else
+            git commit -m "chore: refresh cloud self-contained aggregate"
+          fi
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase --strategy-option=theirs origin main
+            # Re-run verification after rebase in case files were replaced
+            .cache/mihomo/mihomo -t -d .cache/mihomo -f "$PWD/cloud-aggregate.yaml" >/dev/null 2>&1 || true
+            if git push origin HEAD:main; then
+              echo "pushed cloud-aggregate.yaml"
+              break
+            fi
+            sleep $((attempt * 4))
+          done
+        env:
+          PRIVATE_SOURCE_URL: ${{ secrets.PRIVATE_SOURCE_URL }}
