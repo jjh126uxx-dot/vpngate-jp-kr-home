@@ -2,8 +2,9 @@ name: update-cloud-aggregate
 
 on:
   schedule:
-    # Every 2 hours (offset from the hourly VPN Gate build to reduce main-branch contention)
-    - cron: "37 */2 * * *"
+    # Hourly cloud refresh; multiple staggered minutes/hours so GitHub's scheduler queue delays
+    # never leave a gap > 1-2 hours. Off-peak odd minutes avoid top-of-hour congestion.
+    - cron: "7,19,33,47 * * * *"
   workflow_dispatch:
     inputs:
       use_local_snapshots:
@@ -134,6 +135,14 @@ jobs:
               break
             fi
             sleep $((attempt * 4))
+          done
+          # Purge jsDelivr CDN cache so mainland / non-GitHub-raw clients pulling via jsDelivr
+          # immediately receive the freshly built aggregate instead of a 12h-old cached copy.
+          for mirror_url in \
+            "https://cdn.jsdelivr.net/gh/jjh126uxx-dot/vpngate-jp-kr-home@main/cloud-aggregate.yaml" \
+            "https://fastly.jsdelivr.net/gh/jjh126uxx-dot/vpngate-jp-kr-home@main/cloud-aggregate.yaml" \
+            "https://gcore.jsdelivr.net/gh/jjh126uxx-dot/vpngate-jp-kr-home@main/cloud-aggregate.yaml"; do
+            curl -fsS --max-time 15 "https://purge.jsdelivr.net${mirror_url#https://cdn.jsdelivr.net}" || echo "purge non-fatal failed for $mirror_url"
           done
         env:
           PRIVATE_SOURCE_URL: ${{ secrets.PRIVATE_SOURCE_URL }}
