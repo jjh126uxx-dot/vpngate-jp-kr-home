@@ -50,7 +50,7 @@ proxies:
   sub_tag: A004-260618
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[NL] 12-nostalume | VMESS · clashnode · 04d28f'
+- name: '[NL] 12-nostalume | VMESS · radikal · 04d28f'
   type: vmess
   server: 95.155.131.105
   port: 11371
@@ -60,20 +60,28 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: '[US] 12-nostalume | HYSTERIA · wzmwayne · 081816'
+- name: '[US] 12-nostalume | HYSTERIA · wzmwayne · 05d9fb'
   type: hysteria
-  server: 137.175.82.42
-  port: 20022
+  server: 204.202.24.22
+  port: 35678
   alpn:
   - h3
   down: '20'
-  servername: bing.com
   skip-cert-verify: true
-  sni: bing.com
-  tls: true
   up: '20'
   x-toolall-mihomo: true
-  password: dongtaiwang.com
+  auth-str: dongtaiwang.com
+- name: '[US] 12-nostalume | HYSTERIA · clashstair · 075243'
+  type: hysteria
+  server: 137.175.82.41
+  port: 20022
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
   auth-str: dongtaiwang.com
 - name: '[US] 12-nostalume | 美国 · VMESS · wzmwayne · 082738'
   type: vmess
@@ -87,18 +95,6 @@ proxies:
   servername: xmfhlpy.com
   sni: xmfhlpy.com
   skip-cert-verify: false
-- name: '[LK] 12-nostalume | VMESS · au1rxx-clash · 086e3a'
-  type: vmess
-  server: 95.134.118.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  udp: true
 - name: '[TW] 12-nostalume | VMESS · au1rxx-v2ray · 09c636'
   type: vmess
   server: 136.176.200.6
@@ -109,6 +105,16 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
+- name: '[DE] 12-nostalume | TROJAN · shaoyouvip · 09fafc'
+  type: trojan
+  server: sclass-c2.catcat321.com
+  port: 20003
+  client-fingerprint: chrome
+  network: tcp
+  skip-cert-verify: false
+  sni: hk.catxstar.com
+  udp: true
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
 - name: '[JP] 12-nostalume | HYSTERIA2 · au1rxx-clash · 0a4bf6'
   type: hysteria2
   server: 8.211.175.236
@@ -130,7 +136,7 @@ proxies:
   servername: cloudflare.com
   tls: true
   udp: true
-- name: '[US] 12-nostalume | VMESS · au1rxx-clash · 0a77ab'
+- name: '[US] 12-nostalume | VMESS · wzmwayne · 0a77ab'
   type: vmess
   server: 172.252.128.6
   port: 11371
@@ -142,7 +148,7 @@ proxies:
   skip-cert-verify: false
   tls: true
   udp: true
-- name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · 0a80b6'
+- name: '[US] 12-nostalume | VMESS · radikal · 0a80b6'
   type: vmess
   server: 173.232.182.96
   port: 11371
@@ -159,27 +165,15 @@ proxies:
   cipher: aes-256-gcm
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[JP] 12-nostalume | HYSTERIA2 · au1rxx-clash · 0c149d'
-  type: hysteria2
-  server: 129.225.181.46
-  port: 8443
-  skip-cert-verify: true
-  sni: 129.225.181.46%252cjp%252cjp
-  password: oracle_hy2_pass_2026
-- name: '[US] 12-nostalume | SS · wzmwayne · 0c1ed6'
-  type: ss
-  server: 142.202.49.106
-  port: 19999
-  cipher: aes-256-gcm
-  sub_tag: A004-260618
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[TW] 12-nostalume | ANYTLS · datiya · 0c29e1'
+- name: '[TW] 12-nostalume | ANYTLS · clashstair · 0c29e1'
   type: anytls
   server: mfjh645drfj1dr6j5.df6h451rh.xin
   port: 443
-  client-fingerprint: chrome
   udp: true
+  client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 1
   sni: px.ads.linkedin.com
   skip-cert-verify: true
   password: 0324fbc29561
@@ -203,19 +197,7 @@ proxies:
   servername: xmfhlpy.com
   sni: xmfhlpy.com
   skip-cert-verify: false
-- name: '[CA] 12-nostalume | VMESS · au1rxx-clash · 0d6fa5'
-  type: vmess
-  server: 178.93.212.71
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: raw
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  udp: true
-- name: '[DE] 12-nostalume | VMESS · clashnode · 0d73a7'
+- name: '[DE] 12-nostalume | VMESS · radikal · 0d73a7'
   type: vmess
   server: 151.242.31.53
   port: 1270
@@ -225,55 +207,16 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: '[US] 12-nostalume | HYSTERIA · wzmwayne · 0d997c'
-  type: hysteria
-  server: 137.175.82.42
-  port: 20022
-  alpn:
-  - h3
-  down: '20'
-  skip-cert-verify: true
-  up: '20'
-  x-toolall-mihomo: true
-  auth-str: dongtaiwang.com
-- name: '[JP] 12-nostalume | HYSTERIA2 · au1rxx-clash · 0da8cc'
-  type: hysteria2
-  server: 8.209.253.145
-  port: 16888
-  skip-cert-verify: true
-  sni: 8.209.253.145
-  password: Qgzr9bt3Mk1I7JBPePZa1Q==
-- name: '[CA] 12-nostalume | 加拿大 · VLESS · clashnode · 0dda4d'
-  type: vless
-  server: 178.93.212.133
-  port: 52014
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: cloudflare.com
-  sni: cloudflare.com
-  skip-cert-verify: false
-  client-fingerprint: random
-- name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · 0ddfbf'
-  type: vmess
-  server: 45.43.206.42
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: '[DE] 12-nostalume | VLESS · clashnode · 0ea103'
+- name: '[DE] 12-nostalume | VLESS · clashmeta · 0ea103'
   type: vless
   server: 159.195.207.238
   port: 49313
   uuid: 855c7aaa-e7d6-463e-971e-d36032744428
   network: tcp
+  sub_tag: A001-260618
+  udp: true
+  xudp: true
+  packet-encoding: xudp
 - name: '[US] 12-nostalume | VMESS · clashmeta · 0ea7ba'
   type: vmess
   server: 38.64.138.6
@@ -292,25 +235,6 @@ proxies:
   sub_tag: A004-260618
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[US] 12-nostalume | SS · au1rxx-clash · 0fa4b1'
-  type: ss
-  server: 162.251.60.67
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[KR] 12-nostalume | VMESS · clashnode · 0fa5b7'
-  type: vmess
-  server: 132.145.80.230
-  port: 80
-  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
-  alterId: '0'
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /cctv13.m3u8
-    headers:
-      Host: 132.145.80.230
 - name: '[US] 12-nostalume | SS · au1rxx-clash · 0fdf23'
   type: ss
   server: 199.189.85.67
@@ -337,16 +261,23 @@ proxies:
   skip-cert-verify: true
   sni: 132.226.226.189%2ckr%2ckr
   password: 1671a252e2a97dc2bda4e515475931da
-- name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · 13ad31'
+- name: '[FR] 12-nostalume | VMESS · radikal · 1362f2'
   type: vmess
-  server: 45.43.206.8
+  server: 23.162.152.127
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
-  network: raw
+  network: tcp
   tls: true
   servername: xmfhlpy.com
+- name: '[HK] 12-nostalume | HYSTERIA2 · au1rxx-clash · 13c713'
+  type: hysteria2
+  server: 103.73.67.112
+  port: 8402
+  skip-cert-verify: true
+  sni: ''
+  password: c877423b-e4de-4dfc-a256-58fb77d3e0bf
 - name: '[FR] 12-nostalume | HYSTERIA · wzmwayne · 1415d5'
   type: hysteria
   server: 163.172.117.163
@@ -354,16 +285,34 @@ proxies:
   alpn:
   - h3
   down: '55'
+  protocol: udp
   skip-cert-verify: true
   up: '11'
   x-toolall-mihomo: true
   auth-str: dongtaiwang.com
-- name: '[CA] 12-nostalume | SS · wzmwayne · 14a0e7'
-  type: ss
-  server: 178.93.212.153
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[US] 12-nostalume | HYSTERIA · clashstair · 154c12'
+  type: hysteria
+  server: 137.175.82.41
+  port: 25673
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  skip-cert-verify: true
+  alpn:
+  - h3
+  auth-str: dongtaiwang.com
+- name: '[FR] 12-nostalume | HYSTERIA · kooker · 168ad1'
+  type: hysteria
+  server: 62.210.70.191
+  port: 33221
+  alpn:
+  - h3
+  down: 55 Mbps
+  protocol: udp
+  skip-cert-verify: true
+  sni: bing.com
+  up: 11 Mbps
+  auth-str: dongtaiwang.com
 - name: '[US] 12-nostalume | SS · wzmwayne · 16c4c9'
   type: ss
   server: 38.64.138.196
@@ -372,6 +321,32 @@ proxies:
   sub_tag: B007-260618
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[FR] 12-nostalume | HYSTERIA · shaoyouvip · 16dbbf'
+  type: hysteria
+  server: 163.172.117.163
+  port: 36699
+  alpn:
+  - h3
+  down: 55
+  protocol: udp
+  skip-cert-verify: true
+  up: 11
+  udp: true
+  auth-str: dongtaiwang.com
+- name: '[JP] 12-nostalume | HYSTERIA2 · au1rxx-clash · 1705d6'
+  type: hysteria2
+  server: 8.211.175.236
+  port: 8443
+  skip-cert-verify: true
+  sni: bing.com
+  password: u63SxILNwtrQZ7Y1ZrFaZfsA
+- name: '[HK] 12-nostalume | HYSTERIA2 · au1rxx-clash · 17a344'
+  type: hysteria2
+  server: 202.146.222.89
+  port: 443
+  skip-cert-verify: true
+  sni: https%25253a%25252f%25252ft.me%25252fclashv8
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
 - name: '[US] 12-nostalume | VMESS · wzmwayne · 17a855'
   type: vmess
   server: 173.232.182.177
@@ -407,31 +382,13 @@ proxies:
   sub_tag: A004-260618
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[MX] 12-nostalume | SOCKS5 · wzmwayne · 192009'
-  type: socks5
-  server: 72.57.228.30
-  port: 62000
-  username: UBXich0K
-  password: VvUAFi2E
-- name: '[IN] 12-nostalume | TROJAN · clashstair · 19e767'
-  type: trojan
-  server: 152.175.12.244
-  port: 55619
+- name: '[US] 12-nostalume | SS · au1rxx-clash · 1a9079'
+  type: ss
+  server: 140.150.199.18
+  port: 19999
+  cipher: aes-256-gcm
   udp: true
-  tls: true
-  servername: www.biliimg.com
-  skip-cert-verify: true
-  password: 02e79dc6-40ed-41f6-b810-1c59980da3fe
-- name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · 1a746b'
-  type: vmess
-  server: 68.67.199.114
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: '[HK] 12-nostalume | TROJAN · au1rxx-v2ray · 1acd37'
   type: trojan
   server: peaceful-lamprey.otter826.click
@@ -449,22 +406,18 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: '[US] 12-nostalume | SS · wzmwayne · 1b27b2'
-  type: ss
-  server: 76.9.109.18
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
+- name: '[US] 12-nostalume | VMESS · au1rxx-clash · 1b042e'
+  type: vmess
+  server: 216.122.186.35
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  servername: xmfhlpy.com
   skip-cert-verify: false
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[JP] 12-nostalume | HYSTERIA2 · au1rxx-clash · 1bf272'
-  type: hysteria2
-  server: 129.225.181.46
-  port: 8443
-  skip-cert-verify: true
-  sni: bing.com%2cjp%2cjp
-  password: oracle_hy2_pass_2026
+  tls: true
+  udp: true
 - name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · 1c020f'
   type: vmess
   server: 50.3.39.42
@@ -475,22 +428,6 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: '[IT] 12-nostalume | SS · wzmwayne · 1c0c47'
-  type: ss
-  server: 202.50.253.63
-  port: 19999
-  cipher: aes-256-gcm
-  tls: false
-  skip-cert-verify: false
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[US] 12-nostalume | SS · clashmeta · 1c7f00'
-  type: ss
-  server: 172.111.38.237
-  port: 19999
-  cipher: aes-256-gcm
-  sub_tag: F003-260618
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · 1c85fa'
   type: vmess
   server: 173.232.182.15
@@ -501,35 +438,20 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: '[US] 12-nostalume | SS · au1rxx-clash · 1cd0cd'
+- name: '[US] 12-nostalume | SS · wzmwayne · 1cd0cd'
   type: ss
   server: 38.128.66.237
   port: 19999
   cipher: aes-256-gcm
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[US] 12-nostalume | VMESS · ts-sf-v2ray · 1d56fb'
-  type: vmess
-  server: 172.67.84.174
-  port: 8443
-  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
-  alterId: '0'
-  cipher: auto
-  network: ws
-  tls: true
-  servername: v2ray1.dozapp.xyz
-  ws-opts:
-    path: /lMnsZUN4/
-    headers:
-      Host: v2ray1.dozapp.xyz
-- name: '[IT] 12-nostalume | SS · wzmwayne · 1d76ed'
-  type: ss
-  server: 202.50.253.99
-  port: 19999
-  cipher: aes-256-gcm
-  tls: false
-  skip-cert-verify: false
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[TW] 12-nostalume | HYSTERIA2 · wzmwayne · 1cdb51'
+  type: hysteria2
+  server: vpn-tw-002.fastervpn.world
+  port: 443
+  skip-cert-verify: true
+  sni: 127.0.0.1
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
 - name: '[US] 12-nostalume | VLESS · au1rxx-clash · 1dca57'
   type: vless
   server: 95.215.201.7
@@ -552,7 +474,24 @@ proxies:
   sub_tag: A004-260618
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[US] 12-nostalume | VMESS · au1rxx-clash · 1fe65e'
+- name: '[US] 12-nostalume | VMESS · radikal · 1e0728'
+  type: vmess
+  server: 173.232.182.35
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: '[HK] 12-nostalume | HYSTERIA2 · wzmwayne · 1e78db'
+  type: hysteria2
+  server: 202.146.222.29
+  port: 443
+  skip-cert-verify: true
+  sni: https%253a%252f%252ft.me%252fwangcai2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+- name: '[US] 12-nostalume | VMESS · wzmwayne · 1fe65e'
   type: vmess
   server: 173.232.182.116
   port: 1270
@@ -571,16 +510,6 @@ proxies:
   cipher: aes-256-gcm
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[FR] 12-nostalume | VMESS · clashnode · 2082c2'
-  type: vmess
-  server: 167.17.64.193
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
 - name: '[US] 12-nostalume | VMESS · clashmeta · 20e92d'
   type: vmess
   server: 140.150.199.34
@@ -591,6 +520,12 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
+- name: '[TH] 12-nostalume | SOCKS5 · wzmwayne · 21228b'
+  type: socks5
+  server: 151.246.108.99
+  port: 42000
+  username: h87527jJ
+  password: fAgE2jqK
 - name: '[CA] 12-nostalume | VMESS · clashmeta · 215d99'
   type: vmess
   server: 178.93.212.159
@@ -601,6 +536,17 @@ proxies:
   network: raw
   tls: true
   servername: xmfhlpy.com
+- name: '[US] 12-nostalume | HYSTERIA · clashstair · 218a76'
+  type: hysteria
+  server: 137.175.82.41
+  port: 25671
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  skip-cert-verify: true
+  alpn:
+  - h3
+  auth-str: dongtaiwang.com
 - name: '[US] 12-nostalume | VMESS · clashmeta · 21f97b'
   type: vmess
   server: 173.232.182.53
@@ -618,19 +564,34 @@ proxies:
   skip-cert-verify: true
   sni: https%25253a%25252f%25252ft.me%25252fwangcai2%2525c3%2525b0%25255cx9f%25255cx87%2525c2%2525a8%2525c3%2525b0%25255cx9f%25255cx87%2525c2%2525b3
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-- name: '[PH] 12-nostalume | SOCKS5 · wzmwayne · 234a08'
-  type: socks5
-  server: 103.18.230.166
-  port: 42000
-  username: um3v8zkl
-  password: jpmqsctc
-- name: '[JP] 12-nostalume | SOCKS5 · kooker · 23a935'
-  type: socks5
-  server: 103.248.150.50
-  port: 42000
-  skip-cert-verify: false
-  username: paZFN3JA
-  password: EGJDy5Kg
+- name: '[US] 12-nostalume | SS · au1rxx-clash · 228c4c'
+  type: ss
+  server: 68.67.199.171
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[TW] 12-nostalume | HYSTERIA2 · wzmwayne · 23206b'
+  type: hysteria2
+  server: vpn-tw-002.fastervpn.world
+  port: 443
+  skip-cert-verify: true
+  sni: 'off'
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+- name: '[US] 12-nostalume | VLESS · au1rxx-clash · 239758'
+  type: vless
+  server: 67.220.73.115
+  port: 52014
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  network: tcp
+  servername: cloudflare.com
+  tls: true
+  udp: true
 - name: '[JP] 12-nostalume | HYSTERIA2 · au1rxx-clash · 24137d'
   type: hysteria2
   server: 129.225.181.46
@@ -638,32 +599,9 @@ proxies:
   skip-cert-verify: true
   sni: off%25252525252cjp
   password: oracle_hy2_pass_2026
-- name: '[FR] 12-nostalume | VMESS · clashnode · 24ab91'
+- name: '[FR] 12-nostalume | VMESS · radikal · 24ab91'
   type: vmess
   server: 46.105.222.156
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: '[US] 12-nostalume | VLESS · clashnode · 259bfc'
-  type: vless
-  server: 129.153.71.28
-  port: 28863
-  uuid: b3a15df4-c8ad-4e98-b427-7a679aee2b18
-  network: ws
-  tls: true
-  servername: 8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev
-  client-fingerprint: chrome
-  ws-opts:
-    path: /@Marisa_kristifp=chrome
-    headers:
-      Host: 8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev
-- name: '[FR] 12-nostalume | VMESS · clashnode · 25b8d0'
-  type: vmess
-  server: 167.17.64.87
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
@@ -678,18 +616,6 @@ proxies:
   cipher: aes-256-gcm
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[US] 12-nostalume | VMESS · clashmeta · 25d399'
-  type: vmess
-  server: 129.146.77.248
-  port: 39495
-  uuid: f836c736-87fc-4fde-aabc-00857ecdff3e
-  alterId: '0'
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /cctv13.m3u8
-    headers:
-      Host: 129.146.77.248
 - name: '[GB] 12-nostalume | SS · wzmwayne · 2719a0'
   type: ss
   server: 172.99.190.13
@@ -698,6 +624,26 @@ proxies:
   sub_tag: M003-260806
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[DE] 12-nostalume | VMESS · radikal · 27890c'
+  type: vmess
+  server: 151.242.31.80
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: '[IN] 12-nostalume | VMESS · au1rxx-v2ray · 280ae1'
+  type: vmess
+  server: 155.117.141.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
 - name: '[US] 12-nostalume | HYSTERIA · wzmwayne · 28814b'
   type: hysteria
   server: 204.202.24.22
@@ -745,16 +691,6 @@ proxies:
   alpn:
   - h3
   auth-str: dongtaiwang.com
-- name: '[DE] 12-nostalume | VMESS · clashnode · 29f5ab'
-  type: vmess
-  server: 151.242.31.98
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
 - name: '[IT] 12-nostalume | SS · wzmwayne · 2b29ab'
   type: ss
   server: 202.50.253.54
@@ -763,19 +699,20 @@ proxies:
   tls: false
   skip-cert-verify: false
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[US] 12-nostalume | VLESS · clashmeta · 2b337b'
+- name: '[US] 12-nostalume | VLESS · au1rxx-clash · 2b501c'
   type: vless
-  server: 185.18.250.2
-  port: 443
-  uuid: af3631e1-b5ca-430c-8d1c-bf6ea25041f4
-  network: ws
-  tls: true
-  servername: worker3.fotatoc62553.workers.dev
+  server: 207.210.125.43
+  port: 52014
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   client-fingerprint: chrome
-  ws-opts:
-    path: /zswehufy9lc7zgdp
-    headers:
-      Host: worker3.fotatoc62553.workers.dev
+  flow: xtls-rprx-vision
+  network: tcp
+  servername: cloudflare.com
+  tls: true
+  udp: true
 - name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · 2be757'
   type: vmess
   server: 45.43.206.8
@@ -805,6 +742,13 @@ proxies:
   sni: px.ads.linkedin.com
   skip-cert-verify: true
   password: 2902c46c8493
+- name: '[HK] 12-nostalume | HYSTERIA2 · au1rxx-clash · 2cb240'
+  type: hysteria2
+  server: 202.146.222.29
+  port: 443
+  skip-cert-verify: true
+  sni: https%3a%2f%2ft.me%2fwangcai2%d1%80%d2%b9%d2%af%d1%80%d2%b9%d2%af
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
 - name: '[US] 12-nostalume | VMESS · clashmeta · 2cd6bf'
   type: vmess
   server: 162.251.61.225
@@ -839,19 +783,6 @@ proxies:
   udp: true
   username: uqywawrz
   password: tta09q3b
-- name: '[MX] 12-nostalume | SOCKS5 · wzmwayne · 2edbb1'
-  type: socks5
-  server: 72.57.228.87
-  port: 62000
-  username: UBXich0K
-  password: VvUAFi2E
-- name: '[HK] 12-nostalume | HYSTERIA2 · au1rxx-clash · 2ee7bb'
-  type: hysteria2
-  server: 202.146.222.29
-  port: 443
-  skip-cert-verify: true
-  sni: https%25253a%25252f%25252ft.me%25252fwangcai2%2525ef%2525a3%2525bf%2525c3%2525bc%2525c3%2525a1%2525ef%2525a3%2525bf%2525c3%2525bc%2525c3%2525a1
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
 - name: '[US] 12-nostalume | SS · clashmeta · 2f13f4'
   type: ss
   server: 68.67.199.243
@@ -860,16 +791,14 @@ proxies:
   sub_tag: M003-260806
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · 2fc80a'
-  type: vmess
-  server: 193.151.160.15
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
+- name: '[TW] 12-nostalume | ANYTLS · wzmwayne · 2fdfef'
+  type: anytls
+  server: mfjh645drfj1dr6j5.df6h451rh.xin
+  port: 443
+  skip-cert-verify: true
+  udp: true
+  x-toolall-mihomo: true
+  password: 0324fbc29561
 - name: '[US] 12-nostalume | VMESS · clashmeta · 302631'
   type: vmess
   server: 67.220.73.211
@@ -918,6 +847,26 @@ proxies:
   sni: xmfhlpy.com
   skip-cert-verify: false
   client-fingerprint: chrome
+- name: '[FR] 12-nostalume | VMESS · radikal · 3180d5'
+  type: vmess
+  server: 46.105.222.155
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: raw
+  tls: true
+  servername: xmfhlpy.com
+- name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · 319a69'
+  type: vmess
+  server: 167.88.61.44
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
 - name: '[IT] 12-nostalume | VLESS · clashstair · 31e812'
   type: vless
   server: 202.50.253.70
@@ -931,9 +880,15 @@ proxies:
   tls: true
   client-fingerprint: random
   servername: cloudflare.com
-- name: '[US] 12-nostalume | VMESS · clashnode · 32f14e'
+- name: '[HK] 12-nostalume | TROJAN · au1rxx-v2ray · 33b1f7'
+  type: trojan
+  server: peaceful-lamprey.otter826.click
+  port: 443
+  network: tcp
+  password: UX82473651
+- name: '[US] 12-nostalume | VMESS · radikal · 33c778'
   type: vmess
-  server: 50.3.39.44
+  server: 38.91.107.188
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
@@ -941,12 +896,6 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: '[PH] 12-nostalume | SOCKS5 · wzmwayne · 331fd3'
-  type: socks5
-  server: 103.18.230.167
-  port: 42000
-  username: upnti4lz
-  password: 1ivrel5u
 - name: '[US] 12-nostalume | VMESS · au1rxx-clash · 341367'
   type: vmess
   server: 173.232.182.60
@@ -982,7 +931,7 @@ proxies:
   sni: xmfhlpy.com
   skip-cert-verify: false
   client-fingerprint: chrome
-- name: '[US] 12-nostalume | HYSTERIA · shaoyouvip · 35a26b'
+- name: '[US] 12-nostalume | HYSTERIA · wzmwayne · 35a26b'
   type: hysteria
   server: 204.202.24.21
   port: 35678
@@ -992,61 +941,26 @@ proxies:
   skip-cert-verify: true
   up: '20'
   x-toolall-mihomo: true
-  udp: true
   auth-str: dongtaiwang.com
-- name: '[US] 12-nostalume | HYSTERIA · clashstair · 35aae7'
-  type: hysteria
-  server: 137.175.82.41
-  port: 45678
-  protocol: udp
-  up: 11 Mbps
-  down: 55 Mbps
+- name: '[HK] 12-nostalume | HYSTERIA2 · au1rxx-clash · 373a83'
+  type: hysteria2
+  server: 202.146.222.89
+  port: 443
   skip-cert-verify: true
-  alpn:
-  - h3
-  auth-str: dongtaiwang.com
-- name: '[US] 12-nostalume | VMESS · clashnode · 362f07'
+  sni: 'off'
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+- name: '[US] 12-nostalume | VMESS · au1rxx-clash · 37d0b0'
   type: vmess
-  server: 173.232.182.114
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  sni: xmfhlpy.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
-- name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · 367440'
-  type: vmess
-  server: 173.232.182.33
+  server: 173.232.182.150
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
   network: raw
-  tls: true
   servername: xmfhlpy.com
-- name: '[US] 12-nostalume | HYSTERIA · clashstair · 37005b'
-  type: hysteria
-  server: 137.175.82.41
-  port: 25674
-  protocol: udp
-  up: 20 Mbps
-  down: 20 Mbps
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  auth-str: dongtaiwang.com
-- name: '[JP] 12-nostalume | HYSTERIA2 · au1rxx-clash · 37d99a'
-  type: hysteria2
-  server: 129.225.181.46
-  port: 8443
-  skip-cert-verify: true
-  sni: 129.225.181.46,jp
-  password: oracle_hy2_pass_2026
+  skip-cert-verify: false
+  tls: true
+  udp: true
 - name: '[JP] 12-nostalume | TROJAN · au1rxx-v2ray · 383694'
   type: trojan
   server: logical-kodiak.otter826.click
@@ -1054,9 +968,9 @@ proxies:
   network: tcp
   servername: logical-kodiak.otter826.click
   password: UX82473651
-- name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · 383c16'
+- name: '[CA] 12-nostalume | VMESS · radikal · 389a41'
   type: vmess
-  server: 50.3.39.62
+  server: 178.93.212.98
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
@@ -1078,15 +992,20 @@ proxies:
   servername: cloudflare.com
   tls: true
   udp: true
-- name: '[DE] 12-nostalume | TROJAN · wzmwayne · 394a06'
-  type: trojan
-  server: sclass-c2.catcat321.com
-  port: 20003
-  udp: true
-  tls: true
-  servername: hk.catxstar.com
+- name: '[HK] 12-nostalume | HYSTERIA2 · wzmwayne · 39374c'
+  type: hysteria2
+  server: 202.146.222.29
+  port: 443
   skip-cert-verify: true
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  sni: https%3a%2f%2ft.me%2fwangcai2%ef%bf%bd
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+- name: '[US] 12-nostalume | SS · wzmwayne · 397b7a'
+  type: ss
+  server: 172.111.38.246
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: '[HK] 12-nostalume | HYSTERIA2 · au1rxx-clash · 39f2c6'
   type: hysteria2
   server: 202.146.222.29
@@ -1094,6 +1013,36 @@ proxies:
   skip-cert-verify: true
   sni: https%25253a%25252f%25252ft.me%25252fwangcai2%2525e2%252581%2525bf%2525c3%25259f
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+- name: '[HK] 12-nostalume | HYSTERIA2 · wzmwayne · 3b11f6'
+  type: hysteria2
+  server: 202.146.222.29
+  port: 443
+  skip-cert-verify: true
+  sni: https%2525253a%2525252f%2525252ft.me%2525252fwangcai2%252525d1%25252580%252525d2%252525b9%252525d2%252525af%252525d1%25252580%252525d2%252525b9%252525d2%252525af
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+- name: '[LV] 12-nostalume | VMESS · radikal · 3b908e'
+  type: vmess
+  server: 87.82.206.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: '[US] 12-nostalume | SS · au1rxx-clash · 3bfca5'
+  type: ss
+  server: 38.128.66.26
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[JP] 12-nostalume | SOCKS5 · wzmwayne · 3c19fa'
+  type: socks5
+  server: 103.248.150.166
+  port: 42000
+  username: x0dM1dTw
+  password: ZWCdC3C1
 - name: '[CA] 12-nostalume | SS · clashmeta · 3c7132'
   type: ss
   server: 178.93.212.153
@@ -1103,6 +1052,13 @@ proxies:
   tls: false
   skip-cert-verify: false
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[HK] 12-nostalume | HYSTERIA2 · au1rxx-clash · 3c8923'
+  type: hysteria2
+  server: 202.146.222.89
+  port: 443
+  skip-cert-verify: true
+  sni: vk.com%22
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
 - name: '[US] 12-nostalume | SOCKS5 · clashmeta · 3d33f7'
   type: socks5
   server: 45.61.188.134
@@ -1112,50 +1068,16 @@ proxies:
   udp: true
   username: ''
   password: ''
-- name: '[US] 12-nostalume | VMESS · clashnode · 3d4dba'
+- name: '[US] 12-nostalume | VMESS · radikal · 3ea378'
   type: vmess
-  server: 67.220.95.49
-  port: 1270
+  server: 173.232.182.150
+  port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
-  network: raw
-  tls: true
-  servername: xmfhlpy.com
-- name: '[US] 12-nostalume | VMESS · clashnode · 3e1fe9'
-  type: vmess
-  server: 173.232.182.71
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  sni: xmfhlpy.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
-- name: '[US] 12-nostalume | VLESS · au1rxx-clash · 3e5451'
-  type: vless
-  server: 45.43.206.151
-  port: 52014
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  client-fingerprint: random
-  flow: xtls-rprx-vision
   network: tcp
-  servername: cloudflare.com
   tls: true
-  udp: true
-- name: '[US] 12-nostalume | HYSTERIA2 · au1rxx-clash · 3ef299'
-  type: hysteria2
-  server: 192.253.229.199
-  port: 443
-  skip-cert-verify: true
-  sni: vpn-hk-004.fastervpn.world
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  servername: xmfhlpy.com
 - name: '[CA] 12-nostalume | 加拿大 · VMESS · jichangx · 3f7099'
   type: vmess
   server: 178.93.212.123
@@ -1175,6 +1097,14 @@ proxies:
   tls: false
   skip-cert-verify: false
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[HK] 12-nostalume | TROJAN · au1rxx-clash · 402c9a'
+  type: trojan
+  server: 185.14.47.138
+  port: 443
+  skip-cert-verify: true
+  sni: peaceful-lamprey.otter826.click
+  udp: true
+  password: UX82473651
 - name: '[JP] 12-nostalume | HYSTERIA2 · au1rxx-clash · 40639a'
   type: hysteria2
   server: 8.211.175.236
@@ -1182,12 +1112,13 @@ proxies:
   skip-cert-verify: true
   sni: bing.com,jp,jp
   password: u63SxILNwtrQZ7Y1ZrFaZfsA
-- name: '[TH] 12-nostalume | SOCKS5 · wzmwayne · 40bbfc'
-  type: socks5
-  server: 82.47.154.48
-  port: 42000
-  username: userMGEj
-  password: KsySvCAP
+- name: '[US] 12-nostalume | SS · wzmwayne · 4098d1'
+  type: ss
+  server: 67.220.85.240
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: '[EE] 12-nostalume | 爱沙尼亚 · SS · clashmeta · 40d7ba'
   type: ss
   server: 158.173.197.9
@@ -1217,17 +1148,7 @@ proxies:
   up: '11'
   x-toolall-mihomo: true
   auth-str: dongtaiwang.com
-- name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · 42432f'
-  type: vmess
-  server: 173.232.182.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: '[FR] 12-nostalume | VMESS · clashnode · 424954'
+- name: '[FR] 12-nostalume | VMESS · radikal · 424954'
   type: vmess
   server: 46.105.222.153
   port: 1270
@@ -1237,7 +1158,53 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: '[US] 12-nostalume | HYSTERIA · shaoyouvip · 45fbc5'
+- name: '[US] 12-nostalume | VLESS · au1rxx-clash · 43877a'
+  type: vless
+  server: 45.43.206.70
+  port: 52014
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  client-fingerprint: random
+  flow: xtls-rprx-vision
+  network: tcp
+  servername: cloudflare.com
+  tls: true
+  udp: true
+- name: '[US] 12-nostalume | VLESS · au1rxx-clash · 439c04'
+  type: vless
+  server: 5.161.16.83
+  port: 443
+  reality-opts:
+    public-key: LnZaCOjY8aYSxSHKUiXzZ7gOZPbl4QqDFsJ9KELcQC4
+    short-id: bec997b2f7
+  uuid: d2147855-9cea-445e-9e04-16e29f5cdbdb
+  client-fingerprint: firefox
+  network: raw
+  servername: www.oracle.com
+  tls: true
+  udp: true
+- name: '[JP] 12-nostalume | HTTP · shaoyouvip · 43ae2e'
+  type: http
+  server: 18.182.134.122
+  port: 443
+  skip-cert-verify: true
+  tls: true
+  udp: true
+  username: ''
+  password: ''
+- name: '[GB] 12-nostalume | VMESS · radikal · 45853f'
+  type: vmess
+  server: 87.82.61.69
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: '[US] 12-nostalume | HYSTERIA · kooker · 45fbc5'
   type: hysteria
   server: 204.202.24.21
   port: 35678
@@ -1248,15 +1215,8 @@ proxies:
   skip-cert-verify: true
   sni: www.bing.com
   up: 20 Mbps
-  udp: true
+  x-toolall-mihomo: true
   auth-str: dongtaiwang.com
-- name: '[JP] 12-nostalume | HYSTERIA2 · au1rxx-clash · 46ddac'
-  type: hysteria2
-  server: 129.225.181.46
-  port: 8443
-  skip-cert-verify: true
-  sni: off%252cjp
-  password: oracle_hy2_pass_2026
 - name: '[HK] 12-nostalume | TROJAN · au1rxx-clash · 47fc76'
   type: trojan
   server: peaceful-lamprey.otter826.click
@@ -1293,29 +1253,6 @@ proxies:
   sni: docs.microsoft.com
   skip-cert-verify: true
   password: 2902c46c8493
-- name: '[DE] 12-nostalume | VLESS · clashstair · 4bd78d'
-  type: vless
-  server: 170.62.194.104
-  port: 443
-  reality-opts:
-    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
-    short-id: eb3f70d5c2adb308
-  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
-  udp: true
-  flow: xtls-rprx-vision
-  packet-encoding: xudp
-  tls: true
-  client-fingerprint: chrome
-  servername: anytype.io
-- name: '[MX] 12-nostalume | SOCKS5 · wzmwayne · 4d06c3'
-  type: socks5
-  server: 94.194.166.52
-  port: 42000
-  skip-cert-verify: true
-  sub_tag: B007-260618
-  udp: true
-  username: userLRgK
-  password: KsPAxZGn
 - name: '[US] 12-nostalume | SS · clashmeta · 4d44d5'
   type: ss
   server: 45.86.51.18
@@ -1324,51 +1261,12 @@ proxies:
   sub_tag: B007-260618
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[US] 12-nostalume | VMESS · clashnode · 4d843f'
-  type: vmess
-  server: 169.197.141.137
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: '[US] 12-nostalume | HYSTERIA · wzmwayne · 4edfd8'
-  type: hysteria
-  server: 204.202.24.22
-  port: 35678
-  protocol: udp
-  up: 20 Mbps
-  down: 20 Mbps
-  sni: www.bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  auth-str: dongtaiwang.com
-- name: '[TH] 12-nostalume | SOCKS5 · wzmwayne · 4f1ed9'
+- name: '[HK] 12-nostalume | SOCKS5 · wzmwayne · 4d92df'
   type: socks5
-  server: 87.84.49.245
-  port: 62000
-  username: ks878449260d
-  password: YlRoWvE0dL_cUqS94wPeKnA4
-- name: '[US] 12-nostalume | SOCKS5 · kooker · 4f35dc'
-  type: socks5
-  server: 216.132.114.27
-  port: 62000
-  skip-cert-verify: false
-  username: JzufiJ62
-  password: 75bPoRcB
-- name: '[TH] 12-nostalume | VMESS · au1rxx-v2ray · 4fceaa'
-  type: vmess
-  server: 82.110.49.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
+  server: 2.26.204.46
+  port: 31003
+  username: socks
+  password: pLBgZ2mOWDopvTI6CUWu5ZkI
 - name: '[US] 12-nostalume | VMESS · wzmwayne · 5000d2'
   type: vmess
   server: 173.232.182.17
@@ -1397,21 +1295,6 @@ proxies:
   xudp: true
   packet-encoding: xudp
   servername: /?telegram---@pirozi_argap---@pirozi_argap---@pirozi_argap---@pirozi_argap
-- name: '[DE] 12-nostalume | VLESS · clashnode · 519461'
-  type: vless
-  server: 64.204.147.142
-  port: 52014
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: cloudflare.com
-  sni: cloudflare.com
-  skip-cert-verify: false
-  client-fingerprint: random
 - name: '[US] 12-nostalume | SS · clashmeta · 5249c6'
   type: ss
   server: 38.114.121.53
@@ -1420,19 +1303,19 @@ proxies:
   sub_tag: A004-260618
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · 526cc9'
+- name: '[KR] 12-nostalume | VMESS · au1rxx-v2ray · 52bc4c'
   type: vmess
-  server: 173.232.182.42
-  port: 11371
+  server: 141.164.34.105
+  port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: '[KR] 12-nostalume | VMESS · au1rxx-v2ray · 52bc4c'
+- name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · 53a73d'
   type: vmess
-  server: 141.164.34.105
+  server: 45.43.206.71
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
@@ -1454,18 +1337,49 @@ proxies:
   servername: cloudflare.com
   tls: true
   udp: true
-- name: '[US] 12-nostalume | VMESS · au1rxx-clash · 55dfbe'
+- name: '[HK] 12-nostalume | HYSTERIA2 · au1rxx-clash · 53eff7'
+  type: hysteria2
+  server: 202.146.222.89
+  port: 443
+  skip-cert-verify: true
+  sni: https://t.me/clashv8\u0001f1e8\u0001f1f3
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+- name: '[US] 12-nostalume | VMESS · wzmwayne · 5430f3'
   type: vmess
-  server: 173.232.182.116
+  server: 76.9.109.53
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
-  network: tcp
-  servername: ''
-  skip-cert-verify: true
-  tls: true
   udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: false
+- name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · 5571c9'
+  type: vmess
+  server: 172.252.128.42
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: raw
+  tls: true
+  servername: xmfhlpy.com
+- name: '[TW] 12-nostalume | HYSTERIA2 · wzmwayne · 55b98d'
+  type: hysteria2
+  server: 103.115.109.49
+  port: 443
+  skip-cert-verify: true
+  sni: https%2525253a
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+- name: '[US] 12-nostalume | SS · wzmwayne · 55c39d'
+  type: ss
+  server: 68.67.199.36
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: '[US] 12-nostalume | SS · clashmeta · 55e35e'
   type: ss
   server: 67.220.85.45
@@ -1474,6 +1388,16 @@ proxies:
   sub_tag: F003-260618
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · 563f71'
+  type: vmess
+  server: 68.67.199.69
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
 - name: '[FR] 12-nostalume | HYSTERIA · wzmwayne · 5656ac'
   type: hysteria
   server: 195.154.44.227
@@ -1485,30 +1409,16 @@ proxies:
   up: '20'
   x-toolall-mihomo: true
   auth-str: github.com/Alvin9999-newpac/fanqiang
-- name: '[US] 12-nostalume | HYSTERIA · clashstair · 578b9a'
-  type: hysteria
-  server: 137.175.82.41
-  port: 25672
-  protocol: udp
-  up: 11 Mbps
-  down: 55 Mbps
-  skip-cert-verify: true
-  alpn:
-  - h3
-  auth-str: dongtaiwang.com
-- name: '[DE] 12-nostalume | VLESS · clashstair · 58c691'
-  type: vless
-  server: 170.62.194.102
-  port: 443
-  reality-opts:
-    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
-    short-id: eb3f70d5c2adb308
-  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
-  udp: true
-  flow: xtls-rprx-vision
+- name: '[US] 12-nostalume | VMESS · radikal · 567ec3'
+  type: vmess
+  server: 38.91.107.57
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
   tls: true
-  client-fingerprint: firefox
-  servername: anytype.io
+  servername: xmfhlpy.com
 - name: '[US] 12-nostalume | VLESS · au1rxx-clash · 58ebe1'
   type: vless
   server: 173.232.182.142
@@ -1546,6 +1456,20 @@ proxies:
   sni: cloudflare.com
   skip-cert-verify: false
   client-fingerprint: firefox
+- name: '[HK] 12-nostalume | HYSTERIA2 · wzmwayne · 59897e'
+  type: hysteria2
+  server: 202.146.222.29
+  port: 443
+  skip-cert-verify: true
+  sni: https%25253a%25252f%25252ft.me%25252fwangcai2%2525d1%252580%2525d2%2525b9%2525d2%2525af
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+- name: '[HK] 12-nostalume | HYSTERIA2 · au1rxx-clash · 5ac930'
+  type: hysteria2
+  server: 202.146.222.29
+  port: 443
+  skip-cert-verify: true
+  sni: css.rbxcdn.com
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
 - name: '[US] 12-nostalume | VMESS · wzmwayne · 5bf231'
   type: vmess
   server: 67.220.95.49
@@ -1561,12 +1485,34 @@ proxies:
   xudp: true
   packet-encoding: xudp
   servername: xmfhlpy.com
-- name: '[KR] 12-nostalume | VLESS · au1rxx-clash · 5d69c1'
-  type: vless
-  server: 152.69.226.63
-  port: 25555
-  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
-  network: ws
+- name: '[DE] 12-nostalume | VMESS · radikal · 5c9d1c'
+  type: vmess
+  server: 64.204.147.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: '[US] 12-nostalume | SS · wzmwayne · 5ccfd4'
+  type: ss
+  server: 172.111.36.151
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[US] 12-nostalume | VMESS · wzmwayne · 5ce165'
+  type: vmess
+  server: 23.157.40.85
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: raw
+  servername: 23.157.40.85
+  skip-cert-verify: true
+  tls: true
   udp: true
 - name: '[AM] 12-nostalume | VLESS · clashstair · 5dda8a'
   type: vless
@@ -1597,34 +1543,6 @@ proxies:
   servername: cloudflare.com
   tls: true
   udp: true
-- name: '[US] 12-nostalume | HYSTERIA · wzmwayne · 5eb1f5'
-  type: hysteria
-  server: 137.175.82.44
-  port: 25673
-  alpn:
-  - h3
-  down: '55'
-  servername: bing.com
-  skip-cert-verify: true
-  sni: bing.com
-  tls: true
-  up: '11'
-  x-toolall-mihomo: true
-  password: dongtaiwang.com
-  auth-str: dongtaiwang.com
-- name: '[TR] 12-nostalume | VLESS · clashstair · 5f57b7'
-  type: vless
-  server: 6eceedt.tr2.safetunn.shop
-  port: 443
-  reality-opts:
-    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
-    short-id: 35743ad235e9b7aa
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
-  udp: true
-  tls: true
-  servername: 6eceedt.tr2.safetunn.shop
-  client-fingerprint: firefox
-  flow: xtls-rprx-vision
 - name: '[US] 12-nostalume | SS · clashmeta · 5f76c5'
   type: ss
   server: 169.197.141.141
@@ -1633,23 +1551,13 @@ proxies:
   sub_tag: A004-260618
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[NL] 12-nostalume | VLESS · clashnode · 610df0'
-  type: vless
-  server: 15b171g.nl7.h1clayd.click
-  port: 443
-  reality-opts:
-    public-key: zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE
-    short-id: 50a749f0eccb628c
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+- name: '[CH] 12-nostalume | SS · au1rxx-clash · 607624'
+  type: ss
+  server: 186.190.215.60
+  port: 19999
+  cipher: aes-256-gcm
   udp: true
-  tls: true
-  servername: 15b171g.nl7.h1clayd.click
-  sni: 15b171g.nl7.h1clayd.click
-  skip-cert-verify: false
-  client-fingerprint: safari
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 5b79e8a94241
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: '[US] 12-nostalume | VMESS · au1rxx-clash · 6143ff'
   type: vmess
   server: 173.232.182.132
@@ -1662,30 +1570,13 @@ proxies:
   skip-cert-verify: false
   tls: true
   udp: true
-- name: '[US] 12-nostalume | VMESS · clashnode · 623b6e'
-  type: vmess
-  server: 38.64.138.110
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: '[NL] 12-nostalume | 荷兰 · VLESS · clashnode · 62c3e4'
-  type: vless
-  server: 5d0319t.nl7.h1clayd.click
+- name: '[HK] 12-nostalume | HYSTERIA2 · au1rxx-clash · 61fe98'
+  type: hysteria2
+  server: 202.146.222.29
   port: 443
-  reality-opts:
-    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
-    short-id: 361d0dd59c70516f
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  udp: true
-  tls: true
-  servername: 5d0319t.nl7.h1clayd.click
-  sni: 5d0319t.nl7.h1clayd.click
-  skip-cert-verify: false
-  client-fingerprint: chrome
+  skip-cert-verify: true
+  sni: https%253a%252f%252ft.me%252fwangcai2%25c3%25b0%25c2%259f%25c2%2587%25c3%25b0%25c2%259f%25c2%2587
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
 - name: '[US] 12-nostalume | VMESS · au1rxx-clash · 63027f'
   type: vmess
   server: 173.232.182.114
@@ -1698,16 +1589,6 @@ proxies:
   skip-cert-verify: true
   tls: true
   udp: true
-- name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · 63e564'
-  type: vmess
-  server: 45.43.206.150
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: raw
-  tls: true
-  servername: xmfhlpy.com
 - name: '[US] 12-nostalume | VMESS · clashmeta · 63f6a5'
   type: vmess
   server: 38.86.135.159
@@ -1731,6 +1612,20 @@ proxies:
   sub_tag: B007-260618
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[TW] 12-nostalume | HYSTERIA2 · wzmwayne · 6454f2'
+  type: hysteria2
+  server: 103.115.109.49
+  port: 443
+  skip-cert-verify: true
+  sni: https%3a%2f%2ft.me%2fwangcai2%f0%9f%87%a8%f0%9f%87%b3
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+- name: '[TW] 12-nostalume | HYSTERIA2 · wzmwayne · 64f015'
+  type: hysteria2
+  server: 160.187.100.109
+  port: 443
+  skip-cert-verify: true
+  sni: ''
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
 - name: '[IT] 12-nostalume | VMESS · clashstair · 65337a'
   type: vmess
   server: 202.50.253.69
@@ -1741,62 +1636,64 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: '[US] 12-nostalume | VLESS · au1rxx-clash · 677d97'
-  type: vless
-  server: 45.43.206.151
-  port: 52014
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  client-fingerprint: chrome
-  flow: xtls-rprx-vision
-  network: tcp
-  servername: cloudflare.com
-  tls: true
-  udp: true
-- name: '[US] 12-nostalume | HTTP · shaoyouvip · 688201'
-  type: http
-  server: 68.235.56.59
+- name: '[TW] 12-nostalume | HYSTERIA2 · wzmwayne · 6705f0'
+  type: hysteria2
+  server: vpn-tw-002.fastervpn.world
   port: 443
   skip-cert-verify: true
+  sni: vpn-tw-002.fastervpn.world
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+- name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · 67150d'
+  type: vmess
+  server: 173.232.182.35
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: raw
   tls: true
-  udp: true
-- name: '[US] 12-nostalume | HYSTERIA · wzmwayne · 69adbc'
-  type: hysteria
-  server: 137.175.82.43
-  port: 20022
-  alpn:
-  - h3
-  down: '20'
-  protocol: udp
-  skip-cert-verify: true
-  up: '20'
-  x-toolall-mihomo: true
-  auth-str: dongtaiwang.com
-- name: '[JP] 12-nostalume | HYSTERIA2 · au1rxx-clash · 6a1183'
+  servername: xmfhlpy.com
+- name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · 69786d'
+  type: vmess
+  server: 45.43.206.62
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: raw
+  tls: true
+  servername: xmfhlpy.com
+- name: '[JP] 12-nostalume | HYSTERIA2 · wzmwayne · 6a1183'
   type: hysteria2
   server: 8.211.175.236
   port: 8443
   skip-cert-verify: true
   sni: off,jp,jp,jp
   password: u63SxILNwtrQZ7Y1ZrFaZfsA
-- name: '[MX] 12-nostalume | SOCKS5 · wzmwayne · 6a71b5'
-  type: socks5
-  server: 94.194.166.52
-  port: 42000
-  username: userLRgK
-  password: KsPAxZGn
-- name: '[US] 12-nostalume | VMESS · au1rxx-clash · 6b29c5'
+- name: '[HK] 12-nostalume | HYSTERIA2 · wzmwayne · 6bf2a1'
+  type: hysteria2
+  server: 202.146.222.29
+  port: 443
+  skip-cert-verify: true
+  sni: https%253a%252f%252ft.me%252fwangcai2%25c3%25b0%25c2%259f%25c2%2587%25c2%25a8%25c3%25b0%25c2%259f%25c2%2587%25c2%25b3
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+- name: '[HK] 12-nostalume | HYSTERIA2 · wzmwayne · 6c2075'
+  type: hysteria2
+  server: 202.146.222.89
+  port: 443
+  skip-cert-verify: true
+  sni: https%25253a%25252f%25252ft.me%25252fclashv8%25255cu0001f1e8%25255cu0001f1f3
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+- name: '[US] 12-nostalume | VMESS · au1rxx-clash · 6d0c82'
   type: vmess
-  server: 173.232.182.132
-  port: 11371
+  server: 173.232.182.134
+  port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
-  network: tcp
+  network: raw
   servername: xmfhlpy.com
-  skip-cert-verify: true
+  skip-cert-verify: false
   tls: true
   udp: true
 - name: '[CA] 12-nostalume | VMESS · clashmeta · 6d268e'
@@ -1813,33 +1710,6 @@ proxies:
   udp: true
   xudp: true
   packet-encoding: xudp
-- name: '[NL] 12-nostalume | VLESS · clashnode · 6d784b'
-  type: vless
-  server: 76574ct.nl8.h1clayd.click
-  port: 443
-  reality-opts:
-    public-key: 9zW5lTDbs9svY-lzlPp-pq0j2Sr6g031SY0E-3xSHDc
-    short-id: 2ca59bdc5121f921
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  udp: true
-  tls: true
-  servername: 76574ct.nl8.h1clayd.click
-  sni: 76574ct.nl8.h1clayd.click
-  skip-cert-verify: false
-  client-fingerprint: random
-- name: '[KR] 12-nostalume | SS · au1rxx-clash · 6dd7c3'
-  type: ss
-  server: 141.164.54.56
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[ID] 12-nostalume | SOCKS5 · wzmwayne · 6df0b7'
-  type: socks5
-  server: 202.155.99.222
-  port: 62000
-  username: gebHTLF6
-  password: APJ7RmY9
 - name: '[US] 12-nostalume | VMESS · clashmeta · 6e772e'
   type: vmess
   server: 66.163.123.39
@@ -1862,25 +1732,30 @@ proxies:
   skip-cert-verify: true
   tls: true
   udp: true
-- name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · 718eea'
+- name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · 6eda62'
   type: vmess
-  server: 173.232.182.179
-  port: 1270
+  server: 76.9.109.78
+  port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: '[MX] 12-nostalume | SOCKS5 · clashmeta · 71d83b'
-  type: socks5
-  server: 72.57.228.30
-  port: 62000
+- name: '[HK] 12-nostalume | HYSTERIA2 · au1rxx-clash · 6f2fcf'
+  type: hysteria2
+  server: 202.146.222.89
+  port: 443
   skip-cert-verify: true
-  sub_tag: K001-260618
-  udp: true
-  username: UBXich0K
-  password: VvUAFi2E
+  sni: https%25253a%25252f%25252ft.me%25252fclashv8%2525f0%25259f%252587%2525a8%2525f0%25259f%252587%2525b3
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+- name: '[HK] 12-nostalume | HYSTERIA2 · wzmwayne · 7044da'
+  type: hysteria2
+  server: 202.146.222.29
+  port: 443
+  skip-cert-verify: true
+  sni: https%253a%252f%252ft.me%252fwangcai2%25d1%2580%25d2%25b9%25d2%25af%25d2%25b9%25d2%25af
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
 - name: '[US] 12-nostalume | SS · clashmeta · 728a46'
   type: ss
   server: 38.121.43.181
@@ -1899,33 +1774,16 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: '[JP] 12-nostalume | SOCKS5 · wzmwayne · 7354d5'
-  type: socks5
-  server: 103.248.150.166
-  port: 42000
-  skip-cert-verify: true
-  sub_tag: B004-260618
-  udp: true
-  x-toolall-mihomo: true
-  username: x0dM1dTw
-  password: ZWCdC3C1
-- name: '[NL] 12-nostalume | VLESS · clashnode · 736f40'
-  type: vless
-  server: 15b171g.nl7.h1clayd.click
-  port: 443
-  reality-opts:
-    public-key: zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE
-    short-id: 50a749f0eccb628c
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  udp: true
+- name: '[US] 12-nostalume | VMESS · radikal · 745f29'
+  type: vmess
+  server: 68.67.199.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
   tls: true
-  servername: 15b171g.nl7.h1clayd.click
-  sni: 15b171g.nl7.h1clayd.click
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 5b79e8a94241
+  servername: xmfhlpy.com
 - name: '[TW] 12-nostalume | ANYTLS · clashstair · 7465d1'
   type: anytls
   server: rtifgjdr.df6h451rh.xin
@@ -1938,19 +1796,6 @@ proxies:
   sni: docs.microsoft.com
   skip-cert-verify: true
   password: 2902c46c8493
-- name: '[US] 12-nostalume | SS · au1rxx-clash · 751cec'
-  type: ss
-  server: 15.204.109.149
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[TH] 12-nostalume | SOCKS5 · wzmwayne · 762302'
-  type: socks5
-  server: 103.13.213.185
-  port: 42000
-  username: usercd7b
-  password: 7b2958
 - name: '[DE] 12-nostalume | VMESS · clashstair · 76fa55'
   type: vmess
   server: 64.204.147.71
@@ -1983,6 +1828,16 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
+- name: '[US] 12-nostalume | VMESS · radikal · 784b60'
+  type: vmess
+  server: 139.64.165.116
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
 - name: '[NL] 12-nostalume | 荷兰 · VLESS · clashmeta · 78fabb'
   type: vless
   server: 196.196.148.85
@@ -2005,13 +1860,6 @@ proxies:
   sub_tag: A004-260618
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[JP] 12-nostalume | SOCKS5 · kooker · 796a30'
-  type: socks5
-  server: 103.248.150.66
-  port: 42000
-  skip-cert-verify: false
-  username: paZFN3JA
-  password: EGJDy5Kg
 - name: '[TW] 12-nostalume | VMESS · au1rxx-v2ray · 796acd'
   type: vmess
   server: 136.176.200.15
@@ -2022,6 +1870,20 @@ proxies:
   network: raw
   tls: true
   servername: xmfhlpy.com
+- name: '[JP] 12-nostalume | HYSTERIA2 · wzmwayne · 798f29'
+  type: hysteria2
+  server: 185.184.223.135
+  port: 443
+  skip-cert-verify: true
+  sni: 185.184.223.135
+  password: 9df5fd4683520f3ca1b87bf140efd3e3
+- name: '[US] 12-nostalume | SS · au1rxx-clash · 79d6e3'
+  type: ss
+  server: 38.107.226.37
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: '[US] 12-nostalume | HYSTERIA · clashstair · 7a1c1b'
   type: hysteria
   server: 137.175.82.41
@@ -2034,6 +1896,16 @@ proxies:
   alpn:
   - h3
   auth-str: dongtaiwang.com
+- name: '[US] 12-nostalume | VMESS · radikal · 7a1dc6'
+  type: vmess
+  server: 216.152.155.240
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
 - name: '[DE] 12-nostalume | VMESS · wzmwayne · 7a4977'
   type: vmess
   server: 64.204.147.96
@@ -2049,6 +1921,13 @@ proxies:
   xudp: true
   packet-encoding: xudp
   servername: xmfhlpy.com
+- name: '[US] 12-nostalume | SS · au1rxx-clash · 7b72b7'
+  type: ss
+  server: 38.121.43.82
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: '[MX] 12-nostalume | SOCKS5 · clashmeta · 7be8ce'
   type: socks5
   server: 144.225.47.82
@@ -2057,19 +1936,7 @@ proxies:
   udp: true
   username: Tek2x6av
   password: DJy1T0dt
-- name: '[US] 12-nostalume | VMESS · au1rxx-clash · 7be9c6'
-  type: vmess
-  server: 173.232.182.33
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  udp: true
-- name: '[FR] 12-nostalume | VMESS · clashnode · 7cb102'
+- name: '[FR] 12-nostalume | VMESS · radikal · 7cb102'
   type: vmess
   server: 91.134.35.72
   port: 1270
@@ -2089,38 +1956,33 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: '[DE] 12-nostalume | VLESS · clashstair · 7d5377'
-  type: vless
-  server: 170.62.194.103
-  port: 443
-  reality-opts:
-    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
-    short-id: eb3f70d5c2adb308
-  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
-  udp: true
-  flow: xtls-rprx-vision
+- name: '[CH] 12-nostalume | VMESS · ts-sf-v2ray · 7d42e3'
+  type: vmess
+  server: 178.83.209.150
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
   tls: true
-  client-fingerprint: firefox
-  servername: anytype.io
-- name: '[NL] 12-nostalume | VLESS · clashstair · 7e7a91'
-  type: vless
-  server: 13.141.51.162
-  port: 443
-  reality-opts:
-    public-key: 9e1s10bsHZ6Vj7yNyMOvwi0M-94A8REhBIOke_zJFRY
-    short-id: e1fe01eaac657173
-  uuid: 1921f41b-3860-4a73-93c1-2d89e7b44b0b
-  udp: true
-  packet-encoding: xudp
+  servername: xmfhlpy.com
+- name: '[TW] 12-nostalume | VMESS · radikal · 7d5662'
+  type: vmess
+  server: 136.176.200.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
   tls: true
-  client-fingerprint: firefox
-  servername: 55661dt.nl9.hopnode.icu
-- name: '[VN] 12-nostalume | SOCKS5 · wzmwayne · 7e7f26'
-  type: socks5
-  server: 103.184.113.164
-  port: 62000
-  username: qT46DZLv
-  password: jHsK2gqs
+  servername: xmfhlpy.com
+- name: '[JP] 12-nostalume | HYSTERIA2 · wzmwayne · 7efd25'
+  type: hysteria2
+  server: 8.209.253.145
+  port: 16888
+  skip-cert-verify: true
+  sni: ''
+  password: Qgzr9bt3Mk1I7JBPePZa1Q==
 - name: '[US] 12-nostalume | HYSTERIA · wzmwayne · 7fd2e7'
   type: hysteria
   server: 137.175.82.41
@@ -2134,7 +1996,27 @@ proxies:
   up: 11 Mbps
   x-toolall-mihomo: true
   auth-str: dongtaiwang.com
-- name: '[US] 12-nostalume | HYSTERIA · wzmwayne · 805eb2'
+- name: '[JP] 12-nostalume | HYSTERIA2 · au1rxx-clash · 7fe462'
+  type: hysteria2
+  server: 129.225.181.46
+  port: 8443
+  skip-cert-verify: true
+  sni: off%2525252cjp
+  password: oracle_hy2_pass_2026
+- name: '[CH] 12-nostalume | VLESS · wzmwayne · 80200d'
+  type: vless
+  server: 178.83.209.88
+  port: 52014
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  client-fingerprint: random
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  tls: true
+  x-toolall-mihomo: true
+- name: '[US] 12-nostalume | HYSTERIA · shaoyouvip · 805eb2'
   type: hysteria
   server: 204.202.24.20
   port: 35678
@@ -2144,21 +2026,8 @@ proxies:
   skip-cert-verify: true
   up: '100'
   x-toolall-mihomo: true
+  udp: true
   auth-str: dongtaiwang.com
-- name: '[KR] 12-nostalume | HYSTERIA2 · au1rxx-clash · 80ac14'
-  type: hysteria2
-  server: 132.226.226.189
-  port: 50160
-  skip-cert-verify: true
-  sni: www.bing.com
-  password: 1671a252e2a97dc2bda4e515475931da
-- name: '[HK] 12-nostalume | HYSTERIA2 · au1rxx-clash · 8101c2'
-  type: hysteria2
-  server: 31.57.248.176
-  port: 50160
-  skip-cert-verify: true
-  sni: www.bing.com%23%e9%a6%83%e5%9a%9f%e9%a6%83%e5%9a%a2%7chk%7c%40wxgqlfx%7c147
-  password: b0917015b656b3dd2286b5633af0c5c1
 - name: '[PH] 12-nostalume | VMESS · au1rxx-v2ray · 81d655'
   type: vmess
   server: 217.119.143.8
@@ -2169,18 +2038,6 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: '[NL] 12-nostalume | VLESS · clashstair · 829f49'
-  type: vless
-  server: 212.2.39.52
-  port: 443
-  reality-opts:
-    public-key: U7ImjCYEBT1tWOuNwz06qezlLVXsXDkcwVUKfIwV6BM
-    short-id: 3c32e1d148f1b29c
-  uuid: 2d6b68d0-8376-4338-8225-db1c8226a6eb
-  udp: true
-  tls: true
-  client-fingerprint: chrome
-  servername: 8d3887t.nl25.h1clayd.shop
 - name: '[US] 12-nostalume | SS · clashmeta · 82aa7d'
   type: ss
   server: 67.220.73.115
@@ -2189,6 +2046,12 @@ proxies:
   sub_tag: A004-260618
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[MX] 12-nostalume | SOCKS5 · wzmwayne · 841bb1'
+  type: socks5
+  server: 144.225.47.158
+  port: 42000
+  username: DJy1T0dt
+  password: sZnD8GTz
 - name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · 859669'
   type: vmess
   server: 69.10.173.62
@@ -2221,17 +2084,23 @@ proxies:
   skip-cert-verify: true
   sni: bing.com%252cjp%252cjp
   password: oracle_hy2_pass_2026
-- name: '[FR] 12-nostalume | HYSTERIA · wzmwayne · 889484'
-  type: hysteria
-  server: 195.154.44.227
-  port: 55668
-  protocol: udp
-  up: 20 Mbps
-  down: 20 Mbps
+- name: '[TJ] 12-nostalume | VMESS · radikal · 88b4ac'
+  type: vmess
+  server: 186.241.190.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: '[JP] 12-nostalume | HYSTERIA2 · au1rxx-clash · 898ca5'
+  type: hysteria2
+  server: 129.225.181.46
+  port: 8443
   skip-cert-verify: true
-  alpn:
-  - h3
-  auth-str: github.com/Alvin9999-newpac/fanqiang
+  sni: bing.com%25252cjp
+  password: oracle_hy2_pass_2026
 - name: '[US] 12-nostalume | VMESS · clashmeta · 89cbd5'
   type: vmess
   server: 38.91.101.238
@@ -2242,13 +2111,19 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: '[US] 12-nostalume | SS · au1rxx-clash · 89f0bf'
+- name: '[US] 12-nostalume | SS · wzmwayne · 89f0bf'
   type: ss
   server: 167.88.61.111
   port: 19999
   cipher: aes-256-gcm
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[MX] 12-nostalume | SOCKS5 · wzmwayne · 8aa8e2'
+  type: socks5
+  server: 144.225.47.106
+  port: 42000
+  username: DJy1T0dt
+  password: sZnD8GTz
 - name: '[TW] 12-nostalume | ANYTLS · datiya · 8ad925'
   type: anytls
   server: a54ge.df6h451rh.xin
@@ -2268,12 +2143,6 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: '[TH] 12-nostalume | SOCKS5 · wzmwayne · 8b0fd8'
-  type: socks5
-  server: 45.201.39.74
-  port: 62000
-  username: y2stTQnf
-  password: wj2sNvDu
 - name: '[IN] 12-nostalume | VMESS · datiya · 8b45ac'
   type: vmess
   server: 155.117.141.6
@@ -2285,13 +2154,23 @@ proxies:
   skip-cert-verify: true
   servername: xmfhlpy.com
   udp: true
-- name: '[JP] 12-nostalume | HYSTERIA2 · au1rxx-clash · 8b5618'
-  type: hysteria2
-  server: 129.225.181.46
-  port: 8443
-  skip-cert-verify: true
-  sni: off%252525252cjp
-  password: oracle_hy2_pass_2026
+- name: '[US] 12-nostalume | SS · au1rxx-clash · 8b6a0c'
+  type: ss
+  server: 38.128.66.19
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[DE] 12-nostalume | VMESS · radikal · 8bde56'
+  type: vmess
+  server: 185.176.204.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
 - name: '[US] 12-nostalume | VLESS · wzmwayne · 8dd0d8'
   type: vless
   server: 173.232.182.178
@@ -2307,16 +2186,9 @@ proxies:
   sni: cloudflare.com
   skip-cert-verify: false
   client-fingerprint: random
-- name: '[KR] 12-nostalume | HYSTERIA2 · au1rxx-clash · 8e5c30'
-  type: hysteria2
-  server: 152-69-231-175.liao.kdns.fr
-  port: 50160
-  skip-cert-verify: true
-  sni: 'off'
-  password: 1beb216e3f60aea9555dae60d219a5ca
-- name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · 8e816f'
+- name: '[DE] 12-nostalume | VMESS · radikal · 8e5b04'
   type: vmess
-  server: 185.215.132.6
+  server: 151.242.31.6
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
@@ -2324,23 +2196,13 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: '[NL] 12-nostalume | VLESS · clashnode · 90a1de'
-  type: vless
-  server: 109.66.98.46
+- name: '[TW] 12-nostalume | HYSTERIA2 · au1rxx-clash · 9014ba'
+  type: hysteria2
+  server: 103.115.109.49
   port: 443
-  reality-opts:
-    public-key: zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE
-    short-id: 50a749f0eccb628c
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  udp: true
-  tls: true
-  servername: 15b171g.nl7.h1clayd.click
-  sni: 15b171g.nl7.h1clayd.click
-  skip-cert-verify: false
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 5b79e8a94241
+  skip-cert-verify: true
+  sni: https%2525253a%2525252f%2525252ft.me%2525252fwangcai2%252525f0%2525259f%25252587%252525a8%252525f0%2525259f%25252587%252525b3
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
 - name: '[US] 12-nostalume | VLESS · au1rxx-clash · 9189c6'
   type: vless
   server: 95.215.201.7
@@ -2355,21 +2217,16 @@ proxies:
   servername: cloudflare.com
   tls: true
   udp: true
-- name: '[US] 12-nostalume | SS · au1rxx-clash · 91bd2e'
-  type: ss
-  server: 167.88.62.206
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[TW] 12-nostalume | ANYTLS · wzmwayne · 92dedf'
-  type: anytls
-  server: rtifgjdr.df6h451rh.xin
-  port: 443
-  skip-cert-verify: true
-  udp: true
-  x-toolall-mihomo: true
-  password: 2902c46c8493
+- name: '[LK] 12-nostalume | VMESS · radikal · 91c0c1'
+  type: vmess
+  server: 95.134.118.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
 - name: '[CA] 12-nostalume | VMESS · datiya · 9375fe'
   type: vmess
   server: 178.93.212.143
@@ -2381,25 +2238,6 @@ proxies:
   skip-cert-verify: true
   servername: xmfhlpy.com
   udp: true
-- name: '[US] 12-nostalume | SS · au1rxx-clash · 942e9e'
-  type: ss
-  server: 172.252.128.18
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[DE] 12-nostalume | VMESS · clashnode · 9457b6'
-  type: vmess
-  server: 64.204.147.197
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  sni: xmfhlpy.com
-  skip-cert-verify: false
 - name: '[US] 12-nostalume | VMESS · wzmwayne · 959514'
   type: vmess
   server: 107.172.18.132
@@ -2435,17 +2273,16 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: '[US] 12-nostalume | HYSTERIA · wzmwayne · 962cc0'
-  type: hysteria
-  server: 137.175.82.41
-  port: 20022
-  alpn:
-  - h3
-  down: '55'
-  skip-cert-verify: true
-  up: '11'
-  x-toolall-mihomo: true
-  auth-str: dongtaiwang.com
+- name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · 9649ad'
+  type: vmess
+  server: 173.232.182.170
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
 - name: '[US] 12-nostalume | 美国 · VLESS · wzmwayne · 97452a'
   type: vless
   server: 173.232.182.115
@@ -2461,25 +2298,6 @@ proxies:
   sni: cloudflare.com
   skip-cert-verify: false
   client-fingerprint: chrome
-- name: '[DE] 12-nostalume | VMESS · clashnode · 97c2b6'
-  type: vmess
-  server: 151.242.31.159
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: '[PL] 12-nostalume | TROJAN · clashstair · 980cb1'
-  type: trojan
-  server: 152.175.12.244
-  port: 55619
-  udp: true
-  tls: true
-  servername: www.biliimg.com
-  skip-cert-verify: true
-  password: 9a08e96f-d240-4464-aa11-9303fe9af3bf
 - name: '[US] 12-nostalume | VMESS · wzmwayne · 982524'
   type: vmess
   server: 50.3.39.44
@@ -2505,16 +2323,12 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · 986618'
-  type: vmess
-  server: 68.67.199.251
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: raw
-  tls: true
-  servername: xmfhlpy.com
+- name: '[VN] 12-nostalume | SOCKS5 · wzmwayne · 986518'
+  type: socks5
+  server: 221.133.22.51
+  port: 62000
+  username: KUs4xRXd
+  password: 480w0Yy4
 - name: '[GB] 12-nostalume | SS · clashmeta · 98980e'
   type: ss
   server: 149.7.16.27
@@ -2533,30 +2347,32 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: '[DE] 12-nostalume | VLESS · wzmwayne · 9a187b'
+- name: '[US] 12-nostalume | HYSTERIA · clashstair · 9b63f6'
+  type: hysteria
+  server: 137.175.82.41
+  port: 25672
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  auth-str: dongtaiwang.com
+- name: '[US] 12-nostalume | VLESS · au1rxx-clash · 9c57ea'
   type: vless
-  server: 151.242.31.133
+  server: 76.9.109.70
   port: 52014
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
+  client-fingerprint: firefox
   flow: xtls-rprx-vision
-  tls: true
-  client-fingerprint: random
+  network: tcp
   servername: cloudflare.com
-- name: '[HK] 12-nostalume | ANYTLS · wzmwayne · 9a6774'
-  type: anytls
-  server: 5641sdds.df6h451rh.xin
-  port: 443
-  client-fingerprint: chrome
-  servername: images.ctfassets.net
-  skip-cert-verify: true
-  sni: images.ctfassets.net
   tls: true
-  x-toolall-mihomo: true
-  password: 0324fbc29561
+  udp: true
 - name: '[US] 12-nostalume | VLESS · wzmwayne · 9d3824'
   type: vless
   server: 173.232.182.16
@@ -2578,19 +2394,28 @@ proxies:
   port: 62000
   username: uqywawrz
   password: tta09q3b
-- name: '[US] 12-nostalume | VMESS · clashnode · 9ed263'
+- name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · 9e0fca'
   type: vmess
-  server: 173.232.182.53
-  port: 1270
+  server: 173.232.182.87
+  port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
-  udp: true
+  network: tcp
   tls: true
   servername: xmfhlpy.com
-  sni: xmfhlpy.com
-  skip-cert-verify: false
+- name: '[TW] 12-nostalume | ANYTLS · wzmwayne · 9e981f'
+  type: anytls
+  server: er8u54dh.df6h451rh.xin
+  port: 443
+  udp: true
   client-fingerprint: chrome
+  idle-session-check-interval: 30
+  idle-session-timeout: 30
+  min-idle-session: 1
+  sni: er8u54dh.df6h451rh.xin
+  skip-cert-verify: true
+  password: 2902c46c8493
 - name: '[US] 12-nostalume | VLESS · wzmwayne · 9fce9b'
   type: vless
   server: 173.232.182.160
@@ -2606,21 +2431,6 @@ proxies:
   sni: cloudflare.com
   skip-cert-verify: false
   client-fingerprint: random
-- name: '[DE] 12-nostalume | VLESS · clashmeta · a02a36'
-  type: vless
-  server: 170.62.194.102
-  port: 443
-  reality-opts:
-    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
-    short-id: eb3f70d5c2adb308
-  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: anytype.io
-  sni: anytype.io
-  skip-cert-verify: false
-  client-fingerprint: firefox
 - name: '[LK] 12-nostalume | VMESS · au1rxx-clash · a089db'
   type: vmess
   server: 158.173.246.98
@@ -2633,7 +2443,7 @@ proxies:
   skip-cert-verify: false
   tls: true
   udp: true
-- name: '[BA] 12-nostalume | HTTP · shaoyouvip · a0e3e6'
+- name: '[BA] 12-nostalume | HTTP · kooker · a0e3e6'
   type: http
   server: 185.164.35.16
   port: 9443
@@ -2668,30 +2478,6 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: '[NL] 12-nostalume | VLESS · clashnode · a2c7e4'
-  type: vless
-  server: 15b171g.nl7.h1clayd.click
-  port: 443
-  reality-opts:
-    public-key: zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE
-    short-id: 50a749f0eccb628c
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  udp: true
-  tls: true
-  servername: 15b171g.nl7.h1clayd.click
-  sni: 15b171g.nl7.h1clayd.click
-  skip-cert-verify: false
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 5b79e8a94241
-- name: '[JP] 12-nostalume | HYSTERIA2 · au1rxx-clash · a308b1'
-  type: hysteria2
-  server: 129.225.181.46
-  port: 8443
-  skip-cert-verify: true
-  sni: 129.225.181.46
-  password: oracle_hy2_pass_2026
 - name: '[US] 12-nostalume | VLESS · wzmwayne · a35902'
   type: vless
   server: 173.232.182.52
@@ -2739,26 +2525,6 @@ proxies:
   sni: ''
   udp: true
   password: UX82473651
-- name: '[IT] 12-nostalume | SS · wzmwayne · a68a29'
-  type: ss
-  server: 202.50.253.63
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[DE] 12-nostalume | VLESS · clashstair · a68c8b'
-  type: vless
-  server: 170.62.194.102
-  port: 443
-  reality-opts:
-    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
-    short-id: eb3f70d5c2adb308
-  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  client-fingerprint: chrome
-  servername: anytype.io
 - name: '[CA] 12-nostalume | VMESS · au1rxx-clash · a81cb3'
   type: vmess
   server: 134.195.196.211
@@ -2783,19 +2549,6 @@ proxies:
   sni: cloudflare.com
   skip-cert-verify: false
   client-fingerprint: chrome
-- name: '[KR] 12-nostalume | HYSTERIA2 · au1rxx-clash · a9a599'
-  type: hysteria2
-  server: 132.226.226.189
-  port: 50160
-  skip-cert-verify: true
-  sni: ''
-  password: 1671a252e2a97dc2bda4e515475931da
-- name: '[JP] 12-nostalume | SOCKS5 · wzmwayne · a9bb2d'
-  type: socks5
-  server: 103.248.150.50
-  port: 42000
-  username: paZFN3JA
-  password: EGJDy5Kg
 - name: '[SG] 12-nostalume | 新加坡 · HTTP · clashmeta · aa3313'
   type: http
   server: 172.64.69.89
@@ -2814,6 +2567,26 @@ proxies:
   servername: logical-kodiak.otter826.click
   client-fingerprint: chrome
   password: UX82473651
+- name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · ab7f65'
+  type: vmess
+  server: 68.67.199.197
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: raw
+  tls: true
+  servername: xmfhlpy.com
+- name: '[US] 12-nostalume | VMESS · radikal · ac05cd'
+  type: vmess
+  server: 45.43.206.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
 - name: '[US] 12-nostalume | VLESS · au1rxx-clash · acf22c'
   type: vless
   server: 50.3.39.61
@@ -2828,13 +2601,6 @@ proxies:
   servername: cloudflare.com
   tls: true
   udp: true
-- name: '[US] 12-nostalume | SS · au1rxx-clash · ad38e2'
-  type: ss
-  server: 76.9.109.9
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: '[CA] 12-nostalume | VMESS · clashmeta · ad603c'
   type: vmess
   server: 23.162.200.198
@@ -2850,6 +2616,21 @@ proxies:
   xudp: true
   packet-encoding: xudp
   servername: /?telegram---@pirozi_argap---@pirozi_argap---@pirozi_argap---@pirozi_argap
+- name: '[US] 12-nostalume | VLESS · wzmwayne · add450'
+  type: vless
+  server: 173.232.182.169
+  port: 52014
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: cloudflare.com
+  sni: cloudflare.com
+  skip-cert-verify: false
+  client-fingerprint: random
 - name: '[CA] 12-nostalume | SS · datiya · ae2b97'
   type: ss
   server: 178.93.212.144
@@ -2857,16 +2638,6 @@ proxies:
   cipher: aes-256-gcm
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[US] 12-nostalume | VMESS · clashnode · ae6657'
-  type: vmess
-  server: 169.197.141.37
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
 - name: '[US] 12-nostalume | VMESS · au1rxx-clash · ae827a'
   type: vmess
   server: 173.232.182.44
@@ -2879,36 +2650,6 @@ proxies:
   skip-cert-verify: true
   tls: true
   udp: true
-- name: '[US] 12-nostalume | HYSTERIA · clashstair · ae84fc'
-  type: hysteria
-  server: 137.175.82.44
-  port: 25673
-  protocol: udp
-  up: 11 Mbps
-  down: 55 Mbps
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  auth-str: dongtaiwang.com
-- name: '[TH] 12-nostalume | SOCKS5 · wzmwayne · af839f'
-  type: socks5
-  server: 104.234.70.82
-  port: 42000
-  username: rnt2L4XO
-  password: KT5hiU8o
-- name: '[US] 12-nostalume | HYSTERIA · clashstair · b079d6'
-  type: hysteria
-  server: 137.175.82.42
-  port: 20022
-  protocol: udp
-  up: 20 Mbps
-  down: 20 Mbps
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  auth-str: dongtaiwang.com
 - name: '[TW] 12-nostalume | HTTP · shaoyouvip · b0f386'
   type: http
   server: twmoon1-cdn-route.couldflare-cdn.com
@@ -2934,51 +2675,57 @@ proxies:
   x-toolall-mihomo: true
   password: dongtaiwang.com
   auth-str: dongtaiwang.com
-- name: '[NL] 12-nostalume | VLESS · clashnode · b28bd6'
+- name: '[SE] 12-nostalume | VLESS · clashmeta · b1bd67'
   type: vless
-  server: 15b171g.nl7.h1clayd.click
+  server: 196.196.148.227
   port: 443
   reality-opts:
-    public-key: zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE
-    short-id: 50a749f0eccb628c
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
+    short-id: 5d790b096b251cd7
+  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
   udp: true
   tls: true
-  servername: 15b171g.nl7.h1clayd.click
-  sni: 15b171g.nl7.h1clayd.click
+  servername: 6d0d3ct.se5.h1clayd.shop
+  sni: 6d0d3ct.se5.h1clayd.shop
   skip-cert-verify: false
-  client-fingerprint: edge
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 5b79e8a94241
+  client-fingerprint: chrome
+- name: '[JP] 12-nostalume | HYSTERIA2 · au1rxx-clash · b1dd76'
+  type: hysteria2
+  server: 185.184.223.135
+  port: 443
+  skip-cert-verify: true
+  sni: bing.com
+  password: 9df5fd4683520f3ca1b87bf140efd3e3
+- name: '[US] 12-nostalume | SS · au1rxx-clash · b26131'
+  type: ss
+  server: 140.150.199.26
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[US] 12-nostalume | VMESS · radikal · b26280'
+  type: vmess
+  server: 172.252.128.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
 - name: '[VN] 12-nostalume | SOCKS5 · wzmwayne · b2c716'
   type: socks5
   server: 103.184.113.84
   port: 62000
   username: qT46DZLv
   password: jHsK2gqs
-- name: '[HK] 12-nostalume | HYSTERIA2 · au1rxx-clash · b2cb95'
-  type: hysteria2
-  server: 202.146.222.29
-  port: 443
-  skip-cert-verify: true
-  sni: https%253a%252f%252ft.me%252fwangcai2%25e2%2589%25a1%25c6%2592%25c3%25a7%25c2%25bf%25e2%2589%25a1%25c6%2592%25c3%25a7%25e2%2594%2582
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-- name: '[US] 12-nostalume | VLESS · wzmwayne · b34c86'
-  type: vless
-  server: 173.232.182.115
-  port: 52014
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
+- name: '[US] 12-nostalume | SS · au1rxx-clash · b301e6'
+  type: ss
+  server: 216.152.155.210
+  port: 19999
+  cipher: aes-256-gcm
   udp: true
-  tls: true
-  servername: cloudflare.com
-  sni: cloudflare.com
-  skip-cert-verify: false
-  client-fingerprint: random
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: '[CA] 12-nostalume | VMESS · au1rxx-clash · b3bb95'
   type: vmess
   server: 23.162.200.198
@@ -2988,30 +2735,6 @@ proxies:
   cipher: auto
   network: tcp
   udp: true
-- name: '[US] 12-nostalume | VMESS · clashnode · b4a4e1'
-  type: vmess
-  server: 67.220.95.43
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: '[HK] 12-nostalume | HYSTERIA2 · au1rxx-clash · b4e7da'
-  type: hysteria2
-  server: 202.146.222.29
-  port: 443
-  skip-cert-verify: true
-  sni: https%253a%252f%252ft.me%252fwangcai2%25c3%25b0%25c2%259f%25c2%2587
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-- name: '[JP] 12-nostalume | HYSTERIA2 · au1rxx-clash · b55d7f'
-  type: hysteria2
-  server: 129.225.181.46
-  port: 8443
-  skip-cert-verify: true
-  sni: bing.com,jp,jp,jp
-  password: oracle_hy2_pass_2026
 - name: '[US] 12-nostalume | TROJAN · clashmeta · b584b5'
   type: trojan
   server: 107.174.218.92
@@ -3032,20 +2755,6 @@ proxies:
   servername: xmfhlpy.com
   sni: xmfhlpy.com
   skip-cert-verify: false
-- name: '[US] 12-nostalume | VLESS · au1rxx-clash · b5bf6b'
-  type: vless
-  server: 216.122.186.34
-  port: 52014
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  client-fingerprint: firefox
-  flow: xtls-rprx-vision
-  network: tcp
-  servername: cloudflare.com
-  tls: true
-  udp: true
 - name: '[US] 12-nostalume | VMESS · au1rxx-clash · b63631'
   type: vmess
   server: 173.232.182.134
@@ -3058,20 +2767,13 @@ proxies:
   skip-cert-verify: true
   tls: true
   udp: true
-- name: '[DE] 12-nostalume | VLESS · clashstair · b6433f'
-  type: vless
-  server: 170.62.194.102
-  port: 443
-  reality-opts:
-    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
-    short-id: eb3f70d5c2adb308
-  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
+- name: '[US] 12-nostalume | SS · au1rxx-clash · b68d0b'
+  type: ss
+  server: 151.245.168.8
+  port: 19999
+  cipher: aes-256-gcm
   udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  client-fingerprint: chrome
-  servername: anytype.io
-  skip-cert-verify: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: '[US] 12-nostalume | SOCKS5 · clashmeta · b6e469'
   type: socks5
   server: 216.132.114.27
@@ -3093,63 +2795,31 @@ proxies:
   sni: rtifgjdr.df6h451rh.xin
   skip-cert-verify: true
   password: 2902c46c8493
-- name: '[US] 12-nostalume | VLESS · wzmwayne · b83b06'
-  type: vless
-  server: 188.114.98.0
+- name: '[HK] 12-nostalume | TROJAN · au1rxx-clash · b9eb3a'
+  type: trojan
+  server: peaceful-lamprey.otter826.click
   port: 443
-  uuid: bb2a729c-6185-4170-8769-6f5b9f64d5b8
+  skip-cert-verify: true
+  sni: ''
+  udp: true
+  password: UX82473651
+- name: '[US] 12-nostalume | HYSTERIA · wzmwayne · ba8f7e'
+  type: hysteria
+  server: 198.200.57.142
+  port: 22335
   alpn:
-  - http/1.1
-  encryption: none
-  network: ws
-  sub_tag: M003-260806
-  tls: true
-  udp: true
-  ws-opts:
-    headers:
-      Host: cloud-sync-3d1512-gw.maziarkish.workers.dev
-      User-Agent: Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML,
-        like Gecko) Chrome/66.0.3359.181 Safari/537.36
-    path: /11290579a72cdb4e
-    early-data-header-name: Sec-WebSocket-Protocol
-    max-early-data: 2560
-  xudp: true
-  packet-encoding: xudp
-  servername: cloud-sync-3d1512-gw.maziarkish.workers.dev
-- name: '[TW] 12-nostalume | ANYTLS · wzmwayne · b83ed2'
-  type: anytls
-  server: a54ge.df6h451rh.xin
-  port: 443
+  - h3
+  down: '55'
   skip-cert-verify: true
-  sni: docs.microsoft.com
-  udp: true
+  up: '11'
   x-toolall-mihomo: true
-  password: 0324fbc29561
-- name: '[US] 12-nostalume | VMESS · au1rxx-clash · b8de4c'
-  type: vmess
-  server: 76.9.109.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  udp: true
-- name: '[DE] 12-nostalume | VLESS · clashstair · b98878'
-  type: vless
-  server: 170.62.194.103
-  port: 443
-  reality-opts:
-    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
-    short-id: eb3f70d5c2adb308
-  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  client-fingerprint: chrome
-  servername: anytype.io
+  auth-str: github.com/Alvin9999-newpac/fanqiang
+- name: '[TH] 12-nostalume | SOCKS5 · wzmwayne · bb6aa3'
+  type: socks5
+  server: 45.201.36.125
+  port: 62000
+  username: y2stTQnf
+  password: wj2sNvDu
 - name: '[JP] 12-nostalume | TROJAN · au1rxx-clash · bb8c1f'
   type: trojan
   server: logical-kodiak.otter826.click
@@ -3165,12 +2835,6 @@ proxies:
   cipher: aes-256-gcm
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[TH] 12-nostalume | SOCKS5 · wzmwayne · bbc22d'
-  type: socks5
-  server: 87.81.71.89
-  port: 42000
-  username: user9353
-  password: KsIJdV2U
 - name: '[US] 12-nostalume | SS · clashmeta · bbfb48'
   type: ss
   server: 38.91.100.149
@@ -3179,7 +2843,7 @@ proxies:
   sub_tag: A004-260618
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[US] 12-nostalume | VMESS · clashnode · bc45c0'
+- name: '[US] 12-nostalume | VMESS · radikal · bc45c0'
   type: vmess
   server: 140.150.199.50
   port: 1270
@@ -3189,13 +2853,13 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: '[US] 12-nostalume | SS · au1rxx-clash · bd09cf'
-  type: ss
-  server: 38.86.135.96
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[JP] 12-nostalume | HYSTERIA2 · au1rxx-clash · bc9433'
+  type: hysteria2
+  server: 8.211.175.236
+  port: 8443
+  skip-cert-verify: true
+  sni: 8.211.175.236,jp
+  password: u63SxILNwtrQZ7Y1ZrFaZfsA
 - name: '[US] 12-nostalume | SS · clashmeta · bd6348'
   type: ss
   server: 216.106.176.197
@@ -3218,6 +2882,18 @@ proxies:
   tls: true
   client-fingerprint: random
   servername: cloudflare.com
+- name: '[US] 12-nostalume | VMESS · au1rxx-clash · be5e70'
+  type: vmess
+  server: 68.67.199.206
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  udp: true
 - name: '[US] 12-nostalume | VLESS · wzmwayne · bef897'
   type: vless
   server: 173.232.182.34
@@ -3241,40 +2917,37 @@ proxies:
   sni: logical-kodiak.otter826.click
   udp: true
   password: UX82473651
-- name: '[MX] 12-nostalume | SOCKS5 · clashmeta · c140ce'
-  type: socks5
-  server: 72.57.228.87
-  port: 62000
-  skip-cert-verify: true
-  sub_tag: K001-260618
+- name: '[US] 12-nostalume | 美国 · VMESS · wzmwayne · c0973b'
+  type: vmess
+  server: 95.215.201.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
   udp: true
-  username: UBXich0K
-  password: VvUAFi2E
-- name: '[JP] 12-nostalume | HYSTERIA2 · au1rxx-clash · c17404'
-  type: hysteria2
-  server: 129.225.181.46
-  port: 8443
-  skip-cert-verify: true
-  sni: 129.225.181.46%2cjp%2cjp
-  password: oracle_hy2_pass_2026
-- name: '[US] 12-nostalume | HYSTERIA · wzmwayne · c196bf'
-  type: hysteria
-  server: 204.202.24.20
-  port: 35678
-  protocol: udp
-  up: 100 Mbps
-  down: 100 Mbps
-  skip-cert-verify: true
-  alpn:
-  - h3
-  auth-str: dongtaiwang.com
-- name: '[US] 12-nostalume | SS · au1rxx-clash · c44dde'
-  type: ss
-  server: 50.3.39.63
-  port: 19999
-  cipher: aes-256-gcm
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: false
+- name: '[DE] 12-nostalume | TROJAN · wzmwayne · c1faeb'
+  type: trojan
+  server: sclass-c2.catcat321.com
+  port: 20003
+  sni: hk.catxstar.com
+  tls: true
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+- name: '[US] 12-nostalume | VMESS · au1rxx-clash · c3f8e4'
+  type: vmess
+  server: 45.86.49.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: raw
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
   udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: '[US] 12-nostalume | VMESS · au1rxx-clash · c44e84'
   type: vmess
   server: 173.232.182.33
@@ -3313,6 +2986,12 @@ proxies:
   sni: cloudflare.com
   skip-cert-verify: false
   client-fingerprint: random
+- name: '[US] 12-nostalume | SOCKS5 · wzmwayne · c60071'
+  type: socks5
+  server: 168.110.21.56
+  port: 10001
+  username: zgt
+  password: zgt16161688
 - name: '[IN] 12-nostalume | VLESS · au1rxx-clash · c61d6a'
   type: vless
   server: 155.117.141.16
@@ -3327,31 +3006,56 @@ proxies:
   servername: cloudflare.com
   tls: true
   udp: true
-- name: '[US] 12-nostalume | SS · au1rxx-clash · c62d26'
+- name: '[ID] 12-nostalume | SOCKS5 · wzmwayne · c6d93b'
+  type: socks5
+  server: 202.155.99.119
+  port: 62000
+  username: gebHTLF6
+  password: APJ7RmY9
+- name: '[DE] 12-nostalume | VMESS · shaoyouvip · c76558'
+  type: vmess
+  server: 64.204.147.53
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  skip-cert-verify: true
+  tls: true
+  udp: true
+  network: tcp
+  servername: xmfhlpy.com
+- name: '[JP] 12-nostalume | VMESS · radikal · c77413'
+  type: vmess
+  server: 141.11.139.102
+  port: 32515
+  uuid: 081dbf5a-d8b6-40c8-96f8-3c4ca9f50442
+  alterId: '0'
+  cipher: auto
+  network: tcp
+- name: '[CA] 12-nostalume | VMESS · radikal · c7d953'
+  type: vmess
+  server: 178.93.212.62
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: '[CA] 12-nostalume | SS · au1rxx-clash · c84256'
   type: ss
-  server: 38.64.138.246
+  server: 178.93.212.117
   port: 19999
   cipher: aes-256-gcm
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[TW] 12-nostalume | ANYTLS · wzmwayne · c6c0de'
-  type: anytls
-  server: rtifgjdr.df6h451rh.xin
+- name: '[TW] 12-nostalume | HYSTERIA2 · wzmwayne · c84957'
+  type: hysteria2
+  server: 103.115.109.49
   port: 443
   skip-cert-verify: true
-  sni: rtifgjdr.df6h451rh.xin
-  udp: true
-  x-toolall-mihomo: true
-  password: 2902c46c8493
-- name: '[DE] 12-nostalume | 德国 · ANYTLS · wzmwayne · c8d1ad'
-  type: anytls
-  server: noded13.gykisjdcth.top
-  port: 10022
-  skip-cert-verify: true
-  sni: noded13.gykisjdcth.top
-  udp: true
-  x-toolall-mihomo: true
-  password: ba8ae6ca-a28d-422d-8887-251c132f6f6d
+  sni: https
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
 - name: '[US] 12-nostalume | VMESS · au1rxx-clash · c91c3e'
   type: vmess
   server: 45.43.206.123
@@ -3374,18 +3078,6 @@ proxies:
   network: raw
   tls: true
   servername: xmfhlpy.com
-- name: '[NL] 12-nostalume | VLESS · clashstair · ca3f6f'
-  type: vless
-  server: 55661dt.nl15.fenwould.pics
-  port: 443
-  reality-opts:
-    public-key: 9e1s10bsHZ6Vj7yNyMOvwi0M-94A8REhBIOke_zJFRY
-    short-id: e1fe01eaac657173
-  uuid: 1921f41b-3860-4a73-93c1-2d89e7b44b0b
-  udp: true
-  tls: true
-  servername: 55661dt.nl15.fenwould.pics
-  client-fingerprint: chrome
 - name: '[TH] 12-nostalume | 泰国 · VMESS · datiya · ca99c0'
   type: vmess
   server: 82.110.49.17
@@ -3405,28 +3097,6 @@ proxies:
   sni: logical-kodiak.otter826.click
   udp: true
   password: UX82473651
-- name: '[FR] 12-nostalume | VMESS · clashnode · cb907f'
-  type: vmess
-  server: 46.105.222.157
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: '[US] 12-nostalume | VMESS · au1rxx-clash · cbb769'
-  type: vmess
-  server: 38.64.138.6
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  udp: true
 - name: '[US] 12-nostalume | VLESS · au1rxx-clash · cc2828'
   type: vless
   server: 172.252.128.25
@@ -3441,15 +3111,32 @@ proxies:
   servername: cloudflare.com
   tls: true
   udp: true
-- name: '[US] 12-nostalume | VMESS · ts-sf-v2ray · cf7a9b'
+- name: '[US] 12-nostalume | VMESS · au1rxx-clash · cd7e81'
   type: vmess
-  server: 169.197.142.22
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  server: 45.86.50.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
   network: tcp
-  servername: 169.197.142.22
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  udp: true
+- name: '[TW] 12-nostalume | 台灣 · VMESS · radikal · cdb206'
+  type: vmess
+  server: dog-tw.kunlun01dns.com
+  port: 21034
+  uuid: 9464ca40-dd75-3742-a628-d931a9f413b2
+  alterId: '0'
+  cipher: auto
+  network: raw
+- name: '[MX] 12-nostalume | SOCKS5 · wzmwayne · cf5166'
+  type: socks5
+  server: 144.225.47.25
+  port: 42000
+  username: DJy1T0dt
+  password: sZnD8GTz
 - name: '[JP] 12-nostalume | HYSTERIA2 · au1rxx-clash · cf8e87'
   type: hysteria2
   server: 129.225.181.46
@@ -3457,6 +3144,16 @@ proxies:
   skip-cert-verify: true
   sni: off%25252cjp
   password: oracle_hy2_pass_2026
+- name: '[DE] 12-nostalume | VMESS · radikal · cf957a'
+  type: vmess
+  server: 193.108.117.61
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
 - name: '[JP] 12-nostalume | TROJAN · au1rxx-clash · d01485'
   type: trojan
   server: logical-kodiak.otter826.click
@@ -3465,6 +3162,13 @@ proxies:
   sni: ''
   udp: true
   password: UX82473651
+- name: '[US] 12-nostalume | SS · au1rxx-clash · d01c39'
+  type: ss
+  server: 169.197.141.32
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: '[PH] 12-nostalume | VMESS · au1rxx-v2ray · d073e8'
   type: vmess
   server: 217.119.143.10
@@ -3475,23 +3179,13 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: '[US] 12-nostalume | VMESS · clashnode · d0b412'
-  type: vmess
-  server: 162.251.61.5
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: '[JP] 12-nostalume | HYSTERIA2 · au1rxx-clash · d1eaea'
+- name: '[KR] 12-nostalume | HYSTERIA2 · wzmwayne · d0fb54'
   type: hysteria2
-  server: 185.184.223.135
-  port: 443
+  server: 132.226.226.189
+  port: 50160
   skip-cert-verify: true
-  sni: 'off'
-  password: 9df5fd4683520f3ca1b87bf140efd3e3
+  sni: www.bing.com,kr,kr
+  password: 1671a252e2a97dc2bda4e515475931da
 - name: '[IT] 12-nostalume | VMESS · clashstair · d24bd3'
   type: vmess
   server: 202.50.253.69
@@ -3503,13 +3197,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
-- name: '[US] 12-nostalume | SS · au1rxx-clash · d279e0'
-  type: ss
-  server: 162.251.60.56
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: '[US] 12-nostalume | VMESS · clashmeta · d291ba'
   type: vmess
   server: 173.232.201.15
@@ -3564,21 +3251,6 @@ proxies:
   skip-cert-verify: true
   sni: 129.225.181.46%252cjp
   password: oracle_hy2_pass_2026
-- name: '[SC] 12-nostalume | 塞舌尔 · VLESS · clashnode · d68e94'
-  type: vless
-  server: da1c91t.es2.hopnode.icu
-  port: 443
-  reality-opts:
-    public-key: DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ
-    short-id: 495b02e4ce9bacd3
-  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: da1c91t.es2.hopnode.icu
-  sni: da1c91t.es2.hopnode.icu
-  skip-cert-verify: false
-  client-fingerprint: chrome
 - name: '[US] 12-nostalume | HYSTERIA · wzmwayne · d70c40'
   type: hysteria
   server: 204.202.24.21
@@ -3609,6 +3281,13 @@ proxies:
   sni: cloudflare.com
   skip-cert-verify: false
   client-fingerprint: chrome
+- name: '[JP] 12-nostalume | HYSTERIA2 · wzmwayne · d7fe9f'
+  type: hysteria2
+  server: 8.211.175.236
+  port: 8443
+  skip-cert-verify: true
+  sni: bing.com,jp
+  password: u63SxILNwtrQZ7Y1ZrFaZfsA
 - name: '[US] 12-nostalume | HYSTERIA · clashstair · d88a79'
   type: hysteria
   server: 204.202.24.20
@@ -3621,13 +3300,34 @@ proxies:
   alpn:
   - h3
   auth-str: dongtaiwang.com
-- name: '[HK] 12-nostalume | HYSTERIA2 · au1rxx-clash · db1741'
+- name: '[US] 12-nostalume | VMESS · au1rxx-clash · da5b73'
+  type: vmess
+  server: 173.232.182.62
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  servername: ''
+  skip-cert-verify: true
+  tls: true
+  udp: true
+- name: '[HK] 12-nostalume | HYSTERIA2 · au1rxx-clash · da8527'
   type: hysteria2
   server: 202.146.222.29
   port: 443
   skip-cert-verify: true
-  sni: https%25253a%25252f%25252ft.me%25252fwangcai2%2525e2%252581%2525bf%2525c3%25259f%2525c2%2525ab%2525e2%252581%2525bf%2525c3%25259f
+  sni: https%253a%252f%252ft.me%252fwangcai2%25c3%25bc%25c3%25a1
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+- name: '[TW] 12-nostalume | ANYTLS · wzmwayne · db1df2'
+  type: anytls
+  server: er8u54dh.df6h451rh.xin
+  port: 443
+  skip-cert-verify: true
+  sni: er8u54dh.df6h451rh.xin
+  udp: true
+  x-toolall-mihomo: true
+  password: 2902c46c8493
 - name: '[US] 12-nostalume | HYSTERIA · wzmwayne · dbd1b3'
   type: hysteria
   server: 204.202.24.20
@@ -3643,10 +3343,6 @@ proxies:
   x-toolall-mihomo: true
   password: dongtaiwang.com
   auth-str: dongtaiwang.com
-- name: '[KR] 12-nostalume | SOCKS5 · wzmwayne · dbd8e0'
-  type: socks5
-  server: 121.169.46.116
-  port: 1090
 - name: '[IT] 12-nostalume | SS · wzmwayne · dc2533'
   type: ss
   server: 202.50.253.45
@@ -3667,20 +3363,6 @@ proxies:
   servername: xmfhlpy.com
   sni: xmfhlpy.com
   skip-cert-verify: false
-- name: '[NL] 12-nostalume | 荷兰 · VLESS · clashnode · dcdde4'
-  type: vless
-  server: 164.5.225.125
-  port: 443
-  reality-opts:
-    public-key: 9e1s10bsHZ6Vj7yNyMOvwi0M-94A8REhBIOke_zJFRY
-    short-id: e1fe01eaac657173
-  uuid: 1921f41b-3860-4a73-93c1-2d89e7b44b0b
-  udp: true
-  tls: true
-  servername: 55661dt.nl9.hopnode.icu
-  sni: 55661dt.nl9.hopnode.icu
-  skip-cert-verify: false
-  client-fingerprint: chrome
 - name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · dd4fd9'
   type: vmess
   server: 45.43.206.60
@@ -3704,13 +3386,14 @@ proxies:
   tls: true
   client-fingerprint: random
   servername: cloudflare.com
-- name: '[KR] 12-nostalume | HYSTERIA2 · au1rxx-clash · df6809'
-  type: hysteria2
-  server: 132.226.226.189
-  port: 50160
-  skip-cert-verify: true
-  sni: 132.226.226.189%2ckr
-  password: 1671a252e2a97dc2bda4e515475931da
+- name: '[HK] 12-nostalume | TROJAN · wzmwayne · de7374'
+  type: trojan
+  server: 185.14.47.138
+  port: 443
+  skip-cert-verify: false
+  sni: peaceful-lamprey.otter826.click
+  udp: true
+  password: UX82473651
 - name: '[US] 12-nostalume | VMESS · au1rxx-clash · dfde03'
   type: vmess
   server: 172.252.128.15
@@ -3737,39 +3420,13 @@ proxies:
   servername: cloudflare.com
   tls: true
   udp: true
-- name: '[US] 12-nostalume | SS · au1rxx-clash · e0fa04'
+- name: '[US] 12-nostalume | SS · wzmwayne · e0fa04'
   type: ss
   server: 38.91.107.6
   port: 19999
   cipher: aes-256-gcm
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[DE] 12-nostalume | TROJAN · wzmwayne · e116c0'
-  type: trojan
-  server: sclass-c2.catcat321.com
-  port: 20003
-  client-fingerprint: chrome
-  sni: hk.catxstar.com
-  udp: true
-  x-toolall-mihomo: true
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-- name: '[HK] 12-nostalume | HYSTERIA2 · au1rxx-clash · e1f4ea'
-  type: hysteria2
-  server: 202.146.222.29
-  port: 443
-  skip-cert-verify: true
-  sni: https%25253a%25252f%25252ft.me%25252fwangcai2%2525d1%252580%2525d2%2525b9%2525d2%2525af%2525d1%252580%2525d2%2525b9%2525d2%2525af
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-- name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · e252de'
-  type: vmess
-  server: 50.3.39.35
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
 - name: '[US] 12-nostalume | VMESS · clashmeta · e2768e'
   type: vmess
   server: 68.67.199.26
@@ -3791,25 +3448,13 @@ proxies:
   network: tcp
   sni: logical-kodiak.otter826.click
   password: UX82473651
-- name: '[US] 12-nostalume | VMESS · clashnode · e38791'
-  type: vmess
-  server: 66.163.125.149
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: raw
-  tls: true
-  servername: xmfhlpy.com
-- name: '[UA] 12-nostalume | TROJAN · clashstair · e3e611'
-  type: trojan
-  server: 152.175.12.244
-  port: 55619
-  udp: true
-  tls: true
-  servername: www.biliimg.com
+- name: '[HK] 12-nostalume | HYSTERIA2 · au1rxx-clash · e3c787'
+  type: hysteria2
+  server: 202.146.222.29
+  port: 443
   skip-cert-verify: true
-  password: e9f9014a-5c7e-4110-92bf-3823df3d1398
+  sni: https://t.me/wangcai2
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
 - name: '[US] 12-nostalume | SS · wzmwayne · e40f51'
   type: ss
   server: 76.9.109.27
@@ -3846,16 +3491,6 @@ proxies:
   x-toolall-mihomo: true
   password: dongtaiwang.com
   auth-str: dongtaiwang.com
-- name: '[DE] 12-nostalume | VMESS · clashnode · e4c77b'
-  type: vmess
-  server: 151.242.31.197
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
 - name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · e51050'
   type: vmess
   server: 173.232.182.161
@@ -3866,38 +3501,6 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: '[US] 12-nostalume | SS · clashmeta · e5b6a1'
-  type: ss
-  server: 216.106.178.224
-  port: 19999
-  cipher: aes-256-gcm
-  sub_tag: A001-260618
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[US] 12-nostalume | VMESS · clashnode · e5f23c'
-  type: vmess
-  server: 38.64.138.173
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: '[US] 12-nostalume | VLESS · au1rxx-clash · e898d4'
-  type: vless
-  server: 38.145.220.193
-  port: 443
-  reality-opts:
-    public-key: vVI2d7f6Kor_qq5G9dj9Mgl3uzN0aN9EVndPbP3y5GY
-    short-id: 446efed1ff571486
-  uuid: 07a4351f-f5c8-4739-b70a-f76c08c9c9a0
-  client-fingerprint: chrome
-  flow: xtls-rprx-vision
-  network: tcp
-  servername: www.cloudflare.com
-  tls: true
-  udp: true
 - name: '[US] 12-nostalume | SS · clashmeta · e9ad16'
   type: ss
   server: 67.220.71.53
@@ -3906,6 +3509,13 @@ proxies:
   sub_tag: A001-260618
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[HK] 12-nostalume | HYSTERIA2 · au1rxx-clash · e9bfa4'
+  type: hysteria2
+  server: 202.146.222.29
+  port: 443
+  skip-cert-verify: true
+  sni: https://t.me/wangcai2рҹү
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
 - name: '[US] 12-nostalume | VMESS · wzmwayne · e9ea3e'
   type: vmess
   server: 76.9.109.71
@@ -3918,21 +3528,32 @@ proxies:
   servername: xmfhlpy.com
   sni: xmfhlpy.com
   skip-cert-verify: false
-- name: '[HK] 12-nostalume | ANYTLS · wzmwayne · ea0256'
+- name: '[HK] 12-nostalume | ANYTLS · datiya · ea0256'
   type: anytls
   server: 56481.df6h451rh.xin
   port: 443
-  udp: true
   client-fingerprint: chrome
-  idle-session-check-interval: 30
-  idle-session-timeout: 30
-  min-idle-session: 1
+  udp: true
   sni: images.ctfassets.net
   skip-cert-verify: true
   password: 2902c46c8493
 - name: '[US] 12-nostalume | SS · au1rxx-clash · ea3909'
   type: ss
   server: 216.106.178.230
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[JP] 12-nostalume | HYSTERIA2 · au1rxx-clash · eaacda'
+  type: hysteria2
+  server: 8.211.175.236
+  port: 8443
+  skip-cert-verify: true
+  sni: off%2cjp
+  password: u63SxILNwtrQZ7Y1ZrFaZfsA
+- name: '[US] 12-nostalume | SS · au1rxx-clash · eb0143'
+  type: ss
+  server: 172.111.38.112
   port: 19999
   cipher: aes-256-gcm
   udp: true
@@ -3945,20 +3566,53 @@ proxies:
   tls: false
   skip-cert-verify: false
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[US] 12-nostalume | SS · au1rxx-clash · ec4e73'
+- name: '[DE] 12-nostalume | VMESS · radikal · ec60c4'
+  type: vmess
+  server: 185.176.204.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: '[US] 12-nostalume | SS · au1rxx-clash · ec7ae5'
   type: ss
-  server: 167.88.61.58
+  server: 38.64.138.241
   port: 19999
   cipher: aes-256-gcm
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[US] 12-nostalume | SS · au1rxx-clash · eeb3a2'
+- name: '[US] 12-nostalume | HTTP · clashmeta · edb735'
+  type: http
+  server: 207.5.30.9
+  port: 443
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  udp: true
+- name: '[CA] 12-nostalume | VMESS · radikal · ee7ac4'
+  type: vmess
+  server: 134.195.196.211
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  servername: guanwang.awsno.com
+- name: '[US] 12-nostalume | SS · wzmwayne · eeb3a2'
   type: ss
   server: 38.91.101.204
   port: 19999
   cipher: aes-256-gcm
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[TH] 12-nostalume | SOCKS5 · wzmwayne · ef7ab6'
+  type: socks5
+  server: 103.14.164.126
+  port: 42000
+  username: route164JIa2CBPxfy
+  password: VAwyJQX0iKMJiyCw5UVK9wGH
 - name: '[CH] 12-nostalume | SS · wzmwayne · ef819d'
   type: ss
   server: 186.190.215.207
@@ -3967,20 +3621,23 @@ proxies:
   sub_tag: A001-260618
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[NL] 12-nostalume | VLESS · clashnode · efb7e5'
-  type: vless
-  server: 164.5.225.125
+- name: '[TW] 12-nostalume | HYSTERIA2 · au1rxx-clash · efcae1'
+  type: hysteria2
+  server: vpn-tw-002.fastervpn.world
   port: 443
-  reality-opts:
-    public-key: 9e1s10bsHZ6Vj7yNyMOvwi0M-94A8REhBIOke_zJFRY
-    short-id: e1fe01eaac657173
-  uuid: 1921f41b-3860-4a73-93c1-2d89e7b44b0b
-  udp: true
+  skip-cert-verify: true
+  sni: vpn-tw-002.fastervpn.world%255cu0026insecure%253d1%255cu0026allowinsecure%253d1
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+- name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · efcb38'
+  type: vmess
+  server: 68.67.199.24
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
   tls: true
-  servername: 55661dt.nl9.hopnode.icu
-  sni: 55661dt.nl9.hopnode.icu
-  skip-cert-verify: false
-  client-fingerprint: firefox
+  servername: xmfhlpy.com
 - name: '[US] 12-nostalume | SS · au1rxx-clash · f0a15a'
   type: ss
   server: 38.128.66.176
@@ -3996,6 +3653,16 @@ proxies:
   sni: logical-kodiak.otter826.click
   udp: true
   password: UX82473651
+- name: '[US] 12-nostalume | VMESS · radikal · f1380b'
+  type: vmess
+  server: 38.91.100.98
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
 - name: '[JP] 12-nostalume | HYSTERIA2 · au1rxx-clash · f21a54'
   type: hysteria2
   server: 129.225.181.46
@@ -4003,12 +3670,6 @@ proxies:
   skip-cert-verify: true
   sni: off,jp,jp
   password: oracle_hy2_pass_2026
-- name: '[VN] 12-nostalume | SOCKS5 · wzmwayne · f22f68'
-  type: socks5
-  server: 103.184.113.190
-  port: 62000
-  username: qT46DZLv
-  password: jHsK2gqs
 - name: '[US] 12-nostalume | VMESS · clashmeta · f234c7'
   type: vmess
   server: 173.232.201.44
@@ -4049,32 +3710,36 @@ proxies:
   sub_tag: R002-260618
   tls: true
   udp: true
+- name: '[HK] 12-nostalume | HYSTERIA2 · au1rxx-clash · f5b35f'
+  type: hysteria2
+  server: 202.146.222.29
+  port: 443
+  skip-cert-verify: true
+  sni: https%3a%2f%2ft.me%2fwangcai2%d1%80%d2%b9%d2%af
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+- name: '[SG] 12-nostalume | VLESS · au1rxx-clash · f5c22f'
+  type: vless
+  server: 163.128.98.245
+  port: 443
+  reality-opts:
+    public-key: ttU-Vneu-8G5Msy0QXGSfzwRILjC-bdAKAzkqZQjZVM
+    short-id: f85930b7b7fd1b57
+  uuid: 999ccd5a-7f5d-4cd2-8686-176bb0dc507b
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  network: tcp
+  servername: www.apple.com
+  tls: true
+  udp: true
 - name: '[JP] 12-nostalume | TROJAN · au1rxx-v2ray · f5e909'
   type: trojan
   server: logical-kodiak.otter826.click
   port: 443
   network: tcp
   password: UX82473651
-- name: '[JP] 12-nostalume | HYSTERIA2 · au1rxx-clash · f64a52'
-  type: hysteria2
-  server: 185.184.223.135
-  port: 443
-  skip-cert-verify: true
-  sni: ''
-  password: 9df5fd4683520f3ca1b87bf140efd3e3
 - name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · f6810e'
   type: vmess
   server: 45.86.48.15
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: '[DE] 12-nostalume | VMESS · clashnode · f71191'
-  type: vmess
-  server: 151.242.31.69
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
@@ -4101,6 +3766,16 @@ proxies:
   alpn:
   - h3
   auth-str: dongtaiwang.com
+- name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · f84822'
+  type: vmess
+  server: 172.252.128.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
 - name: '[US] 12-nostalume | VLESS · wzmwayne · f93b61'
   type: vless
   server: 173.232.182.52
@@ -4116,7 +3791,7 @@ proxies:
   sni: cloudflare.com
   skip-cert-verify: false
   client-fingerprint: random
-- name: '[US] 12-nostalume | VMESS · clashnode · f97bb3'
+- name: '[US] 12-nostalume | VMESS · radikal · f97bb3'
   type: vmess
   server: 68.67.199.105
   port: 11371
@@ -4126,6 +3801,20 @@ proxies:
   network: raw
   tls: true
   servername: xmfhlpy.com
+- name: '[JP] 12-nostalume | VLESS · au1rxx-clash · f9becd'
+  type: vless
+  server: 177.3.88.104
+  port: 46977
+  reality-opts:
+    public-key: RWTIBtxJhuppZnWJWtQqYNlAIwHGPJt5m52lLdMLBB0
+    short-id: ''
+  uuid: 5ace207a-c6e5-4d76-9341-c0726e628fe1
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  network: raw
+  servername: www.amazon.com
+  tls: true
+  udp: true
 - name: '[US] 12-nostalume | VMESS · au1rxx-clash · fb5dcf'
   type: vmess
   server: 45.86.50.6
@@ -4161,32 +3850,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
-- name: '[DE] 12-nostalume | VMESS · clashnode · fd2249'
-  type: vmess
-  server: 151.242.31.168
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: '[TH] 12-nostalume | SOCKS5 · kooker · fd3aaa'
-  type: socks5
-  server: 87.84.49.140
-  port: 62000
-  skip-cert-verify: false
-  username: ks878449260d
-  password: YlRoWvE0dL_cUqS94wPeKnA4
-- name: '[NO] 12-nostalume | TROJAN · clashstair · fd911e'
-  type: trojan
-  server: 152.175.12.244
-  port: 55619
-  udp: true
-  tls: true
-  servername: www.biliimg.com
-  skip-cert-verify: true
-  password: 4e9ba37c-f557-4f30-9603-7be27810b617
 - name: '[US] 12-nostalume | HYSTERIA · clashstair · fdad97'
   type: hysteria
   server: 137.175.82.43
@@ -4211,6 +3874,16 @@ proxies:
   sni: images.ctfassets.net
   skip-cert-verify: true
   password: 0324fbc29561
+- name: '[FR] 12-nostalume | VMESS · radikal · fe9f99'
+  type: vmess
+  server: 79.137.99.183
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: raw
+  tls: true
+  servername: xmfhlpy.com
 - name: '[US] 12-nostalume | SS · wzmwayne · fecd85'
   type: ss
   server: 169.197.142.84
@@ -4219,17 +3892,10 @@ proxies:
   sub_tag: M003-260806
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[US] 12-nostalume | VLESS · au1rxx-clash · ff4857'
-  type: vless
-  server: 173.232.201.61
-  port: 52014
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  client-fingerprint: random
-  flow: xtls-rprx-vision
-  network: tcp
-  servername: cloudflare.com
-  tls: true
-  udp: true
+- name: '[HK] 12-nostalume | HYSTERIA2 · wzmwayne · ff5494'
+  type: hysteria2
+  server: 202.146.222.29
+  port: 443
+  skip-cert-verify: true
+  sni: https://t.me/wangcai2≡ƒç¿≡ƒç│
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
