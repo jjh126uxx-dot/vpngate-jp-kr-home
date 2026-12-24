@@ -191,8 +191,8 @@ def push_snapshots_branch(branch_snaps: dict[str, dict]) -> None:
                 "path": f"snapshots/{key}.yaml",
                 "mode": "100644",
                 "type": "blob",
-                "content": base64.b64encode(text.encode("utf-8")).decode("ascii"),
-                "encoding": "base64",
+                "content": text,
+                "encoding": "utf-8",
             })
             meta_out[key] = {"last_update_epoch": info["last_update_epoch"], "updated_at_utc": info["updated_at_utc"]}
 
@@ -202,8 +202,8 @@ def push_snapshots_branch(branch_snaps: dict[str, dict]) -> None:
             "path": "snapshots/meta.json",
             "mode": "100644",
             "type": "blob",
-            "content": base64.b64encode(meta_text.encode("utf-8")).decode("ascii"),
-            "encoding": "base64",
+            "content": meta_text,
+            "encoding": "utf-8",
         })
         st, tree_resp = gh_api("POST", f"/repos/{REPO_OWNER}/{REPO_NAME}/git/trees", {"tree": tree_items}, token=tok)
         tree_sha = tree_resp["sha"]
@@ -326,3 +326,4 @@ if __name__ == "__main__":
     force = "--force" in sys.argv
     res = sync_cloud(dry_run=dry, force_push=force)
     print(json.dumps(res, ensure_ascii=False, indent=2))
+
