@@ -83,24 +83,7 @@ jobs:
       - name: Seed local snapshots into build cache (prefer fresh local snapshots for non-expired sources)
         if: env.LOCAL_SNAPSHOTS_FOUND == 'true'
         run: |
-          python - <<'PY'
-          import json, pathlib, shutil, time
-          src_dir = pathlib.Path("/tmp/local-snaps/snapshots")
-          meta_file = src_dir / "meta.json"
-          cache_dir = pathlib.Path(".cache/flclash-sources")
-          cache_dir.mkdir(parents=True, exist_ok=True)
-          now = time.time()
-          meta = json.loads(meta_file.read_text(encoding="utf-8")) if meta_file.exists() else {}
-          for f in src_dir.glob("*.yaml"):
-              key = f.stem
-              info = meta.get(key) or {}
-              # Only prefer local snapshot when it is <= 20 hours old (fresh from FlClash native updater);
-              # otherwise let cloud build pull fresh from URL (with local cache fallback).
-              age = now - float(info.get("last_update_epoch") or 0)
-              if info.get("last_update_epoch") and age <= 20 * 3600:
-                  shutil.copy2(f, cache_dir / f.name)
-                  print(f"seeded fresh local snapshot {key} (age {age/3600:.1f}h)")
-          PY
+          python scripts/seed_local_snapshots.py --snapshots-dir /tmp/local-snaps/snapshots --cache-dir .cache/flclash-sources --max-age-hours 20
 
       - name: Build self-contained cloud aggregate
         env:
