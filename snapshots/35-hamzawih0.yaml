@@ -1,1 +1,684 @@
-cHJveGllczoKLSBuYW1lOiAn8J+HqfCfh6ogR2VybWFueSAjMDEgVkxFU1MnCiAgdHlwZTogdmxlc3MKICBzZXJ2ZXI6IDE3MC42Mi4xOTQuMTAxCiAgcG9ydDogNDQzCiAgdXVpZDogZTlhMjZjZGItOTU1Ny00NTc1LTk3MWItNDljZTE2ZjkwNWFjCiAgdWRwOiB0cnVlCiAgbmV0d29yazogdGNwCiAgZmxvdzogeHRscy1ycHJ4LXZpc2lvbgogIHRsczogdHJ1ZQogIHJlYWxpdHktb3B0czoKICAgIHB1YmxpYy1rZXk6IDFodk9GT3JMaTB3RmFmZkp6ZF8wVm5INlhWUXliTGNDcURkX3ZhdFhNMUEKICAgIHNob3J0LWlkOiBlYjNmNzBkNWMyYWRiMzA4CiAgc2VydmVybmFtZTogYW55dHlwZS5pbwogIGNsaWVudC1maW5nZXJwcmludDogY2hyb21lCi0gbmFtZTogJ/Cfh6fwn4e3IEJyYXppbCAjMDEgVkxFU1MnCiAgdHlwZTogdmxlc3MKICBzZXJ2ZXI6IDE3OS4yNTMuMTYwLjUxCiAgcG9ydDogODQ0MwogIHV1aWQ6IDVjZGRkMzAzLTU5MDgtNDgzOC1iOTBmLWVkYzUwNDRmZjk2OQogIHVkcDogdHJ1ZQogIG5ldHdvcms6IHRjcAogIGZsb3c6IHh0bHMtcnByeC12aXNpb24KICB0bHM6IHRydWUKICByZWFsaXR5LW9wdHM6CiAgICBwdWJsaWMta2V5OiBpbGJxNk5qazd5STdlRlZjRVNrTGNab08zWEdvYWxuUXBEWFkxQWpZZWtFCiAgICBzaG9ydC1pZDogZDgxODI5MjEzZjc5MWYwNgogIHNlcnZlcm5hbWU6IG5sMjAuemVsdmlyb2kub3JnCiAgY2xpZW50LWZpbmdlcnByaW50OiBlZGdlCi0gbmFtZTogJ/Cfh7fwn4e6IFJ1c3NpYSAjMDEgVkxFU1MnCiAgdHlwZTogdmxlc3MKICBzZXJ2ZXI6IDIxMi40MS4xMS4xNTIKICBwb3J0OiA0NDMKICB1dWlkOiAxYTZmZTUwMC01OWRhLTQ1OTgtODU3Ni0yNTZmMDY3NjVmZmIKICB1ZHA6IHRydWUKICBuZXR3b3JrOiB0Y3AKICBmbG93OiB4dGxzLXJwcngtdmlzaW9uCiAgdGxzOiB0cnVlCiAgcmVhbGl0eS1vcHRzOgogICAgcHVibGljLWtleTogSl9qUXE5LVNXUVpqaU1odVBhRlY3VjJNYUo0cGtLZ1ZSYXo3eDZ0bXZ5OAogICAgc2hvcnQtaWQ6IDE2ODk1NDU5YTJjNzc2OGQKICBzZXJ2ZXJuYW1lOiBydS5zZmFzdGkucnUKICBjbGllbnQtZmluZ2VycHJpbnQ6IGNocm9tZQotIG5hbWU6ICfwn4yQIEdyZWVjZSAjMDEgVkxFU1MnCiAgdHlwZTogdmxlc3MKICBzZXJ2ZXI6IDIxNy4xMi4xOTQuMjI2CiAgcG9ydDogNDQzCiAgdXVpZDogYjhjZmY4MzYtOGEyMS00YjcyLWE3N2QtMjMxYzg2NzhjNzExCiAgdWRwOiB0cnVlCiAgbmV0d29yazogdGNwCiAgZmxvdzogeHRscy1ycHJ4LXZpc2lvbgogIHRsczogdHJ1ZQogIHJlYWxpdHktb3B0czoKICAgIHB1YmxpYy1rZXk6IG9PcDR4Z0QxUjlNR20xN3FZcDRYSUhpcTFkQWZUYWtucjM5VXZoT3Y4R2MKICAgIHNob3J0LWlkOiBhYjU1ZWQyZTcxZThmNThlCiAgc2VydmVybmFtZTogd3d3LmNsb3VkZmxhcmUuY29tCiAgY2xpZW50LWZpbmdlcnByaW50OiBmaXJlZm94Ci0gbmFtZTogJ/Cfh7Xwn4exIFBvbGFuZCAjMDEgVkxFU1MnCiAgdHlwZTogdmxlc3MKICBzZXJ2ZXI6IDIxMi4yLjM5LjUyCiAgcG9ydDogNDQzCiAgdXVpZDogMmQ2YjY4ZDAtODM3Ni00MzM4LTgyMjUtZGIxYzgyMjZhNmViCiAgdWRwOiB0cnVlCiAgbmV0d29yazogdGNwCiAgdGxzOiB0cnVlCiAgcmVhbGl0eS1vcHRzOgogICAgcHVibGljLWtleTogVTdJbWpDWUVCVDF0V091Tnd6MDZxZXpsTFZYc1hEa2N3VlVLZkl3VjZCTQogICAgc2hvcnQtaWQ6IDNjMzJlMWQxNDhmMWIyOWMKICBzZXJ2ZXJuYW1lOiA4ZDM4ODd0Lm5sMjUuaDFjbGF5ZC5zaG9wCiAgY2xpZW50LWZpbmdlcnByaW50OiBjaHJvbWUKLSBuYW1lOiAn8J+Hs/Cfh7EgVGhlIE5ldGhlcmxhbmRzICMwMSBWTEVTUycKICB0eXBlOiB2bGVzcwogIHNlcnZlcjogMTg1LjEyMS4xNzkuMTIyCiAgcG9ydDogNDQzCiAgdXVpZDogNjNjNWY4YjMtM2QzZC00NmE5LWFlMWYtNTg2MzVjZGFmODkxCiAgdWRwOiB0cnVlCiAgbmV0d29yazogdGNwCiAgZmxvdzogeHRscy1ycHJ4LXZpc2lvbgogIHRsczogdHJ1ZQogIHJlYWxpdHktb3B0czoKICAgIHB1YmxpYy1rZXk6IHdwWkRUXzU5MmVtSHUzMDlxTi03LXFjZW9mYk1Kem9BZEl4OW05UkZKR2cKICAgIHNob3J0LWlkOiA5ODc1MzY2N2IyNDA2ODI5CiAgc2VydmVybmFtZTogZGUuc3RyZWFtLW5vZGU2LmNvbQogIGNsaWVudC1maW5nZXJwcmludDogY2hyb21lCi0gbmFtZTogJ/Cfh7Pwn4exIFRoZSBOZXRoZXJsYW5kcyAjMDIgVkxFU1MnCiAgdHlwZTogdmxlc3MKICBzZXJ2ZXI6IDEzLjE0MS41MS4xNjIKICBwb3J0OiA0NDMKICB1dWlkOiAxOTIxZjQxYi0zODYwLTRhNzMtOTNjMS0yZDg5ZTdiNDRiMGIKICB1ZHA6IHRydWUKICBuZXR3b3JrOiB0Y3AKICB0bHM6IHRydWUKICByZWFsaXR5LW9wdHM6CiAgICBwdWJsaWMta2V5OiA5ZTFzMTBic0haNlZqN3lOeU1PdndpME0tOTRBOFJFaEJJT2tlX3pKRlJZCiAgICBzaG9ydC1pZDogZTFmZTAxZWFhYzY1NzE3MwogIHNlcnZlcm5hbWU6IDU1NjYxZHQubmw5LmhvcG5vZGUuaWN1CiAgY2xpZW50LWZpbmdlcnByaW50OiBmaXJlZm94Ci0gbmFtZTogJ/Cfh67wn4exIElzcmFlbCAjMDEgVkxFU1MnCiAgdHlwZTogdmxlc3MKICBzZXJ2ZXI6IDEwOS42Ni45OC40NgogIHBvcnQ6IDQ0MwogIHV1aWQ6IGNkYTA4NjJhLTBmODctNGJlOS04ZWQ4LTFkMGM5ZTM4MjgzOQogIHVkcDogdHJ1ZQogIG5ldHdvcms6IGdycGMKICB0bHM6IHRydWUKICByZWFsaXR5LW9wdHM6CiAgICBwdWJsaWMta2V5OiB6YnotLVBNamNJQzRHZ3Izai1pYkRmMGZ6WFJUajBsTV9IempQSnlNa1ZFCiAgICBzaG9ydC1pZDogNTBhNzQ5ZjBlY2NiNjI4YwogIHNlcnZlcm5hbWU6IDE1YjE3MWcubmw3LmgxY2xheWQuY2xpY2sKICBjbGllbnQtZmluZ2VycHJpbnQ6IGNocm9tZQotIG5hbWU6ICfwn4e68J+HuCBVbml0ZWQgU3RhdGVzICMwMSBWTEVTUycKICB0eXBlOiB2bGVzcwogIHNlcnZlcjogODQuNzUuNjQuMTU0CiAgcG9ydDogNDQzCiAgdXVpZDogMmQ2YjY4ZDAtODM3Ni00MzM4LTgyMjUtZGIxYzgyMjZhNmViCiAgdWRwOiB0cnVlCiAgbmV0d29yazogdGNwCiAgdGxzOiB0cnVlCiAgcmVhbGl0eS1vcHRzOgogICAgcHVibGljLWtleTogVTdJbWpDWUVCVDF0V091Tnd6MDZxZXpsTFZYc1hEa2N3VlVLZkl3VjZCTQogICAgc2hvcnQtaWQ6IDNjMzJlMWQxNDhmMWIyOWMKICBzZXJ2ZXJuYW1lOiA4ZDM4ODd0Lm5sMjUuaDFjbGF5ZC5zaG9wCiAgY2xpZW50LWZpbmdlcnByaW50OiBjaHJvbWUKLSBuYW1lOiAn8J+Hq/Cfh7cgRnJhbmNlICMwMSBWTEVTUycKICB0eXBlOiB2bGVzcwogIHNlcnZlcjogMTcyLjk5LjE4OS45OAogIHBvcnQ6IDg0NDMKICB1dWlkOiA2NTJjMWEyMi0xYjJhLTQyZjAtOGIwMS0xNmRlNWNhOTlkYTMKICB1ZHA6IHRydWUKICBuZXR3b3JrOiB0Y3AKICBmbG93OiB4dGxzLXJwcngtdmlzaW9uCiAgdGxzOiB0cnVlCiAgcmVhbGl0eS1vcHRzOgogICAgcHVibGljLWtleTogSlVrQ0syQ2lIWjkyRW0zcjQ5RkV3UThIWGZsRE9uUFhZV25yU21ERzIycwogICAgc2hvcnQtaWQ6IGQ0YjdlOGMxYTlmMmIzZTUKICBzZXJ2ZXJuYW1lOiBhZGZzdGF0LnlhbmRleC5ydQogIGNsaWVudC1maW5nZXJwcmludDogY2hyb21lCi0gbmFtZTogJ/Cfh67wn4e3IElyYW4gIzAxIFZMRVNTJwogIHR5cGU6IHZsZXNzCiAgc2VydmVyOiBsZXZpa28tZGUzMTM3LnNob3BpbmdnZ2cuaXIKICBwb3J0OiA4NDQzCiAgdXVpZDogYzUzZWE1ZTktZWQ4Yi00OTkwLTgwNWQtN2YxZDY0NTE0MjZjCiAgdWRwOiB0cnVlCiAgbmV0d29yazogdGNwCiAgZmxvdzogeHRscy1ycHJ4LXZpc2lvbgogIHRsczogdHJ1ZQogIHJlYWxpdHktb3B0czoKICAgIHB1YmxpYy1rZXk6IGZTVmZSOU5CLTZKNnNtclpsYXZpMEdXZDhKZkRoMGFYdUVrS2J0dUZ6VUkKICAgIHNob3J0LWlkOiAzY2JjM2Q3MzdmYjljNGFmCiAgc2VydmVybmFtZTogZHVyLnNreS12YXVsdC50b3AKICBjbGllbnQtZmluZ2VycHJpbnQ6IGNocm9tZQotIG5hbWU6ICfwn4ep8J+HqiBHZXJtYW55ICMwMiBWTEVTUycKICB0eXBlOiB2bGVzcwogIHNlcnZlcjogMTk0Ljc3LjY5LjEzMgogIHBvcnQ6IDQ0MwogIHV1aWQ6IDNlYjI4ZTk0LTcxMzctNDU5Ny05Y2MxLWU1NDQ4MWNhMWY1MgogIHVkcDogdHJ1ZQogIG5ldHdvcms6IHRjcAogIGZsb3c6IHh0bHMtcnByeC12aXNpb24KICB0bHM6IHRydWUKICByZWFsaXR5LW9wdHM6CiAgICBwdWJsaWMta2V5OiBGdkxmS1NIZy1JdVhxTms3MEk5R2NQMTlYaWIwTmpFa0pqZmpkVWp3MFdJCiAgICBzaG9ydC1pZDogOWRlNDM4Mjc4MjlmMDIxZgogIHNlcnZlcm5hbWU6IGNhbGxzNC5kaWdyaXRhbGxvbC5jb20KICBjbGllbnQtZmluZ2VycHJpbnQ6IHFxCi0gbmFtZTogJ/Cfh67wn4e3IElyYW4gIzAyIFZMRVNTJwogIHR5cGU6IHZsZXNzCiAgc2VydmVyOiA0NS4xNDQuMTYuMjUKICBwb3J0OiAyMDgzCiAgdXVpZDogM2NmNTNiOTgtYzNjNy00OWRiLThlMjQtZmIwOTM1MzdiMDE4CiAgdWRwOiB0cnVlCiAgbmV0d29yazogdGNwCiAgdGxzOiB0cnVlCiAgcmVhbGl0eS1vcHRzOgogICAgcHVibGljLWtleTogZkxOU0pnLWZFQXdILWt4VFJndmVkV1Q1a2Zfa1B4REVPY1QtaW54c3VYVQogICAgc2hvcnQtaWQ6IDk4YzM1NTU3NWUKICBzZXJ2ZXJuYW1lOiBwbGF5Lmdvb2dsZS5jb20KICBjbGllbnQtZmluZ2VycHJpbnQ6IGNocm9tZQotIG5hbWU6ICfwn4e68J+HuCBVbml0ZWQgU3RhdGVzICMwMiBWTEVTUycKICB0eXBlOiB2bGVzcwogIHNlcnZlcjogeHJheTItZGlyZWN0LW1jaTEtZnMtY2UuZnJlZXNvY2tzLndvcmsKICBwb3J0OiA0NDMKICB1dWlkOiAzMDc3ZjNhMy1hYzIyLTQ0ZDktYmNmZS04ODM2NTcyODAwOTQKICB1ZHA6IHRydWUKICBuZXR3b3JrOiB0Y3AKICBmbG93OiB4dGxzLXJwcngtdmlzaW9uCiAgdGxzOiB0cnVlCiAgcmVhbGl0eS1vcHRzOgogICAgcHVibGljLWtleTogN2ozaG1sSHJFRGszS2p4LWRGRzNFM2pmMGM2UFpGNDV0cklQRnN1S1dtSQogIHNlcnZlcm5hbWU6IGRsLmdvb2dsZS5jb20KICBjbGllbnQtZmluZ2VycHJpbnQ6IGNocm9tZQotIG5hbWU6ICfwn4yNIE90aGVyICMwMSBWTEVTUycKICB0eXBlOiB2bGVzcwogIHNlcnZlcjogbWFnYXppbmUuc2VudHJ5LXdhcnJ1bm5lci54eXoKICBwb3J0OiA0NDMKICB1dWlkOiAxNGViYTQ3MS00NjIzLTRlZDEtYjkzNy1mNWIyMjA2NzQ5YmYKICB1ZHA6IHRydWUKICBuZXR3b3JrOiBncnBjCiAgdGxzOiB0cnVlCiAgcmVhbGl0eS1vcHRzOgogICAgcHVibGljLWtleTogVXJHVDdiQW4yVU5EM2t4ODFRSEFDZl82cVJlTjhWNl9vNzBrWmVyT05rNAogICAgc2hvcnQtaWQ6IDFjNTQ3ODE0CiAgc2VydmVybmFtZTogbWlyby5jb20KICBjbGllbnQtZmluZ2VycHJpbnQ6IGNocm9tZQotIG5hbWU6ICfwn4eu8J+HuSBJdGFseSAjMDEgVkxFU1MnCiAgdHlwZTogdmxlc3MKICBzZXJ2ZXI6IDQ1LjE0NC4xMTIuNTUKICBwb3J0OiA0NDMKICB1dWlkOiBkNjVjYzE0Yy1mNTNmLTRmZTItYjI2Mi05Nzg1NjYwMTMxOWMKICB1ZHA6IHRydWUKICBuZXR3b3JrOiB0Y3AKICBmbG93OiB4dGxzLXJwcngtdmlzaW9uCiAgdGxzOiB0cnVlCiAgcmVhbGl0eS1vcHRzOgogICAgcHVibGljLWtleTogZTJSTGY1N0xpXy1NRFpHRTlzczFCV1BnUDU0bXFSYjVQZlhoVzJqY1ZWZwogICAgc2hvcnQtaWQ6IGMzOWNjNzMxMGEKICBzZXJ2ZXJuYW1lOiB5YWhvby5jb20KICBjbGllbnQtZmluZ2VycHJpbnQ6IGNocm9tZQotIG5hbWU6ICfwn4ep8J+HqiBHZXJtYW55ICMwMyBWTEVTUycKICB0eXBlOiB2bGVzcwogIHNlcnZlcjogOTEuOTguOTguMTUyCiAgcG9ydDogNDQzCiAgdXVpZDogZTM4NjFlZTItMTUxMi00OTZjLWJkNWYtYzQ5Y2EyNjA4Nzc2CiAgdWRwOiB0cnVlCiAgbmV0d29yazogdGNwCiAgZmxvdzogeHRscy1ycHJ4LXZpc2lvbgogIHRsczogdHJ1ZQogIHJlYWxpdHktb3B0czoKICAgIHB1YmxpYy1rZXk6IEdXQUIxV2lkLWdKbDMtamZMbWlfMkFiNHF2XzJwUEVKWmxuSzJoTlFjemsKICAgIHNob3J0LWlkOiAxNThlMGQwNzI3NWY1OTY5CiAgc2VydmVybmFtZTogd3d3LmFzdXMuY29tCiAgY2xpZW50LWZpbmdlcnByaW50OiBjaHJvbWUKLSBuYW1lOiAn8J+HqfCfh6ogR2VybWFueSAjMDQgVkxFU1MnCiAgdHlwZTogdmxlc3MKICBzZXJ2ZXI6IDMxLjE3Mi43MS4xNDEKICBwb3J0OiA0NDMKICB1dWlkOiBlOWEyNmNkYi05NTU3LTQ1NzUtOTcxYi00OWNlMTZmOTA1YWMKICB1ZHA6IHRydWUKICBuZXR3b3JrOiB0Y3AKICBmbG93OiB4dGxzLXJwcngtdmlzaW9uCiAgdGxzOiB0cnVlCiAgcmVhbGl0eS1vcHRzOgogICAgcHVibGljLWtleTogMWh2T0ZPckxpMHdGYWZmSnpkXzBWbkg2WFZReWJMY0NxRGRfdmF0WE0xQQogICAgc2hvcnQtaWQ6IGViM2Y3MGQ1YzJhZGIzMDgKICBzZXJ2ZXJuYW1lOiBhbnl0eXBlLmlvCiAgY2xpZW50LWZpbmdlcnByaW50OiBjaHJvbWUKLSBuYW1lOiAn8J+Hs/Cfh7EgVGhlIE5ldGhlcmxhbmRzICMwMyBWTEVTUycKICB0eXBlOiB2bGVzcwogIHNlcnZlcjogMTU1Ljk0LjEzNS4xNzYKICBwb3J0OiA0NDMKICB1dWlkOiAwOGM2NmQ4NS0zOTU4LTQ4ZjctOTI5Mi1iMDk1ODVlMjE3NzQKICB1ZHA6IHRydWUKICBuZXR3b3JrOiB0Y3AKICBmbG93OiB4dGxzLXJwcngtdmlzaW9uCiAgdGxzOiB0cnVlCiAgcmVhbGl0eS1vcHRzOgogICAgcHVibGljLWtleTogdFhUNHF2NHQ3bUt6V2F2XzhlN2VRZHc5cWh2b2VQQVJ2R3R2d0RpaXV4NAogICAgc2hvcnQtaWQ6IDk5YjhkMzUzZTczZTBiMjcKICBzZXJ2ZXJuYW1lOiB3d3cuYmxva2tlci5ubAogIGNsaWVudC1maW5nZXJwcmludDogY2hyb21lCi0gbmFtZTogJ/Cfh7Pwn4exIFRoZSBOZXRoZXJsYW5kcyAjMDQgVkxFU1MnCiAgdHlwZTogdmxlc3MKICBzZXJ2ZXI6IDQ4LjEwMi4xNjcuNjgKICBwb3J0OiA0NDMKICB1dWlkOiA5ZjZjYjEwNy05M2RiLTRiMWEtYmFmOC04YjU1N2Q5ZjA5MjEKICB1ZHA6IHRydWUKICBuZXR3b3JrOiB0Y3AKICBmbG93OiB4dGxzLXJwcngtdmlzaW9uCiAgdGxzOiB0cnVlCiAgcmVhbGl0eS1vcHRzOgogICAgcHVibGljLWtleTogSlU0cmFQdFFWU01uREU3cWNhazlYSTRFbzRESE9mcXRUOEdlZjQzdVFWOAogICAgc2hvcnQtaWQ6IGI3OWUzNGM2Nzg1MGJhMTUKICBzZXJ2ZXJuYW1lOiB3d3cuYXN1cy5jb20KICBjbGllbnQtZmluZ2VycHJpbnQ6IGNocm9tZQotIG5hbWU6ICfwn4ez8J+HsSBUaGUgTmV0aGVybGFuZHMgIzA1IFZMRVNTJwogIHR5cGU6IHZsZXNzCiAgc2VydmVyOiAxOTUuMTg5Ljk3LjEyCiAgcG9ydDogNDQzCiAgdXVpZDogMDFhMjFlMDEtNjA5OC00YzNiLWE2ZmQtMWEwNGQ2NGQwYzdmCiAgdWRwOiB0cnVlCiAgbmV0d29yazogZ3JwYwogIHRsczogdHJ1ZQogIHJlYWxpdHktb3B0czoKICAgIHB1YmxpYy1rZXk6IFNpeVg1TUhNZkVfMjMyY1lGcGlkQWhVNGVCeGFvTnBoU1NuTmJWYzF4bmMKICAgIHNob3J0LWlkOiAwODVmNmQ5MAogIHNlcnZlcm5hbWU6IHJlZy5qYXJib29rLm5ldAogIGNsaWVudC1maW5nZXJwcmludDogY2hyb21lCi0gbmFtZTogJ/Cfh7Pwn4exIFRoZSBOZXRoZXJsYW5kcyAjMDYgVkxFU1MnCiAgdHlwZTogdmxlc3MKICBzZXJ2ZXI6IDg0LjMyLjE4Ni4xMTIKICBwb3J0OiA0NDMKICB1dWlkOiAwMWEyMWUwMS02MDk4LTRjM2ItYTZmZC0xYTA0ZDY0ZDBjN2YKICB1ZHA6IHRydWUKICBuZXR3b3JrOiB0Y3AKICBmbG93OiB4dGxzLXJwcngtdmlzaW9uCiAgdGxzOiB0cnVlCiAgcmVhbGl0eS1vcHRzOgogICAgcHVibGljLWtleTogbmFGeFhNb1pHcDNkSFNFTWl1cHZ0N0ZzWXRueE9Oa1NOOTBjMkpMV2wzOAogICAgc2hvcnQtaWQ6IDk3NGFjZjQ1CiAgc2VydmVybmFtZTogYXBpMzcuYmV0dXN0Lm5ldAogIGNsaWVudC1maW5nZXJwcmludDogY2hyb21lCi0gbmFtZTogJ/Cfh7Pwn4exIFRoZSBOZXRoZXJsYW5kcyAjMDcgVkxFU1MnCiAgdHlwZTogdmxlc3MKICBzZXJ2ZXI6IGNkbjYuZ29vbmFycy5jb20KICBwb3J0OiA0NDMKICB1dWlkOiAwMWEyMWUwMS02MDk4LTRjM2ItYTZmZC0xYTA0ZDY0ZDBjN2YKICB1ZHA6IHRydWUKICBuZXR3b3JrOiB0Y3AKICBmbG93OiB4dGxzLXJwcngtdmlzaW9uCiAgdGxzOiB0cnVlCiAgcmVhbGl0eS1vcHRzOgogICAgcHVibGljLWtleTogVldEQlcyUlMzby1vRkJyU05kcG5jb2FWVlU4S2l4YlBOSG9qNC1XeTdsTQogICAgc2hvcnQtaWQ6IDA0YTY5ZmM2CiAgc2VydmVybmFtZTogY2RuNi5nb29uYXJzLmNvbQogIGNsaWVudC1maW5nZXJwcmludDogY2hyb21lCi0gbmFtZTogJ/Cfh7rwn4e4IFVuaXRlZCBTdGF0ZXMgIzAzIFZMRVNTJwogIHR5cGU6IHZsZXNzCiAgc2VydmVyOiAyMDcuNTYuMTM3LjUxCiAgcG9ydDogNDQzCiAgdXVpZDogMDFhZGE5ZmItZmEyZi00NWRhLWEwZDAtYmNlODBjZGY0MzNiCiAgdWRwOiB0cnVlCiAgbmV0d29yazogdGNwCiAgZmxvdzogeHRscy1ycHJ4LXZpc2lvbgogIHRsczogdHJ1ZQogIHJlYWxpdHktb3B0czoKICAgIHB1YmxpYy1rZXk6IFdOaWZUMHFOSFdyVXN2QzZjdXZlajByelplNnFQaWpvcGJtSnlSQURPRjAKICAgIHNob3J0LWlkOiBmNzEzNTYxZAogIHNlcnZlcm5hbWU6IHd3dy5jbG91ZGZsYXJlLmNvbQogIGNsaWVudC1maW5nZXJwcmludDogY2hyb21lCi0gbmFtZTogJ/Cfh6vwn4euIEZpbmxhbmQgIzAxIFZMRVNTJwogIHR5cGU6IHZsZXNzCiAgc2VydmVyOiAxNzcuMjAyLjY5LjIyNQogIHBvcnQ6IDQ0MwogIHV1aWQ6IDAxY2MxZDYwLWE3MWYtNDQ4Zi1hNDYwLTk1MTA2ZDZkZjhlOAogIHVkcDogdHJ1ZQogIG5ldHdvcms6IHRjcAogIGZsb3c6IHh0bHMtcnByeC12aXNpb24KICB0bHM6IHRydWUKICByZWFsaXR5LW9wdHM6CiAgICBwdWJsaWMta2V5OiAwUWM5bGpDS3BDbUNoVnk1emxDaWFYUGVlZ0QzTjFHZnI2dFEzLWNCQ25nCiAgICBzaG9ydC1pZDogZGE0ZDg3ZmEKICBzZXJ2ZXJuYW1lOiB3eWV1LnBhc2hhbGxvaC5vcmcKICBjbGllbnQtZmluZ2VycHJpbnQ6IGNocm9tZQotIG5hbWU6ICfwn4ep8J+HqiBHZXJtYW55ICMwNSBWTEVTUycKICB0eXBlOiB2bGVzcwogIHNlcnZlcjogMTg1LjIzOC4xOTEuMTcxCiAgcG9ydDogNDQzCiAgdXVpZDogMDJlMmQ2OGYtOTk4Mi00NDY3LWFkNDctMDBjYmVlYWUzMGU2CiAgdWRwOiB0cnVlCiAgbmV0d29yazogdGNwCiAgZmxvdzogeHRscy1ycHJ4LXZpc2lvbgogIHRsczogdHJ1ZQogIHJlYWxpdHktb3B0czoKICAgIHB1YmxpYy1rZXk6IGJnX281X2ktNU1TeS10M0NCM2l5cUllSThVcXl5X3dUUDJraGVKQ1huZ2cKICAgIHNob3J0LWlkOiBmN2QwNDIwYjhhYjI2MDYwCiAgc2VydmVybmFtZTogZGUtY2RuLnJ1CiAgY2xpZW50LWZpbmdlcnByaW50OiBjaHJvbWUKLSBuYW1lOiAn8J+Hq/Cfh64gRmlubGFuZCAjMDIgVkxFU1MnCiAgdHlwZTogdmxlc3MKICBzZXJ2ZXI6IDIuMjcuMjYuMTQwCiAgcG9ydDogNDQzCiAgdXVpZDogMDJlMmQ2OGYtOTk4Mi00NDY3LWFkNDctMDBjYmVlYWUzMGU2CiAgdWRwOiB0cnVlCiAgbmV0d29yazogdGNwCiAgZmxvdzogeHRscy1ycHJ4LXZpc2lvbgogIHRsczogdHJ1ZQogIHJlYWxpdHktb3B0czoKICAgIHB1YmxpYy1rZXk6IEhLa1UtNVVhbkdqV2RtWDhFLUVHdWxYTWsxQm5pZGtGc1Z2ZXl5T2xUZzgKICAgIHNob3J0LWlkOiA5MGY5ZDA1YmY5NWNiMzM1CiAgc2VydmVybmFtZTogYXEuY2RuLWdsb2JhbC5wcm8KICBjbGllbnQtZmluZ2VycHJpbnQ6IGNocm9tZQotIG5hbWU6ICfwn4es8J+HpyBVbml0ZWQgS2luZ2RvbSAjMDEgVkxFU1MnCiAgdHlwZTogdmxlc3MKICBzZXJ2ZXI6IDMxLjc2LjI0Ni41OQogIHBvcnQ6IDQ0MwogIHV1aWQ6IDAyZTJkNjhmLTk5ODItNDQ2Ny1hZDQ3LTAwY2JlZWFlMzBlNgogIHVkcDogdHJ1ZQogIG5ldHdvcms6IHRjcAogIGZsb3c6IHh0bHMtcnByeC12aXNpb24KICB0bHM6IHRydWUKICByZWFsaXR5LW9wdHM6CiAgICBwdWJsaWMta2V5OiBuRkpDSjJ0dnhMZExyYzlHLU8xbGFXOEtEaXI1U0RuYU9UbVluZFZhT0dRCiAgICBzaG9ydC1pZDogN2EzZjllMmIxYzhkNGY2YQogIHNlcnZlcm5hbWU6IHYuZ2ItY2RuLnJ1CiAgY2xpZW50LWZpbmdlcnByaW50OiBjaHJvbWUKLSBuYW1lOiAn8J+Hs/Cfh7EgVGhlIE5ldGhlcmxhbmRzICMwOCBWTEVTUycKICB0eXBlOiB2bGVzcwogIHNlcnZlcjogMTQ3LjQ1LjYxLjE0NAogIHBvcnQ6IDQ0MwogIHV1aWQ6IDA0ODEyYjY4LTQ3YWQtNDhlZS1iOTZkLWFiOTEyNzY3OTYzNAogIHVkcDogdHJ1ZQogIG5ldHdvcms6IHRjcAogIGZsb3c6IHh0bHMtcnByeC12aXNpb24KICB0bHM6IHRydWUKICByZWFsaXR5LW9wdHM6CiAgICBwdWJsaWMta2V5OiB0bWlPc1BzVmdpV1U3dXNRV2V0Q3BWZEVwM1pUV2w5dFBZLXIzOTlKZENzCiAgICBzaG9ydC1pZDogYjcyNTU4NDc0OTUyN2IwNwogIHNlcnZlcm5hbWU6IHMyLmZyZW5jaHlteXJzZXAuY2xpY2sKICBjbGllbnQtZmluZ2VycHJpbnQ6IGNocm9tZQotIG5hbWU6ICfwn4eu8J+HtyBJcmFuICMwMyBWTEVTUycKICB0eXBlOiB2bGVzcwogIHNlcnZlcjogMTY2LjAuMTMyLjI1MQogIHBvcnQ6IDQ0MwogIHV1aWQ6IDA0YmNlZGEyLTk4YWEtNGRlNC1iZGY1LTg2ODc3M2U1NTJiYgogIHVkcDogdHJ1ZQogIG5ldHdvcms6IHRjcAogIGZsb3c6IHh0bHMtcnByeC12aXNpb24KICB0bHM6IHRydWUKICByZWFsaXR5LW9wdHM6CiAgICBwdWJsaWMta2V5OiB1a1lFREZTLTBVYWV2SWhxeHozaHlTV2JSaTNfZ2VjU3dmWG5VZmItRkMwCiAgICBzaG9ydC1pZDogNGQ1ZjI3YTExYzJjMTI0NwogIHNlcnZlcm5hbWU6IGNkbi5leHRlcm5hbC5leGl0NjAuZWNsaXBzZWNvcmUuaXMKICBjbGllbnQtZmluZ2VycHJpbnQ6IGNocm9tZQotIG5hbWU6ICfwn4yQIEdlb3JnaWEgIzAxIFZMRVNTJwogIHR5cGU6IHZsZXNzCiAgc2VydmVyOiBnZS5lY2xpcHNlY29yZS5pcwogIHBvcnQ6IDQ0MwogIHV1aWQ6IDA0YmNlZGEyLTk4YWEtNGRlNC1iZGY1LTg2ODc3M2U1NTJiYgogIHVkcDogdHJ1ZQogIG5ldHdvcms6IHRjcAogIGZsb3c6IHh0bHMtcnByeC12aXNpb24KICB0bHM6IHRydWUKICByZWFsaXR5LW9wdHM6CiAgICBwdWJsaWMta2V5OiA3V3Raam9zcnA2ZEFtcXB6SGt4WGhGWTc0R3lSeFk4M0JISUtDQndoLXh3CiAgICBzaG9ydC1pZDogZjlmYTZjZDRjZDU0NWJhOQogIHNlcnZlcm5hbWU6IGNkbi5leHRlcm5hbC5leGl0NzguZWNsaXBzZWNvcmUuaXMKICBjbGllbnQtZmluZ2VycHJpbnQ6IGNocm9tZQotIG5hbWU6ICfwn4e68J+HuCBVbml0ZWQgU3RhdGVzICMwNCBWTEVTUycKICB0eXBlOiB2bGVzcwogIHNlcnZlcjogNDcuMjUzLjIyNi4xMTQKICBwb3J0OiA0NDMKICB1dWlkOiAwNTVhMWNlOC0yYTE2LTRhMGQtYTJjMi0yMjgyNmM5YjI0MTMKICB1ZHA6IHRydWUKICBuZXR3b3JrOiB0Y3AKICBmbG93OiB4dGxzLXJwcngtdmlzaW9uCiAgdGxzOiB0cnVlCiAgcmVhbGl0eS1vcHRzOgogICAgcHVibGljLWtleTogU3ZsODFpc24xNlJQQUZuanRtWXc3QTZUUG5zRVBMSHVZWWFKaHQ2NVJ6YwogIHNlcnZlcm5hbWU6IHd3dy5jbG91ZGZsYXJlLmNvbQogIGNsaWVudC1maW5nZXJwcmludDogY2hyb21lCi0gbmFtZTogJ/Cfh67wn4e3IElyYW4gIzA0IFZMRVNTJwogIHR5cGU6IHZsZXNzCiAgc2VydmVyOiBpci50dW4udC5nb2RuZXQyMC5pcgogIHBvcnQ6IDIwODcKICB1dWlkOiAwNWVkN2JkMy03MzMxLTRiNzctOTNjMy0yZDMyZWI1MjFhOGEKICB1ZHA6IHRydWUKICBuZXR3b3JrOiB0Y3AKICBmbG93OiB4dGxzLXJwcngtdmlzaW9uCiAgdGxzOiB0cnVlCiAgcmVhbGl0eS1vcHRzOgogICAgcHVibGljLWtleTogRFFqQXdWLXFoU3dUNTZ5cXJRRDhhMy03MHVzWnVubDlreXNwbGRET3RXOAogICAgc2hvcnQtaWQ6IDdjYzhkODdkZWI4MmRiYTYKICBzZXJ2ZXJuYW1lOiB3d3cubWljcm9zb2Z0LmNvbQogIGNsaWVudC1maW5nZXJwcmludDogY2hyb21lCi0gbmFtZTogJ/Cfh7rwn4e4IFVuaXRlZCBTdGF0ZXMgIzA1IFZMRVNTJwogIHR5cGU6IHZsZXNzCiAgc2VydmVyOiAzOC4xNDUuMjIwLjE5MwogIHBvcnQ6IDQ0MwogIHV1aWQ6IDA3YTQzNTFmLWY1YzgtNDczOS1iNzBhLWY3NmMwOGM5YzlhMAogIHVkcDogdHJ1ZQogIG5ldHdvcms6IHRjcAogIGZsb3c6IHh0bHMtcnByeC12aXNpb24KICB0bHM6IHRydWUKICByZWFsaXR5LW9wdHM6CiAgICBwdWJsaWMta2V5OiB2VkkyZDdmNktvcl9xcTVHOWRqOU1nbDN1ek4wYU45RVZuZFBiUDN5NUdZCiAgICBzaG9ydC1pZDogNDQ2ZWZlZDFmZjU3MTQ4NgogIHNlcnZlcm5hbWU6IHd3dy5jbG91ZGZsYXJlLmNvbQogIGNsaWVudC1maW5nZXJwcmludDogY2hyb21lCi0gbmFtZTogJ/Cfh7nwn4e3IFR1cmtleSAjMDEgVkxFU1MnCiAgdHlwZTogdmxlc3MKICBzZXJ2ZXI6IDc3LjkyLjE1Ny4xNDAKICBwb3J0OiA0NDMKICB1dWlkOiAwN2Q3OGNkMy02MTFiLTQ1ZDktYTZmZS1mMTY3ZjQzNzY5NDAKICB1ZHA6IHRydWUKICBuZXR3b3JrOiB0Y3AKICBmbG93OiB4dGxzLXJwcngtdmlzaW9uCiAgdGxzOiB0cnVlCiAgcmVhbGl0eS1vcHRzOgogICAgcHVibGljLWtleTogMHlXNW1YUGFxakdNM21COU1YdkdpUi1yZUJ5aktGRkZ6dURycjZ6YjRDawogICAgc2hvcnQtaWQ6IDY5YjVlODE2NGJiMGE0CiAgc2VydmVybmFtZTogd3d3cWEubWljcm9zb2Z0LmNvbQogIGNsaWVudC1maW5nZXJwcmludDogY2hyb21lCi0gbmFtZTogJ/CfjJAgU2VyYmlhICMwMSBWTEVTUycKICB0eXBlOiB2bGVzcwogIHNlcnZlcjogYmcuc3BpcmFrby5jb20KICBwb3J0OiA4NDQzCiAgdXVpZDogMDgxY2QxZDItNGEwNi00NDBiLWI2OGEtMTQ3MmE2YWE2OWYxCiAgdWRwOiB0cnVlCiAgbmV0d29yazogdGNwCiAgZmxvdzogeHRscy1ycHJ4LXZpc2lvbgogIHRsczogdHJ1ZQogIHJlYWxpdHktb3B0czoKICAgIHB1YmxpYy1rZXk6IDBoSDZSOTBwU3h3bTduWlBHdEpKY0pGaHdDWFUzUnZmLXdjRUhFN2hjem8KICAgIHNob3J0LWlkOiA5Y2UwNGY2MwogIHNlcnZlcm5hbWU6IGFwcGxlLmNvbQogIGNsaWVudC1maW5nZXJwcmludDogY2hyb21lCi0gbmFtZTogJ/Cfh67wn4e3IElyYW4gIzA1IFZMRVNTJwogIHR5cGU6IHZsZXNzCiAgc2VydmVyOiA0NS4xNDQuMTYuMjUKICBwb3J0OiA0NDMKICB1dWlkOiAwODgxMTIxNi0zOTQ2LTQzMzAtOGQ4OS1iYjdiODZiNDhjMzAKICB1ZHA6IHRydWUKICBuZXR3b3JrOiB0Y3AKICB0bHM6IHRydWUKICByZWFsaXR5LW9wdHM6CiAgICBwdWJsaWMta2V5OiBnYTNSc2d6ZnlIamtEM2MySm1nVE0zQ2lPNVpwV0toeE8zcl9SdXdhampzCiAgICBzaG9ydC1pZDogMjA4YjVlYjk2MWE1CiAgc2VydmVybmFtZTogd3d3LnlhaG9vLmNvbQogIGNsaWVudC1maW5nZXJwcmludDogY2hyb21lCi0gbmFtZTogJ/Cfh7fwn4e6IFJ1c3NpYSAjMDIgVkxFU1MnCiAgdHlwZTogdmxlc3MKICBzZXJ2ZXI6IGFwcC1zaC03Lndvcmxkcy1haWktYWdlbnRzLmNvbQogIHBvcnQ6IDQ0MwogIHV1aWQ6IDA4YWYwMzFkLWExYTgtNGUxYy1iZTNiLWY5OWM4OWQ0MjhiMwogIHVkcDogdHJ1ZQogIG5ldHdvcms6IHRjcAogIGZsb3c6IHh0bHMtcnByeC12aXNpb24KICB0bHM6IHRydWUKICByZWFsaXR5LW9wdHM6CiAgICBwdWJsaWMta2V5OiBHbklWMEtWSGNrdWJEd196QjRYU0hCeUtQZkg2c2pfb2pCbUNZdEYtS0drCiAgICBzaG9ydC1pZDogMDVjNjRjZmI3NjAyZGI3ZgogIHNlcnZlcm5hbWU6IGFzc2V0cy1zaC03Lndvcmxkcy1haWktYWdlbnRzLmNvbQogIGNsaWVudC1maW5nZXJwcmludDogY2hyb21lCi0gbmFtZTogJ/Cfh7jwn4esIFNpbmdhcG9yZSAjMDEgVkxFU1MnCiAgdHlwZTogdmxlc3MKICBzZXJ2ZXI6IDE2My4xMjguOTkuMTg2CiAgcG9ydDogNDQzCiAgdXVpZDogMDhlOGY4MDItMTViMS00ODc0LThlZDUtNzI0YTg2OWEzNTllCiAgdWRwOiB0cnVlCiAgbmV0d29yazogdGNwCiAgZmxvdzogeHRscy1ycHJ4LXZpc2lvbgogIHRsczogdHJ1ZQogIHJlYWxpdHktb3B0czoKICAgIHB1YmxpYy1rZXk6IFBvVTVoNU1EZEZpd1BBakxTbDBDa1Q0SUtTXy1VemZpQWFqWFRlckd2MDAKICAgIHNob3J0LWlkOiA1MmNlYzdiN2NjNjg4MGFkCiAgc2VydmVybmFtZTogd3d3LmFwcGxlLmNvbQogIGNsaWVudC1maW5nZXJwcmludDogY2hyb21lCi0gbmFtZTogJ/Cfh67wn4e3IElyYW4gIzA2IFZMRVNTJwogIHR5cGU6IHZsZXNzCiAgc2VydmVyOiBhLnItby1vLXQzLmlyCiAgcG9ydDogNDQzCiAgdXVpZDogMDk1NDg1NzEtMzY0ZS00ODc2LThlOTItOThmNDIzZTczOTEzCiAgdWRwOiB0cnVlCiAgbmV0d29yazogdGNwCiAgZmxvdzogeHRscy1ycHJ4LXZpc2lvbgogIHRsczogdHJ1ZQogIHJlYWxpdHktb3B0czoKICAgIHB1YmxpYy1rZXk6IG5BODdvbDJfMkJBRFpIZlhoSDAwd3kzZk5lNFI4VGlHR19JUWJ6V2JQbkEKICAgIHNob3J0LWlkOiA1NmM5NmMxZDE0CiAgc2VydmVybmFtZTogd3d3LmxpbmtlZGluLmNvbQogIGNsaWVudC1maW5nZXJwcmludDogY2hyb21lCi0gbmFtZTogJ/Cfh7jwn4eqIFN3ZWRlbiAjMDEgVkxFU1MnCiAgdHlwZTogdmxlc3MKICBzZXJ2ZXI6IDE5Mi4zNi4xNzYuMjQxCiAgcG9ydDogNDQzCiAgdXVpZDogMGFmOTEzN2YtNGM3My00NjY4LWI4MGUtZmEzODJmMWU3OTBlCiAgdWRwOiB0cnVlCiAgbmV0d29yazogdGNwCiAgZmxvdzogeHRscy1ycHJ4LXZpc2lvbgogIHRsczogdHJ1ZQogIHJlYWxpdHktb3B0czoKICAgIHB1YmxpYy1rZXk6IFozX3RMdkR0V1ZSUnRENEJ0bUlvRmpsS2U3R2hzV0Z4OUNSY0VSM0VtWEkKICAgIHNob3J0LWlkOiBmOGFjYWViYTEzYzdiMjRkCiAgc2VydmVybmFtZTogYXNzZXRzLm55YWthd2FpLnNob3AKICBjbGllbnQtZmluZ2VycHJpbnQ6IGNocm9tZQotIG5hbWU6ICfwn4e48J+HqiBTd2VkZW4gIzAyIFZMRVNTJwogIHR5cGU6IHZsZXNzCiAgc2VydmVyOiBqaXplLmJlaG1hbmd0LnF6ei5pbwogIHBvcnQ6IDQ0MwogIHV1aWQ6IDBjNTNhNmYzLWEyZWEtNDlmNi05ZWI0LTJjZGViNmRhNzE0YgogIHVkcDogdHJ1ZQogIG5ldHdvcms6IHRjcAogIGZsb3c6IHh0bHMtcnByeC12aXNpb24KICB0bHM6IHRydWUKICByZWFsaXR5LW9wdHM6CiAgICBwdWJsaWMta2V5OiByWGtua0ZPVWI2ZW9RLUpRVDJPQzlMckJIOGh1ZXdsSlFjQmd1X2EtYlRJCiAgICBzaG9ydC1pZDogMTQ3MGE0ODM5MGE4CiAgc2VydmVybmFtZTogaml6ZS5iZWhtYW5ndC5xenouaW8KICBjbGllbnQtZmluZ2VycHJpbnQ6IGNocm9tZQotIG5hbWU6ICfwn4e68J+HuCBVbml0ZWQgU3RhdGVzICMwNiBWTEVTUycKICB0eXBlOiB2bGVzcwogIHNlcnZlcjogMTc2LjEyNi4xMjIuMTY4CiAgcG9ydDogNDQzCiAgdXVpZDogMGQzOTU1NjgtNzZjMS00MjY0LWFhODgtNGI5ZDBiZmFjYzI1CiAgdWRwOiB0cnVlCiAgbmV0d29yazogdGNwCiAgZmxvdzogeHRscy1ycHJ4LXZpc2lvbgogIHRsczogdHJ1ZQogIHJlYWxpdHktb3B0czoKICAgIHB1YmxpYy1rZXk6IDZkYzNpS1hpbE9RcEFfSkZyS2xrNS1Dc0ZqU21PbV81cDBrU1FjTzlxaTQKICBzZXJ2ZXJuYW1lOiBtZWxpb3VzLmFpCiAgY2xpZW50LWZpbmdlcnByaW50OiBjaHJvbWUKLSBuYW1lOiAn8J+HufCfh7cgVMO8cmtpeWUgIzAxIFZMRVNTJwogIHR5cGU6IHZsZXNzCiAgc2VydmVyOiA4Ny4xMjAuMTA2LjIxCiAgcG9ydDogNDQzCiAgdXVpZDogMGQzOTU1NjgtNzZjMS00MjY0LWFhODgtNGI5ZDBiZmFjYzI1CiAgdWRwOiB0cnVlCiAgbmV0d29yazogdGNwCiAgZmxvdzogeHRscy1ycHJ4LXZpc2lvbgogIHRsczogdHJ1ZQogIHJlYWxpdHktb3B0czoKICAgIHB1YmxpYy1rZXk6IDZkYzNpS1hpbE9RcEFfSkZyS2xrNS1Dc0ZqU21PbV81cDBrU1FjTzlxaTQKICBzZXJ2ZXJuYW1lOiBnYW1lLndvcmxkb2Z0YW5rcy5jb20KICBjbGllbnQtZmluZ2VycHJpbnQ6IGNocm9tZQotIG5hbWU6ICfwn4yNIE90aGVyICMwMiBWTEVTUycKICB0eXBlOiB2bGVzcwogIHNlcnZlcjogMmEwMzo5MGMwOjE2MjoxOjoyNTEKICBwb3J0OiA0NDMKICB1dWlkOiAwZDM5NTU2OC03NmMxLTQyNjQtYWE4OC00YjlkMGJmYWNjMjUKICB1ZHA6IHRydWUKICBuZXR3b3JrOiB0Y3AKICBmbG93OiB4dGxzLXJwcngtdmlzaW9uCiAgdGxzOiB0cnVlCiAgcmVhbGl0eS1vcHRzOgogICAgcHVibGljLWtleTogNmRjM2lLWGlsT1FwQV9KRnJLbGs1LUNzRmpTbU9tXzVwMGtTUWNPOXFpNAogIHNlcnZlcm5hbWU6IGdhbWUud29ybGRvZnRhbmtzLmNvbQogIGNsaWVudC1maW5nZXJwcmludDogY2hyb21lCi0gbmFtZTogJ/CfjI0gT3RoZXIgIzAzIFZMRVNTJwogIHR5cGU6IHZsZXNzCiAgc2VydmVyOiAyYTAzOjkwYzA6MzgyOjE6OjM4ZgogIHBvcnQ6IDQ0MwogIHV1aWQ6IDBkMzk1NTY4LTc2YzEtNDI2NC1hYTg4LTRiOWQwYmZhY2MyNQogIHVkcDogdHJ1ZQogIG5ldHdvcms6IHRjcAogIGZsb3c6IHh0bHMtcnByeC12aXNpb24KICB0bHM6IHRydWUKICByZWFsaXR5LW9wdHM6CiAgICBwdWJsaWMta2V5OiA2ZGMzaUtYaWxPUXBBX0pGcktsazUtQ3NGalNtT21fNXAwa1NRY085cWk0CiAgc2VydmVybmFtZTogbWVsaW91cy5haQogIGNsaWVudC1maW5nZXJwcmludDogY2hyb21lCi0gbmFtZTogJ/CfjI0gT3RoZXIgIzA0IFZMRVNTJwogIHR5cGU6IHZsZXNzCiAgc2VydmVyOiBicm9vZGVkLXBsb2Quc3BvcnRzLXN0cmVhbXMub3JnCiAgcG9ydDogNDQzCiAgdXVpZDogMGQzOTU1NjgtNzZjMS00MjY0LWFhODgtNGI5ZDBiZmFjYzI1CiAgdWRwOiB0cnVlCiAgbmV0d29yazogdGNwCiAgZmxvdzogeHRscy1ycHJ4LXZpc2lvbgogIHRsczogdHJ1ZQogIHJlYWxpdHktb3B0czoKICAgIHB1YmxpYy1rZXk6IDZkYzNpS1hpbE9RcEFfSkZyS2xrNS1Dc0ZqU21PbV81cDBrU1FjTzlxaTQKICBzZXJ2ZXJuYW1lOiBnYW1lLndvcmxkb2Z0YW5rcy5jb20KICBjbGllbnQtZmluZ2VycHJpbnQ6IGNocm9tZQotIG5hbWU6ICfwn4yNIE90aGVyICMwNSBWTEVTUycKICB0eXBlOiB2bGVzcwogIHNlcnZlcjogY3Jld21lbi1ncml0dGllci5mcmVldmlkZW9jaGF0cy5vcmcKICBwb3J0OiA0NDMKICB1dWlkOiAwZDM5NTU2OC03NmMxLTQyNjQtYWE4OC00YjlkMGJmYWNjMjUKICB1ZHA6IHRydWUKICBuZXR3b3JrOiB0Y3AKICBmbG93OiB4dGxzLXJwcngtdmlzaW9uCiAgdGxzOiB0cnVlCiAgcmVhbGl0eS1vcHRzOgogICAgcHVibGljLWtleTogNmRjM2lLWGlsT1FwQV9KRnJLbGs1LUNzRmpTbU9tXzVwMGtTUWNPOXFpNAogIHNlcnZlcm5hbWU6IG1lbGlvdXMuYWkKICBjbGllbnQtZmluZ2VycHJpbnQ6IGNocm9tZQotIG5hbWU6ICfwn4e48J+HrCBTaW5nYXBvcmUgIzAyIFZMRVNTJwogIHR5cGU6IHZsZXNzCiAgc2VydmVyOiA0My4xNjMuMTEyLjE3NAogIHBvcnQ6IDQ0MwogIHV1aWQ6IDBkZWRkNDdkLTQ3YjktNGVkMS05YzlmLWNiZWVjYWQ1N2E2OAogIHVkcDogdHJ1ZQogIG5ldHdvcms6IHRjcAogIGZsb3c6IHh0bHMtcnByeC12aXNpb24KICB0bHM6IHRydWUKICByZWFsaXR5LW9wdHM6CiAgICBwdWJsaWMta2V5OiBtWFF1ZFlITnUwcGViY2RrMV9xbi1VZ2Ntd2hqYVY3eTlVcll1M0hYN1JnCiAgICBzaG9ydC1pZDogMDEyMzQ1Njc4OWFiY2RlZgogIHNlcnZlcm5hbWU6IHd3dy5jbG91ZGZsYXJlLmNvbQogIGNsaWVudC1maW5nZXJwcmludDogY2hyb21lCi0gbmFtZTogJ/Cfh67wn4e3IElyYW4gIzA3IFZMRVNTJwogIHR5cGU6IHZsZXNzCiAgc2VydmVyOiB3dy5mZXJ2aWFuLmlyCiAgcG9ydDogNDQzCiAgdXVpZDogMGRmZDY0YjktMzU5Mi00MGRkLWE3M2EtMTk0YTU2ODZjZGMyCiAgdWRwOiB0cnVlCiAgbmV0d29yazogdGNwCiAgdGxzOiB0cnVlCiAgcmVhbGl0eS1vcHRzOgogICAgcHVibGljLWtleTogSV9wVjM2TnNpN3k0RUZTRFBrNnJjS0ctVnlKekZ1Zi1iSnRYRUxfc0ZuTQogICAgc2hvcnQtaWQ6IDI2MWMKICBzZXJ2ZXJuYW1lOiB0Z2p1Lm9yZwogIGNsaWVudC1maW5nZXJwcmludDogY2hyb21lCg==
+proxies:
+- name: '🇩🇪 Germany #01 VLESS'
+  type: vless
+  server: 170.62.194.101
+  port: 443
+  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
+    short-id: eb3f70d5c2adb308
+  servername: anytype.io
+  client-fingerprint: chrome
+- name: '🇧🇷 Brazil #01 VLESS'
+  type: vless
+  server: 179.253.160.51
+  port: 8443
+  uuid: 5cddd303-5908-4838-b90f-edc5044ff969
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: ilbq6Njk7yI7eFVcESkLcZoO3XGoalnQpDXY1AjYekE
+    short-id: d81829213f791f06
+  servername: nl20.zelviroi.org
+  client-fingerprint: edge
+- name: '🇷🇺 Russia #01 VLESS'
+  type: vless
+  server: 212.41.11.152
+  port: 443
+  uuid: 1a6fe500-59da-4598-8576-256f06765ffb
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: J_jQq9-SWQZjiMhuPaFV7V2MaJ4pkKgVRaz7x6tmvy8
+    short-id: 16895459a2c7768d
+  servername: ru.sfasti.ru
+  client-fingerprint: chrome
+- name: '🌐 Greece #01 VLESS'
+  type: vless
+  server: 217.12.194.226
+  port: 443
+  uuid: b8cff836-8a21-4b72-a77d-231c8678c711
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: oOp4xgD1R9MGm17qYp4XIHiq1dAfTaknr39UvhOv8Gc
+    short-id: ab55ed2e71e8f58e
+  servername: www.cloudflare.com
+  client-fingerprint: firefox
+- name: '🇵🇱 Poland #01 VLESS'
+  type: vless
+  server: 212.2.39.52
+  port: 443
+  uuid: 2d6b68d0-8376-4338-8225-db1c8226a6eb
+  udp: true
+  network: tcp
+  tls: true
+  reality-opts:
+    public-key: U7ImjCYEBT1tWOuNwz06qezlLVXsXDkcwVUKfIwV6BM
+    short-id: 3c32e1d148f1b29c
+  servername: 8d3887t.nl25.h1clayd.shop
+  client-fingerprint: chrome
+- name: '🇳🇱 The Netherlands #01 VLESS'
+  type: vless
+  server: 185.121.179.122
+  port: 443
+  uuid: 63c5f8b3-3d3d-46a9-ae1f-58635cdaf891
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: wpZDT_592emHu309qN-7-qceofbMJzoAdIx9m9RFJGg
+    short-id: 98753667b2406829
+  servername: de.stream-node6.com
+  client-fingerprint: chrome
+- name: '🇳🇱 The Netherlands #02 VLESS'
+  type: vless
+  server: 13.141.51.162
+  port: 443
+  uuid: 1921f41b-3860-4a73-93c1-2d89e7b44b0b
+  udp: true
+  network: tcp
+  tls: true
+  reality-opts:
+    public-key: 9e1s10bsHZ6Vj7yNyMOvwi0M-94A8REhBIOke_zJFRY
+    short-id: e1fe01eaac657173
+  servername: 55661dt.nl9.hopnode.icu
+  client-fingerprint: firefox
+- name: '🇮🇱 Israel #01 VLESS'
+  type: vless
+  server: 109.66.98.46
+  port: 443
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  udp: true
+  network: grpc
+  tls: true
+  reality-opts:
+    public-key: zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE
+    short-id: 50a749f0eccb628c
+  servername: 15b171g.nl7.h1clayd.click
+  client-fingerprint: chrome
+- name: '🇺🇸 United States #01 VLESS'
+  type: vless
+  server: 84.75.64.154
+  port: 443
+  uuid: 2d6b68d0-8376-4338-8225-db1c8226a6eb
+  udp: true
+  network: tcp
+  tls: true
+  reality-opts:
+    public-key: U7ImjCYEBT1tWOuNwz06qezlLVXsXDkcwVUKfIwV6BM
+    short-id: 3c32e1d148f1b29c
+  servername: 8d3887t.nl25.h1clayd.shop
+  client-fingerprint: chrome
+- name: '🇫🇷 France #01 VLESS'
+  type: vless
+  server: 172.99.189.98
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: adfstat.yandex.ru
+  client-fingerprint: chrome
+- name: '🇮🇷 Iran #01 VLESS'
+  type: vless
+  server: leviko-de3137.shopingggg.ir
+  port: 8443
+  uuid: c53ea5e9-ed8b-4990-805d-7f1d6451426c
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: fSVfR9NB-6J6smrZlavi0GWd8JfDh0aXuEkKbtuFzUI
+    short-id: 3cbc3d737fb9c4af
+  servername: dur.sky-vault.top
+  client-fingerprint: chrome
+- name: '🇩🇪 Germany #02 VLESS'
+  type: vless
+  server: 194.77.69.132
+  port: 443
+  uuid: 3eb28e94-7137-4597-9cc1-e54481ca1f52
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: FvLfKSHg-IuXqNk70I9GcP19Xib0NjEkJjfjdUjw0WI
+    short-id: 9de43827829f021f
+  servername: calls4.digritallol.com
+  client-fingerprint: qq
+- name: '🇮🇷 Iran #02 VLESS'
+  type: vless
+  server: 45.144.16.25
+  port: 2083
+  uuid: 3cf53b98-c3c7-49db-8e24-fb093537b018
+  udp: true
+  network: tcp
+  tls: true
+  reality-opts:
+    public-key: fLNSJg-fEAwH-kxTRgvedWT5kf_kPxDEOcT-inxsuXU
+    short-id: 98c355575e
+  servername: play.google.com
+  client-fingerprint: chrome
+- name: '🇺🇸 United States #02 VLESS'
+  type: vless
+  server: xray2-direct-mci1-fs-ce.freesocks.work
+  port: 443
+  uuid: 3077f3a3-ac22-44d9-bcfe-883657280094
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 7j3hmlHrEDk3Kjx-dFG3E3jf0c6PZF45trIPFsuKWmI
+  servername: dl.google.com
+  client-fingerprint: chrome
+- name: '🌍 Other #01 VLESS'
+  type: vless
+  server: magazine.sentry-warrunner.xyz
+  port: 443
+  uuid: 14eba471-4623-4ed1-b937-f5b2206749bf
+  udp: true
+  network: grpc
+  tls: true
+  reality-opts:
+    public-key: UrGT7bAn2UND3kx81QHACf_6qReN8V6_o70kZerONk4
+    short-id: 1c547814
+  servername: miro.com
+  client-fingerprint: chrome
+- name: '🇮🇹 Italy #01 VLESS'
+  type: vless
+  server: 45.144.112.55
+  port: 443
+  uuid: d65cc14c-f53f-4fe2-b262-97856601319c
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg
+    short-id: c39cc7310a
+  servername: yahoo.com
+  client-fingerprint: chrome
+- name: '🇩🇪 Germany #03 VLESS'
+  type: vless
+  server: 91.98.98.152
+  port: 443
+  uuid: e3861ee2-1512-496c-bd5f-c49ca2608776
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: GWAB1Wid-gJl3-jfLmi_2Ab4qv_2pPEJZlnK2hNQczk
+    short-id: 158e0d07275f5969
+  servername: www.asus.com
+  client-fingerprint: chrome
+- name: '🇩🇪 Germany #04 VLESS'
+  type: vless
+  server: 31.172.71.141
+  port: 443
+  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
+    short-id: eb3f70d5c2adb308
+  servername: anytype.io
+  client-fingerprint: chrome
+- name: '🇳🇱 The Netherlands #03 VLESS'
+  type: vless
+  server: 155.94.135.176
+  port: 443
+  uuid: 08c66d85-3958-48f7-9292-b09585e21774
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: tXT4qv4t7mKzWav_8e7eQdw9qhvoePARvGtvwDiiux4
+    short-id: 99b8d353e73e0b27
+  servername: www.blokker.nl
+  client-fingerprint: chrome
+- name: '🇳🇱 The Netherlands #04 VLESS'
+  type: vless
+  server: 48.102.167.68
+  port: 443
+  uuid: 9f6cb107-93db-4b1a-baf8-8b557d9f0921
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: JU4raPtQVSMnDE7qcak9XI4Eo4DHOfqtT8Gef43uQV8
+    short-id: b79e34c67850ba15
+  servername: www.asus.com
+  client-fingerprint: chrome
+- name: '🇳🇱 The Netherlands #05 VLESS'
+  type: vless
+  server: 195.189.97.12
+  port: 443
+  uuid: 01a21e01-6098-4c3b-a6fd-1a04d64d0c7f
+  udp: true
+  network: grpc
+  tls: true
+  reality-opts:
+    public-key: SiyX5MHMfE_232cYFpidAhU4eBxaoNphSSnNbVc1xnc
+    short-id: 085f6d90
+  servername: reg.jarbook.net
+  client-fingerprint: chrome
+- name: '🇳🇱 The Netherlands #06 VLESS'
+  type: vless
+  server: 84.32.186.112
+  port: 443
+  uuid: 01a21e01-6098-4c3b-a6fd-1a04d64d0c7f
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: naFxXMoZGp3dHSEMiupvt7FsYtnxONkSN90c2JLWl38
+    short-id: 974acf45
+  servername: api37.betust.net
+  client-fingerprint: chrome
+- name: '🇳🇱 The Netherlands #07 VLESS'
+  type: vless
+  server: cdn6.goonars.com
+  port: 443
+  uuid: 01a21e01-6098-4c3b-a6fd-1a04d64d0c7f
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: VWDBW2RS3o-oFBrSNdpncoaVVU8KixbPNHoj4-Wy7lM
+    short-id: 04a69fc6
+  servername: cdn6.goonars.com
+  client-fingerprint: chrome
+- name: '🇺🇸 United States #03 VLESS'
+  type: vless
+  server: 207.56.137.51
+  port: 443
+  uuid: 01ada9fb-fa2f-45da-a0d0-bce80cdf433b
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: WNifT0qNHWrUsvC6cuvej0rzZe6qPijopbmJyRADOF0
+    short-id: f713561d
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
+- name: '🇫🇮 Finland #01 VLESS'
+  type: vless
+  server: 177.202.69.225
+  port: 443
+  uuid: 01cc1d60-a71f-448f-a460-95106d6df8e8
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 0Qc9ljCKpCmChVy5zlCiaXPeegD3N1Gfr6tQ3-cBCng
+    short-id: da4d87fa
+  servername: wyeu.pashalloh.org
+  client-fingerprint: chrome
+- name: '🇩🇪 Germany #05 VLESS'
+  type: vless
+  server: 185.238.191.171
+  port: 443
+  uuid: 02e2d68f-9982-4467-ad47-00cbeeae30e6
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: bg_o5_i-5MSy-t3CB3iyqIeI8Uqyy_wTP2kheJCXngg
+    short-id: f7d0420b8ab26060
+  servername: de-cdn.ru
+  client-fingerprint: chrome
+- name: '🇫🇮 Finland #02 VLESS'
+  type: vless
+  server: 2.27.26.140
+  port: 443
+  uuid: 02e2d68f-9982-4467-ad47-00cbeeae30e6
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: HKkU-5UanGjWdmX8E-EGulXMk1BnidkFsVveyyOlTg8
+    short-id: 90f9d05bf95cb335
+  servername: aq.cdn-global.pro
+  client-fingerprint: chrome
+- name: '🇬🇧 United Kingdom #01 VLESS'
+  type: vless
+  server: 31.76.246.59
+  port: 443
+  uuid: 02e2d68f-9982-4467-ad47-00cbeeae30e6
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: nFJCJ2tvxLdLrc9G-O1laW8KDir5SDnaOTmYndVaOGQ
+    short-id: 7a3f9e2b1c8d4f6a
+  servername: v.gb-cdn.ru
+  client-fingerprint: chrome
+- name: '🇳🇱 The Netherlands #08 VLESS'
+  type: vless
+  server: 147.45.61.144
+  port: 443
+  uuid: 04812b68-47ad-48ee-b96d-ab9127679634
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: tmiOsPsVgiWU7usQWetCpVdEp3ZTWl9tPY-r399JdCs
+    short-id: b725584749527b07
+  servername: s2.frenchymyrsep.click
+  client-fingerprint: chrome
+- name: '🇮🇷 Iran #03 VLESS'
+  type: vless
+  server: 166.0.132.251
+  port: 443
+  uuid: 04bceda2-98aa-4de4-bdf5-868773e552bb
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: ukYEDFS-0UaevIhqxz3hySWbRi3_gecSwfXnUfb-FC0
+    short-id: 4d5f27a11c2c1247
+  servername: cdn.external.exit60.eclipsecore.is
+  client-fingerprint: chrome
+- name: '🌐 Georgia #01 VLESS'
+  type: vless
+  server: ge.eclipsecore.is
+  port: 443
+  uuid: 04bceda2-98aa-4de4-bdf5-868773e552bb
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 7WtZjosrp6dAmqpzHkxXhFY74GyRxY83BHIKCBwh-xw
+    short-id: f9fa6cd4cd545ba9
+  servername: cdn.external.exit78.eclipsecore.is
+  client-fingerprint: chrome
+- name: '🇺🇸 United States #04 VLESS'
+  type: vless
+  server: 47.253.226.114
+  port: 443
+  uuid: 055a1ce8-2a16-4a0d-a2c2-22826c9b2413
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: Svl81isn16RPAFnjtmYw7A6TPnsEPLHuYYaJht65Rzc
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
+- name: '🇮🇷 Iran #04 VLESS'
+  type: vless
+  server: ir.tun.t.godnet20.ir
+  port: 2087
+  uuid: 05ed7bd3-7331-4b77-93c3-2d32eb521a8a
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: DQjAwV-qhSwT56yqrQD8a3-70usZunl9kyspldDOtW8
+    short-id: 7cc8d87deb82dba6
+  servername: www.microsoft.com
+  client-fingerprint: chrome
+- name: '🇺🇸 United States #05 VLESS'
+  type: vless
+  server: 38.145.220.193
+  port: 443
+  uuid: 07a4351f-f5c8-4739-b70a-f76c08c9c9a0
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: vVI2d7f6Kor_qq5G9dj9Mgl3uzN0aN9EVndPbP3y5GY
+    short-id: 446efed1ff571486
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
+- name: '🇹🇷 Turkey #01 VLESS'
+  type: vless
+  server: 77.92.157.140
+  port: 443
+  uuid: 07d78cd3-611b-45d9-a6fe-f167f4376940
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 0yW5mXPaqjGM3mB9MXvGiR-reByjKFFFzuDrr6zb4Ck
+    short-id: 69b5e8164bb0a4
+  servername: wwwqa.microsoft.com
+  client-fingerprint: chrome
+- name: '🌐 Serbia #01 VLESS'
+  type: vless
+  server: bg.spirako.com
+  port: 8443
+  uuid: 081cd1d2-4a06-440b-b68a-1472a6aa69f1
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 0hH6R90pSxwm7nZPGtJJcJFhwCXU3Rvf-wcEHE7hczo
+    short-id: 9ce04f63
+  servername: apple.com
+  client-fingerprint: chrome
+- name: '🇮🇷 Iran #05 VLESS'
+  type: vless
+  server: 45.144.16.25
+  port: 443
+  uuid: 08811216-3946-4330-8d89-bb7b86b48c30
+  udp: true
+  network: tcp
+  tls: true
+  reality-opts:
+    public-key: ga3RsgzfyHjkD3c2JmgTM3CiO5ZpWKhxO3r_Ruwajjs
+    short-id: 208b5eb961a5
+  servername: www.yahoo.com
+  client-fingerprint: chrome
+- name: '🇷🇺 Russia #02 VLESS'
+  type: vless
+  server: app-sh-7.worlds-aii-agents.com
+  port: 443
+  uuid: 08af031d-a1a8-4e1c-be3b-f99c89d428b3
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: GnIV0KVHckubDw_zB4XSHByKPfH6sj_ojBmCYtF-KGk
+    short-id: 05c64cfb7602db7f
+  servername: assets-sh-7.worlds-aii-agents.com
+  client-fingerprint: chrome
+- name: '🇸🇬 Singapore #01 VLESS'
+  type: vless
+  server: 163.128.99.186
+  port: 443
+  uuid: 08e8f802-15b1-4874-8ed5-724a869a359e
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: PoU5h5MDdFiwPAjLSl0CkT4IKS_-UzfiAajXTerGv00
+    short-id: 52cec7b7cc6880ad
+  servername: www.apple.com
+  client-fingerprint: chrome
+- name: '🇮🇷 Iran #06 VLESS'
+  type: vless
+  server: a.r-o-o-t3.ir
+  port: 443
+  uuid: 09548571-364e-4876-8e92-98f423e73913
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: nA87ol2_2BADZHfXhH00wy3fNe4R8TiGG_IQbzWbPnA
+    short-id: 56c96c1d14
+  servername: www.linkedin.com
+  client-fingerprint: chrome
+- name: '🇸🇪 Sweden #01 VLESS'
+  type: vless
+  server: 192.36.176.241
+  port: 443
+  uuid: 0af9137f-4c73-4668-b80e-fa382f1e790e
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: Z3_tLvDtWVRRtD4BtmIoFjlKe7GhsWFx9CRcER3EmXI
+    short-id: f8acaeba13c7b24d
+  servername: assets.nyakawai.shop
+  client-fingerprint: chrome
+- name: '🇸🇪 Sweden #02 VLESS'
+  type: vless
+  server: jize.behmangt.qzz.io
+  port: 443
+  uuid: 0c53a6f3-a2ea-49f6-9eb4-2cdeb6da714b
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: rXknkFOUb6eoQ-JQT2OC9LrBH8huewlJQcBgu_a-bTI
+    short-id: 1470a48390a8
+  servername: jize.behmangt.qzz.io
+  client-fingerprint: chrome
+- name: '🇺🇸 United States #06 VLESS'
+  type: vless
+  server: 176.126.122.168
+  port: 443
+  uuid: 0d395568-76c1-4264-aa88-4b9d0bfacc25
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
+  servername: melious.ai
+  client-fingerprint: chrome
+- name: '🇹🇷 Türkiye #01 VLESS'
+  type: vless
+  server: 87.120.106.21
+  port: 443
+  uuid: 0d395568-76c1-4264-aa88-4b9d0bfacc25
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
+  servername: game.worldoftanks.com
+  client-fingerprint: chrome
+- name: '🌍 Other #02 VLESS'
+  type: vless
+  server: 2a03:90c0:162:1::251
+  port: 443
+  uuid: 0d395568-76c1-4264-aa88-4b9d0bfacc25
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
+  servername: game.worldoftanks.com
+  client-fingerprint: chrome
+- name: '🌍 Other #03 VLESS'
+  type: vless
+  server: 2a03:90c0:382:1::38f
+  port: 443
+  uuid: 0d395568-76c1-4264-aa88-4b9d0bfacc25
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
+  servername: melious.ai
+  client-fingerprint: chrome
+- name: '🌍 Other #04 VLESS'
+  type: vless
+  server: brooded-plod.sports-streams.org
+  port: 443
+  uuid: 0d395568-76c1-4264-aa88-4b9d0bfacc25
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
+  servername: game.worldoftanks.com
+  client-fingerprint: chrome
+- name: '🌍 Other #05 VLESS'
+  type: vless
+  server: crewmen-grittier.freevideochats.org
+  port: 443
+  uuid: 0d395568-76c1-4264-aa88-4b9d0bfacc25
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
+  servername: melious.ai
+  client-fingerprint: chrome
+- name: '🇸🇬 Singapore #02 VLESS'
+  type: vless
+  server: 43.163.112.174
+  port: 443
+  uuid: 0dedd47d-47b9-4ed1-9c9f-cbeecad57a68
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: mXQudYHNu0pebcdk1_qn-UgcmwhjaV7y9UrYu3HX7Rg
+    short-id: 0123456789abcdef
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
+- name: '🇮🇷 Iran #07 VLESS'
+  type: vless
+  server: ww.fervian.ir
+  port: 443
+  uuid: 0dfd64b9-3592-40dd-a73a-194a5686cdc2
+  udp: true
+  network: tcp
+  tls: true
+  reality-opts:
+    public-key: I_pV36Nsi7y4EFSDPk6rcKG-VyJzFuf-bJtXEL_sFnM
+    short-id: 261c
+  servername: tgju.org
+  client-fingerprint: chrome
