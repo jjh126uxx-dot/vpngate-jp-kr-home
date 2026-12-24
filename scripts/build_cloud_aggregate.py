@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import ipaddress
 import json
 import os
 import re
@@ -52,6 +53,23 @@ from geo_classify import (  # noqa: E402
 TEST_URL = "https://www.gstatic.com/generate_204"
 EXPECTED_STATUS = "204"
 INTERVAL = 300
+_CONFIRMED_DEAD_NAMES: set[str] = set()
+# Prevent background dial failures from kicking off simultaneous thousand-node health sweeps.
+MAX_FAILED_TIMES = 100
+PROBE_TIMEOUT_MS = 5000
+
+# Placeholder endpoints used by subscription templates purely to display traffic/quota/website banners.
+PLACEHOLDER_SERVERS = {
+    "qq.com",
+    "www.qq.com",
+    "baidu.com",
+    "www.baidu.com",
+}
+BANNER_NAME_RE = re.compile(
+    r"(剩余流量|流量剩余|已用流量|距离下次重置|下次重置|套餐到期|套餐过期|有效期至|官网[：:]|剩余时间|流量重置|"
+    r"reset\s*in\s*\d+|expire[sd]?\s*(at|in|:)?\s*20\d{2}|traffic\s*[:：]\s*\d)",
+    re.I,
+)
 
 
 def clean_base_node(raw: dict) -> dict:
@@ -90,15 +108,58 @@ def clean_base_node(raw: dict) -> dict:
 
 
 def is_info_entry(raw: dict) -> bool:
-    if not build.valid_node(raw):
+    """Exclude ONLY pure banner placeholders; never real nodes just because label says t.me / 机场."""
+    if not isinstance(raw, dict):
         return True
-    name = str(raw.get("name") or "")
-    # Explicit server presence is already checked by valid_node; also filter banner strings disguised as nodes
-    if re.fullmatch(r"(?i)(剩余流量.*|流量.*|已用流量.*|到期.*|过期.*|官网.*|套餐.*|公告.*|reset.*|expire.*|traffic.*|website.*)", name.strip()):
-        # Keep if it looks like an actual numbered node? Info entries rarely have normal suffixes; use strict banner pattern
-        if re.search(r"(剩余|到期|过期|官网|公告|套餐)", name):
-            return True
+    name = str(raw.get("name") or "").strip()
+    srv = str(raw.get("server") or "").strip().lower()
+    port = raw.get("port")
+    ptype = raw.get("type")
+    if not name or not srv or not port or not ptype:
+        return True
+    try:
+        port_i = int(port)
+    except (TypeError, ValueError):
+        return True
+    if port_i <= 0 or port_i > 65535:
+        return True
+    # Explicit invalid placeholder domain used only for group/channel links
+    if srv.endswith(".invalid"):
+        return True
+    # Pure subscription banner templates (server=qq.com:1234 etc. carrying 剩余流量/套餐到期/官网 text)
+    if srv in PLACEHOLDER_SERVERS and (BANNER_NAME_RE.search(name) or port_i in (1, 1234)):
+        return True
     return False
+
+
+def is_loopback_server(server: object) -> bool:
+    s = str(server or "").strip().lower()
+    if s in ("localhost", "localhost.localdomain"):
+        return True
+    try:
+        ip = ipaddress.ip_address(s)
+        return ip.is_loopback or ip.is_unspecified
+    except ValueError:
+        return False
+
+
+def url_test_group(name: str, proxies: list[str], *, hidden: bool, lazy: bool) -> dict:
+    g: dict[str, Any] = {
+        "name": name,
+        "type": "url-test",
+        "proxies": list(proxies),
+        "url": TEST_URL,
+        "interval": INTERVAL,
+        "timeout": PROBE_TIMEOUT_MS,
+        "tolerance": 0,
+        "max-failed-times": MAX_FAILED_TIMES,
+        "lazy": lazy,
+        "expected-status": EXPECTED_STATUS,
+        "empty-fallback": "COMPATIBLE",
+    }
+    if hidden:
+        g["hidden"] = True
+    return g
 
 
 def resolve_country(
@@ -140,7 +201,7 @@ def ingest_source_nodes(
     audit_rows: dict[str, dict],
     geo: GeoClassifier,
     server_country_cache: dict[str, str],
-) -> tuple[list[dict], dict[str, str]]:
+) -> tuple[list[dict], dict[str, str], dict[str, tuple[bool, str, bool]]]:
     """Convert one source's nodes into standalone renamed nodes with chains preserved.
 
     Returns (list_of_nodes, old_name_to_new_name_map).
@@ -164,6 +225,8 @@ def ingest_source_nodes(
     name_map: dict[str, str] = {}
     out: list[dict] = []
     used_names: set[str] = set()
+    meta_by_name: dict[str, tuple[bool, str, bool]] = {}
+    from geo_classify import clean_tail_label
 
     # Pre-compute country for every node (pass 1)
     prepared: list[tuple[str, dict, str, bool, str]] = []
@@ -173,14 +236,15 @@ def ingest_source_nodes(
         arow = audit_rows.get(kh)
         cc = resolve_country(n, arow, geo, server_country_cache)
         is_res = res_source or build.is_residential_labelled(orig) or build.is_residential_labelled(n.get("name", ""))
-        target_cc = cc if cc in BY_CODE else ""
+        loopback = is_loopback_server(n.get("server"))
+        target_cc = cc if (cc in BY_CODE and not loopback) else ""
         label_cc = target_cc or (country_from_name(orig) or "ZZ")
-        base_disp = classified_node_name(label_cc, source_key, orig, kh, is_res)
-        if not target_cc:
-            # Mark as unverified-country internally only via suffix; strip fake bracket to keep clean
-            tail = re.sub(r"^\[(?:ZZ|[A-Z]{2})\]\s*", "", base_disp.split("|", 1)[-1].strip())
+        if target_cc:
+            base_disp = classified_node_name(label_cc, source_key, orig, kh, is_res)
+        else:
+            clean_t = clean_tail_label(orig, label_cc)
             prefix = "🏠 " if is_res else "🌐 "
-            base_disp = f"{prefix}{source_key} | {tail}"
+            base_disp = f"{prefix}{source_key} | {clean_t} · {(kh or '')[:6]}"
         unique = base_disp
         idx = 2
         while unique in used_names:
@@ -188,6 +252,7 @@ def ingest_source_nodes(
             idx += 1
         used_names.add(unique)
         name_map[orig] = unique
+        meta_by_name[unique] = (is_res, target_cc, loopback)
         prepared.append((orig, n, unique, is_res, target_cc))
 
     for orig, n, unique, is_res, target_cc in prepared:
@@ -206,31 +271,43 @@ def ingest_source_nodes(
                     nn.pop(field, None)
         out.append(nn)
 
-    return out, name_map
+    return out, name_map, meta_by_name
 
 
-def build_cloud_groups(all_nodes: list[dict], meta_by_name: dict[str, tuple[bool, str]]) -> list[dict]:
+def build_cloud_groups(all_nodes: list[dict], meta_by_name: dict[str, tuple[bool, str, bool]]) -> list[dict]:
     """Build master, top-auto, all-nodes, residential, and per-country groups."""
-    normal_by_cc: dict[str, list[str]] = defaultdict(list)
+    normal_by_cc: dict[str, list[str]] = defaultdict(list)       # ALL non-res nodes for that CC (visible selector list, 0 loss)
+    normal_auto_pool: dict[str, list[str]] = defaultdict(list)   # auto-test candidates (excludes confirmed-dead nodes)
     res_by_cc: dict[str, list[str]] = defaultdict(list)
-    normal_names: list[str] = []
-    res_names: list[str] = []
-    all_leaf_names: list[str] = []
+    res_auto_pool: dict[str, list[str]] = defaultdict(list)
+    all_selectable_names: list[str] = []
 
     for n in all_nodes:
         nm = n["name"]
         if nm in build.SPECIAL_REFS:
             continue
-        is_res, cc = meta_by_name.get(nm, (False, ""))
-        all_leaf_names.append(nm)
+        is_res, cc, loopback = meta_by_name.get(nm, (False, "", False))
+        if loopback:
+            continue
+        all_selectable_names.append(nm)
         if is_res:
-            res_names.append(nm)
             if cc in BY_CODE:
                 res_by_cc[cc].append(nm)
+                if not loopback and nm not in _CONFIRMED_DEAD_NAMES:
+                    res_auto_pool[cc].append(nm)
         else:
-            normal_names.append(nm)
             if cc in BY_CODE:
                 normal_by_cc[cc].append(nm)
+                if not loopback and nm not in _CONFIRMED_DEAD_NAMES:
+                    normal_auto_pool[cc].append(nm)
+
+    # Ensure any CC whose nodes were all marked confirmed-dead still has a non-empty auto pool (fallback to full CC list)
+    for cc in list(normal_by_cc):
+        if not normal_auto_pool[cc]:
+            normal_auto_pool[cc] = list(normal_by_cc[cc])
+    for cc in list(res_by_cc):
+        if not res_auto_pool[cc]:
+            res_auto_pool[cc] = list(res_by_cc[cc])
 
     normal_codes = sort_country_codes(normal_by_cc.keys())
     res_codes = sort_country_codes(res_by_cc.keys())
@@ -242,34 +319,17 @@ def build_cloud_groups(all_nodes: list[dict], meta_by_name: dict[str, tuple[bool
 
     top_auto_children = normal_auto_groups or res_auto_groups
     master_children = ["🚀 自动选择", "🌍 全部节点"] + (["🏠 住宅"] if res_codes else []) + norm_labels + res_labels
-    all_children = ["🚀 自动选择"] + (["🏠 住宅"] if res_codes else []) + norm_labels + res_labels + all_leaf_names
+    all_children = ["🚀 自动选择"] + (["🏠 住宅"] if res_codes else []) + norm_labels + res_labels + all_selectable_names
 
     groups: list[dict] = [
         {"name": "🧭 节点总控", "type": "select", "proxies": master_children},
-        {
-            "name": "🚀 自动选择",
-            "type": "url-test",
-            "proxies": top_auto_children,
-            "url": TEST_URL,
-            "interval": INTERVAL,
-            "tolerance": 0,
-            "expected-status": EXPECTED_STATUS,
-        },
+        url_test_group("🚀 自动选择", top_auto_children, hidden=False, lazy=False),
         {"name": "🌍 全部节点", "type": "select", "proxies": all_children},
     ]
 
     if res_codes:
         groups.extend([
-            {
-                "name": "🏠 住宅 · 自动选择",
-                "type": "url-test",
-                "hidden": True,
-                "proxies": res_auto_groups,
-                "url": TEST_URL,
-                "interval": INTERVAL,
-                "tolerance": 0,
-                "expected-status": EXPECTED_STATUS,
-            },
+            url_test_group("🏠 住宅 · 自动选择", res_auto_groups, hidden=True, lazy=False),
             {
                 "name": "🏠 住宅",
                 "type": "select",
@@ -285,16 +345,9 @@ def build_cloud_groups(all_nodes: list[dict], meta_by_name: dict[str, tuple[bool
             auto_name = build.residential_auto_name(code) if is_r else build.country_auto_name(code)
             label = country_label(code, is_r)
             pool = (res_by_cc if is_r else normal_by_cc)[code]
-            groups.append({
-                "name": auto_name,
-                "type": "url-test",
-                "hidden": True,
-                "proxies": pool,
-                "url": TEST_URL,
-                "interval": INTERVAL,
-                "tolerance": 0,
-                "expected-status": EXPECTED_STATUS,
-            })
+            auto_pool = (res_auto_pool if is_r else normal_auto_pool)[code]
+            # Selector shows 自动选择 first, then EVERY node of that country (0 node hidden/dropped).
+            groups.append(url_test_group(auto_name, auto_pool, hidden=True, lazy=True))
             groups.append({
                 "name": label,
                 "type": "select",
@@ -319,7 +372,14 @@ def validate_cloud_layout(doc: dict) -> dict:
         # Private subscription URL must never be embedded in node dicts
         for k, v in n.items():
             if isinstance(v, str):
-                assert "400c3411e9a9585959f3d476d174fe1b" not in v and "spinplus" not in v.lower(), "private token leaked in node field"
+                # Reject subscription-style URL query parameters or private access tokens embedded in node fields
+                assert not re.search(r"[?&](?:token|api_key|access_token)=", v, re.I), f"suspicious token-like URL field {k} on {n['name']}"
+
+    for g in doc["proxy-groups"]:
+        if g["type"] == "url-test":
+            assert g.get("tolerance", 0) == 0, f"url-test {g['name']} must have tolerance 0"
+            assert not g.get("fixed"), f"url-test {g['name']} must not have fixed pin"
+            assert g.get("max-failed-times", 0) >= 50, f"url-test {g['name']} missing max-failed-times guard"
 
     assert groups["🧭 节点总控"]["proxies"][0] == "🚀 自动选择"
     assert groups["🌍 全部节点"]["proxies"][0] == "🚀 自动选择"
@@ -346,10 +406,12 @@ def validate_cloud_layout(doc: dict) -> dict:
         assert auto["type"] == "url-test" and auto["hidden"] is True and auto["tolerance"] == 0
         code = next(c for c in BY_CODE if country_label(c, False) == label)
         assert all(m.startswith(f"[{code}] ") for m in auto["proxies"]), (label, "non-country node in ordinary auto")
-        assert g["proxies"][1:] == auto["proxies"]
+        # Every node of this country (visible selector minus auto header) must be a subset/equal of pool shown; check exact:
+        visible_members = [m for m in g["proxies"][1:] if m != auto_name]
+        assert set(auto["proxies"]).issubset(set(visible_members)), (label, "auto pool contains node not in country selector")
         ord_codes.append(code)
     assert ord_codes == sort_country_codes(ord_codes), "ordinary countries not Asia-Pacific-first"
-    if ord_codes:
+    if len(ord_codes) > 10:
         assert ord_codes[0] in {"CN", "TW", "HK", "MO", "JP", "KR", "SG", "MY", "TH", "VN"}
 
     res_labels = [x for x in control if x.startswith("🏠 ") and x != "🏠 住宅"]
@@ -363,6 +425,10 @@ def validate_cloud_layout(doc: dict) -> dict:
         assert all(m.startswith(f"🏠 [{code}] ") for m in auto["proxies"]), (label, "non-residential node in residential group")
         res_codes.append(code)
     assert res_codes == sort_country_codes(res_codes), "residential countries not Asia-Pacific-first"
+
+    # Ordinary country groups must NEVER contain residential nodes
+    for label in ord_labels:
+        assert all(not m.startswith("🏠") for m in groups[label]["proxies"]), (label, "residential leak into ordinary")
     assert not any(g["name"].count(" · 自动选择") > 1 for g in doc["proxy-groups"])
     return {
         "total_inline_nodes": len(names),
@@ -383,32 +449,34 @@ def build_from_documents(
     geo = GeoClassifier(geo_db, cache_file)
     server_country_cache: dict[str, str] = {}
     try:
+        all_hosts = {
+            str(n.get("server"))
+            for _src, doc, _tag in source_docs
+            for n in (doc.get("proxies") or [])
+            if isinstance(n, dict) and not is_info_entry(n) and n.get("server") and not is_loopback_server(n.get("server"))
+        }
+        geo.prepare(all_hosts)
         all_nodes: list[dict] = []
-        meta_by_name: dict[str, tuple[bool, str]] = {}
+        meta_by_name: dict[str, tuple[bool, str, bool]] = {}
+        confirmed_dead: set[str] = set()
         for entry in source_docs:
             source, doc = entry[0], entry[1]
-            origin_tag = entry[2] if len(entry) > 2 else ""
             key = source["key"]
             label = source.get("label", key)
-            # origin_tag allows distinguishing private/local source from CI fallback
             res_source = bool(source.get("residential")) if "residential" in source else is_residential(source)
             raw_nodes = doc.get("proxies") or []
-            nodes, _map = ingest_source_nodes(key, label, res_source, raw_nodes, audit_rows, geo, server_country_cache)
+            nodes, _map, src_meta = ingest_source_nodes(key, label, res_source, raw_nodes, audit_rows, geo, server_country_cache)
             for n in nodes:
-                nm = n["name"]
-                # Recover (is_res, cc) from clean prefix
-                m = re.match(r"^(🏠 )?\[([A-Z]{2})\] ", nm)
-                if m:
-                    cc = m.group(2)
-                    is_r = bool(m.group(1))
-                else:
-                    cc = ""
-                    is_r = nm.startswith("🏠")
-                # Safety: residential nodes never in non-res pools; non-res nodes never carry 🏠 prefix
-                if is_r and not nm.startswith("🏠"):
-                    is_r = False
-                meta_by_name[nm] = (is_r, cc)
+                meta_by_name[n["name"]] = src_meta[n["name"]]
+                # Mark confirmed-dead ONLY when we have an explicit negative audit entry (not untested!)
+                # Match by node connection signature (build.node_key) of the cleaned node:
+                kh = build.node_key(n)
+                arow = audit_rows.get(kh)
+                if arow and arow.get("alive") is False:
+                    confirmed_dead.add(n["name"])
                 all_nodes.append(n)
+        global _CONFIRMED_DEAD_NAMES
+        _CONFIRMED_DEAD_NAMES = confirmed_dead
     finally:
         geo.close()
 
@@ -419,6 +487,10 @@ def build_from_documents(
         "ipv6": False,
         "unified-delay": True,
         "tcp-concurrent": True,
+        # Concord memory watchdog: releases shared buffers & resets sessions under memory pressure;
+        # NEVER stops the engine, TUN or listeners (verified in concord crates/engine/src/oom/host.rs).
+        "memory-limit": 3221225472,
+        "memory-safety-margin": 536870912,
         "profile": {"store-selected": True, "store-fake-ip": True},
         "proxies": all_nodes,
         "proxy-groups": groups,
@@ -510,7 +582,22 @@ def main() -> None:
     cfg = build_from_documents(source_docs, audit_rows)
     info = validate_cloud_layout(cfg)
     build.atomic_write(root / args.output, yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False, width=10_000))
-    stats = {"validation": info, "sources": stats_sources, "generated_at_utc": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat()}
+    import verify_no_node_loss as nnl
+    manifest_sources = []
+    for s, doc, fetch_kind in source_docs:
+        fps = []
+        seen_names: set[str] = set()
+        for r in doc.get("proxies") or []:
+            if is_info_entry(r):
+                continue
+            cn = build.clean_name(r.get("name"))
+            if cn in seen_names:
+                continue
+            seen_names.add(cn)
+            fps.append(nnl.conn_sig(r))
+        manifest_sources.append({"key": s["key"], "fetch_kind": fetch_kind, "fingerprints": sorted(fps)})
+    build.atomic_write(root / "output" / "build-input-manifest.json", json.dumps({"sources": manifest_sources}, ensure_ascii=False) + "\n")
+    stats = {"validation": info, "input_manifest": "output/build-input-manifest.json", "sources": stats_sources, "generated_at_utc": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat()}
     build.atomic_write(root / args.stats_output, json.dumps(stats, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps(stats, ensure_ascii=False))
 

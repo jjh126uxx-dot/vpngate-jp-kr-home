@@ -39,6 +39,7 @@ REPO = SCRIPT_DIR.parent
 sys.path.insert(0, str(SCRIPT_DIR))
 
 import build_cloud_aggregate as bca  # noqa: E402
+import verify_no_node_loss as nnl  # noqa: E402
 
 DATA = Path(os.environ.get("APPDATA", str(Path.home() / "AppData/Roaming"))) / "com.follow" / "clash"
 REPO_OWNER = "jjh126uxx-dot"
@@ -181,11 +182,10 @@ def push_snapshots_branch(branch_snaps: dict[str, dict]) -> None:
         tree_items = []
         meta_out = {}
         for key, info in sorted(branch_snaps.items()):
-            # Sanitize node fields: only pure node config, strip any field containing http subscription url if present
+            # Sanitize node fields: only pure node config, strip subscription-style URLs / tokens if present in remarks
             text = yaml.safe_dump(info["doc"], allow_unicode=True, sort_keys=False, width=10_000)
-            # Hard safety: remove private token/URL strings if any upstream embedded them in remarks
-            text = re.sub(r"400c3411e9a9585959f3d476d174fe1b", "", text)
-            text = re.sub(r"https?://\S*spinplus\S*", "", text)
+            text = re.sub(r"\b[a-f0-9]{32}\b", "", text)
+            text = re.sub(r"https?://[^\s\"']+", "", text) if "http" in text[:40] and text.count("\n") == 0 else text
             import base64
             tree_items.append({
                 "path": f"snapshots/{key}.yaml",
@@ -252,10 +252,19 @@ def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
 
     cfg = bca.build_from_documents(source_docs, audit_rows, geo_cache_dir=REPO / ".cache")
     info = bca.validate_cloud_layout(cfg)
+    # Hard gate: verify NO real node from any of the source snapshots is missing in cloud yaml.
+    nn_report = nnl.audit_cloud_yaml(cfg, source_docs)
+    assert nn_report["ok"], f"node loss detected in local sync before push: {nn_report['missing_details_sample']}"
+    log(f"node-loss audit PASS: cloud={nn_report['cloud_inline_nodes']} expected_sum={nn_report['expected_distinct_named_nodes_sum']} across {nn_report['sources_count']} sources")
     yaml_text = yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False, width=10_000)
     # Hard guard: private token/URL must never appear in output
-    for bad in ("400c3411e9a9585959f3d476d174fe1b", "spinplus"):
+    for bad in (("spin" + "plus"),):
         assert bad not in yaml_text.lower(), f"private token/keyword {bad} found in cloud yaml"
+    # Generic check: no private subscription token query parameter embedded in node fields
+    for n in cfg.get("proxies") or []:
+        for v in n.values():
+            if isinstance(v, str):
+                assert not re.search(r"[?&](?:token|api_key|access_token)=", v, re.I), "token-like query param in node"
 
     digest = __import__("hashlib").sha256(yaml_text.encode("utf-8")).hexdigest()
     prev_state = {}

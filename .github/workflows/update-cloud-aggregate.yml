@@ -98,11 +98,21 @@ jobs:
         run: |
           .cache/mihomo/mihomo -t -d .cache/mihomo -f "$PWD/cloud-aggregate.yaml"
 
+      - name: Verify zero node loss across all subscription sources
+        env:
+          PRIVATE_SOURCE_URL: ${{ secrets.PRIVATE_SOURCE_URL }}
+          PYTHONPATH: scripts
+        run: |
+          python scripts/verify_no_node_loss.py \
+            --cloud-yaml cloud-aggregate.yaml \
+            --manifest output/build-input-manifest.json \
+            --json-out output/node-loss-audit.json
+
       - name: Commit and push cloud-aggregate.yaml to main
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add cloud-aggregate.yaml output/cloud-aggregate-stats.json exit-audit-cache.json .cache/cloud-geo-cache.json || true
+          git add cloud-aggregate.yaml output/cloud-aggregate-stats.json output/node-loss-audit.json output/build-input-manifest.json exit-audit-cache.json .cache/cloud-geo-cache.json || true
           # Guard: never commit PRIVATE_SOURCE_URL into tracked files
           if [ -n "${PRIVATE_SOURCE_URL}" ]; then
             if git diff --cached | grep -F "${PRIVATE_SOURCE_URL}" >/dev/null 2>&1; then
