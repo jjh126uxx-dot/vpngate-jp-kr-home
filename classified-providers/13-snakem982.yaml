@@ -1,21 +1,19 @@
 proxies:
-- name: '[RU] 13-snakem982 | 俄罗斯 | RUS · 0128b5'
-  server: cdn.playremote.stream
-  port: 443
+- name: '[DE] 13-snakem982 | 德国 | DEU 3 · 00ff19'
+  server: 64.204.147.25
+  port: 52014
   type: vless
-  uuid: 00000000-0000-0001-0000-000000000000
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   tls: true
-  alpn:
-  - http/1.1
-  servername: cdn.playremote.stream
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /session-ws
-    headers:
-      Host: cdn.playremote.stream
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
+  network: tcp
   udp: true
-- name: '[AE] 13-snakem982 | 阿拉伯联合酋长国 | BRA 4 · 02433a'
+- name: '[BR] 13-snakem982 | 巴西 | BRA 8 · 02433a'
   server: 151.244.213.33
   port: 11371
   type: vmess
@@ -26,222 +24,79 @@ proxies:
   skip-cert-verify: true
   servername: xmfhlpy.com
   udp: true
-- name: '[AE] 13-snakem982 | 阿拉伯联合酋长国 | BRA 7 · 0b6db8'
-  server: 151.244.213.60
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
+- name: '[DE] 13-snakem982 | 德国 | DEU · 132b3e'
+  server: 82.153.62.145
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[SG] 13-snakem982 | 新加坡 | SGP 2 · 0f9f5a'
-  server: 91.124.168.7
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: random
-  network: tcp
-  udp: true
-- name: '[US] 13-snakem982 | 美国 | USA 13 · 13ce61'
-  server: 188.208.48.8
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
-- name: '[UA] 13-snakem982 | 乌克兰 | MEX 2 · 165192'
-  server: 178.93.231.16
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: random
-  network: tcp
-  udp: true
-- name: '[AE] 13-snakem982 | 阿拉伯联合酋长国 | BRA 3 · 16baa3'
+- name: '[BR] 13-snakem982 | 巴西 | BRA 3 · 16baa3'
   server: 151.244.213.54
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[LT] 13-snakem982 | 立陶宛 | LTU · 171afa'
-  server: 87.86.208.6
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
+- name: '[FR] 13-snakem982 | 法国 | FRA · 16dbbf'
+  server: 163.172.117.163
+  port: 36699
+  type: hysteria
+  auth_str: dongtaiwang.com
+  auth-str: dongtaiwang.com
+  up: 11
+  down: 55
+  protocol: udp
   skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
-- name: '[US] 13-snakem982 | 美国 | USA · 216775'
-  server: 45.43.192.6
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
-- name: '[DE] 13-snakem982 | 德国 | DEU 12 · 22bb9c'
-  server: 18.170.86.246
+  alpn:
+  - h3
+- name: '[AM] 13-snakem982 | 亚美尼亚 | ESP · 22d877'
+  server: 157.228.69.149
   port: 443
+  type: vless
+  uuid: a44e64bc-72fb-41e6-97ac-54ab1b97d7b9
+  tls: true
+  servername: es1.efv.me
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /api/v2/upload/3fbb8f8682ada65ff65a0ae3
+    host: es1.efv.me
+    mode: stream-one
+  udp: true
+- name: '[BR] 13-snakem982 | 巴西 | BRA 9 · 39b03f'
+  server: 151.244.213.53
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
+- name: '[NL] 13-snakem982 | 荷兰 | NLD · 3d1b7b'
+  server: 212.2.34.190
+  port: 443
+  type: vless
+  uuid: 5e080dc4-90ba-4cf1-b87b-cb6c1618c441
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: OjLew3k2i-OMQApqO51ESZywLjXGpYr2CVEy7TE0mWk
+    short-id: 9efb5271d6c5a1c1
+  servername: 3f5607t.nl16.dunmore.icu
+  client-fingerprint: firefox
+  network: tcp
+  udp: true
+- name: '[BR] 13-snakem982 | 巴西 | BRA 2 · 44ec5c'
+  server: 151.244.213.45
+  port: 19999
   type: ss
-  cipher: 2022-blake3-chacha20-poly1305
-  password: Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[US] 13-snakem982 | 美国 | USA 10 · 23a28e'
-  server: tls5.139611.xyz
-  port: 18001
-  type: vmess
-  uuid: fa81cc1e-334d-4c09-86bd-2107ebd1428d
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: tls.139611.xyz
-  network: ws
-  ws-opts:
-    path: /vm-ws
-    headers:
-      Host: tls.139611.xyz
-  udp: true
-- name: '[SG] 13-snakem982 | 新加坡 | SGP · 23b855'
-  server: 91.124.168.8
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
-- name: '[AT] 13-snakem982 | 奥地利 | GBR · 2d418e'
-  server: 82.110.60.7
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: random
-  network: tcp
-  udp: true
-- name: '[DE] 13-snakem982 | 德国 | DEU 4 · 3005f0'
-  server: 83ba93671d.xorvia.ir
-  port: 2091
-  type: vless
-  uuid: 152a0c84-82e4-4013-87f0-9389077dcb70
-  tls: false
-  encryption: mlkem768x25519plus.native.0rtt.Eo1Ivu7F9ccWpcMaZHHcB0tD5jk9xATf51LoXF0ChlI
-  network: http
-  http-opts:
-    method: GET
-    path:
-    - /
-    headers:
-      Host:
-      - tgju.org/?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI
-  udp: true
-- name: '[SE] 13-snakem982 | 瑞典 | SWE 2 · 319c5b'
-  server: 200.165.230.156
-  port: 443
-  type: vless
-  uuid: 7914b0c4-dbef-437c-8034-13f45ea204ea
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: aqhW-AAQ4dYuBAb-gldLxd5s-8inorx4yWc1qVU061Q
-    short-id: 4fa44664f6a566d3
-  servername: nordway.superbuba.top
-  client-fingerprint: firefox
-  network: tcp
-  udp: true
-- name: '[FR] 13-snakem982 | 法国 | FRA · 34f0d4'
-  server: ip5.934618.xyz
-  port: 45550
-  type: anytls
-  password: dongtaiwang.com
-  udp: true
-  sni: ip5.934618.xyz
-  skip-cert-verify: true
-- name: '[AM] 13-snakem982 | 亚美尼亚 | ESP · 35115a'
-  server: 5889fet.es18.fenwould.pics
-  port: 443
-  type: vless
-  uuid: 1b60a0a8-1e24-491e-9445-038a790721af
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: Mc4_vLcI7iVeW9w64qZpcbuF0Deq8fl1paj-UwSgS1U
-    short-id: 39437118b75c6fdd
-  servername: 5889fet.es18.fenwould.pics
-  client-fingerprint: firefox
-  network: tcp
-  udp: true
-- name: '[AT] 13-snakem982 | 奥地利 | AUT · 3d0bcd'
-  server: 82.110.60.44
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
-- name: '[BE] 13-snakem982 | 比利时 | BEL 2 · 47626b'
-  server: 82.152.192.52
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
-- name: '[SG] 13-snakem982 | 新加坡 | SGP 5 · 47d336'
-  server: 91.124.168.16
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: random
-  network: tcp
-  udp: true
-- name: '[DE] 13-snakem982 | 德国 | DEU 11 · 50a4d5'
+- name: '[DE] 13-snakem982 | 德国 | DEU 7 · 50a4d5'
   server: 64.204.147.69
   port: 11371
   type: vmess
@@ -252,42 +107,7 @@ proxies:
   skip-cert-verify: true
   servername: xmfhlpy.com
   udp: true
-- name: '[PL] 13-snakem982 | 波兰 | POL · 510ddb'
-  server: 185.138.90.170
-  port: 443
-  type: vless
-  uuid: 2a30e0a3-ec32-4524-b928-5a0d44da3b1e
-  tls: true
-  servername: pl1.efv.me
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /api/v2/upload/498aee2dc35eba90cf437ae8
-    host: pl1.efv.me
-    mode: stream-one
-  udp: true
-- name: '[SG] 13-snakem982 | 新加坡 | SGP 3 · 528331'
-  server: 91.124.168.18
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[JP] 13-snakem982 | 日本 | JPN 2 · 576bdd'
-  server: 107.148.1.42
-  port: 443
-  type: vless
-  uuid: 19ad9a72-5308-4ee8-b9ba-cce260fd1595
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: bV_aPGlygkKzS8pTeDnO5wMSKYyPPwMD-2onTzzFj2Y
-    short-id: 8cba9f8699227340
-  servername: www.17173.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-- name: '[DE] 13-snakem982 | 德国 | DEU · 58586b'
+- name: '[DE] 13-snakem982 | 德国 | DEU 8 · 58586b'
   server: 64.204.147.89
   port: 1270
   type: vmess
@@ -298,48 +118,22 @@ proxies:
   skip-cert-verify: true
   servername: xmfhlpy.com
   udp: true
-- name: '[NL] 13-snakem982 | 荷兰 | NLD · 5bb049'
-  server: 172.239.237.61
-  port: 47751
-  type: hysteria2
-  password: kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU
-  auth: kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU
-  sni: api.push.apple.com
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: wyoOcudctAvHXATWFq6_2dNYgOD3htWY
-- name: '[US] 13-snakem982 | 美国 | USA 2 · 5c8af8'
-  server: 193.151.161.8
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
-- name: '[DE] 13-snakem982 | 德国 | DEU 6 · 65df21'
-  server: 18.199.166.160
+- name: '[AM] 13-snakem982 | 亚美尼亚 | ESP 2 · 5dda8a'
+  server: es1.efv.me
   port: 443
-  type: ss
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  type: vless
+  uuid: a44e64bc-72fb-41e6-97ac-54ab1b97d7b9
+  tls: true
+  servername: es1.efv.me
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /api/v2/upload/3fbb8f8682ada65ff65a0ae3
+    host: es1.efv.me
+    mode: stream-one
   udp: true
-- name: '[US] 13-snakem982 | 美国 | USA 9 · 686fe6'
-  server: 137.175.82.41
-  port: 20022
-  type: hysteria
-  auth_str: dongtaiwang.com
-  auth-str: dongtaiwang.com
-  up: 11
-  down: 55
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-- name: '[AE] 13-snakem982 | 阿拉伯联合酋长国 | BRA 8 · 6ba9e4'
-  server: 151.244.213.42
+- name: '[BR] 13-snakem982 | 巴西 | BRA 7 · 6de63d'
+  server: 151.244.213.24
   port: 11371
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -349,8 +143,19 @@ proxies:
   skip-cert-verify: true
   servername: xmfhlpy.com
   udp: true
-- name: '[US] 13-snakem982 | 美国 | USA 5 · 747056'
-  server: 188.208.49.16
+- name: '[DE] 13-snakem982 | 德国 | DEU 6 · 6e1762'
+  server: 64.204.147.53
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
+- name: '[DE] 13-snakem982 | 德国 | DEU 2 · 7416ae'
+  server: 151.242.31.25
   port: 52014
   type: vless
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
@@ -363,21 +168,7 @@ proxies:
   client-fingerprint: random
   network: tcp
   udp: true
-- name: '[SE] 13-snakem982 | 瑞典 | SWE · 749555'
-  server: 45.159.13.7
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: random
-  network: tcp
-  udp: true
-- name: '[AE] 13-snakem982 | 阿拉伯联合酋长国 | BRA 9 · 7a2dcf'
+- name: '[BR] 13-snakem982 | 巴西 | BRA 5 · 7a2dcf'
   server: 151.244.213.25
   port: 52014
   type: vless
@@ -391,62 +182,7 @@ proxies:
   client-fingerprint: random
   network: tcp
   udp: true
-- name: '[AE] 13-snakem982 | 阿拉伯联合酋长国 | BRA 5 · 7a9cd5'
-  server: 151.244.213.7
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: random
-  network: tcp
-  udp: true
-- name: '[ID] 13-snakem982 | 印尼 | IDN · 7f86fb'
-  server: 87.229.48.17
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
-- name: '[US] 13-snakem982 | 美国 | USA 7 · 8d1dbf'
-  server: 140.174.60.5
-  port: 443
-  type: vless
-  uuid: 1fc77a9a-def5-4dd1-8700-d588f630190a
-  tls: true
-  reality-opts:
-    public-key: yDDYTYtkbUzQX8ednwVfTzTr82b4ZyAumHxXO9rHRRI
-    short-id: 203a26ad1f416a64
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-- name: '[DE] 13-snakem982 | 德国 | DEU 9 · 915a5f'
-  server: c2a3fcg.de27.hopnode.icu
-  port: 443
-  type: vless
-  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
-  tls: true
-  packet-encoding: xudp
-  reality-opts:
-    public-key: l9xUk5kMSafuW-cA6mn1lGqS4cgIL58RP-zv90C3j1s
-    short-id: 54a479e84023e8c0
-  servername: c2a3fcg.de27.hopnode.icu
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-mode: gun
-    grpc-service-name: 7b9452553f64
-  udp: true
-- name: '[US] 13-snakem982 | 美国 | USA 11 · 92133c'
+- name: '[US] 13-snakem982 | 美国 | USA 2 · 92133c'
   server: us1.relaysurf.icu
   port: 8443
   type: vless
@@ -463,141 +199,22 @@ proxies:
     host: us1.relaysurf.icu
     mode: packet-up
   udp: true
-- name: '[UA] 13-snakem982 | 乌克兰 | MEX · 9469c3'
-  server: 178.93.231.8
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
-- name: '[AT] 13-snakem982 | 奥地利 | GBR 2 · 9a4693'
-  server: 82.110.60.60
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-- name: '[AE] 13-snakem982 | 阿拉伯联合酋长国 | BRA 2 · a26799'
-  server: 151.244.213.51
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
-- name: '[DE] 13-snakem982 | 德国 | DEU 2 · aab1e0'
-  server: c3c488t.de27.hopnode.icu
-  port: 443
+- name: '[BR] 13-snakem982 | 巴西 | BRA 6 · 9bf42d'
+  server: 151.244.213.43
+  port: 52014
   type: vless
-  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
-  tls: true
-  packet-encoding: xudp
-  reality-opts:
-    public-key: Zk12GHYB5_2cNFgJuHRQCN_VGIZfO7qhBuPsRlabalg
-    short-id: 755b0495328ac861
-  servername: c3c488t.de27.hopnode.icu
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-- name: '[DE] 13-snakem982 | 德国 | DEU 5 · ae881f'
-  server: 178.208.186.8
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
-- name: '[US] 13-snakem982 | 美国 | USA 12 · b9493e'
-  server: 66.163.114.246
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-- name: '[UA] 13-snakem982 | 乌克兰 | MEX 3 · bbed27'
-  server: 178.93.231.6
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
-- name: '[AE] 13-snakem982 | 阿拉伯联合酋长国 | BRA 6 · bcd152'
-  server: 151.244.213.26
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
-- name: '[NO] 13-snakem982 | 挪威 | NOR · c3594b'
-  server: 84.75.165.26
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
-- name: '[HK] 13-snakem982 | 香港 | HKG · c5aeda'
-  server: 5641sdds.df6h451rh.xin
-  port: 443
-  type: anytls
-  password: 0324fbc29561
-  udp: true
-  sni: images.ctfassets.net
-  skip-cert-verify: true
-- name: '[SG] 13-snakem982 | 新加坡 | SGP 4 · c992d9'
-  server: 91.124.168.17
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
-- name: '[US] 13-snakem982 | 美国 | JPN · cb39ba'
-  server: 104.192.82.17
-  port: 443
-  type: vless
-  uuid: ecfe7644-e9df-4a4c-92cb-a8b6791a1bce
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   tls: true
   flow: xtls-rprx-vision
   reality-opts:
-    public-key: k-AA9X2MUfS1okFJce-5Cxv8FR3Jg0WwCpM8rs8Ul1M
-    short-id: 664f6c2dcbea3b3d
-  servername: www.17173.com
-  client-fingerprint: chrome
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
   network: tcp
   udp: true
-- name: '[DE] 13-snakem982 | 德国 | DEU 7 · cded0f'
-  server: 185.176.204.17
+- name: '[DE] 13-snakem982 | 德国 | DEU 9 · b08abf'
+  server: 82.153.62.44
   port: 1270
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -607,7 +224,62 @@ proxies:
   skip-cert-verify: true
   servername: xmfhlpy.com
   udp: true
-- name: '[DE] 13-snakem982 | 德国 | DEU 3 · d17c34'
+- name: '[US] 13-snakem982 | 美国 | USA · b3017a'
+  server: 188.208.48.16
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
+  network: tcp
+  udp: true
+- name: '[PL] 13-snakem982 | 波兰 | POL · c0607c'
+  server: 5852aax.pl7.fernpath.top
+  port: 443
+  type: vless
+  uuid: d667b167-9fb1-46b9-a1fc-0893028bc8da
+  tls: true
+  reality-opts:
+    public-key: H4v527IkwSBPHiYJ_X4MNt6hBM4OZ1PF8WYoX_9GEQ8
+    short-id: c03a3603d7c73b68
+  servername: 5852aax.pl7.fernpath.top
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /6f05d6ead046
+    host: 5852aax.pl7.fernpath.top
+    mode: auto
+  udp: true
+- name: '[LV] 13-snakem982 | 拉脱维亚 | LVA · c0a541'
+  server: 144.31.174.188
+  port: 17443
+  type: vless
+  uuid: cbc642b4-1b87-4eab-aa3b-79ac296483ff
+  tls: true
+  reality-opts:
+    public-key: kDEc42JBZxig3BrLD3V1ofs3oJZk15-ANWN-rM0JW10
+    short-id: f28145401b4f633a
+  servername: www.samsung.com
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: www.samsung.com
+    mode: auto
+  udp: true
+- name: '[BR] 13-snakem982 | 巴西 | BRA · c9b5a7'
+  server: 151.244.213.27
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[DE] 13-snakem982 | 德国 | DEU 4 · d17c34'
   server: 64.204.147.161
   port: 1270
   type: vmess
@@ -618,29 +290,8 @@ proxies:
   skip-cert-verify: true
   servername: xmfhlpy.com
   udp: true
-- name: '[AE] 13-snakem982 | 阿拉伯联合酋长国 | BRA · d5099a'
-  server: 151.244.213.9
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[AT] 13-snakem982 | 奥地利 | AUT 2 · d74568'
-  server: 82.110.60.43
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: random
-  network: tcp
-  udp: true
-- name: '[US] 13-snakem982 | 美国 | USA 8 · dec58f'
-  server: 38.91.100.216
+- name: '[IT] 13-snakem982 | 意大利 | ITA · d24bd3'
+  server: 202.50.253.69
   port: 11371
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -649,8 +300,16 @@ proxies:
   tls: true
   skip-cert-verify: true
   servername: xmfhlpy.com
-- name: '[US] 13-snakem982 | 美国 | USA 14 · ea5ce7'
-  server: 188.208.49.8
+  udp: true
+- name: '[BR] 13-snakem982 | 巴西 | BRA 4 · d5099a'
+  server: 151.244.213.9
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[DE] 13-snakem982 | 德国 | DEU 5 · d7f1ae'
+  server: 64.204.147.251
   port: 1270
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -660,65 +319,45 @@ proxies:
   skip-cert-verify: true
   servername: xmfhlpy.com
   udp: true
-- name: '[AM] 13-snakem982 | 亚美尼亚 | EST · eb1af8'
-  server: eaf8a1x.es18.fenwould.pics
-  port: 443
-  type: vless
-  uuid: 1b60a0a8-1e24-491e-9445-038a790721af
-  tls: true
-  reality-opts:
-    public-key: PVspFW4SjaB0dM4-hsPD3BIJ6_TZwQvfwnqvHGFRKhk
-    short-id: d7b51d7faadd562d
-  servername: eaf8a1x.es18.fenwould.pics
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /ff0b947f0b7a
-    host: eaf8a1x.es18.fenwould.pics
-    mode: auto
-  udp: true
-- name: '[NL] 13-snakem982 | 荷兰 | BEL · eb3237'
-  server: 217.217.212.54
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[SE] 13-snakem982 | 瑞典 | DEU 8 · f5feb9'
-  server: r8.pythonmakemigreat.wiki
-  port: 443
-  type: vless
-  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
-  tls: true
-  reality-opts:
-    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
-  servername: cdn.study.golangwikito.cfd
-  client-fingerprint: ios
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: cdn.study.golangwikito.cfd
-    mode: packet-up
-    x-padding-bytes: 100-500
-  udp: true
-- name: '[US] 13-snakem982 | 美国 | USA 3 · fac35e'
-  server: sdf65h46wr.df6h451rh.xin
-  port: 443
-  type: anytls
-  password: 0324fbc29561
-  udp: true
-  sni: images.ctfassets.net
+- name: '[FR] 13-snakem982 | 法国 | FRA 2 · df7010'
+  server: 195.154.44.227
+  port: 55668
+  type: hysteria
+  auth_str: github.com/Alvin9999-newpac/fanqiang
+  auth-str: github.com/Alvin9999-newpac/fanqiang
+  up: 20
+  down: 20
   skip-cert-verify: true
-- name: '[ID] 13-snakem982 | 印尼 | IDN 2 · fd1e21'
-  server: 87.229.48.16
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  alpn:
+  - h3
+- name: '[BR] 13-snakem982 | 巴西 | BRA 10 · e835d0'
+  server: 151.244.213.6
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
   tls: true
-  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
+- name: '[NL] 13-snakem982 | 荷兰 | NLD 2 · f05521'
+  server: foriran.captain-na.com
+  port: 49448
+  type: vless
+  uuid: 0aee6f21-b9cc-47e4-a447-c83d0976d57c
+  tls: true
   reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: random
-  network: tcp
+    public-key: NfFW9fJiDRgE8y9wzlkW1YiSu8zc-cG6h04o6UBdUkY
+    short-id: 896ca4
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
+  network: http
+  http-opts:
+    method: GET
+    path:
+    - /
+    headers:
+      Host:
+      - www.cloudflare.com
   udp: true

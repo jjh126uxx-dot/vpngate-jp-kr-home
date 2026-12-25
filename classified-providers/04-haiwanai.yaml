@@ -1,19 +1,25 @@
 proxies:
-- name: '[NL] 04-haiwanai | 荷兰 03 · 02644a'
-  type: ss
-  server: 82.38.31.156
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
+- name: '[NL] 04-haiwanai | 荷兰 12 · 027aea'
+  type: vless
+  server: 212.2.34.190
+  port: 443
+  uuid: 5e080dc4-90ba-4cf1-b87b-cb6c1618c441
   udp: true
-- name: '[GB] 04-haiwanai | 英国 02 · 02aa2e'
+  tls: true
+  servername: 3f5607t.nl16.dunmore.icu
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: OjLew3k2i-OMQApqO51ESZywLjXGpYr2CVEy7TE0mWk
+    short-id: 9efb5271d6c5a1c1
+  flow: xtls-rprx-vision
+- name: '[GB] 04-haiwanai | 英国 03 · 02aa2e'
   type: ss
   server: 158.173.134.9
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[GB] 04-haiwanai | 英国 04 · 06802d'
+- name: '[GB] 04-haiwanai | 英国 11 · 06802d'
   type: vless
   server: 57.129.131.200
   port: 4443
@@ -33,48 +39,73 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[CA] 04-haiwanai | 加拿大 08 · 0ff7d0'
+- name: '[CA] 04-haiwanai | 加拿大 07 · 0ff7d0'
   type: ss
   server: 178.93.212.63
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[NL] 04-haiwanai | 荷兰 08 · 11ac8b'
-  type: ss
-  server: 178.83.185.156
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
+- name: '[US] 04-haiwanai | 美国 15 · 11f1e8'
+  type: vless
+  server: 104.18.99.69
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
   udp: true
-- name: '[JP] 04-haiwanai | 日本 18 · 125579'
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: '[JP] 04-haiwanai | 日本 02 · 125579'
   type: ss
   server: 8.216.16.102
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
   udp: true
-- name: '[FR] 04-haiwanai | 法国 01 · 12add0'
+- name: '[FR] 04-haiwanai | 法国 08 · 12add0'
   type: ss
   server: 167.17.64.27
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[CA] 04-haiwanai | 加拿大 06 · 14a0e7'
+- name: '[CA] 04-haiwanai | 加拿大 01 · 14a0e7'
   type: ss
   server: 178.93.212.153
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[JP] 04-haiwanai | 日本 21 · 15504c'
+- name: '[JP] 04-haiwanai | 日本 13 · 15504c'
   type: ss
   server: 47.74.18.249
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
   udp: true
+- name: '[US] 04-haiwanai | 美国 07 · 155f69'
+  type: vless
+  server: 172.64.152.138
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  udp: true
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
 - name: '[LT] 04-haiwanai | 立陶宛 01 · 1a8a3e'
   type: vless
   server: 84.32.215.27
@@ -88,13 +119,6 @@ proxies:
     public-key: U7HBZ8z_lEujP46JoRz5YmA_iKLd4Gx3TP3nG5LV7VQ
     short-id: 8cb4b6e9719e
   flow: xtls-rprx-vision
-- name: '[US] 04-haiwanai | 美国 04 · 1aa007'
-  type: ss
-  server: 38.91.106.186
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - name: '[JP] 04-haiwanai | 日本 04 · 1d75ae'
   type: ss
   server: 8.216.18.170
@@ -102,30 +126,58 @@ proxies:
   cipher: aes-256-gcm
   password: '123456'
   udp: true
-- name: '[NL] 04-haiwanai | 荷兰 16 · 1e2aad'
+- name: '[NL] 04-haiwanai | 荷兰 06 · 1e2aad'
   type: ss
   server: 193.29.139.198
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
-- name: '[DE] 04-haiwanai | 德国 03 · 1fc5c0'
+- name: '[DE] 04-haiwanai | 德国 12 · 1fc5c0'
   type: ss
   server: 64.204.147.180
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[US] 04-haiwanai | 美国 07 · 20129d'
+- name: '[US] 04-haiwanai | 美国 01 · 20129d'
   type: ss
   server: 216.122.186.45
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[DE] 04-haiwanai | 德国 02 · 209b11'
+- name: '[NL] 04-haiwanai | 荷兰 07 · 212181'
+  type: ss
+  server: 82.38.31.162
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+- name: '[DE] 04-haiwanai | 德国 14 · 22bb9c'
+  type: ss
+  server: 18.170.86.246
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=
+  udp: true
+- name: '[IT] 04-haiwanai | 意大利 04 · 24e8f8'
+  type: ss
+  server: 202.50.253.90
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[GB] 04-haiwanai | 英国 09 · 2719a0'
+  type: ss
+  server: 172.99.190.13
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[DE] 04-haiwanai | 德国 15 · 283bac'
   type: vmess
-  server: 82.153.62.180
+  server: 64.204.147.161
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
@@ -133,41 +185,32 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[IT] 04-haiwanai | 意大利 03 · 24e8f8'
-  type: ss
-  server: 202.50.253.90
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[FR] 04-haiwanai | 法国 10 · 26e2e7'
-  type: ss
-  server: 38.109.228.162
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[GB] 04-haiwanai | 英国 08 · 277403'
-  type: ss
-  server: 172.99.190.149
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[IT] 04-haiwanai | 意大利 07 · 2bedf3'
-  type: ss
-  server: 202.50.253.119
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[NL] 04-haiwanai | 荷兰 10 · 2c88b0'
+- name: '[NL] 04-haiwanai | 荷兰 03 · 2c88b0'
   type: ss
   server: 217.217.212.36
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- name: '[ES] 04-haiwanai | 西班牙 08 · 2c9488'
+  type: ss
+  server: 93.177.115.72
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CH] 04-haiwanai | 瑞士 03 · 2ce362'
+  type: vless
+  server: 138.124.86.230
+  port: 48115
+  uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
+  udp: true
+  tls: true
+  servername: 138-124-86-230.sslip.io
+  client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 138-124-86-230-sslip-io
 - name: '[AU] 04-haiwanai | 澳大利亚 02 · 2ded26'
   type: ss
   server: 158.173.18.209
@@ -175,30 +218,81 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[ES] 04-haiwanai | 西班牙 02 · 2eccea'
+- name: '[ES] 04-haiwanai | 西班牙 01 · 2eccea'
   type: ss
   server: 93.177.115.9
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[SE] 04-haiwanai | 瑞典 04 · 2efe59'
+- name: '[GB] 04-haiwanai | 英国 07 · 2ef84e'
+  type: ss
+  server: 185.176.206.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[SE] 04-haiwanai | 瑞典 01 · 2efe59'
   type: ss
   server: 45.159.13.9
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[CA] 04-haiwanai | 加拿大 04 · 2f3846'
+- name: '[CA] 04-haiwanai | 加拿大 05 · 2f3846'
   type: ss
   server: 178.93.212.72
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[NL] 04-haiwanai | 荷兰 13 · 324a26'
+- name: '[NL] 04-haiwanai | 荷兰 05 · 30ebe0'
+  type: ss
+  server: 140.82.56.38
+  port: 8388
+  cipher: aes-256-gcm
+  password: iOaIXNsQXVIxwmkY
+  udp: true
+- name: '[US] 04-haiwanai | 美国 19 · 33250c'
+  type: vless
+  server: bestcf.030101.xyz
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  udp: true
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: '[CA] 04-haiwanai | 加拿大 08 · 368c35'
+  type: ss
+  server: 178.93.212.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[IT] 04-haiwanai | 意大利 02 · 36a47e'
+  type: ss
+  server: 57.131.27.21
+  port: 8388
+  cipher: aes-256-gcm
+  password: itzvpn@321
+  udp: true
+- name: '[DE] 04-haiwanai | 德国 08 · 3786af'
+  type: ss
+  server: 34.242.86.74
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: y9RqGlm3DxwvmFxl+wmbCcCkxdN6gnFU7RNd02+u3rs=
+  udp: true
+- name: '[DE] 04-haiwanai | 德国 17 · 385c03'
   type: vmess
-  server: 217.217.212.51
+  server: 64.204.147.69
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
@@ -206,20 +300,6 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[CA] 04-haiwanai | 加拿大 07 · 368c35'
-  type: ss
-  server: 178.93.212.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[IT] 04-haiwanai | 意大利 05 · 36a47e'
-  type: ss
-  server: 57.131.27.21
-  port: 8388
-  cipher: aes-256-gcm
-  password: itzvpn@321
-  udp: true
 - name: '[AE] 04-haiwanai | 阿联酋 01 · 38b422'
   type: vless
   server: 95.174.68.188
@@ -231,32 +311,81 @@ proxies:
     path: /vless
     headers:
       Host: 95.174.68.188
-- name: '[DE] 04-haiwanai | 德国 12 · 4079b2'
-  type: vless
-  server: eu02.123450908.xyz
-  port: 2052
-  uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
+- name: '[DE] 04-haiwanai | 德国 09 · 39942f'
+  type: vmess
+  server: 64.204.147.89
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
   udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[US] 04-haiwanai | 美国 08 · 39cbfe'
+  type: vmess
+  server: 68.67.199.44
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[FR] 04-haiwanai | 法国 06 · 3b4997'
+  type: ss
+  server: 167.17.64.87
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[US] 04-haiwanai | 美国 07 · 3cdd07'
+  type: vless
+  server: www.pcmag.com
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  udp: true
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
   network: ws
   ws-opts:
-    path: /rain1226
+    path: /
     headers:
-      Host: eu02.123450908.xyz
-- name: '[VN] 04-haiwanai | 越南 02 · 41badc'
+      Host: xx.jimobenpao.com
+- name: '[VN] 04-haiwanai | 越南 01 · 41badc'
   type: ss
   server: 123.31.38.177
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[SG] 04-haiwanai | 新加坡 03 · 41d95f'
+- name: '[SG] 04-haiwanai | 新加坡 01 · 41d95f'
   type: ss
   server: 149.88.107.74
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[IT] 04-haiwanai | 意大利 08 · 47b5c4'
+- name: '[US] 04-haiwanai | 美国 17 · 41e417'
+  type: vmess
+  server: 176.116.35.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[BR] 04-haiwanai | 巴西 05 · 44ec5c'
+  type: ss
+  server: 151.244.213.45
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[IT] 04-haiwanai | 意大利 03 · 47b5c4'
   type: vmess
   server: 202.50.253.69
   port: 11371
@@ -266,12 +395,26 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[JP] 04-haiwanai | 日本 12 · 49da90'
+- name: '[JP] 04-haiwanai | 日本 15 · 49da90'
   type: ss
   server: 8.216.6.223
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
+  udp: true
+- name: '[CA] 04-haiwanai | 加拿大 03 · 4c2e14'
+  type: ss
+  server: 178.93.212.198
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[DE] 04-haiwanai | 德国 11 · 4d49a5'
+  type: ss
+  server: 95.177.109.35
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: '[ES] 04-haiwanai | 西班牙 03 · 4da514'
   type: ss
@@ -280,37 +423,97 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[NL] 04-haiwanai | 荷兰 11 · 512182'
+- name: '[US] 04-haiwanai | 美国 02 · 4f247c'
+  type: vless
+  server: 104.25.240.209
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  udp: true
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: '[NL] 04-haiwanai | 荷兰 13 · 512182'
   type: ss
   server: 82.38.31.46
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: oZIoA69Q8yhcQV8ka3Pa3A
   udp: true
-- name: '[CA] 04-haiwanai | 加拿大 03 · 516a61'
-  type: ss
-  server: 178.93.212.27
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[NL] 04-haiwanai | 荷兰 02 · 51c3b1'
+- name: '[NL] 04-haiwanai | 荷兰 09 · 51c3b1'
   type: ss
   server: 82.38.31.201
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
-- name: '[US] 04-haiwanai | 美国 02 · 51ef13'
+- name: '[JP] 04-haiwanai | 日本 03 · 5426a7'
   type: ss
-  server: 176.116.32.9
+  server: 8.216.17.189
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: '[US] 04-haiwanai | 美国 11 · 565468'
+  type: vless
+  server: 104.17.31.117
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  udp: true
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: '[ES] 04-haiwanai | 西班牙 02 · 5908bd'
+  type: ss
+  server: 93.177.115.18
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[MX] 04-haiwanai | 墨西哥 03 · 57a798'
+- name: '[NL] 04-haiwanai | 荷兰 01 · 5a9120'
+  type: ss
+  server: 82.38.31.216
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+- name: '[JP] 04-haiwanai | 日本 07 · 5acf80'
+  type: ss
+  server: 8.216.6.19
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: '[DE] 04-haiwanai | 德国 05 · 5af522'
+  type: ss
+  server: 82.153.62.54
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[IT] 04-haiwanai | 意大利 01 · 5b152f'
+  type: ss
+  server: 202.50.253.36
+  port: 2999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[US] 04-haiwanai | 美国 10 · 5b4643'
   type: vmess
-  server: 151.242.20.8
+  server: 188.208.48.8
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
@@ -318,106 +521,30 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[ES] 04-haiwanai | 西班牙 04 · 5908bd'
-  type: ss
-  server: 93.177.115.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[NL] 04-haiwanai | 荷兰 05 · 5a9120'
-  type: ss
-  server: 82.38.31.216
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-- name: '[JP] 04-haiwanai | 日本 08 · 5acf80'
-  type: ss
-  server: 8.216.6.19
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: '[DE] 04-haiwanai | 德国 01 · 5af522'
-  type: ss
-  server: 82.153.62.54
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[IT] 04-haiwanai | 意大利 06 · 5b152f'
-  type: ss
-  server: 202.50.253.36
-  port: 2999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CH] 04-haiwanai | 瑞士 02 · 5c00c8'
+- name: '[CH] 04-haiwanai | 瑞士 08 · 5c00c8'
   type: ss
   server: 23.166.88.147
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[TR] 04-haiwanai | 土耳其 01 · 5f57b7'
+- name: '[US] 04-haiwanai | 美国 03 · 5ceb96'
   type: vless
-  server: 6eceedt.tr2.safetunn.shop
+  server: 188.164.248.18
   port: 443
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
   udp: true
   tls: true
-  servername: 6eceedt.tr2.safetunn.shop
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
-    short-id: 35743ad235e9b7aa
-  flow: xtls-rprx-vision
-- name: '[SE] 04-haiwanai | 瑞典 05 · 62ac47'
-  type: ss
-  server: 151.247.88.27
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[NL] 04-haiwanai | 荷兰 12 · 63d935'
-  type: ss
-  server: 82.38.31.178
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-- name: '[US] 04-haiwanai | 美国 05 · 65186c'
-  type: ss
-  server: 67.220.74.31
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[DE] 04-haiwanai | 德国 04 · 65217f'
-  type: ss
-  server: 82.153.62.99
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[JP] 04-haiwanai | 日本 11 · 661543'
-  type: ss
-  server: 8.209.245.25
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: '[IT] 04-haiwanai | 意大利 04 · 686d03'
-  type: ss
-  server: 202.50.253.101
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[US] 04-haiwanai | 美国 03 · 68e7d0'
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: '[BR] 04-haiwanai | 巴西 06 · 5ec52c'
   type: vmess
-  server: 40.27.216.51
+  server: 151.244.213.42
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
@@ -425,34 +552,122 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[SE] 04-haiwanai | 瑞典 01 · 6f4a5e'
+- name: '[CH] 04-haiwanai | 瑞士 02 · 607624'
+  type: ss
+  server: 186.190.215.60
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[BR] 04-haiwanai | 巴西 08 · 62aea3'
+  type: vless
+  server: 151.244.213.61
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: random
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  flow: xtls-rprx-vision
+- name: '[US] 04-haiwanai | 美国 14 · 65186c'
+  type: ss
+  server: 67.220.74.31
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[DE] 04-haiwanai | 德国 13 · 65217f'
+  type: ss
+  server: 82.153.62.99
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[BR] 04-haiwanai | 巴西 03 · 653a1b'
+  type: vmess
+  server: 151.244.213.24
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[JP] 04-haiwanai | 日本 08 · 661543'
+  type: ss
+  server: 8.209.245.25
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: '[GB] 04-haiwanai | 英国 06 · 668097'
+  type: ss
+  server: 172.99.190.64
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[IT] 04-haiwanai | 意大利 05 · 686d03'
+  type: ss
+  server: 202.50.253.101
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[US] 04-haiwanai | 美国 04 · 6ab8b8'
+  type: vless
+  server: www.price.com.hk
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  udp: true
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: '[SE] 04-haiwanai | 瑞典 04 · 6f4a5e'
   type: ss
   server: 138.199.55.243
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[CA] 04-haiwanai | 加拿大 01 · 6f613c'
+- name: '[CA] 04-haiwanai | 加拿大 06 · 6f613c'
   type: ss
   server: 178.93.212.36
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[GB] 04-haiwanai | 英国 09 · 7063bd'
-  type: ss
-  server: 38.114.120.15
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[NL] 04-haiwanai | 荷兰 07 · 715c17'
+- name: '[NL] 04-haiwanai | 荷兰 11 · 715c17'
   type: ss
   server: 82.38.31.207
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
+- name: '[US] 04-haiwanai | 美国 09 · 72da44'
+  type: vless
+  server: 104.18.93.7
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  udp: true
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
 - name: '[MY] 04-haiwanai | 马来西亚 01 · 74045c'
   type: ss
   server: 152.233.3.33
@@ -460,49 +675,45 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[NL] 04-haiwanai | 荷兰 06 · 74dcbb'
+- name: '[NL] 04-haiwanai | 荷兰 04 · 74dcbb'
   type: ss
   server: 89.222.112.197
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[FR] 04-haiwanai | 法国 07 · 750e4e'
+- name: '[FR] 04-haiwanai | 法国 04 · 750e4e'
   type: ss
   server: 23.162.152.22
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[JP] 04-haiwanai | 日本 22 · 780a73'
-  type: ss
-  server: 8.211.130.59
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
+- name: '[US] 04-haiwanai | 美国 16 · 79ed2b'
+  type: vmess
+  server: 173.232.182.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
   udp: true
-- name: '[AE] 04-haiwanai | 阿拉伯联合酋长国 04 · 78847f'
-  type: ss
-  server: 151.241.19.29
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[SE] 04-haiwanai | 瑞典 03 · 7de18f'
-  type: ss
-  server: 151.247.88.63
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[NL] 04-haiwanai | 荷兰 19 · 8197cd'
+  tls: true
+  servername: xmfhlpy.com
+- name: '[NL] 04-haiwanai | 荷兰 08 · 8197cd'
   type: ss
   server: 82.38.31.203
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
-- name: '[JP] 04-haiwanai | 日本 01 · 83a9ba'
+- name: '[HK] 04-haiwanai | 香港 01 · 81b816'
+  type: ss
+  server: 38.207.142.92
+  port: 3443
+  cipher: chacha20-ietf-poly1305
+  password: woHsND8gRnonokyrw9G0NjfOvmd5IWpsEZZWKfHY2jM
+  udp: true
+- name: '[JP] 04-haiwanai | 日本 14 · 83a9ba'
   type: ss
   server: 8.209.221.90
   port: 5555
@@ -516,93 +727,110 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[AT] 04-haiwanai | 奥地利 01 · 84df7b'
+- name: '[AT] 04-haiwanai | 奥地利 02 · 84df7b'
   type: ss
   server: 82.110.60.9
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[JP] 04-haiwanai | 日本 16 · 8667ae'
-  type: ss
-  server: 8.216.18.189
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
+- name: '[AT] 04-haiwanai | 奥地利 01 · 86b3b6'
+  type: vmess
+  server: 82.110.60.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
   udp: true
-- name: '[US] 04-haiwanai | 美国 06 · 889895'
-  type: ss
-  server: 66.163.114.244
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  tls: true
+  servername: xmfhlpy.com
+- name: '[US] 04-haiwanai | 美国 13 · 8a9ed7'
+  type: vless
+  server: 104.17.136.107
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
   udp: true
-- name: '[GB] 04-haiwanai | 英国 03 · 8c38b4'
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: '[GB] 04-haiwanai | 英国 04 · 8c38b4'
   type: ss
   server: 142.202.51.22
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[ES] 04-haiwanai | 西班牙 06 · 8d99ed'
+- name: '[ES] 04-haiwanai | 西班牙 04 · 8d99ed'
   type: ss
   server: 93.177.115.45
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[JP] 04-haiwanai | 日本 06 · 8dca86'
+- name: '[JP] 04-haiwanai | 日本 09 · 8dca86'
   type: ss
   server: 8.216.9.151
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
   udp: true
-- name: '[IE] 04-haiwanai | 爱尔兰 01 · 90180a'
+- name: '[DE] 04-haiwanai | 德国 06 · 911da2'
   type: ss
-  server: 151.245.149.9
+  server: 64.204.147.234
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[CH] 04-haiwanai | 瑞士 03 · 92b597'
+- name: '[US] 04-haiwanai | 美国 03 · 921f98'
+  type: vless
+  server: 104.18.125.141
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  udp: true
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: '[DE] 04-haiwanai | 德国 19 · 925e78'
+  type: vless
+  server: c3c488t.de27.hopnode.icu
+  port: 443
+  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
+  udp: true
+  tls: true
+  servername: c3c488t.de27.hopnode.icu
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: Zk12GHYB5_2cNFgJuHRQCN_VGIZfO7qhBuPsRlabalg
+    short-id: 755b0495328ac861
+- name: '[CH] 04-haiwanai | 瑞士 04 · 92b597'
   type: ss
   server: 186.190.215.25
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[US] 04-haiwanai | 美国 10 · 92b90f'
-  type: vless
-  server: aws16-beee.ir-learn.com
-  port: 443
-  uuid: fd609c20-40c8-4ac8-a294-28f8a40bc6ad
-  udp: true
-  tls: true
-  servername: aws16-beee.ir-learn.com
-  client-fingerprint: chrome
-  alpn:
-  - http/1.1
-  network: ws
-  ws-opts:
-    path: /Cpanel/Api/Logs/key=j5y3isv065cz6h8lyfhtqk5dsfianl9dilnlatetn8bx1mre0tahl7gc6z3zszve
-    headers:
-      Host: aws16-beee.ir-learn.com
-- name: '[US] 04-haiwanai | 美国 08 · 934935'
+- name: '[US] 04-haiwanai | 美国 02 · 934935'
   type: ss
   server: 38.99.82.25
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[DE] 04-haiwanai | 德国 09 · 936b99'
-  type: ss
-  server: 3.251.96.193
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: n8rZ0rlTspRbKPFxPaLJ3om6ZlQGoUT2GPXNT9j1AiA=
-  udp: true
-- name: '[CH] 04-haiwanai | 瑞士 05 · 95d36c'
+- name: '[CH] 04-haiwanai | 瑞士 11 · 95d36c'
   type: ss
   server: 23.166.88.63
   port: 19999
@@ -616,7 +844,7 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[CH] 04-haiwanai | 瑞士 01 · 97031b'
+- name: '[CH] 04-haiwanai | 瑞士 06 · 97031b'
   type: ss
   server: 23.166.88.65
   port: 19999
@@ -630,63 +858,55 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[DE] 04-haiwanai | 德国 05 · 977975'
-  type: ss
-  server: 18.193.83.52
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  udp: true
-- name: '[US] 04-haiwanai | 美国 13 · 977a81'
-  type: ss
-  server: 169.150.221.193
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[FR] 04-haiwanai | 法国 06 · 981945'
-  type: ss
-  server: 38.109.228.210
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 04-haiwanai | 加拿大 05 · 9894ed'
+- name: '[CA] 04-haiwanai | 加拿大 02 · 9894ed'
   type: ss
   server: 51.222.12.127
   port: 445
   cipher: aes-256-gcm
   password: zDNVedRFPQexG9v
   udp: true
-- name: '[DE] 04-haiwanai | 德国 06 · 98a648'
-  type: ss
-  server: 82.153.62.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[BR] 04-haiwanai | 巴西 07 · 9b17eb'
+  type: vmess
+  server: 151.244.213.51
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
   udp: true
-- name: '[HK] 04-haiwanai | 香港 01 · 9bdcb6'
-  type: ss
-  server: 151.247.44.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  tls: true
+  servername: xmfhlpy.com
+- name: '[DE] 04-haiwanai | 德国 18 · 9d8b4a'
+  type: vmess
+  server: 64.204.147.53
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
   udp: true
-- name: '[JP] 04-haiwanai | 日本 05 · 9e4dfa'
-  type: ss
-  server: 47.74.17.125
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: '[JP] 04-haiwanai | 日本 07 · 9f65a8'
+  tls: true
+  servername: xmfhlpy.com
+- name: '[JP] 04-haiwanai | 日本 06 · 9f65a8'
   type: ss
   server: 8.216.7.10
   port: 6666
   cipher: aes-256-gcm
   password: '123456'
   udp: true
-- name: '[FR] 04-haiwanai | 法国 02 · a2a070'
+- name: '[US] 04-haiwanai | 美国 07 · 9fbe12'
+  type: vless
+  server: time.is
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  udp: true
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: '[FR] 04-haiwanai | 法国 01 · a2a070'
   type: ss
   server: 38.109.228.110
   port: 19999
@@ -714,24 +934,7 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[IT] 04-haiwanai | 意大利 11 · a68a29'
-  type: ss
-  server: 202.50.253.63
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[IT] 04-haiwanai | 意大利 09 · a694ab'
-  type: vmess
-  server: 202.50.253.96
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: '[JP] 04-haiwanai | 日本 15 · a698fb'
+- name: '[JP] 04-haiwanai | 日本 11 · a698fb'
   type: ss
   server: 8.211.174.60
   port: 5555
@@ -745,57 +948,50 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[JP] 04-haiwanai | 日本 17 · aaa138'
-  type: ss
-  server: 8.209.249.190
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: '[FR] 04-haiwanai | 法国 09 · ab9bbd'
+- name: '[FR] 04-haiwanai | 法国 02 · ab9bbd'
   type: ss
   server: 178.92.58.36
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[DE] 04-haiwanai | 德国 08 · abe008'
+- name: '[DE] 04-haiwanai | 德国 03 · abe008'
   type: ss
   server: 64.204.147.135
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[GB] 04-haiwanai | 英国 07 · ace780'
+- name: '[GB] 04-haiwanai | 英国 02 · ace780'
   type: ss
   server: 38.114.120.191
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[DE] 04-haiwanai | 德国 01 · ada6bb'
+- name: '[CA] 04-haiwanai | 加拿大 04 · ae2b97'
   type: ss
-  server: 156.67.120.205
-  port: 51628
-  cipher: chacha20-ietf-poly1305
-  password: 29ZZXVa34x7sC48w9FKQ54UKHiJJGTVgKFppBRgviLrVCAYVVyKZdD3obbpjCyk31V5b2G2d7xzqmaPBFdcheCVB9UQ4ZghF
+  server: 178.93.212.144
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[GB] 04-haiwanai | 英国 01 · af5470'
+- name: '[GB] 04-haiwanai | 英国 10 · af5470'
   type: ss
   server: 38.114.120.221
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[VN] 04-haiwanai | 越南 01 · b0e434'
+- name: '[VN] 04-haiwanai | 越南 02 · b0e434'
   type: vless
   server: 150.95.109.109
   port: 2086
   uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
   udp: true
-- name: '[IT] 04-haiwanai | 意大利 02 · b1dc9e'
+- name: '[GB] 04-haiwanai | 英国 08 · b14f63'
   type: ss
-  server: 185.164.175.81
+  server: 149.7.16.30
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -807,91 +1003,151 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[DE] 04-haiwanai | 德国 07 · b468e2'
-  type: ss
-  server: 13.140.198.99
-  port: 7341
-  cipher: chacha20-ietf-poly1305
-  password: xncV7u7I9d4RH22tGv_cisjitXez8003
+- name: '[KR] 04-haiwanai | 韩国 01 · b24c05'
+  type: vless
+  server: 152.69.226.63
+  port: 25555
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
   udp: true
-- name: '[IT] 04-haiwanai | 意大利 01 · b61608'
+  network: ws
+  ws-opts:
+    path: /
+    headers: {}
+- name: '[US] 04-haiwanai | 美国 01 · b493b1'
+  type: vless
+  server: www.musinsa.com
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  udp: true
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: '[JP] 04-haiwanai | 日本 01 · b5a262'
   type: ss
-  server: 202.50.253.99
-  port: 19999
+  server: 8.209.253.213
+  port: 5555
   cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  password: '123456'
   udp: true
-- name: '[ES] 04-haiwanai | 西班牙 01 · b673a7'
+- name: '[ES] 04-haiwanai | 西班牙 05 · b673a7'
   type: ss
   server: 93.177.115.81
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[JP] 04-haiwanai | 日本 03 · b7724d'
-  type: ss
-  server: 8.216.14.94
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: '[FR] 04-haiwanai | 法国 04 · b7a479'
+- name: '[FR] 04-haiwanai | 法国 05 · b7a479'
   type: ss
   server: 172.99.189.142
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[SG] 04-haiwanai | 新加坡 04 · bd1cf4'
+- name: '[DE] 04-haiwanai | 德国 04 · b8d19d'
+  type: ss
+  server: 151.242.31.117
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[US] 04-haiwanai | 美国 12 · bbcecf'
+  type: vless
+  server: 173.245.49.24
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  udp: true
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: '[SG] 04-haiwanai | 新加坡 06 · bd1cf4'
   type: ss
   server: 158.173.142.9
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[US] 04-haiwanai | 美国 01 · c05e23'
+- name: '[BR] 04-haiwanai | 巴西 04 · bfd192'
+  type: vless
+  server: 151.244.213.25
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: random
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  flow: xtls-rprx-vision
+- name: '[US] 04-haiwanai | 美国 18 · c05e23'
   type: ss
   server: 158.173.4.9
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[JP] 04-haiwanai | 日本 13 · c26783'
-  type: ss
-  server: 8.216.9.154
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
+- name: '[US] 04-haiwanai | 美国 05 · c16276'
+  type: vless
+  server: 172.64.151.178
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
   udp: true
-- name: '[CH] 04-haiwanai | 瑞士 11 · c3e326'
-  type: ss
-  server: 178.94.213.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[SG] 04-haiwanai | 新加坡 01 · c5ca34'
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: '[SG] 04-haiwanai | 新加坡 04 · c5ca34'
   type: ss
   server: 149.88.107.47
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[CA] 04-haiwanai | 加拿大 02 · c84256'
+- name: '[US] 04-haiwanai | 美国 05 · c61cd8'
+  type: vless
+  server: 140.174.60.5
+  port: 443
+  uuid: 1fc77a9a-def5-4dd1-8700-d588f630190a
+  udp: true
+  tls: true
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: yDDYTYtkbUzQX8ednwVfTzTr82b4ZyAumHxXO9rHRRI
+    short-id: 203a26ad1f416a64
+- name: '[CA] 04-haiwanai | 加拿大 09 · c84256'
   type: ss
   server: 178.93.212.117
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[AE] 04-haiwanai | 阿拉伯联合酋长国 15 · c940e3'
+- name: '[BR] 04-haiwanai | 巴西 02 · c9b5a7'
   type: ss
-  server: 151.241.19.36
+  server: 151.244.213.27
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[IL] 04-haiwanai | 以色列 02 · ca75e3'
+- name: '[IL] 04-haiwanai | 以色列 01 · ca75e3'
   type: ss
   server: 79.176.255.9
   port: 19999
@@ -905,19 +1161,12 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[ES] 04-haiwanai | 西班牙 05 · d009db'
+- name: '[ES] 04-haiwanai | 西班牙 07 · d009db'
   type: ss
   server: 93.177.115.63
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[JP] 04-haiwanai | 日本 02 · d02898'
-  type: ss
-  server: 8.216.15.30
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
   udp: true
 - name: '[PT] 04-haiwanai | 葡萄牙 01 · d304c0'
   type: ss
@@ -926,6 +1175,22 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- name: '[US] 04-haiwanai | 美国 14 · d37772'
+  type: vless
+  server: cf.0sm.com
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  udp: true
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
 - name: '[SG] 04-haiwanai | 新加坡 02 · d462f8'
   type: ss
   server: 149.88.106.74
@@ -933,32 +1198,14 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[GB] 04-haiwanai | 英国 10 · d6310f'
+- name: '[BR] 04-haiwanai | 巴西 01 · d5099a'
   type: ss
-  server: 198.244.202.215
+  server: 151.244.213.9
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[NL] 04-haiwanai | 荷兰 18 · d7bbd6'
-  type: hysteria2
-  server: 171.22.183.158
-  port: 42848
-  password: 04920673-035c-410d-94e4-5b1469d3fb6f
-  skip-cert-verify: false
-  sni: 171.22.183.158
-- name: '[AE] 04-haiwanai | 阿联酋 02 · d81097'
-  type: vless
-  server: 84.235.244.108
-  port: 22573
-  uuid: 39947382-3212-41c9-bc3a-589574ac8b23
-  udp: true
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: uae.unixzone.us
-- name: '[JP] 04-haiwanai | 日本 20 · d812f1'
+- name: '[JP] 04-haiwanai | 日本 10 · d812f1'
   type: ss
   server: 8.216.14.14
   port: 5555
@@ -972,37 +1219,71 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: aduB9HGxQHjA2SBMRjkHX6
   udp: true
-- name: '[CH] 04-haiwanai | 瑞士 13 · dbe242'
-  type: ss
-  server: 82.153.233.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[DE] 04-haiwanai | 德国 16 · d8f7b5'
+  type: trojan
+  server: sclass-c2.catcat321.com
+  port: 20003
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
   udp: true
-- name: '[JP] 04-haiwanai | 日本 10 · dc878c'
-  type: ss
-  server: 8.216.17.52
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: '[JP] 04-haiwanai | 日本 19 · dcf715'
+  skip-cert-verify: false
+  sni: hk.catxstar.com
+- name: '[JP] 04-haiwanai | 日本 12 · dcf715'
   type: ss
   server: 8.216.9.217
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
   udp: true
-- name: '[FI] 04-haiwanai | 芬兰 01 · de2b0d'
-  type: ss
-  server: 213.176.92.148
-  port: 40647
-  cipher: aes-256-gcm
-  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+- name: '[CH] 04-haiwanai | 瑞士 12 · dd7552'
+  type: vless
+  server: 79.182.72.14
+  port: 443
+  uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
   udp: true
-- name: '[US] 04-haiwanai | 美国 09 · e0c22a'
+  tls: true
+  servername: db55a1t.ch3.dunmore.icu
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: ndzG-2RYd6SzaNQwok_pua1ZRvHooxdrXXF7x2cEoWs
+    short-id: ae8143e4b336a2cf
+- name: '[JP] 04-haiwanai | 日本 05 · e23f6b'
+  type: ss
+  server: 8.216.9.42
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: '[CH] 04-haiwanai | 瑞士 01 · e9f6eb'
+  type: ss
+  server: 79.127.184.118
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CH] 04-haiwanai | 瑞士 03 · ef33b4'
+  type: ss
+  server: 186.190.215.177
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CH] 04-haiwanai | 瑞士 05 · ef819d'
+  type: ss
+  server: 186.190.215.207
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CH] 04-haiwanai | 瑞士 09 · f1a5a2'
+  type: ss
+  server: 186.190.215.171
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[ES] 04-haiwanai | 西班牙 06 · f45933'
   type: vmess
-  server: 104.247.222.35
+  server: 151.247.78.35
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
@@ -1010,146 +1291,56 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[LT] 04-haiwanai | 立陶宛 02 · e10495'
+- name: '[US] 04-haiwanai | 美国 06 · f4fac8'
   type: vless
-  server: 93.115.24.245
+  server: www.fiverr.com
   port: 443
-  uuid: de84ebc1-b565-4036-8bdd-5e6e3612a516
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
   udp: true
   tls: true
-  servername: lt.caminoso.com
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: jz3Op12vkRb1rBSiTh3Qn8MA2gnTJRZRYGBfd6dL4jE
-    short-id: ''
-  flow: xtls-rprx-vision
-- name: '[JP] 04-haiwanai | 日本 14 · e23f6b'
-  type: ss
-  server: 8.216.9.42
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: '[UA] 04-haiwanai | 乌克兰 01 · e75414'
-  type: ss
-  server: 178.93.231.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[US] 04-haiwanai | 美国 11 · e87f65'
-  type: ss
-  server: 172.111.38.232
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CH] 04-haiwanai | 瑞士 09 · e9f6eb'
-  type: ss
-  server: 79.127.184.118
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[JP] 04-haiwanai | 日本 09 · eb07ce'
-  type: ss
-  server: 8.216.18.167
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: '[MX] 04-haiwanai | 墨西哥 02 · ee1089'
-  type: ss
-  server: 151.242.20.27
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CH] 04-haiwanai | 瑞士 06 · ef33b4'
-  type: ss
-  server: 186.190.215.177
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CH] 04-haiwanai | 瑞士 04 · ef819d'
-  type: ss
-  server: 186.190.215.207
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[IT] 04-haiwanai | 意大利 10 · efa006'
-  type: ss
-  server: 202.50.253.81
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[FR] 04-haiwanai | 法国 08 · f0e320'
-  type: ss
-  server: 38.109.228.144
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CH] 04-haiwanai | 瑞士 12 · f1a5a2'
-  type: ss
-  server: 186.190.215.171
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CH] 04-haiwanai | 瑞士 10 · f59058'
-  type: ss
-  server: 79.127.184.75
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[FR] 04-haiwanai | 法国 05 · f59a1e'
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: '[FR] 04-haiwanai | 法国 07 · f59a1e'
   type: ss
   server: 167.17.64.175
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[IL] 04-haiwanai | 以色列 01 · f612ae'
-  type: ss
-  server: 79.176.255.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[NL] 04-haiwanai | 荷兰 14 · f7875a'
-  type: ss
-  server: 82.38.31.181
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-- name: '[CH] 04-haiwanai | 瑞士 08 · f87ace'
+- name: '[CH] 04-haiwanai | 瑞士 10 · f87ace'
   type: ss
   server: 82.153.233.81
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[NL] 04-haiwanai | 荷兰 17 · f9de2a'
+- name: '[NL] 04-haiwanai | 荷兰 10 · f9de2a'
   type: ss
   server: 108.181.122.170
   port: 443
   cipher: chacha20-ietf-poly1305
   password: CJmTCCx7Ltud
   udp: true
-- name: '[GB] 04-haiwanai | 英国 06 · fdc64d'
+- name: '[US] 04-haiwanai | 美国 20 · fadbcc'
+  type: ss
+  server: 188.208.48.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[GB] 04-haiwanai | 英国 01 · fdc64d'
   type: ss
   server: 66.163.117.245
   port: 443
   cipher: chacha20-ietf-poly1305
   password: n87cM0Lv7Y3T
   udp: true
-- name: '[NL] 04-haiwanai | 荷兰 09 · ff3317'
+- name: '[NL] 04-haiwanai | 荷兰 02 · ff3317'
   type: ss
   server: 82.38.31.213
   port: 8080
