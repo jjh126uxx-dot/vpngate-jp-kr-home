@@ -2,13 +2,16 @@
 
 这个仓库在保留原有 VPN Gate 每小时更新的同时，生成按国家分类的 FlClash/Mihomo 聚合订阅。
 
-## 导入地址
+## 导入地址（已更新，请以全量内嵌聚合为准）
 
-动态聚合：`https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/flclash-aggregate.yaml`
+**当前主推（全量节点内嵌，含私有源自内嵌节点、零漏节点、无后台乱跳的自动选择）：**
+- 国内首选 Gcore：`https://gcore.jsdelivr.net/gh/jjh126uxx-dot/vpngate-jp-kr-home@main/cloud-aggregate.yaml`
+- 备用加速 Fastly：`https://fastly.jsdelivr.net/gh/jjh126uxx-dot/vpngate-jp-kr-home@main/cloud-aggregate.yaml`
+- GitHub RAW 直连：`https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/cloud-aggregate.yaml`
 
-扁平快照：`https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/output/flclash-aggregate.yaml`
-
-动态聚合适用于 FlClash/Mihomo，优先使用这个地址。扁平快照适用于只支持单文件节点列表的客户端。
+以下两个为早期版本，保留兼容，不建议作为日常分享链接：
+- 旧版在线 provider 聚合（不内嵌私有源节点）：`https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/flclash-aggregate.yaml`
+- 扁平快照：`https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/output/flclash-aggregate.yaml`
 
 ## 分组
 
@@ -21,7 +24,7 @@
 - 普通国家按中国大陆、台灣、香港、澳门、日本、韩国等亚太顺序开始，随后是欧洲、美洲、中东和非洲
 - 每个普通国家入口内部第一项是 `自动选择`，仅对该国的 `[CC]` 节点测速并选择低延迟节点，其后可手动选择具体节点
 - 所有普通国家、住宅总分类、住宅国家的自动选择都固定在第一项，只测本分类内的节点
-- 所有自动选择均为 `url-test`，每 300 秒测速一次，`tolerance: 0`（无容差），严格切换到当前分类本轮延迟最低的节点
+- 所有自动选择均为 `url-test`，`tolerance: 0`（无容差），不固定钉死，只测本分类成员并选用当前测得的最低延迟节点（`cloud-aggregate.yaml` 已优化为无后台测速风暴模式，不会自动乱跳）
 - 分类目录包含 250 个国家/地区，实际只显示当前有节点的国家/地区
 - 不生成 `🌐 其他地区`。无法确定国家的节点单独记录在状态中，不放入错误国家组
 
