@@ -1,187 +1,193 @@
 proxies:
 - name: node-001
-  server: 45.86.51.9
+  server: 149.102.239.195
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- cipher: aes-256-gcm
+- client-fingerprint: random
+  flow: xtls-rprx-vision
   name: node-002
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  network: tcp
+  port: 52014
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  server: 164.37.216.7
+  servername: cloudflare.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+- name: node-003
+  server: 151.244.213.9
   port: 19999
-  server: 151.247.44.9
   type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - cipher: aes-256-gcm
   name: node-004
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
-  server: 89.222.112.197
+  server: 38.109.228.210
   type: ss
-- name: node-007
-  type: socks5
-  server: 202.155.99.119
-  port: 62000
-  username: gebHTLF6
-  password: APJ7RmY9
-- name: node-008
-  type: ss
-  server: 52.208.143.165
-  port: 443
-  password: 4Ry81nxMs5VDJf4Fj8dMDUtQDJC4sttZ/2LFdm2x0dU=
-  cipher: 2022-blake3-chacha20-poly1305
-  udp: true
 - name: node-009
-  server: 202.50.253.18
-  port: 19999
   type: ss
+  server: 82.152.192.87
+  port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: node-019
-  type: vmess
-  server: 167.17.64.54
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
+- name: node-024
+  type: http
+  server: tw4-cdn-route.couldflare-cdn.com
+  port: 443
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+  password: exaxgqkKkd0TAMrCxeonWg==
   tls: true
-  servername: xmfhlpy.com
-- name: node-041
-  type: vmess
-  server: 82.153.233.71
-  port: 1270
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  alterId: '0'
-  cipher: auto
-  host: xmfhlpy.com
-- name: node-069
-  server: fi2.relayhub.icu
-  port: 8443
-  type: vless
-  uuid: 3a4a4cef-d1b9-4b7e-9f92-038208791fb9
-  tls: true
-  alpn:
-  - h2
-  - http/1.1
-  servername: fi2.relayhub.icu
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /connect
-    host: fi2.relayhub.icu
-    mode: packet-up
-  udp: true
-- name: node-026
-  type: socks5
-  server: 103.248.150.66
-  port: 42000
-  username: paZFN3JA
-  password: EGJDy5Kg
-- name: node-036
+- name: node-025
   type: ss
-  server: 213.183.63.60
-  port: 9085
-  cipher: aes-256-cfb
-  password: 9ej82EKe2gq7gLAM
+  server: 34.241.244.177
+  port: 443
+  password: ids8OqmKieWf4/K+wufhH7vs32vcCkKMzZfTm6z0KYs=
+  cipher: 2022-blake3-chacha20-poly1305
   udp: true
-- client-fingerprint: random
-  flow: xtls-rprx-vision
-  name: node-038
-  network: tcp
-  port: 52014
+- name: node-171
+  type: http
+  server: 165.85.253.72
+  port: 8081
+  udp: false
+- name: node-010
+  server: 82.38.31.35
+  port: 8080
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+- cipher: aes-256-gcm
+  name: node-011
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 216.106.178.241
+  type: ss
+  udp: true
+- cipher: aes-256-gcm
+  name: node-013
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 79.127.184.104
+  type: ss
+- name: node-073
+  server: eaf8a1x.es18.fenwould.pics
+  port: 443
+  type: vless
+  uuid: 1b60a0a8-1e24-491e-9445-038a790721af
+  tls: true
   reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  server: 136.176.200.7
-  servername: cloudflare.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-- name: node-099
-  server: 178.93.231.7
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: random
-  network: tcp
-  udp: true
-- client-fingerprint: chrome
-  flow: xtls-rprx-vision
-  name: node-046
-  network: tcp
-  port: 52014
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  server: 178.83.114.115
-  servername: cloudflare.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-- name: node-103
-  server: 31.77.56.142
-  port: 8443
-  type: vless
-  uuid: 3a4a4cef-d1b9-4b7e-9f92-038208791fb9
-  tls: true
-  servername: pl1.relayhub.icu
+    public-key: PVspFW4SjaB0dM4-hsPD3BIJ6_TZwQvfwnqvHGFRKhk
+    short-id: d7b51d7faadd562d
+  servername: eaf8a1x.es18.fenwould.pics
   client-fingerprint: firefox
   network: xhttp
   xhttp-opts:
-    path: /connect
-    mode: packet-up
+    path: /ff0b947f0b7a
+    host: eaf8a1x.es18.fenwould.pics
+    mode: auto
   udp: true
-- name: node-005
+- name: node-115
+  type: ss
+  server: 217.30.10.44
+  port: 9076
+  cipher: aes-256-cfb
+  password: S2zDyyPcmZN2h8EC
+  udp: true
+- name: node-019
+  server: aws4873-91dd.ir-learn.com
+  port: 443
+  type: vless
+  uuid: 50dbb011-4bed-4354-b657-eb464aea0a05
+  udp: true
+  tls: true
+  servername: aws4873-91dd.ir-learn.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /Cpanel/Api/Logs/key=qsjvsuzh7tr36o8vl73a4fd8s5el137j6j78n5e04ii7rkfuzq68npefs7w12gzx
+    headers:
+      Host: aws4873-91dd.ir-learn.com
+- alterId: '0'
+  cipher: auto
+  name: node-029
+  network: tcp
+  port: 1270
+  server: 141.164.34.105
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
   type: vmess
-  server: 217.217.212.51
-  port: 11371
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  alterId: '0'
-  cipher: auto
-  host: xmfhlpy.com
-- name: node-011
-  server: 216.106.176.123
-  port: 19999
+- name: node-142
   type: ss
+  server: 217.79.119.67
+  port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- cipher: aes-256-gcm
-  name: node-014
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.36
-  type: ss
-  udp: true
-- name: node-027
-  type: ss
-  server: 54.195.167.96
+- name: node-028
+  server: aws50-3e74.ir-learn.com
   port: 443
-  password: v97Hz5ediHp2BrJcq5Vknn10Xw6w/Lz/q7xQ3+/mCj8=
-  cipher: 2022-blake3-chacha20-poly1305
+  type: vless
+  uuid: 23edfcca-b804-4fbf-a284-f54ca645192c
   udp: true
-- cipher: aes-256-gcm
-  name: node-023
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 172.99.189.142
-  type: ss
+  tls: true
+  servername: aws50-3e74.ir-learn.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /Cpanel/Api/Logs/key=pk3lsvv98szjmzteqek4smpkdb6eghc3t74daurnxvxymmwud6aktlnsaictobai
+    headers:
+      Host: aws50-3e74.ir-learn.com
+- name: node-037
+  server: aws11-9f19.ir-learn.com
+  port: 443
+  type: vless
+  uuid: 59e7dd31-ef37-4f8c-a7cc-9467d83bbb11
+  udp: true
+  tls: true
+  servername: aws11-9f19.ir-learn.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /Cpanel/Api/Logs/key=fis8zcra0fnu0urb8glrwyc3iy497t988kmwb88priskyc78jdoenk6vym2duk1e
+    headers:
+      Host: aws11-9f19.ir-learn.com
+- name: node-076
+  server: aws12-4383.ir-learn.com
+  port: 443
+  type: vless
+  uuid: 117a1ac9-67ed-4857-afe0-b71e36df2e1c
+  udp: true
+  tls: true
+  servername: aws12-4383.ir-learn.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /Cpanel/Api/Logs/key=sw7wa5hd23h6tpdg5zyyjhz29te2p1kubcufs7bati9w26sxmad21onibouzqu39
+    headers:
+      Host: aws12-4383.ir-learn.com
+- name: node-143
+  server: 4d4f0et.ee5.tidalnest.shop
+  port: 443
+  type: vless
+  uuid: 63752397-93b6-4508-960e-d02af372e220
+  udp: true
+  tls: true
+  servername: 4d4f0et.ee5.tidalnest.shop
+  reality-opts:
+    public-key: ZBj8ykmGgOh2RDDt2Lw-EdhPo_H2mfmTRVGJ2mfTMzI
+    short-id: e8295d03424ff37a
+  client-fingerprint: firefox
+  network: tcp
