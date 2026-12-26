@@ -1,5 +1,46 @@
 proxies:
 - port: 443
+  server: 185.250.38.135
+  skip-cert-verify: true
+  sni: 185.250.38.135
+  tls: true
+  type: http
+  name: 新加坡 <1MB/s 37d604
+- port: 8443
+  server: 66.42.49.247
+  skip-cert-verify: true
+  sni: 66.42.49.247
+  tls: true
+  type: http
+  name: 新加坡 3-6MB/s df9b4b
+- server: 154.26.138.216
+  port: 443
+  type: http
+  tls: true
+  skip-cert-verify: true
+  udp: true
+  name: 新加坡 1-3MB/s 331a11
+- server: 194.233.73.140
+  port: 443
+  type: http
+  tls: true
+  skip-cert-verify: true
+  udp: true
+  name: 新加坡 <1MB/s e25a1b
+- port: 443
+  server: 154.26.139.23
+  skip-cert-verify: true
+  tls: true
+  type: http
+  name: 新加坡 <1MB/s 87895b
+- server: 154.26.139.29
+  port: 443
+  type: http
+  tls: true
+  skip-cert-verify: true
+  udp: true
+  name: 新加坡 1-3MB/s 0d1a93
+- port: 443
   server: 154.26.138.233
   skip-cert-verify: true
   sni: 154.26.138.233
@@ -7,18 +48,18 @@ proxies:
   type: http
   name: 新加坡 1-3MB/s 0b994a
 - port: 443
-  server: 154.26.138.253
+  server: 154.26.139.14
   skip-cert-verify: true
+  sni: 154.26.139.14
   tls: true
   type: http
-  udp: true
-  name: 新加坡 1-3MB/s d59570
+  name: 新加坡 1-3MB/s 24d91a
 - port: 443
-  server: 154.26.138.249
+  server: 154.26.139.24
   skip-cert-verify: true
   tls: true
   type: http
-  name: 新加坡 <1MB/s 23de07
+  name: 新加坡 1-3MB/s 76317e
 - port: 443
   server: 154.26.138.78
   skip-cert-verify: true
@@ -27,51 +68,134 @@ proxies:
   type: http
   name: 新加坡 1-3MB/s 53164c
 - port: 443
-  server: 154.26.139.23
+  server: 154.26.138.236
   skip-cert-verify: true
   tls: true
   type: http
-  name: 新加坡 <1MB/s 87895b
-- port: 8443
-  server: 66.42.49.247
-  skip-cert-verify: true
-  sni: 66.42.49.247
-  tls: true
+  name: 新加坡 1-3MB/s e6f1f4
+- server: 154.26.138.246
+  port: 443
   type: http
-  name: 新加坡 <1MB/s df9b4b
+  tls: true
+  skip-cert-verify: true
+  udp: true
+  name: 新加坡 1-3MB/s 4694af
+- server: 154.26.138.229
+  port: 443
+  type: http
+  tls: true
+  skip-cert-verify: true
+  udp: true
+  name: 新加坡 1-3MB/s cfbd92
+- server: 154.26.138.244
+  port: 443
+  type: http
+  tls: true
+  skip-cert-verify: true
+  udp: true
+  name: 新加坡 1-3MB/s 0e702e
 - port: 443
-  server: 185.250.38.135
+  server: 154.26.138.249
   skip-cert-verify: true
-  sni: 185.250.38.135
   tls: true
   type: http
-  name: 新加坡 <1MB/s 37d604
+  name: 新加坡 1-3MB/s 23de07
+- server: 154.26.138.241
+  port: 443
+  type: http
+  tls: true
+  skip-cert-verify: true
+  udp: true
+  name: 新加坡 1-3MB/s 2881ac
+- server: 154.26.138.166
+  port: 443
+  type: http
+  tls: true
+  skip-cert-verify: true
+  udp: true
+  name: 新加坡 1-3MB/s 2d12c7
+- server: 154.26.138.157
+  port: 443
+  type: http
+  tls: true
+  skip-cert-verify: true
+  udp: true
+  name: 新加坡 1-3MB/s 8846f9
 - port: 443
   server: 154.26.139.7
   skip-cert-verify: true
   tls: true
   type: http
   name: 新加坡 <1MB/s 28ff68
+- cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 151.244.213.9
+  type: ss
+  udp: true
+  name: 巴西 1-3MB/s df230b
+- server: 151.244.213.45
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  name: 巴西 1-3MB/s dc1c93
+- alterId: '0'
+  cipher: auto
+  port: 1270
+  server: 151.244.213.35
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  name: 巴西 1-3MB/s 287093
+- alterId: '0'
+  cipher: auto
+  port: 11371
+  server: 151.244.213.60
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  name: 巴西 1-3MB/s e693cf
 - port: 443
-  server: 154.26.138.236
+  server: 134.65.17.77
+  skip-cert-verify: true
+  sni: 134.65.17.77
+  tls: true
+  type: http
+  udp: true
+  name: 巴西 1-3MB/s f28340
+- cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 82.153.62.145
+  type: ss
+  udp: true
+  name: 德国 1-3MB/s f39bed
+- alterId: '0'
+  cipher: auto
+  port: 1270
+  server: 82.153.62.44
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  name: 德国 1-3MB/s de2fa1
+- port: 9002
+  server: 158.173.154.3
   skip-cert-verify: true
   tls: true
   type: http
-  name: 新加坡 <1MB/s e6f1f4
-- password: exaxgqkKkd0TAMrCxeonWg==
-  port: 443
-  server: tw4-cdn-route.couldflare-cdn.com
-  tls: true
-  type: http
-  username: mrwdfNTD8M79LCukCieldrqZWqs=
-  name: 台湾 3-6MB/s 79cc83
-- type: ss
-  server: 54.247.210.198
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 1D5X8ualiJ/ce/3+wgcKASZlj+OC7zIoHYUUkTuQ3N8=
   udp: true
-  name: 德国 1-3MB/s c490e0
+  name: 德国 1-3MB/s ac79fd
 - password: 'null'
   port: 443
   server: 213.109.163.119
@@ -81,51 +205,24 @@ proxies:
   username: 'null'
   udp: true
   name: 德国 1-3MB/s 61aee7
-- port: 9002
-  server: 158.173.154.3
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  name: 德国 1-3MB/s ac79fd
-- cipher: 2022-blake3-chacha20-poly1305
-  password: Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=
+- server: 176.94.74.21
   port: 443
-  server: 18.170.86.246
-  type: ss
-  name: 德国 1-3MB/s 090844
-- port: 8443
-  server: 130.17.13.234
-  skip-cert-verify: true
-  sni: 130.17.13.234
-  tls: true
   type: http
+  tls: true
+  skip-cert-verify: true
   udp: true
-  name: 德国 1-3MB/s fd2356
+  name: 德国 <1MB/s c962fb
 - alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  network: xhttp
-  port: 8443
-  server: fi2.relayhub.icu
-  servername: fi2.relayhub.icu
-  tls: true
-  type: vless
-  udp: true
-  uuid: 3a4a4cef-d1b9-4b7e-9f92-038208791fb9
-  xhttp-opts:
-    host: fi2.relayhub.icu
-    mode: packet-up
-    path: /connect
-  name: 芬兰 <1MB/s e64cc5
-- password: 0720c874-35e8-11ef-aa88-f23c913c8d2b
-  port: 443
-  server: 12587198-tcxds0-tdq4vj-1l0qa.fr.oshuawei.com
-  tls: true
-  type: http
-  username: 0720c874-35e8-11ef-aa88-f23c913c8d2b
-  name: 法国 1-3MB/s 391242
+  - h3
+  auth-str: github.com/Alvin9999-newpac/fanqiang
+  down: 20Mbps
+  port: 55668
+  server: 195.154.44.227
+  skip-cert-verify: true
+  type: hysteria
+  up: 20Mbps
+  name: 法国 1-3MB/s 4898e2
+  protocol: udp
 - password: None
   port: 443
   server: 82.66.235.221
@@ -135,20 +232,13 @@ proxies:
   username: ''
   udp: true
   name: 法国 1-3MB/s cba865
-- port: 443
-  server: 141.94.16.250
+- server: 77.221.136.60
+  port: 8443
+  type: http
+  tls: true
   skip-cert-verify: true
-  tls: true
-  type: http
   udp: true
-  name: 法国 1-3MB/s adc915
-- password: freeuser1
-  port: 9251
-  server: ma1-gb.freeconnect.link
-  tls: true
-  type: http
-  username: freeuser1
-  name: 英国 1-3MB/s 641d95
+  name: 英国 1-3MB/s eea57d
 - password: e4b72b531a2d10900519
   port: 443
   server: 206.189.118.214
@@ -158,15 +248,31 @@ proxies:
   username: testuser1
   udp: true
   name: 英国 1-3MB/s 38a6c4
-- password: None
-  port: 9002
-  server: 84.17.47.149
+- password: freeuser1
+  port: 9251
+  server: ma1-gb.freeconnect.link
+  tls: true
+  type: http
+  username: freeuser1
+  name: 英国 1-3MB/s 641d95
+- port: 443
+  server: 62.90.77.30
   skip-cert-verify: true
   tls: true
   type: http
-  username: ''
   udp: true
-  name: 荷兰 1-3MB/s 71890a
+  name: 以色列 1-3MB/s b92f39
+- server: 151.242.20.26
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  name: 墨西哥 1-3MB/s 7c151e
 - port: 9002
   server: 84.17.47.150
   skip-cert-verify: true
@@ -175,15 +281,6 @@ proxies:
   type: http
   udp: true
   name: 荷兰 1-3MB/s 588d51
-- password: e4b72b531a2d10900519
-  port: 443
-  server: 82.196.9.7
-  sni: 52c40907.acsnet.co
-  tls: true
-  type: http
-  username: testuser1
-  udp: true
-  name: 荷兰 1-3MB/s 771b97
 - password: 'null'
   port: 9002
   server: 84.17.47.124
@@ -202,14 +299,22 @@ proxies:
   username: 'null'
   udp: true
   name: 荷兰 1-3MB/s d468f4
-- password: freeuser1
-  port: 9251
-  server: nl205.freeconnect.link
-  sni: nl205.freeconnect.link
+- password: 'null'
+  port: 9002
+  server: 84.17.47.147
+  skip-cert-verify: true
   tls: true
   type: http
-  username: freeuser1
-  name: 荷兰 1-3MB/s 3930a7
+  udp: true
+  username: 'null'
+  name: 荷兰 1-3MB/s bbcb8f
+- port: 19362
+  server: 51.159.225.197
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 荷兰 1-3MB/s 71cff6
 - password: ''
   port: 23856
   server: 51.159.225.196
@@ -219,6 +324,15 @@ proxies:
   udp: true
   username: ''
   name: 荷兰 1-3MB/s a54afb
+- password: e4b72b531a2d10900519
+  port: 443
+  server: 82.196.9.7
+  sni: 52c40907.acsnet.co
+  tls: true
+  type: http
+  username: testuser1
+  udp: true
+  name: 荷兰 1-3MB/s 771b97
 - password: freeuser1
   port: 9251
   server: nl209.freeconnect.link
@@ -233,20 +347,6 @@ proxies:
   type: http
   username: freeuser1
   name: 荷兰 <1MB/s 30ba5a
-- port: 19362
-  server: 51.159.225.197
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  name: 荷兰 <1MB/s 71cff6
-- password: freeuser1
-  port: 9251
-  server: nl229.freeconnect.link
-  tls: true
-  type: http
-  username: freeuser1
-  name: 荷兰 <1MB/s baf84e
 - password: freeuser1
   port: 9251
   server: nl202.freeconnect.link
@@ -254,86 +354,88 @@ proxies:
   type: http
   username: freeuser1
   name: 荷兰 1-3MB/s f1c97a
+- password: freeuser1
+  port: 9251
+  server: nl206.freeconnect.link
+  tls: true
+  type: http
+  username: freeuser1
+  name: 荷兰 1-3MB/s e23b21
+- password: freeuser1
+  port: 9251
+  server: nl229.freeconnect.link
+  tls: true
+  type: http
+  username: freeuser1
+  name: 荷兰 1-3MB/s baf84e
+- password: freeuser1
+  port: 9251
+  server: nl205.freeconnect.link
+  sni: nl205.freeconnect.link
+  tls: true
+  type: http
+  username: freeuser1
+  name: 荷兰 1-3MB/s 3930a7
+- password: freeuser1
+  port: 9251
+  server: nl207.freeconnect.link
+  tls: true
+  type: http
+  username: freeuser1
+  name: 荷兰 <1MB/s 9521c2
+- password: freeuser1
+  port: 9251
+  server: nl201.freeconnect.link
+  tls: true
+  type: http
+  username: freeuser1
+  name: 荷兰 1-3MB/s f3dd62
+- port: 443
+  server: 51.158.243.91
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 荷兰 1-3MB/s 0b85c0
 - port: 9002
-  server: 193.176.84.22
+  server: 193.176.84.37
   skip-cert-verify: true
   sni: www.bing.com
   tls: true
   type: http
-  udp: true
-  name: 罗马尼亚 1-3MB/s 1174d8
-- port: 9002
-  server: 193.176.84.17
-  skip-cert-verify: true
-  sni: www.bing.com
-  tls: true
-  type: http
-  udp: true
-  name: 罗马尼亚 1-3MB/s 35f7c2
-- port: 9002
-  server: 193.176.84.24
-  skip-cert-verify: true
-  sni: www.bing.com
-  tls: true
-  type: http
-  udp: true
-  name: 罗马尼亚 1-3MB/s 26d5d5
-- port: 9002
-  server: 193.176.84.25
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  name: 罗马尼亚 1-3MB/s bed3e6
-- port: 9002
-  server: 193.176.84.21
-  skip-cert-verify: true
-  sni: www.bing.com
-  tls: true
-  type: http
-  udp: true
-  name: 罗马尼亚 1-3MB/s 693ea8
-- port: 9002
-  server: 193.176.84.36
-  skip-cert-verify: true
-  sni: www.bing.com
-  tls: true
-  type: http
-  udp: true
-  name: 罗马尼亚 1-3MB/s 0bc3a4
-- port: 9002
-  server: 193.176.84.20
-  skip-cert-verify: true
-  sni: www.bing.com
-  tls: true
-  type: http
-  udp: true
-  name: 罗马尼亚 1-3MB/s 5e9331
-- port: 9002
-  server: 193.176.84.40
-  skip-cert-verify: true
-  sni: www.bing.com
-  tls: true
-  type: http
-  udp: true
-  name: 罗马尼亚 1-3MB/s a070db
-- password: 'null'
+  name: 罗马尼亚 1-3MB/s 7139ea
+- password: ''
   port: 9002
-  server: 193.176.84.27
+  server: 193.176.84.16
   skip-cert-verify: true
   tls: true
   type: http
-  username: 'null'
   udp: true
-  name: 罗马尼亚 1-3MB/s 78cf50
+  username: ''
+  name: 罗马尼亚 1-3MB/s 472368
+- port: 9002
+  server: 193.176.84.38
+  skip-cert-verify: true
+  sni: www.bing.com
+  tls: true
+  type: http
+  udp: true
+  name: 罗马尼亚 1-3MB/s 9d7779
+- server: 193.176.84.39
+  port: 9002
+  type: http
+  password: None
+  tls: true
+  skip-cert-verify: true
+  udp: true
+  name: 罗马尼亚 1-3MB/s 57048d
 - port: 9002
   server: 193.176.84.31
   skip-cert-verify: true
   sni: www.bing.com
   tls: true
   type: http
-  udp: true
-  name: 罗马尼亚 1-3MB/s 2bd4fd
+  name: 罗马尼亚 1-3MB/s a1103f
 - password: 'null'
   port: 9002
   server: 193.176.84.35
@@ -344,45 +446,43 @@ proxies:
   username: 'null'
   name: 罗马尼亚 1-3MB/s 2dabf2
 - port: 9002
-  server: 193.176.84.33
+  server: 193.176.84.17
   skip-cert-verify: true
   sni: www.bing.com
   tls: true
   type: http
   udp: true
-  name: 罗马尼亚 1-3MB/s 6de6cd
+  name: 罗马尼亚 1-3MB/s 35f7c2
 - port: 9002
-  server: 193.176.84.26
+  server: 193.176.84.19
   skip-cert-verify: true
   sni: www.bing.com
   tls: true
   type: http
-  udp: true
-  name: 罗马尼亚 1-3MB/s 4bb5c6
+  name: 罗马尼亚 1-3MB/s df4d88
 - port: 9002
-  server: 193.176.84.38
+  server: 193.176.84.40
   skip-cert-verify: true
   sni: www.bing.com
   tls: true
   type: http
   udp: true
-  name: 罗马尼亚 1-3MB/s 9d7779
+  name: 罗马尼亚 <1MB/s a070db
+- server: 193.176.84.18
+  port: 9002
+  type: http
+  tls: true
+  skip-cert-verify: true
+  udp: true
+  name: 罗马尼亚 1-3MB/s 046224
 - port: 9002
-  server: 193.176.84.34
+  server: 193.176.84.20
   skip-cert-verify: true
   sni: www.bing.com
   tls: true
   type: http
   udp: true
-  name: 罗马尼亚 1-3MB/s 7354ec
-- port: 9002
-  server: 193.176.84.30
-  skip-cert-verify: true
-  sni: www.bing.com
-  tls: true
-  type: http
-  udp: true
-  name: 罗马尼亚 1-3MB/s dc46a9
+  name: 罗马尼亚 1-3MB/s 5e9331
 - password: 'null'
   port: 9002
   server: 193.176.84.23
@@ -399,98 +499,55 @@ proxies:
   tls: true
   type: http
   name: 罗马尼亚 1-3MB/s 92a1c8
-- password: ''
-  port: 9002
-  server: 193.176.84.16
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  username: ''
-  name: 罗马尼亚 <1MB/s 472368
 - port: 9002
-  server: 193.176.84.37
+  server: 193.176.84.36
   skip-cert-verify: true
   sni: www.bing.com
   tls: true
   type: http
   udp: true
-  name: 罗马尼亚 1-3MB/s 0ba8a0
+  name: 罗马尼亚 1-3MB/s 0bc3a4
+- server: 193.176.84.29
+  port: 9002
+  type: http
+  tls: true
+  skip-cert-verify: true
+  udp: true
+  name: 罗马尼亚 1-3MB/s 204edc
 - port: 9002
-  server: 193.176.84.39
+  server: 193.176.84.22
   skip-cert-verify: true
+  sni: www.bing.com
   tls: true
   type: http
   udp: true
-  name: 罗马尼亚 1-3MB/s 0f4fe6
-- password: 'null'
-  port: 9002
-  server: 193.176.84.19
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  username: 'null'
-  name: 罗马尼亚 <1MB/s 1f1225
-- password: ''
-  port: 9002
-  server: 138.199.35.203
-  skip-cert-verify: true
-  tls: true
-  type: http
-  username: ''
-  udp: true
-  name: 美国 1-3MB/s 518e03
-- password: ''
-  port: 9002
-  server: 138.199.35.207
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  username: ''
-  name: 美国 1-3MB/s 73572c
-- password: 'null'
-  port: 9002
-  server: 138.199.35.195
-  skip-cert-verify: true
-  tls: true
-  type: http
-  username: 'null'
-  name: 美国 1-3MB/s ded36b
-- password: 'null'
-  port: 9002
-  server: 138.199.35.199
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  username: 'null'
-  name: 美国 1-3MB/s 0d2d7a
+  name: 罗马尼亚 1-3MB/s 1174d8
 - port: 9002
-  server: 138.199.35.205
+  server: 193.176.84.21
   skip-cert-verify: true
+  sni: www.bing.com
   tls: true
   type: http
-  name: 美国 1-3MB/s 7406cb
-- password: 'null'
-  port: 9002
-  server: 138.199.35.214
+  udp: true
+  name: 罗马尼亚 1-3MB/s 693ea8
+- port: 9002
+  server: 193.176.84.24
   skip-cert-verify: true
-  sni: 138.199.35.214
+  sni: www.bing.com
   tls: true
   type: http
-  username: 'null'
-  name: 美国 1-3MB/s 8510c0
+  udp: true
+  name: 罗马尼亚 1-3MB/s 26d5d5
 - password: 'null'
   port: 9002
-  server: 138.199.35.216
+  server: 138.199.35.202
   skip-cert-verify: true
+  sni: 138.199.35.202
   tls: true
   type: http
   username: 'null'
   udp: true
-  name: 美国 1-3MB/s e3a32f
+  name: 美国 1-3MB/s 6d6f02
 - password: None
   port: 9002
   server: 138.199.35.210
@@ -508,32 +565,6 @@ proxies:
   udp: true
   username: ''
   name: 美国 1-3MB/s 55e5dd
-- password: 'null'
-  port: 9002
-  server: 138.199.35.220
-  skip-cert-verify: true
-  tls: true
-  type: http
-  username: 'null'
-  name: 美国 1-3MB/s b91c8c
-- password: 'null'
-  port: 9002
-  server: 138.199.35.206
-  skip-cert-verify: true
-  tls: true
-  type: http
-  username: 'null'
-  name: 美国 1-3MB/s fb5e2f
-- password: 'null'
-  port: 9002
-  server: 138.199.35.202
-  skip-cert-verify: true
-  sni: 138.199.35.202
-  tls: true
-  type: http
-  username: 'null'
-  udp: true
-  name: 美国 1-3MB/s 6d6f02
 - port: 9002
   server: 138.199.35.218
   skip-cert-verify: true
@@ -542,14 +573,44 @@ proxies:
   type: http
   udp: true
   name: 美国 1-3MB/s 8c441a
-- password: None
+- port: 9002
+  server: 138.199.35.209
+  skip-cert-verify: true
+  tls: true
+  type: http
+  name: 美国 1-3MB/s 724ad1
+- password: 'null'
   port: 9002
-  server: 138.199.35.211
+  server: 138.199.35.214
+  skip-cert-verify: true
+  sni: 138.199.35.214
+  tls: true
+  type: http
+  username: 'null'
+  name: 美国 1-3MB/s 8510c0
+- password: 'null'
+  port: 9002
+  server: 138.199.35.220
   skip-cert-verify: true
   tls: true
   type: http
   username: 'null'
-  name: 美国 1-3MB/s e4d245
+  name: 美国 1-3MB/s b91c8c
+- server: 64.98.50.100
+  port: 443
+  type: http
+  tls: true
+  skip-cert-verify: true
+  udp: true
+  name: 美国 1-3MB/s 43d723
+- password: 'null'
+  port: 9002
+  server: 138.199.35.195
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: 'null'
+  name: 美国 1-3MB/s ded36b
 - password: 'null'
   port: 9002
   server: 138.199.35.198
@@ -561,6 +622,24 @@ proxies:
   name: 美国 1-3MB/s 6b31c0
 - password: ''
   port: 9002
+  server: 138.199.35.200
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: ''
+  name: 美国 1-3MB/s 48fa67
+- password: ''
+  port: 9002
+  server: 138.199.35.207
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: ''
+  name: 美国 1-3MB/s 73572c
+- password: ''
+  port: 9002
   server: 138.199.35.212
   skip-cert-verify: true
   tls: true
@@ -568,19 +647,45 @@ proxies:
   udp: true
   username: ''
   name: 美国 1-3MB/s 12a108
-- port: 9002
-  server: 138.199.35.217
+- password: 'null'
+  port: 9002
+  server: 138.199.35.199
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
-  name: 美国 1-3MB/s e738c4
-- port: 9002
-  server: 138.199.35.209
+  username: 'null'
+  name: 美国 1-3MB/s 0d2d7a
+- server: 138.199.35.204
+  port: 9002
+  type: http
+  tls: true
+  skip-cert-verify: true
+  udp: true
+  name: 美国 1-3MB/s e3bc1e
+- password: ''
+  port: 9002
+  server: 138.199.35.203
   skip-cert-verify: true
   tls: true
   type: http
-  name: 美国 1-3MB/s 724ad1
+  username: ''
+  udp: true
+  name: 美国 1-3MB/s 518e03
+- password: None
+  port: 9002
+  server: 138.199.35.211
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: 'null'
+  name: 美国 1-3MB/s e4d245
+- port: 9002
+  server: 138.199.35.205
+  skip-cert-verify: true
+  tls: true
+  type: http
+  name: 美国 1-3MB/s 7406cb
 - password: ''
   port: 9002
   server: 138.199.35.201
@@ -590,6 +695,63 @@ proxies:
   udp: true
   username: ''
   name: 美国 1-3MB/s 92bc2e
+- port: 9002
+  server: 138.199.35.217
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 美国 <1MB/s e738c4
+- server: 3.224.225.34
+  port: 443
+  type: http
+  tls: true
+  skip-cert-verify: true
+  udp: true
+  name: 美国 1-3MB/s 4bc1d6
+- password: freeuser1
+  port: 9251
+  server: dl1-us.freeconnect.link
+  tls: true
+  type: http
+  username: freeuser1
+  name: 美国 1-3MB/s fcb9f6
+- type: hysteria
+  server: 204.202.24.21
+  port: 35678
+  protocol: udp
+  up: 20 Mbps
+  down: 20 Mbps
+  auth-str: dongtaiwang.com
+  sni: www.bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  name: 美国 <1MB/s 5315ec
+- type: hysteria
+  server: 204.202.24.20
+  port: 35678
+  protocol: udp
+  up: 100 Mbps
+  down: 100 Mbps
+  auth-str: dongtaiwang.com
+  sni: www.bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  name: 美国 <1MB/s fdb177
+- type: hysteria
+  server: 204.202.24.22
+  port: 35678
+  protocol: udp
+  up: 20 Mbps
+  down: 20 Mbps
+  auth-str: dongtaiwang.com
+  sni: www.bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  name: 美国 <1MB/s 522448
 - port: 9002
   server: 138.199.35.215
   skip-cert-verify: true
@@ -604,26 +766,24 @@ proxies:
   tls: true
   type: http
   name: 美国 1-3MB/s b59586
-- password: ''
-  port: 9002
-  server: 138.199.35.200
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  username: ''
-  name: 美国 1-3MB/s 48fa67
-- password: freeuser1
-  port: 9251
-  server: dl1-us.freeconnect.link
-  tls: true
-  type: http
-  username: freeuser1
-  name: 美国 1-3MB/s fcb9f6
 - type: ss
-  server: 13.38.12.96
+  server: 3.127.135.233
   port: 443
   cipher: 2022-blake3-chacha20-poly1305
-  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
   udp: true
-  name: 🇩🇪 德国 1-3MB/s 646a46
+  name: 🇩🇪 德国 1-3MB/s 8f0235
+- cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 152.233.20.235
+  type: ss
+  udp: true
+  name: 🇩🇪 德国 <1MB/s e45b8b
+- cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 23.108.41.72
+  type: ss
+  udp: true
+  name: 🇺🇸 美国 <1MB/s 20e8ea
