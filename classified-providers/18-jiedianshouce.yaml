@@ -1,208 +1,167 @@
 proxies:
-- name: '[AT] 18-jiedianshouce | node-017 · 098824'
-  type: ss
-  server: 95.177.87.58
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[AU] 18-jiedianshouce | node-003 · 138382'
+  server: 203.57.51.177
+  port: 8443
+  type: vless
+  uuid: cc6d1712-d08a-4462-b468-772f3aa772d9
+  tls: false
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 203.57.51.177
   udp: true
-- name: '[FR] 18-jiedianshouce | node-052 · 146f9a'
-  type: ss
-  server: 38.109.228.21
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[KW] 18-jiedianshouce | node-070 · 2b0e80'
+  server: kwkwkwkw.captain-na.com
+  port: 29083
+  type: vless
+  uuid: 4510982e-27aa-42ec-b7b8-22e6b7d345ca
   udp: true
-- name: '[PL] 18-jiedianshouce | node-080 · 1530e8'
-  server: 19636dx.pl15.hollins.pics
+  tls: true
+  servername: www.google.com
+  reality-opts:
+    public-key: TrnSMg47FIMQKQ7AVaOVePKY6ATRIpcwilqO91Z9kmU
+    short-id: e38d74e1
+  client-fingerprint: chrome
+  network: http
+  http-opts:
+    method: GET
+    path:
+    - /
+    headers:
+      Host:
+      - www.google.com
+- name: '[US] 18-jiedianshouce | node-002 · 2c2add'
+  password: b652305a-0c63-4527-8cb3-0ea582076124
+  port: 2443
+  server: 51.81.87.73
+  skip-cert-verify: false
+  sni: rs6.freeguard.org
+  type: hysteria2
+- name: '[HK] 18-jiedianshouce | node-048 · 55ef4a'
+  server: 181.215.18.22
   port: 443
   type: vless
-  uuid: 8bb9eb74-b75c-42a5-8679-eec47e8169ec
-  tls: true
-  reality-opts:
-    public-key: ildGPZpxpu1jNk2WeZS5_pOU_z5UkiaxIXEO7GdpazM
-    short-id: 466cbc3ae8aac71c
-  servername: 19636dx.pl15.hollins.pics
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /b8781628721c
-    host: 19636dx.pl15.hollins.pics
-    mode: auto
+  uuid: b0f584cf-d5a1-41db-92a5-aa5b22b24bed
   udp: true
-- name: '[GB] 18-jiedianshouce | node-065 · 1b8374'
-  server: 38.114.120.97
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[BR] 18-jiedianshouce | node-014 · 620c9d'
-  type: vmess
-  server: 151.244.213.24
-  port: 11371
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  alterId: '0'
-  cipher: auto
-- name: '[BE] 18-jiedianshouce | node-046 · 670d53'
-  type: ss
-  server: 82.152.192.95
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CH] 18-jiedianshouce | node-009 · 67b444'
-  type: ss
-  server: 23.166.88.206
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[NO] 18-jiedianshouce | node-025 · 6e8a81'
-  type: ss
-  server: 82.40.51.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[MX] 18-jiedianshouce | node-005 · 72204a'
-  type: vmess
-  server: 151.242.20.26
-  port: 1270
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  alterId: '0'
-  cipher: auto
-  host: xmfhlpy.com
-- name: '[DE] 18-jiedianshouce | node-012 · 7416ae'
-  server: 151.242.31.25
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   tls: true
   flow: xtls-rprx-vision
+  servername: www.ubuntu.com
   reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
+    public-key: nN-dapb9wZH7U5qxQ4PyJUnftMJO1KQK6pUqA_1feHE
+    short-id: fac2b6838ebd77f9
+  client-fingerprint: chrome
+  network: tcp
+- name: '[NL] 18-jiedianshouce | node-043 · 5e24b2'
+  server: 13.141.37.212
+  port: 443
+  type: vless
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  udp: true
+  tls: true
+  servername: 15b171g.nl7.h1clayd.click
+  reality-opts:
+    public-key: zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE
+    short-id: 50a749f0eccb628c
+  client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 5b79e8a94241
+- name: '[JP] 18-jiedianshouce | node-022 · 65285b'
+  password: 21a94b87-449a-4542-8537-af5f97599d5b
+  port: 33000
+  server: hy2.kipfel.dev
+  skip-cert-verify: false
+  sni: ''
+  type: hysteria2
+- name: '[CH] 18-jiedianshouce | node-047 · a239ac'
+  type: ss
+  server: 186.190.215.124
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CZ] 18-jiedianshouce | node-056 · ac42a9'
+  type: ss
+  server: 91.146.124.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[KR] 18-jiedianshouce | node-091 · b5a4bb'
+  server: 89.19.49.175
+  port: 443
+  type: vless
+  uuid: 7e2f2c84-98dc-46a5-a641-83bd90625bd2
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.ubuntu.com
+  reality-opts:
+    public-key: LXK0Tpr1hvjmn46-5LmXg3S_vcpmAZPmoi19jQK_7DE
+    short-id: f0b83ca39040cf62
+  client-fingerprint: chrome
+  network: tcp
+- name: '[GB] 18-jiedianshouce | node-029 · be9e37'
+  type: ss
+  server: 149.7.16.241
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[SE] 18-jiedianshouce | node-066 · d24499'
+  type: ss
+  server: 45.159.13.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[LT] 18-jiedianshouce | node-090 · d85794'
+  type: ss
+  server: 87.86.208.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[RO] 18-jiedianshouce | node-020 · e60f1b'
+  type: ss
+  server: 172.111.130.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[FR] 18-jiedianshouce | node-036 · ebcfed'
+  type: ss
+  server: 172.99.189.35
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[PL] 18-jiedianshouce | node-037 · edcd0f'
+  server: c739cet.pl6.hopnode.icu
+  port: 443
+  type: vless
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: c739cet.pl6.hopnode.icu
+  reality-opts:
+    public-key: KacNsEOTNhsYhKkrscOSYyaMTpauvoIgUUx9KKDS-GI
+    short-id: 4fe1be6dc5eb3a59
   client-fingerprint: random
   network: tcp
-  udp: true
-- name: '[US] 18-jiedianshouce | node-001 · 745fc5'
-  server: 172.64.80.1
-  port: 443
-  type: vless
-  uuid: bcdd0a94-5ddc-4c68-b947-0ba4a64ee4e8
-  udp: true
-  tls: true
-  servername: proxy.csctvawtfagent.com
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /vless-sv
-    host: proxy.csctvawtfagent.com
-    mode: auto
-- name: '[UA] 18-jiedianshouce | node-062 · 79e5a8'
+- name: '[BR] 18-jiedianshouce | node-005 · f04566'
   type: ss
-  server: 178.94.237.18
+  server: 151.244.213.36
+  port: 19999
+  udp: true
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[LV] 18-jiedianshouce | node-010 · f48ba3'
+  type: ss
+  server: 87.82.206.18
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[ES] 18-jiedianshouce | node-007 · 87dbb4'
-  type: http
-  server: 06HAL61PQ37073NNVPMNJ8J5PF5AEHV24LMKC9E5V7TCS19NRHL4938IA0.by-us-fmt-5-edge-3.bringyour.com
-  port: 7119
-  tls: true
-- name: '[KZ] 18-jiedianshouce | node-058 · 8e3907'
-  server: 2.27.130.64
-  port: 443
-  type: vless
-  uuid: 2a33b816-991a-4a10-8dd4-d570758dc484
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: kz.pink-service.ru
-  reality-opts:
-    public-key: 2fgsbEAn-ALVpjnE4ZTPrzaZY70vVplYwldCnslInE0
-    short-id: 86b80f1e713a33ad
-  client-fingerprint: firefox
-  network: tcp
-- client-fingerprint: firefox
-  flow: xtls-rprx-vision
-  name: '[JP] 18-jiedianshouce | node-011 · a63a5c'
-  network: raw
-  port: 46977
-  reality-opts:
-    public-key: RWTIBtxJhuppZnWJWtQqYNlAIwHGPJt5m52lLdMLBB0
-    short-id: ''
-  server: 177.3.88.104
-  servername: www.amazon.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 5ace207a-c6e5-4d76-9341-c0726e628fe1
-- name: '[LV] 18-jiedianshouce | node-070 · af7b19'
-  server: 195.123.213.218
-  port: 443
-  type: vless
-  uuid: d59ebc9b-7dbb-4794-a033-c6688b986d70
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: yPYdZ8v0Sq9aIWHXPQHzmYPLCCJEc4AHFC5FJrNzKSw
-    short-id: 3893b2c91ed5b2e3
-  servername: www.cloudflare.com
-  client-fingerprint: firefox
-  network: tcp
-  udp: true
-- name: '[SG] 18-jiedianshouce | node-068 · b367e6'
-  server: 141.193.213.21
-  port: 2096
-  type: vless
-  uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
-  udp: true
-  tls: true
-  servername: specialforces.asia
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: specialforces.asia
-- name: '[FI] 18-jiedianshouce | node-131 · cbf1dd'
-  server: Jimdo.com
-  port: 8880
-  type: vmess
-  uuid: 5eebcff2-42b2-4d3a-84cc-879031e9b1be
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: false
-  servername: www.chatgpt.com.1.melodifypath.info
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: www.chatgpt.com.1.melodifypath.info
-- name: '[GB] 18-jiedianshouce | node-155 · ee8006'
-  server: 196.240.4.34
-  port: 443
-  type: vless
-  uuid: bc28780a-98a3-409f-9343-70bf2260f31e
-  udp: true
-  tls: true
-  servername: bc28780a.ferrin.uk
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: bc28780a.ferrin.uk
-    mode: auto

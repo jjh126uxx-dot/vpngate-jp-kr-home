@@ -10,41 +10,15 @@ proxies:
     path: /
     headers:
       Host: 37.120.188.7
-- name: '[AU] 10-komeiji6 | 澳大利亚 | 代理·原生 | 01 · 138382'
-  server: 203.57.51.177
-  port: 8443
-  type: vless
-  uuid: cc6d1712-d08a-4462-b468-772f3aa772d9
-  tls: false
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: 203.57.51.177
-  udp: true
-- name: '[BR] 10-komeiji6 | 巴西 | 非代理·广播 | 11 · 16baa3'
+- name: '[BR] 10-komeiji6 | 巴西 | 非代理·广播 | 01 · 16baa3'
   type: ss
   server: 151.244.213.54
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- type: vless
-  name: '[SE] 10-komeiji6 | 瑞典 | 非代理·原生 | 01 · 19f1b2'
-  server: 153.56.231.178
-  port: 443
-  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
-  udp: true
-  tls: true
-  servername: 6d0d3ct.se5.h1clayd.shop
-  sni: 6d0d3ct.se5.h1clayd.shop
-  skip-cert-verify: false
-  client-fingerprint: random
-  reality-opts:
-    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
-    short-id: 5d790b096b251cd7
 - type: vmess
-  name: '[US] 10-komeiji6 | 美国 | 非代理·原生 | 06 · 1a6480'
+  name: '[US] 10-komeiji6 | 美国 | 非代理·原生 | 03 · 1a6480'
   server: 188.114.99.137
   port: 443
   uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
@@ -69,46 +43,63 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[US] 10-komeiji6 | 美国 | 非代理·原生 | 03 · 2372df'
-  server: 146.235.213.231
+- name: '[NL] 10-komeiji6 | 荷兰 | 非代理·广播 | 03 · 243aee'
+  server: r8.pythonmakemigreat.wiki
   port: 8443
   type: vless
-  uuid: 1a7bd342-f410-4d08-bd52-124ac97f01df
-  tls: false
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: 146.235.213.231
-  udp: true
-- type: hysteria
-  name: '[US] 10-komeiji6 | 美国 | 非代理·原生 | 01 · 28814b'
-  server: 204.202.24.22
-  port: 35678
-  password: dongtaiwang.com
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
   tls: true
-  servername: www.bing.com
-  sni: www.bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  up: '20'
-  down: '20'
-  auth-str: dongtaiwang.com
-- name: '[BR] 10-komeiji6 | 巴西 | 非代理·广播 | 02 · 2fc793'
-  type: vless
-  server: 151.244.213.52
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  servername: cloudflare.com
-  client-fingerprint: chrome
-  flow: xtls-rprx-vision
   reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- name: '[BR] 10-komeiji6 | 巴西 | 非代理·广播 | 17 · 3147d3'
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+    short-id: ''
+  servername: cdn.study.golangwikito.cfd
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: cdn.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  udp: true
+- name: '[SC] 10-komeiji6 | 塞舌尔 | 非代理·广播 | 05 · 248110'
+  type: vless
+  server: 103.27.157.212
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  udp: true
+  tls: true
+  servername: de1.relaysurf.icu
+  client-fingerprint: firefox
+  alpn:
+  - h2
+  - http/1.1
+  network: xhttp
+  xhttp-opts:
+    path: /connect
+    host: de1.relaysurf.icu
+    mode: packet-up
+- name: '[DE] 10-komeiji6 | 德国 | 代理·广播 | 01 · 283bac'
+  type: vmess
+  server: 64.204.147.161
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[LV] 10-komeiji6 | 拉脱维亚 | 非代理·广播 | 01 · 2fe4b0'
+  server: 37.32.40.85
+  port: 15230
+  type: vless
+  client-fingerprint: chrome
+  uuid: 42ec63f5-f550-4d66-b2f7-2151020dca14
+  network: tcp
+  alpn:
+  - h2,http/1.1
+  tls: true
+  servername: 37.32.40.85
+- name: '[BR] 10-komeiji6 | 巴西 | 非代理·广播 | 15 · 3147d3'
   type: vmess
   server: 151.244.213.33
   port: 11371
@@ -118,7 +109,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[DE] 10-komeiji6 | 德国 | 非代理·广播 | 04 · 385c03'
+- name: '[DE] 10-komeiji6 | 德国 | 非代理·广播 | 06 · 385c03'
   type: vmess
   server: 64.204.147.69
   port: 11371
@@ -128,7 +119,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[DE] 10-komeiji6 | 德国 | 非代理·广播 | 03 · 39942f'
+- name: '[DE] 10-komeiji6 | 德国 | 非代理·广播 | 02 · 39942f'
   type: vmess
   server: 64.204.147.89
   port: 1270
@@ -138,14 +129,25 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[BR] 10-komeiji6 | 巴西 | 非代理·广播 | 08 · 44ec5c'
+- name: '[BR] 10-komeiji6 | 巴西 | 非代理·广播 | 08 · 3d6dec'
+  server: 151.244.213.6
+  port: 11371
+  type: vmess
+  skip-cert-verify: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  servername: xmfhlpy.com
+  tls: true
+- name: '[BR] 10-komeiji6 | 巴西 | 非代理·广播 | 05 · 44ec5c'
   type: ss
   server: 151.244.213.45
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[IT] 10-komeiji6 | 意大利 | 非代理·广播 | 02 · 47b5c4'
+- name: '[IT] 10-komeiji6 | 意大利 | 非代理·广播 | 01 · 47b5c4'
   type: vmess
   server: 202.50.253.69
   port: 11371
@@ -155,9 +157,9 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[BR] 10-komeiji6 | 巴西 | 非代理·广播 | 01 · 4b05c3'
+- name: '[DE] 10-komeiji6 | 德国 | 非代理·广播 | 01 · 48ffb5'
   type: vless
-  server: 151.244.213.43
+  server: 151.242.31.25
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
@@ -168,17 +170,16 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
-- name: '[US] 10-komeiji6 | 美国 | 非代理·原生 | 09 · 52799c'
-  server: 137.175.82.44
-  port: 20022
-  type: hysteria
-  auth-str: dongtaiwang.com
-  up: 11
-  down: 55
-  sni: bing.com
+- name: '[NL] 10-komeiji6 | 荷兰 | 非代理·广播 | 04 · 4c0885'
+  type: hysteria2
+  server: 172.233.38.91
+  port: 47751
+  password: kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU
+  udp: true
+  sni: api.push.apple.com
   skip-cert-verify: true
-  alpn:
-  - h3
+  obfs: salamander
+  obfs-password: wyoOcudctAvHXATWFq6_2dNYgOD3htWY
 - type: hysteria
   name: '[US] 10-komeiji6 | 美国 | 非代理·原生 | 05 · 551867'
   server: 137.175.82.41
@@ -207,7 +208,7 @@ proxies:
   up: '11'
   down: '55'
   auth-str: dongtaiwang.com
-- name: '[BR] 10-komeiji6 | 巴西 | 非代理·广播 | 15 · 5ec52c'
+- name: '[BR] 10-komeiji6 | 巴西 | 非代理·广播 | 11 · 5ec52c'
   type: vmess
   server: 151.244.213.42
   port: 11371
@@ -243,7 +244,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
-- name: '[BR] 10-komeiji6 | 巴西 | 非代理·广播 | 13 · 653a1b'
+- name: '[BR] 10-komeiji6 | 巴西 | 非代理·广播 | 07 · 653a1b'
   type: vmess
   server: 151.244.213.24
   port: 11371
@@ -253,26 +254,36 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[US] 10-komeiji6 | 美国 | 非代理·原生 | 12 · 6cd221'
-  password: 0768f4c8-8aaa-4f69-aff7-dcc462b93320
-  port: 31152
-  server: bgp2.abyssvpn.com
-  skip-cert-verify: true
-  type: hysteria2
-- name: '[IT] 10-komeiji6 | 意大利 | 非代理·广播 | 01 · 7b1162'
-  server: 201.24.113.15
-  port: 7443
-  type: vless
-  uuid: 69d4ab17-6127-4dd2-a5da-b583f29c1993
+- name: '[US] 10-komeiji6 | 美国 | 非代理·原生 | 02 · 6d1a5a'
+  type: vmess
+  server: 172.67.190.164
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: '0'
+  cipher: auto
+  udp: true
   tls: true
-  servername: rockdash113.argonaft2.online
-  client-fingerprint: chrome
+  servername: guanwang.awsno.com
   network: ws
   ws-opts:
-    path: /api
+    path: /hls/cctv5phd.m3u8
     headers:
-      Host: rockdash113.argonaft2.online
+      Host: guanwang.awsno.com
+- client-fingerprint: random
+  flow: xtls-rprx-vision
+  name: '[BR] 10-komeiji6 | 巴西 | 非代理·广播 | 06 · 7a9cd5'
+  network: tcp
+  port: 52014
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  server: 151.244.213.7
+  servername: cloudflare.com
+  tls: true
+  type: vless
   udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  xudp: true
 - name: '[FR] 10-komeiji6 | 法国 | 非代理·原生 | 01 · 7ce72a'
   type: vless
   server: 164.138.2.35
@@ -292,7 +303,7 @@ proxies:
   server: bgp3.abyssvpn.com
   skip-cert-verify: true
   type: hysteria2
-- name: '[DE] 10-komeiji6 | 德国 | 非代理·广播 | 02 · 7f4263'
+- name: '[DE] 10-komeiji6 | 德国 | 非代理·广播 | 03 · 7f4263'
   type: vmess
   server: 64.204.147.251
   port: 1270
@@ -303,7 +314,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
 - type: hysteria
-  name: '[US] 10-komeiji6 | 美国 | 非代理·原生 | 13 · 7f7936'
+  name: '[US] 10-komeiji6 | 美国 | 非代理·原生 | 07 · 7f7936'
   server: 137.175.82.41
   port: 25671
   password: dongtaiwang.com
@@ -316,20 +327,30 @@ proxies:
   up: '11'
   down: '55'
   auth-str: dongtaiwang.com
-- type: hysteria
-  name: '[US] 10-komeiji6 | 美国 | 非代理·原生 | 14 · 808bef'
-  server: 137.175.82.41
-  port: 20022
-  password: dongtaiwang.com
+- name: '[KZ] 10-komeiji6 | 哈萨克斯坦 | 非代理·原生 | 01 · 864b3e'
+  server: 2.27.130.64
+  port: 443
+  type: vless
+  client-fingerprint: chrome
+  uuid: 2a33b816-991a-4a10-8dd4-d570758dc484
+  network: tcp
   tls: true
-  servername: bing.com
-  sni: bing.com
-  skip-cert-verify: true
+  servername: kz.pink-service.ru
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 2fgsbEAn-ALVpjnE4ZTPrzaZY70vVplYwldCnslInE0
+    short-id: 86b80f1e713a33ad
+- name: '[US] 10-komeiji6 | 美国 | 代理·广播 | 01 · 8b38c6'
+  server: 196.240.7.7
+  port: 443
+  type: vless
+  client-fingerprint: chrome
+  uuid: bc28780a-98a3-409f-9343-70bf2260f31e
+  network: xhttp
   alpn:
-  - h3
-  up: '11'
-  down: '55'
-  auth-str: dongtaiwang.com
+  - h2
+  tls: true
+  servername: bc28780a.ferrin.uk
 - name: '[US] 10-komeiji6 | 美国 | 非代理·广播 | 01 · 924df1'
   type: vless
   server: 132.243.212.124
@@ -347,7 +368,7 @@ proxies:
     path: /connect
     host: pl2.relaysurf.icu
     mode: packet-up
-- name: '[BR] 10-komeiji6 | 巴西 | 非代理·广播 | 18 · 9757b3'
+- name: '[BR] 10-komeiji6 | 巴西 | 非代理·广播 | 10 · 9757b3'
   type: vmess
   server: 151.244.213.35
   port: 1270
@@ -357,7 +378,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[BR] 10-komeiji6 | 巴西 | 非代理·广播 | 05 · 9b17eb'
+- name: '[BR] 10-komeiji6 | 巴西 | 非代理·广播 | 02 · 9b17eb'
   type: vmess
   server: 151.244.213.51
   port: 11371
@@ -367,7 +388,21 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[DE] 10-komeiji6 | 德国 | 非代理·广播 | 01 · 9d8b4a'
+- type: hysteria
+  name: '[US] 10-komeiji6 | 美国 | 非代理·原生 | 09 · 9bebe4'
+  server: 137.175.82.41
+  port: 25674
+  password: dongtaiwang.com
+  tls: true
+  servername: bing.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  up: '20'
+  down: '20'
+  auth-str: dongtaiwang.com
+- name: '[DE] 10-komeiji6 | 德国 | 非代理·广播 | 04 · 9d8b4a'
   type: vmess
   server: 64.204.147.53
   port: 1270
@@ -377,17 +412,21 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[BR] 10-komeiji6 | 巴西 | 非代理·广播 | 09 · a28d51'
-  type: vmess
-  server: 151.244.213.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
+- type: hysteria
+  name: '[US] 10-komeiji6 | 美国 | 非代理·原生 | 10 · a51ddc'
+  server: 137.175.82.41
+  port: 25672
+  password: dongtaiwang.com
   tls: true
-  servername: xmfhlpy.com
-- name: '[BR] 10-komeiji6 | 巴西 | 非代理·广播 | 12 · aacfc3'
+  servername: bing.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  up: '11'
+  down: '55'
+  auth-str: dongtaiwang.com
+- name: '[BR] 10-komeiji6 | 巴西 | 非代理·广播 | 09 · aacfc3'
   type: vmess
   server: 151.244.213.26
   port: 1270
@@ -398,7 +437,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
 - type: hysteria
-  name: '[US] 10-komeiji6 | 美国 | 非代理·原生 | 07 · adf58e'
+  name: '[US] 10-komeiji6 | 美国 | 非代理·原生 | 06 · adf58e'
   server: 38.174.184.195
   port: 25674
   password: dongtaiwang.com
@@ -411,22 +450,33 @@ proxies:
   up: '20'
   down: '20'
   auth-str: dongtaiwang.com
-- type: hysteria
-  name: '[US] 10-komeiji6 | 美国 | 非代理·原生 | 11 · b11a57'
-  server: 137.175.82.43
-  port: 25672
-  password: dongtaiwang.com
+- name: '[SE] 10-komeiji6 | 瑞典 | 非代理·广播 | 01 · b3fbc9'
+  server: 79.108.164.182
+  port: 443
+  type: vless
+  client-fingerprint: chrome
+  uuid: 12f2c5df-affe-48f1-bd49-614288282dd1
   tls: true
-  servername: bing.com
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  up: '11'
-  down: '55'
-  auth-str: dongtaiwang.com
+  servername: swe.srv.hiddenmedia.pw
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: T-qDypPpfavzWteKpx1KjpW1USCjkBvNc6mzpRglw00
+    short-id: e496f788cd4b7402
+- name: '[IT] 10-komeiji6 | 意大利 | 代理·广播 | 01 · b4caf6'
+  server: 213.109.192.190
+  port: 443
+  type: vless
+  client-fingerprint: chrome
+  uuid: 20eb78d7-e975-4ec0-8002-aa36cdcde91e
+  network: tcp
+  tls: true
+  servername: www.ubuntu.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: bGs_UYETHOAXGOCA2hw6mr6ELRK83fNkmyXv42-DPhc
+    short-id: 4ed57c6cd3bc1096
 - type: hysteria
-  name: '[US] 10-komeiji6 | 美国 | 非代理·原生 | 10 · bbae9e'
+  name: '[US] 10-komeiji6 | 美国 | 非代理·原生 | 11 · bbae9e'
   server: 137.175.82.41
   port: 45678
   password: dongtaiwang.com
@@ -439,7 +489,7 @@ proxies:
   up: '11'
   down: '55'
   auth-str: dongtaiwang.com
-- name: '[BR] 10-komeiji6 | 巴西 | 非代理·广播 | 16 · c957fa'
+- name: '[BR] 10-komeiji6 | 巴西 | 非代理·广播 | 13 · c957fa'
   type: vmess
   server: 151.244.213.53
   port: 1270
@@ -449,7 +499,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[BR] 10-komeiji6 | 巴西 | 非代理·广播 | 06 · c9b5a7'
+- name: '[BR] 10-komeiji6 | 巴西 | 非代理·广播 | 04 · c9b5a7'
   type: ss
   server: 151.244.213.27
   port: 19999
@@ -473,7 +523,7 @@ proxies:
     path: /connect
     host: nl3.relayhub.icu
     mode: packet-up
-- name: '[BR] 10-komeiji6 | 巴西 | 非代理·广播 | 07 · d5099a'
+- name: '[BR] 10-komeiji6 | 巴西 | 非代理·广播 | 12 · d5099a'
   type: ss
   server: 151.244.213.9
   port: 19999
@@ -481,21 +531,7 @@ proxies:
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - type: hysteria
-  name: '[US] 10-komeiji6 | 美国 | 非代理·原生 | 15 · d6d5dd'
-  server: 38.174.184.194
-  port: 20022
-  password: dongtaiwang.com
-  tls: true
-  servername: bing.com
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  up: '20'
-  down: '20'
-  auth-str: dongtaiwang.com
-- type: hysteria
-  name: '[US] 10-komeiji6 | 美国 | 非代理·原生 | 02 · d70c40'
+  name: '[US] 10-komeiji6 | 美国 | 非代理·原生 | 01 · d70c40'
   server: 204.202.24.21
   port: 35678
   password: dongtaiwang.com
@@ -522,19 +558,6 @@ proxies:
   up: '100'
   down: '100'
   auth-str: dongtaiwang.com
-- name: '[BR] 10-komeiji6 | 巴西 | 非代理·广播 | 04 · e8f12c'
-  type: vless
-  server: 151.244.213.7
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  servername: cloudflare.com
-  client-fingerprint: chrome
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
 - name: '[RU] 10-komeiji6 | 俄罗斯 | 非代理·广播 | 01 · ef745d'
   type: vless
   server: 83.141.92.243
@@ -548,7 +571,7 @@ proxies:
     path: /smf-blank-nl-7827cb86c47846?smf_observe=gN9qRr7CwXqKQWso9m7P2MO48rl-OxbbQYBVfybYCuY
     headers:
       Host: 83-141-92-243.sslip.io
-- name: '[BR] 10-komeiji6 | 巴西 | 非代理·广播 | 10 · fcd2e7'
+- name: '[BR] 10-komeiji6 | 巴西 | 非代理·广播 | 16 · fcd2e7'
   type: vmess
   server: 151.244.213.62
   port: 1270

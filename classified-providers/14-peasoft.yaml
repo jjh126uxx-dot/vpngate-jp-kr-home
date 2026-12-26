@@ -5,7 +5,13 @@ proxies:
   port: 19999
   server: 45.133.192.254
   type: ss
-- name: '[DE] 14-peasoft | Telegram #18 · 0194e6'
+- name: '[PL] 14-peasoft | PL_1 · 017e48'
+  port: 443
+  server: 37.120.156.18
+  skip-cert-verify: true
+  tls: true
+  type: http
+- name: '[DE] 14-peasoft | Telegram #16 · 0194e6'
   obfs: salamander
   obfs-password: Telegram@vpnjey
   password: vpnJEY
@@ -24,6 +30,17 @@ proxies:
   type: http
   udp: true
   username: 'null'
+- alterId: '0'
+  cipher: auto
+  name: '[BR] 14-peasoft | 巴西 | BRA 9 · 02433a'
+  port: 11371
+  server: 151.244.213.33
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - cipher: aes-256-gcm
   name: '[GB] 14-peasoft | ss-GB-1626... · 02aa2e'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -46,6 +63,31 @@ proxies:
   type: http
   udp: true
   username: 'null'
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  auth_str: dongtaiwang.com
+  down: 55
+  name: '[FR] 14-peasoft | 法国 | FRA · 03eb1f'
+  port: 36699
+  protocol: udp
+  server: 163.172.117.163
+  skip-cert-verify: true
+  sni: bing.com
+  type: hysteria
+  up: 11
+  x-toolall-mihomo: true
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: '20'
+  name: '[US] 14-peasoft | US_30 · 05d9fb'
+  port: 35678
+  server: 204.202.24.22
+  skip-cert-verify: true
+  type: hysteria
+  up: '20'
+  x-toolall-mihomo: true
 - alterId: '0'
   cipher: auto
   name: '[US] 14-peasoft | 美国4 · 06521a'
@@ -64,6 +106,12 @@ proxies:
   tls: true
   type: http
   udp: true
+- name: '[NL] 14-peasoft | NL_7 · 099d59'
+  port: 443
+  server: 51.15.24.45
+  skip-cert-verify: true
+  tls: true
+  type: http
 - cipher: aes-256-gcm
   name: '[CZ] 14-peasoft | ss-CZ-1625... · 09b19f'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -93,7 +141,7 @@ proxies:
   udp: true
 - alterId: '0'
   cipher: auto
-  name: '[BR] 14-peasoft | 巴西 | BRA 8 · 0b6db8'
+  name: '[BR] 14-peasoft | 巴西 | BRA 12 · 0b6db8'
   port: 11371
   server: 151.244.213.60
   servername: xmfhlpy.com
@@ -118,11 +166,24 @@ proxies:
   sni: px.ads.linkedin.com
   type: anytls
   udp: true
-- name: '[SG] 14-peasoft | #5 · 0d9029'
+- cipher: aes-128-gcm
+  name: '[GB] 14-peasoft | ss-GB-7957... #1 · 0c36ea'
+  password: shadowsocks
+  port: 443
+  server: 141.98.101.179
+  type: ss
+- name: '[SG] 14-peasoft | #6 · 0d9029'
   password: ff7af332-575f-4078-b4cc-0c6945a90fa6
   port: 443
   server: 66.90.116.144
   sni: app.streamru30.net
+  tls: false
+  type: hysteria2
+- name: '[US] 14-peasoft | #4 · 0e4fc4'
+  password: b652305a-0c63-4527-8cb3-0ea582076124
+  port: 2443
+  server: 51.81.87.73
+  sni: rs6.freeguard.org
   tls: false
   type: hysteria2
 - name: '[RO] 14-peasoft | RO_speednode_0103 · 0f8005'
@@ -170,12 +231,6 @@ proxies:
   type: http
   udp: true
   username: 'null'
-- cipher: chacha20-ietf-poly1305
-  name: '[NL] 14-peasoft | ss-NL-1400... · 11ac8b'
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-  port: 8080
-  server: 178.83.185.156
-  type: ss
 - name: '[NL] 14-peasoft | NL_speednode_0059 · 11e3c4'
   password: 'null'
   port: 9002
@@ -185,22 +240,6 @@ proxies:
   type: http
   udp: true
   username: 'null'
-- alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  name: '[US] 14-peasoft | 美国 | USA #2 · 11f1e8'
-  network: ws
-  port: 443
-  server: 104.18.99.69
-  servername: xx.jimobenpao.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts:
-    headers:
-      Host: xx.jimobenpao.com
-    path: /
 - name: '[NL] 14-peasoft | 荷兰_speednode_0019 · 1202c8'
   port: 19362
   server: 51.159.225.197
@@ -208,6 +247,16 @@ proxies:
   tls: true
   type: http
   udp: true
+- name: '[US] 14-peasoft | US_speednode_0254 · 121608'
+  password: 'null'
+  port: 9002
+  server: 138.199.35.198
+  skip-cert-verify: true
+  sni: 138.199.35.198
+  tls: true
+  type: http
+  udp: true
+  username: 'null'
 - name: '[RO] 14-peasoft | RO_speednode_0101 · 121d98'
   port: 9002
   server: 193.176.84.36
@@ -229,25 +278,38 @@ proxies:
   server: 8.216.16.102
   type: ss
 - cipher: aes-256-gcm
-  name: '[FR] 14-peasoft | ss-FR-1615... #1 · 12add0'
+  name: '[FR] 14-peasoft | ss-FR-1615... · 12add0'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 167.17.64.27
   type: ss
 - cipher: aes-256-gcm
-  name: '[DE] 14-peasoft | ss-DE-1626... #7 · 132b3e'
+  name: '[DE] 14-peasoft | 德国 | DEU #1 · 132b3e'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 82.153.62.145
   type: ss
+  udp: true
+- name: '[AU] 14-peasoft | 澳大利亚 | AUS #1 · 138382'
+  network: ws
+  port: 8443
+  server: 203.57.51.177
+  tls: false
+  type: vless
+  udp: true
+  uuid: cc6d1712-d08a-4462-b468-772f3aa772d9
+  ws-opts:
+    headers:
+      Host: 203.57.51.177
+    path: /
 - cipher: aes-256-gcm
-  name: '[CA] 14-peasoft | ss-CA-1625... #4 · 14a0e7'
+  name: '[CA] 14-peasoft | ss- #2 · 14a0e7'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 178.93.212.153
   type: ss
 - cipher: aes-256-gcm
-  name: '[JP] 14-peasoft | ss-JP-1625... #17 · 15504c'
+  name: '[JP] 14-peasoft | ss-JP-1625... #18 · 15504c'
   password: '123456'
   port: 5555
   server: 47.74.18.249
@@ -259,6 +321,17 @@ proxies:
   tls: true
   type: http
   udp: true
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: '20'
+  name: '[US] 14-peasoft | US_32 · 15b3cf'
+  port: 25674
+  server: 38.174.184.195
+  skip-cert-verify: true
+  type: hysteria
+  up: '20'
+  x-toolall-mihomo: true
 - name: '[NL] 14-peasoft | NL_speednode_0052 · 16421a'
   port: 9002
   server: 84.17.47.124
@@ -270,7 +343,7 @@ proxies:
   - h3
   auth-str: dongtaiwang.com
   down: 55 Mbps
-  name: '[FR] 14-peasoft | #2 · 168ad1'
+  name: '[FR] 14-peasoft | FR_2 · 168ad1'
   port: 33221
   protocol: udp
   server: 62.210.70.191
@@ -279,23 +352,12 @@ proxies:
   type: hysteria
   up: 11 Mbps
 - cipher: aes-256-gcm
-  name: '[BR] 14-peasoft | ss-BR-1627... #1 · 16baa3'
+  name: '[BR] 14-peasoft | 巴西 | BRA #3 · 16baa3'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 151.244.213.54
   type: ss
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
-  down: 55
-  name: '[FR] 14-peasoft | 法国 | FRA 2 · 16dbbf'
-  port: 36699
-  protocol: udp
-  server: 163.172.117.163
-  skip-cert-verify: true
-  type: hysteria
-  up: 11
+  udp: true
 - name: '[NL] 14-peasoft | NL_speednode_0050 · 172ff4'
   password: 'null'
   port: 9002
@@ -305,6 +367,12 @@ proxies:
   type: http
   udp: true
   username: 'null'
+- name: '[MX] 14-peasoft | MX_2 · 192009'
+  password: VvUAFi2E
+  port: 62000
+  server: 72.57.228.30
+  type: socks5
+  username: UBXich0K
 - name: '[RO] 14-peasoft | RO_speednode_0073 · 1975c5'
   port: 9002
   server: 193.176.84.16
@@ -334,6 +402,26 @@ proxies:
   tls: true
   type: http
   udp: true
+- cipher: aes-256-gcm
+  name: '[DE] 14-peasoft | DE_13 · 1b1cc1'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 64.204.147.90
+  type: ss
+  udp: true
+- alterId: '0'
+  cipher: auto
+  name: '[BR] 14-peasoft | 巴西 | BRA #12 · 1b8196'
+  network: tcp
+  port: 11371
+  server: 151.244.213.60
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
 - name: '[RO] 14-peasoft | RO_speednode_0092 · 1c55b6'
   port: 9002
   server: 193.176.84.39
@@ -341,8 +429,18 @@ proxies:
   tls: true
   type: http
   udp: true
+- alterId: '0'
+  cipher: auto
+  name: '[US] 14-peasoft | 美国 | USA 5 · 1d576e'
+  port: 1270
+  server: 38.86.135.39
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - cipher: aes-256-gcm
-  name: '[JP] 14-peasoft | ss-JP-1625... #10 · 1d75ae'
+  name: '[JP] 14-peasoft | ss-JP-1625... #12 · 1d75ae'
   password: '123456'
   port: 5555
   server: 8.216.18.170
@@ -355,7 +453,7 @@ proxies:
   sni: www.biliimg.com
   type: trojan
 - cipher: chacha20-ietf-poly1305
-  name: '[NL] 14-peasoft | ss-NL-1452... #2 · 1e2aad'
+  name: '[NL] 14-peasoft | ss-NL-1452... #3 · 1e2aad'
   password: k1dBOmOB4oqi7Ump37a1bQ
   port: 8080
   server: 193.29.139.198
@@ -379,6 +477,12 @@ proxies:
   port: 19999
   server: 216.122.186.45
   type: ss
+- name: '[SG] 14-peasoft | SG_3 · 210860'
+  password: c0a34a
+  port: 62000
+  server: 66.80.2.252
+  type: socks5
+  username: usereb7d
 - cipher: chacha20-ietf-poly1305
   name: '[NL] 14-peasoft | ss-NL-1510... · 212181'
   password: oZIoA69Q8yhcQV8ka3Pa3A
@@ -394,6 +498,26 @@ proxies:
   type: http
   udp: true
   username: 'null'
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: unsafe
+  encryption: mlkem768x25519plus.native.0rtt.LwKhz4TCnv9sz8Rwkf8MP7dn9SQVb7MYNIWF9QcCsAc
+  name: '[US] 14-peasoft | US_2 · 220d28'
+  network: xhttp
+  port: 443
+  server: 188.114.98.0
+  servername: usir.vgs.net.tr
+  tls: true
+  type: vless
+  udp: true
+  uuid: b9e92e24-c983-4e6d-9b9f-f36fc8d29ee7
+  xhttp-opts:
+    host: usir.vgs.net.tr
+    mode: auto
+    path: /requestdatasources
+    x-padding-bytes: 100-1000
+  xudp: true
 - name: '[US] 14-peasoft | US_speednode_0189 · 22a2bf'
   password: 'null'
   port: 9002
@@ -411,6 +535,18 @@ proxies:
   tls: true
   type: http
   udp: true
+- name: '[US] 14-peasoft | 美国 | USA #2 · 2372df'
+  network: ws
+  port: 8443
+  server: 146.235.213.231
+  tls: false
+  type: vless
+  udp: true
+  uuid: 1a7bd342-f410-4d08-bd52-124ac97f01df
+  ws-opts:
+    headers:
+      Host: 146.235.213.231
+    path: /
 - name: '[SG] 14-peasoft | SG_speednode_0143 · 237e11'
   port: 443
   server: 154.26.138.246
@@ -436,20 +572,6 @@ proxies:
   skip-cert-verify: true
   tls: true
   type: http
-  udp: true
-- ip: 172.16.0.2/32
-  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
-  mtu: 1280
-  name: '[US] 14-peasoft | US_1 · 267e61'
-  port: 908
-  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
-  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
-  reserved:
-  - 0
-  - 0
-  - 0
-  server: 8.6.112.58
-  type: wireguard
   udp: true
 - cipher: aes-256-gcm
   name: '[FR] 14-peasoft | ss-FR-1625... · 26e2e7'
@@ -483,6 +605,21 @@ proxies:
   tls: true
   type: http
   udp: true
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: '20'
+  name: '[US] 14-peasoft | US_29 · 28814b'
+  password: dongtaiwang.com
+  port: 35678
+  server: 204.202.24.22
+  servername: www.bing.com
+  skip-cert-verify: true
+  sni: www.bing.com
+  tls: true
+  type: hysteria
+  up: '20'
+  x-toolall-mihomo: true
 - name: '[NL] 14-peasoft | NL_speednode_0056 · 288b8d'
   port: 9002
   server: 84.17.47.123
@@ -496,18 +633,6 @@ proxies:
   port: 19999
   server: 198.244.201.129
   type: ss
-- name: '[US] 14-peasoft | 美国 | USA #6 · 29d24d'
-  network: ws
-  port: 443
-  server: 192.9.150.46
-  tls: false
-  type: vless
-  udp: true
-  uuid: ac1b5675-ee9a-4501-82e9-49f1944d7aa0
-  ws-opts:
-    headers:
-      Host: 192.9.150.46
-    path: /
 - name: '[NL] 14-peasoft | NL_speednode_0061 · 2a1df5'
   port: 9002
   server: 84.17.47.150
@@ -590,7 +715,7 @@ proxies:
   type: vless
   uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
 - cipher: aes-256-gcm
-  name: '[AU] 14-peasoft | ss-AU-1625... · 2ded26'
+  name: '[AU] 14-peasoft | ss · 2ded26'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 158.173.18.209
@@ -621,7 +746,7 @@ proxies:
   server: 45.159.13.9
   type: ss
 - cipher: aes-256-gcm
-  name: '[CA] 14-peasoft | ss-CA-1625... #5 · 2f3846'
+  name: '[CA] 14-peasoft | ss-CA-1625... #4 · 2f3846'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 178.93.212.72
@@ -629,7 +754,7 @@ proxies:
 - alpn:
   - http/1.1
   client-fingerprint: chrome
-  name: '[DE] 14-peasoft | vless-DE-1... #3 · 2fd966'
+  name: '[DE] 14-peasoft | vless-DE-1... #4 · 2fd966'
   network: ws
   port: 443
   server: icook.hk
@@ -641,22 +766,25 @@ proxies:
     headers:
       Host: xx.jimobenpao.com
     path: /
-- encryption: mlkem768x25519plus.native.0rtt.Eo1Ivu7F9ccWpcMaZHHcB0tD5jk9xATf51LoXF0ChlI
-  http-opts:
-    headers:
-      Host:
-      - tgju.org//?Telegram---@iranping24---@iranping24---@iranping24---@iranping24---@iranping24---@iranping24---@iranping24/
-    method: GET
-    path:
-    - /
-  name: '[DE] 14-peasoft | 德国 | DEU #16 · 3005f0'
-  network: http
-  port: 2091
-  server: 83ba93671d.xorvia.ir
-  tls: false
-  type: vless
+- cipher: aes-256-gcm
+  name: '[NL] 14-peasoft | ss-NL-1565... · 30ebe0'
+  password: iOaIXNsQXVIxwmkY
+  port: 8388
+  server: 140.82.56.38
+  type: ss
+- alterId: '0'
+  cipher: auto
+  name: '[BR] 14-peasoft | 巴西 | BRA #13 · 310c4c'
+  network: tcp
+  port: 1270
+  server: 151.244.213.62
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
   udp: true
-  uuid: 152a0c84-82e4-4013-87f0-9389077dcb70
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
 - name: '[US] 14-peasoft | US_speednode_0279 · 322e78'
   password: e4b72b531a2d10900519
   port: 443
@@ -735,15 +863,6 @@ proxies:
   port: 8388
   server: 57.131.27.21
   type: ss
-- name: '[US] 14-peasoft | US_speednode_0254 · 36cf94'
-  password: 'null'
-  port: 9002
-  server: 138.199.35.198
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  username: 'null'
 - cipher: chacha20-ietf-poly1305
   name: '[RU] 14-peasoft | ss-RU-1490... · 36e91a'
   password: LNc9h/4NA9Q6ZHNeYHoT5X/fR9aoE9KQR1SWhVDHBog=
@@ -774,6 +893,17 @@ proxies:
   tls: true
   type: http
   udp: true
+- alterId: '0'
+  cipher: auto
+  name: '[BR] 14-peasoft | 巴西 | BRA 11 · 39b03f'
+  port: 1270
+  server: 151.244.213.53
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - cipher: aes-256-gcm
   name: '[FR] 14-peasoft | ss-FR-1626... · 3b4997'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -788,6 +918,12 @@ proxies:
   tls: true
   type: http
   udp: true
+- name: '[JP] 14-peasoft | JP_1 · 3c19fa'
+  password: ZWCdC3C1
+  port: 42000
+  server: 103.248.150.166
+  type: socks5
+  username: x0dM1dTw
 - name: '[SG] 14-peasoft | SG_speednode_0133 · 3d0849'
   port: 443
   server: 154.26.138.166
@@ -834,22 +970,13 @@ proxies:
   type: http
   udp: true
   username: 'null'
-- name: '[US] 14-peasoft | #4 · 3ffb4f'
+- name: '[US] 14-peasoft | #5 · 3ffb4f'
   password: d4ca9415f0eac7897472e1e5b86d2e96
   port: 443
   server: 50.7.38.243
   sni: promo.betust.net
   tls: false
   type: hysteria2
-- name: '[US] 14-peasoft | US_speednode_0215 · 401f06'
-  password: 'null'
-  port: 9002
-  server: 138.199.35.217
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  username: 'null'
 - name: '[DE] 14-peasoft | 德国_speednode_0011 · 408e90'
   port: 9002
   server: 158.173.154.1
@@ -864,7 +991,7 @@ proxies:
   server: 123.31.38.177
   type: ss
 - cipher: aes-256-gcm
-  name: '[SG] 14-peasoft | ss-SG-1615... #1 · 41d95f'
+  name: '[SG] 14-peasoft | ss- #10 · 41d95f'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 149.88.107.74
@@ -896,7 +1023,7 @@ proxies:
 - alpn:
   - http/1.1
   client-fingerprint: chrome
-  name: '[SG] 14-peasoft | vless-SG-1... #2 · 428f25'
+  name: '[SG] 14-peasoft | vless-SG-1... #3 · 428f25'
   network: ws
   port: 443
   server: 172.66.0.172
@@ -932,7 +1059,7 @@ proxies:
 - alpn:
   - http/1.1
   client-fingerprint: chrome
-  name: '[US] 14-peasoft | vless-US-1... #7 · 43d10c'
+  name: '[US] 14-peasoft | vless-US-1... #8 · 43d10c'
   network: ws
   port: 443
   server: 162.159.153.209
@@ -945,7 +1072,7 @@ proxies:
       Host: xx.jimobenpao.com
     path: /
 - cipher: aes-256-gcm
-  name: '[BR] 14-peasoft | 巴西 | BRA #3 · 44ec5c'
+  name: '[BR] 14-peasoft | 巴西 | BRA #2 · 44ec5c'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 151.244.213.45
@@ -955,7 +1082,7 @@ proxies:
   - h3
   auth-str: dongtaiwang.com
   down: 20 Mbps
-  name: '[US] 14-peasoft | US_1 · 45fbc5'
+  name: '[US] 14-peasoft | US_4 · 45fbc5'
   port: 35678
   protocol: udp
   server: 204.202.24.21
@@ -995,15 +1122,8 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[NO] 14-peasoft | trojan-NO-... · 4882da'
-  password: 4e9ba37c-f557-4f30-9603-7be27810b617
-  port: 55619
-  server: 152.175.12.244
-  skip-cert-verify: true
-  sni: www.biliimg.com
-  type: trojan
 - cipher: aes-256-gcm
-  name: '[JP] 14-peasoft | ss-JP-1625... #12 · 49da90'
+  name: '[JP] 14-peasoft | ss-JP-1625... #13 · 49da90'
   password: '123456'
   port: 5555
   server: 8.216.6.223
@@ -1062,6 +1182,19 @@ proxies:
   port: 19999
   server: 178.93.212.198
   type: ss
+- alterId: '0'
+  cipher: auto
+  name: '[DE] 14-peasoft | 德国 | DEU #3 · 4c6c18'
+  network: tcp
+  port: 1270
+  server: 64.204.147.161
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
 - name: '[GB] 14-peasoft | trojan-GB-... · 4cae9d'
   password: e2f2d48f-de70-4854-a877-61accde2ede8
   port: 55619
@@ -1069,6 +1202,16 @@ proxies:
   skip-cert-verify: true
   sni: www.biliimg.com
   type: trojan
+- name: '[MX] 14-peasoft | MX_1 | B007-260618 · 4d06c3'
+  password: KsPAxZGn
+  port: 42000
+  server: 94.194.166.52
+  skip-cert-verify: true
+  sub_tag: B007-260618
+  type: socks5
+  udp: true
+  username: userLRgK
+  x-toolall-mihomo: true
 - alpn:
   - h2
   client-fingerprint: chrome
@@ -1095,12 +1238,11 @@ proxies:
   server: 93.177.115.99
   type: ss
 - cipher: aes-256-gcm
-  name: '[DE] 14-peasoft | DE_5 · 4e75fc'
+  name: '[DE] 14-peasoft | ss-DE-1627... · 4e75fc'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 152.233.20.235
   type: ss
-  udp: true
 - name: '[RO] 14-peasoft | RO_speednode_0097 · 4fa450'
   password: None
   port: 9002
@@ -1109,6 +1251,17 @@ proxies:
   tls: true
   type: http
   udp: true
+- alterId: '0'
+  cipher: auto
+  name: '[DE] 14-peasoft | 德国 | DEU 6 · 50a4d5'
+  port: 11371
+  server: 64.204.147.69
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - cipher: chacha20-ietf-poly1305
   name: '[NL] 14-peasoft | ss-NL-1564... · 512182'
   password: oZIoA69Q8yhcQV8ka3Pa3A
@@ -1129,12 +1282,6 @@ proxies:
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 178.93.212.27
-  type: ss
-- cipher: chacha20-ietf-poly1305
-  name: '[NL] 14-peasoft | ss-NL-1394... · 51c3b1'
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  port: 8080
-  server: 82.38.31.201
   type: ss
 - cipher: aes-256-gcm
   name: '[US] 14-peasoft | ss-US-1626... · 51ef13'
@@ -1157,6 +1304,23 @@ proxies:
     headers:
       Host: xx.jimobenpao.com
     path: /
+- encryption: none
+  name: '[DE] 14-peasoft | DE_6 · 5323d7'
+  network: ws
+  port: 443
+  server: 37.120.188.7
+  type: vless
+  udp: true
+  uuid: 64e6830d-b8f2-47bf-9cf2-3145daa7d4ff
+  ws-opts:
+    early-data-header-name: Sec-WebSocket-Protocol
+    headers:
+      Host: 37.120.188.7
+      User-Agent: Mozilla/5.0 (Linux; Android 7.0; SM-J710F Build/NRD90M) AppleWebKit/537.36
+        (KHTML, like Gecko) Chrome/62.0.3202.84 Mobile Safari/537.36
+    max-early-data: 2560
+    path: /
+  xudp: true
 - cipher: aes-256-gcm
   name: '[JP] 14-peasoft | ss-JP-1625... #20 · 5426a7'
   password: '123456'
@@ -1170,6 +1334,23 @@ proxies:
   tls: true
   type: http
   udp: true
+- name: '[SG] 14-peasoft | SG_4 · 564372'
+  port: 9443
+  server: 149.88.99.209
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  x-toolall-mihomo: true
+- name: '[US] 14-peasoft | US_36 | R002-260618 · 56db9a'
+  port: 9002
+  server: 138.199.35.201
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+  x-toolall-mihomo: true
 - name: '[US] 14-peasoft | US_speednode_0219 · 5703d7'
   port: 9002
   server: 138.199.35.202
@@ -1187,7 +1368,7 @@ proxies:
   type: hysteria2
 - alterId: '0'
   cipher: auto
-  name: '[DE] 14-peasoft | 德国 | DEU 8 · 58586b'
+  name: '[DE] 14-peasoft | 德国 | DEU 7 · 58586b'
   port: 1270
   server: 64.204.147.89
   servername: xmfhlpy.com
@@ -1197,7 +1378,7 @@ proxies:
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - cipher: aes-256-gcm
-  name: '[US] 14-peasoft | ss-US-1627... · 58ed14'
+  name: '[US] 14-peasoft | ss- #12 · 58ed14'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 216.106.176.112
@@ -1209,13 +1390,13 @@ proxies:
   server: 93.177.115.18
   type: ss
 - cipher: chacha20-ietf-poly1305
-  name: '[NL] 14-peasoft | ss-NL-1452... #1 · 5a9120'
+  name: '[NL] 14-peasoft | ss- #9 · 5a9120'
   password: k1dBOmOB4oqi7Ump37a1bQ
   port: 8080
   server: 82.38.31.216
   type: ss
 - cipher: aes-256-gcm
-  name: '[JP] 14-peasoft | ss- #1 · 5acf80'
+  name: '[JP] 14-peasoft | ss-JP-1625... #11 · 5acf80'
   password: '123456'
   port: 5555
   server: 8.216.6.19
@@ -1268,39 +1449,6 @@ proxies:
   type: http
   udp: true
   username: 'null'
-- client-fingerprint: chrome
-  name: '[AM] 14-peasoft | 亚美尼亚 | ESP #1 · 5dda8a'
-  network: xhttp
-  port: 443
-  server: es1.efv.me
-  servername: es1.efv.me
-  tls: true
-  type: vless
-  udp: true
-  uuid: a44e64bc-72fb-41e6-97ac-54ab1b97d7b9
-  xhttp-opts:
-    host: es1.efv.me
-    mode: stream-one
-    path: /api/v2/upload/3fbb8f8682ada65ff65a0ae3
-- cipher: 2022-blake3-chacha20-poly1305
-  name: '[DE] 14-peasoft | 德国 | DEU #13 · 5e202c'
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  port: 443
-  server: 47.254.142.167
-  type: ss
-  udp: true
-- name: '[DE] 14-peasoft | 德国 | DEU #4 · 5f1f5b'
-  network: ws
-  port: 443
-  server: 152.53.33.156
-  tls: false
-  type: vless
-  udp: true
-  uuid: 9056b54b-fee1-4c05-a7a2-bacfb296eb7a
-  ws-opts:
-    headers:
-      Host: 152.53.33.156
-    path: /
 - name: '[US] 14-peasoft | US_speednode_0214 · 60020c'
   password: None
   port: 9002
@@ -1310,12 +1458,37 @@ proxies:
   type: http
   udp: true
   username: 'null'
+- name: '[US] 14-peasoft | US_42 · 605aca'
+  port: 9443
+  server: 152.233.50.145
+  skip-cert-verify: true
+  tls: true
+  type: http
 - cipher: aes-256-gcm
   name: '[CH] 14-peasoft | ss-CH-1625... · 607624'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 186.190.215.60
   type: ss
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  encryption: mlkem768x25519plus.native.0rtt.A_psvzh6n6k3UZf8H4iv3sJF8Q5CY7HWxIqSyQy_akg
+  name: '[DE] 14-peasoft | DE_5 · 60c8e6'
+  network: xhttp
+  port: 443
+  server: 510c2143.wetaeach.ir
+  servername: up.arvanpc.site
+  tls: true
+  type: vless
+  udp: true
+  uuid: 53594aba-9128-4b89-b7c8-43f04dda950b
+  xhttp-opts:
+    host: up.arvanpc.site
+    mode: packet-up
+    path: /test-xhttp
+  xudp: true
 - name: '[RO] 14-peasoft | RO_speednode_0078 · 60ca8c'
   password: 'null'
   port: 9002
@@ -1332,28 +1505,24 @@ proxies:
   tls: true
   type: http
   udp: true
-- alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  name: '[SG] 14-peasoft | 新加坡 | 新加坡 #9 · 621ee5'
-  network: ws
-  port: 443
-  server: 172.67.67.89
-  servername: xx.jimobenpao.com
-  tls: true
-  type: vless
+- cipher: aes-256-gcm
+  name: '[US] 14-peasoft | 美国 | USA #1 · 62949f'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 38.86.135.39
+  type: ss
   udp: true
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts:
-    headers:
-      Host: xx.jimobenpao.com
-    path: /
 - cipher: aes-256-gcm
   name: '[SE] 14-peasoft | ss-SE-1626... #2 · 62ac47'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 151.247.88.27
   type: ss
+- name: '[CM] 14-peasoft | CM_1 · 63c6a1'
+  port: 8084
+  server: 102.244.78.61
+  skip-cert-verify: true
+  type: http
 - name: '[US] 14-peasoft | US_speednode_0248 · 63d756'
   password: None
   port: 9002
@@ -1362,12 +1531,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- cipher: chacha20-ietf-poly1305
-  name: '[NL] 14-peasoft | ss-NL-1451... · 63d935'
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  port: 8080
-  server: 82.38.31.178
-  type: ss
 - name: '[DE] 14-peasoft | DE_speednode_0006 · 63f149'
   password: None
   port: 443
@@ -1376,13 +1539,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[ZA] 14-peasoft | trojan-ZA-... · 642903'
-  password: 02bc16fa-86f3-4f12-8d83-132264bfd20d
-  port: 55619
-  server: 152.175.12.244
-  skip-cert-verify: true
-  sni: www.biliimg.com
-  type: trojan
 - name: '[US] 14-peasoft | US_speednode_0267 · 644a10'
   password: None
   port: 9002
@@ -1398,7 +1554,7 @@ proxies:
   server: 67.220.74.31
   type: ss
 - cipher: aes-256-gcm
-  name: '[DE] 14-peasoft | ss-DE-1626... #5 · 65217f'
+  name: '[DE] 14-peasoft | ss- #3 · 65217f'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 82.153.62.99
@@ -1431,6 +1587,14 @@ proxies:
   type: http
   udp: true
   username: 'null'
+- name: '[EC] 14-peasoft | EC_1 · 68106c'
+  port: 9443
+  server: 38.165.231.71
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  x-toolall-mihomo: true
 - cipher: aes-256-gcm
   name: '[IT] 14-peasoft | ss-IT-1625... · 686d03'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -1464,7 +1628,7 @@ proxies:
 - alpn:
   - http/1.1
   client-fingerprint: chrome
-  name: '[JP] 14-peasoft | vless-JP-1... #1 · 69f8cd'
+  name: '[JP] 14-peasoft | vless-JP-1... #2 · 69f8cd'
   network: ws
   port: 443
   server: 172.64.150.17
@@ -1485,7 +1649,7 @@ proxies:
   udp: true
 - alterId: '0'
   cipher: auto
-  name: '[BR] 14-peasoft | 巴西 | BRA 2 · 6ba9e4'
+  name: '[BR] 14-peasoft | 巴西 | BRA 10 · 6ba9e4'
   port: 11371
   server: 151.244.213.42
   servername: xmfhlpy.com
@@ -1501,18 +1665,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[US] 14-peasoft | 美国 | USA #8 · 6d717d'
-  network: ws
-  port: 8443
-  server: 45.61.188.158
-  tls: false
-  type: vless
-  udp: true
-  uuid: 609a5fff-733e-4ceb-b8c5-fb5b6da89382
-  ws-opts:
-    headers:
-      Host: 45.61.188.158
-    path: /
 - name: '[US] 14-peasoft | US_speednode_0229 · 6d791f'
   password: 'null'
   port: 9002
@@ -1533,18 +1685,7 @@ proxies:
   username: 'null'
 - alterId: '0'
   cipher: auto
-  name: '[BR] 14-peasoft | 巴西 | ARE · 6de63d'
-  port: 11371
-  server: 151.244.213.24
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alterId: '0'
-  cipher: auto
-  name: '[DE] 14-peasoft | 德国 | DEU 12 · 6e1762'
+  name: '[DE] 14-peasoft | 德国 | DEU 5 · 6e1762'
   port: 1270
   server: 64.204.147.53
   servername: xmfhlpy.com
@@ -1572,26 +1713,8 @@ proxies:
   port: 19999
   server: 178.93.212.36
   type: ss
-- name: '[SG] 14-peasoft | 新加坡 | SGP #1 · 704f68'
-  network: ws
-  port: 8443
-  server: 138.2.100.146
-  tls: false
-  type: vless
-  udp: true
-  uuid: 4e45bb9e-df5c-430d-8204-d43b12ae528a
-  ws-opts:
-    headers:
-      Host: 138.2.100.146
-    path: /
 - cipher: chacha20-ietf-poly1305
-  name: '[KR] 14-peasoft | ss- #2 · 712da3'
-  password: '12242'
-  port: 10099
-  server: 115.161.136.145
-  type: ss
-- cipher: chacha20-ietf-poly1305
-  name: '[NL] 14-peasoft | ss- #4 · 715c17'
+  name: '[NL] 14-peasoft | ss-NL-1452... #1 · 715c17'
   password: k1dBOmOB4oqi7Ump37a1bQ
   port: 8080
   server: 82.38.31.207
@@ -1620,7 +1743,7 @@ proxies:
   type: http
   udp: true
 - cipher: aes-256-gcm
-  name: '[MY] 14-peasoft | ss- #3 · 74045c'
+  name: '[MY] 14-peasoft | ss-MY-1625... · 74045c'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 152.233.3.33
@@ -1655,6 +1778,11 @@ proxies:
   port: 19999
   server: 23.162.152.22
   type: ss
+- name: '[NL] 14-peasoft | NL_6 · 760141'
+  port: 1007
+  server: 57.128.231.218
+  skip-cert-verify: true
+  type: socks5
 - name: '[US] 14-peasoft | US_speednode_0207 · 76842b'
   password: None
   port: 9002
@@ -1688,22 +1816,22 @@ proxies:
   type: http
   udp: true
 - cipher: aes-256-gcm
-  name: '[JP] 14-peasoft | ss-JP-1625... #11 · 780a73'
+  name: '[JP] 14-peasoft | ss- #7 · 780a73'
   password: '123456'
   port: 5555
   server: 8.211.130.59
   type: ss
-- name: '[US] 14-peasoft | 美国 | USA #3 · 79b541'
+- name: '[US] 14-peasoft | 美国 | USA #3 · 784de6'
   network: ws
-  port: 8443
-  server: 209.141.46.247
+  port: 443
+  server: 152.67.255.223
   tls: false
   type: vless
   udp: true
-  uuid: 9b5d497d-06fd-4a0a-b4de-650d1a21e384
+  uuid: 21c3e20d-f0e2-4d6c-b489-bc8801686fed
   ws-opts:
     headers:
-      Host: 209.141.46.247
+      Host: 152.67.255.223
     path: /
 - name: '[RO] 14-peasoft | RO_speednode_0111 · 7acf6a'
   port: 9002
@@ -1712,20 +1840,12 @@ proxies:
   tls: true
   type: http
   udp: true
-- client-fingerprint: chrome
-  name: '[IT] 14-peasoft | 意大利 | ITA #2 · 7b1162'
-  network: ws
-  port: 7443
-  server: 201.24.113.15
-  servername: rockdash113.argonaft2.online
-  tls: true
-  type: vless
-  udp: true
-  uuid: 69d4ab17-6127-4dd2-a5da-b583f29c1993
-  ws-opts:
-    headers:
-      Host: rockdash113.argonaft2.online
-    path: /api
+- cipher: aes-256-gcm
+  name: '[US] 14-peasoft | US_3 · 7add72'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 23.108.41.72
+  type: ss
 - cipher: aes-256-gcm
   name: '[SG] 14-peasoft | 新加坡2 · 7b7683'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -1747,6 +1867,12 @@ proxies:
   tls: true
   type: http
   udp: true
+- cipher: aes-128-gcm
+  name: '[GB] 14-peasoft | ss-GB-9184... · 7e6f84'
+  password: shadowsocks
+  port: 443
+  server: 141.98.101.181
+  type: ss
 - client-fingerprint: firefox
   name: '[EE] 14-peasoft | 爱沙尼亚 | EST #2 · 7fe1d4'
   network: xhttp
@@ -1768,17 +1894,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: '100'
-  name: '[US] 14-peasoft | US_2 · 805eb2'
-  port: 35678
-  server: 204.202.24.20
-  skip-cert-verify: true
-  type: hysteria
-  up: '100'
-  x-toolall-mihomo: true
 - name: '[FR] 14-peasoft | trojan-FR-... · 8165bb'
   password: ca51d8ac-3ad4-4266-b038-bfc478c068d5
   port: 55619
@@ -1787,7 +1902,7 @@ proxies:
   sni: www.biliimg.com
   type: trojan
 - cipher: chacha20-ietf-poly1305
-  name: '[NL] 14-peasoft | ss- #5 · 8197cd'
+  name: '[NL] 14-peasoft | ss-NL-1452... #2 · 8197cd'
   password: k1dBOmOB4oqi7Ump37a1bQ
   port: 8080
   server: 82.38.31.203
@@ -1841,7 +1956,7 @@ proxies:
   sni: www.biliimg.com
   type: trojan
 - cipher: aes-256-gcm
-  name: '[US] 14-peasoft | 美国 | USA #5 · 83fc23'
+  name: '[US] 14-peasoft | ss-US-1627... #2 · 83fc23'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 66.163.114.246
@@ -1881,13 +1996,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[AU] 14-peasoft | trojan-AU-... · 872b33'
-  password: e9e6f86b-d4fe-4f3a-9d4a-d2cf7e0febc1
-  port: 55619
-  server: 152.175.12.244
-  skip-cert-verify: true
-  sni: www.biliimg.com
-  type: trojan
 - name: '[PL] 14-peasoft | trojan-PL-... · 87d285'
   password: 9a08e96f-d240-4464-aa11-9303fe9af3bf
   port: 55619
@@ -1953,6 +2061,12 @@ proxies:
   port: 19999
   server: 142.202.51.22
   type: ss
+- name: '[VN] 14-peasoft | VN_1 · 8c5e13'
+  password: 480w0Yy4
+  port: 62000
+  server: 221.133.22.195
+  type: socks5
+  username: KUs4xRXd
 - cipher: aes-256-gcm
   name: '[ES] 14-peasoft | ss-ES-1625... · 8d99ed'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -1974,24 +2088,10 @@ proxies:
   port: 5555
   server: 8.216.9.151
   type: ss
-- client-fingerprint: firefox
-  name: '[AT] 14-peasoft | 奥地利 | AUT #1 · 8e8142'
-  network: xhttp
-  port: 8443
-  server: austria3.tofreedom.ru
-  servername: austria3.tofreedom.ru
-  tls: true
-  type: vless
-  udp: true
-  uuid: 0cbc7167-5ac4-54f0-a4b9-f5c72dc77bc7
-  xhttp-opts:
-    host: austria3.tofreedom.ru
-    mode: auto
-    path: /
 - alpn:
   - http/1.1
   client-fingerprint: chrome
-  name: '[US] 14-peasoft | vless-US-1... · 92791a'
+  name: '[US] 14-peasoft | vless-US-1... #1 · 92791a'
   network: ws
   port: 443
   server: cu.877774.xyz
@@ -2022,21 +2122,41 @@ proxies:
   tls: true
   type: http
   udp: true
-- alterId: '0'
-  cipher: auto
-  name: '[US] 14-peasoft | 美国 | USA #7 · 93f319'
-  network: tcp
-  port: 55590
-  server: hs.tkgcloud.cn
-  tls: false
-  type: vmess
-  uuid: 0ce793cc-4078-4518-960a-892130488fd0
+- encryption: mlkem768x25519plus.native.0rtt.dIlH-v3d-enHj-08NhFX4933gydT5aJel7JfzEnXhXM
+  http-opts:
+    headers:
+      Host:
+      - tgju.org
+    path:
+    - /api/v1/stream
+  name: '[DE] 14-peasoft | DE_4 · 93db5a'
+  network: http
+  port: 80
+  server: vroute.noafra.ir
+  type: vless
+  udp: true
+  uuid: 333f362a-d02f-4edb-b4da-0341666c6763
+  xudp: true
 - name: '[RO] 14-peasoft | RO_speednode_0107 · 94976b'
   port: 9002
   server: 193.176.84.18
   skip-cert-verify: true
   tls: true
   type: http
+  udp: true
+- ip: 172.16.0.2/32
+  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
+  mtu: 1280
+  name: '[US] 14-peasoft | US_2 · 95285f'
+  port: 928
+  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  reserved:
+  - 0
+  - 0
+  - 0
+  server: 8.6.112.23
+  type: wireguard
   udp: true
 - cipher: aes-256-gcm
   name: '[CH] 14-peasoft | ss-CH-1625... #4 · 95d36c'
@@ -2099,7 +2219,7 @@ proxies:
   server: 51.222.12.127
   type: ss
 - cipher: aes-256-gcm
-  name: '[DE] 14-peasoft | ss-DE-1626... #6 · 98a648'
+  name: '[DE] 14-peasoft | ss-DE-1626... #5 · 98a648'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 82.153.62.18
@@ -2152,6 +2272,19 @@ proxies:
   tls: true
   type: http
   udp: true
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: 55 Mbps
+  name: '[US] 14-peasoft | US_41 · 9b63f6'
+  port: 25672
+  protocol: udp
+  server: 137.175.82.41
+  skip-cert-verify: true
+  sni: bing.com
+  type: hysteria
+  up: 11 Mbps
+  x-toolall-mihomo: true
 - cipher: aes-256-gcm
   name: '[HK] 14-peasoft | ss-HK-1625... · 9bdcb6'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -2166,7 +2299,7 @@ proxies:
   tls: false
   type: hysteria2
 - cipher: aes-256-gcm
-  name: '[JP] 14-peasoft | ss-JP-1625... #13 · 9e4dfa'
+  name: '[JP] 14-peasoft | ss-JP-1625... #14 · 9e4dfa'
   password: '123456'
   port: 5555
   server: 47.74.17.125
@@ -2178,6 +2311,21 @@ proxies:
   tls: true
   type: http
   udp: true
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: '55'
+  name: '[US] 14-peasoft | US_35 · 9f4e49'
+  password: dongtaiwang.com
+  port: 11008
+  server: 38.6.222.131
+  servername: bing.com
+  skip-cert-verify: true
+  sni: bing.com
+  tls: true
+  type: hysteria
+  up: '11'
+  x-toolall-mihomo: true
 - name: '[US] 14-peasoft | US_speednode_0244 · 9f5dec'
   password: 'null'
   port: 9002
@@ -2188,11 +2336,21 @@ proxies:
   udp: true
   username: 'null'
 - cipher: aes-256-gcm
-  name: '[JP] 14-peasoft | ss-JP-1625... #16 · 9f65a8'
+  name: '[JP] 14-peasoft | ss-JP-1625... #17 · 9f65a8'
   password: '123456'
   port: 6666
   server: 8.216.7.10
   type: ss
+- name: '[BA] 14-peasoft | BA_1 | P002-260618 · a0e3e6'
+  password: None
+  port: 9443
+  server: 185.164.35.16
+  skip-cert-verify: true
+  sub_tag: P002-260618
+  tls: true
+  type: http
+  udp: true
+  x-toolall-mihomo: true
 - name: '[US] 14-peasoft | US_speednode_0266 · a134d3'
   password: None
   port: 9002
@@ -2202,7 +2360,7 @@ proxies:
   type: http
   udp: true
 - client-fingerprint: chrome
-  name: '[TW] 14-peasoft | vless-TW-1... #5 · a1fee0'
+  name: '[TW] 14-peasoft | vless-TW-1... #6 · a1fee0'
   network: ws
   port: 443
   server: www.garmin.com
@@ -2216,7 +2374,7 @@ proxies:
     path: /
 - alterId: '0'
   cipher: auto
-  name: '[BR] 14-peasoft | 巴西 | BRA 4 · a26799'
+  name: '[BR] 14-peasoft | 巴西 | ARE · a26799'
   port: 11371
   server: 151.244.213.51
   servername: xmfhlpy.com
@@ -2226,23 +2384,11 @@ proxies:
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - cipher: aes-256-gcm
-  name: '[FR] 14-peasoft | ss-FR-1615... · a2a070'
+  name: '[FR] 14-peasoft | ss- #5 · a2a070'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 38.109.228.110
   type: ss
-- name: '[US] 14-peasoft | 美国 | USA #1 · a2cfdd'
-  network: ws
-  port: 8443
-  server: 192.9.228.125
-  tls: false
-  type: vless
-  udp: true
-  uuid: a71a3430-f22e-4317-b0c8-6dadf2b2c9e4
-  ws-opts:
-    headers:
-      Host: 192.9.228.125
-    path: /
 - cipher: aes-256-gcm
   name: '[EE] 14-peasoft | ss-EE-1626... · a3d216'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -2255,18 +2401,6 @@ proxies:
   port: 19999
   server: 64.204.147.81
   type: ss
-- name: '[CA] 14-peasoft | 加拿大 | CAN #1 · a56984'
-  network: ws
-  port: 443
-  server: 72.11.145.148
-  tls: false
-  type: vless
-  udp: true
-  uuid: f9bd681c-8f9c-4043-acc5-c07422add23c
-  ws-opts:
-    headers:
-      Host: 72.11.145.148
-    path: /
 - cipher: aes-256-gcm
   name: '[SE] 14-peasoft | ss-SE-1626... · a5c6c1'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -2291,6 +2425,16 @@ proxies:
   port: 5555
   server: 8.211.174.60
   type: ss
+- name: '[DE] 14-peasoft | Telegram #18 · a69f02'
+  obfs: salamander
+  obfs-password: Telegram@vpnjey
+  password: vpnjEY
+  port: 36264
+  server: 179.61.138.145
+  skip-cert-verify: true
+  sni: de2.jey.cc.cd
+  tls: false
+  type: hysteria2
 - cipher: aes-256-gcm
   name: '[AU] 14-peasoft | ss-AU-1626... · a792ed'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -2305,7 +2449,7 @@ proxies:
   type: http
   udp: true
 - cipher: aes-256-gcm
-  name: '[JP] 14-peasoft | ss-JP-1625... #18 · aaa138'
+  name: '[JP] 14-peasoft | ss- #8 · aaa138'
   password: '123456'
   port: 5555
   server: 8.209.249.190
@@ -2354,6 +2498,34 @@ proxies:
   port: 51628
   server: 156.67.120.205
   type: ss
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: '20'
+  name: '[US] 14-peasoft | US_28 · adf58e'
+  password: dongtaiwang.com
+  port: 25674
+  server: 38.174.184.195
+  servername: bing.com
+  skip-cert-verify: true
+  sni: bing.com
+  tls: true
+  type: hysteria
+  up: '20'
+  x-toolall-mihomo: true
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: 55 Mbps
+  name: '[US] 14-peasoft | US_40 · ae84fc'
+  port: 25673
+  protocol: udp
+  server: 137.175.82.44
+  skip-cert-verify: true
+  sni: bing.com
+  type: hysteria
+  up: 11 Mbps
+  x-toolall-mihomo: true
 - cipher: aes-256-gcm
   name: '[GB] 14-peasoft | ss-GB-1615... #1 · af5470'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -2361,7 +2533,7 @@ proxies:
   server: 38.114.120.221
   type: ss
 - cipher: aes-128-gcm
-  name: '[GB] 14-peasoft | ss-GB-8004... · af64f0'
+  name: '[GB] 14-peasoft | ss- #6 · af64f0'
   password: shadowsocks
   port: 443
   server: 141.98.101.178
@@ -2376,7 +2548,7 @@ proxies:
   udp: true
 - alterId: '0'
   cipher: auto
-  name: '[DE] 14-peasoft | 德国 | DEU 17 · b08abf'
+  name: '[DE] 14-peasoft | 德国 | DEU 8 · b08abf'
   port: 1270
   server: 82.153.62.44
   servername: xmfhlpy.com
@@ -2385,6 +2557,21 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: '55'
+  name: '[US] 14-peasoft | US_26 · b11a57'
+  password: dongtaiwang.com
+  port: 25672
+  server: 137.175.82.43
+  servername: bing.com
+  skip-cert-verify: true
+  sni: bing.com
+  tls: true
+  type: hysteria
+  up: '11'
+  x-toolall-mihomo: true
 - cipher: aes-256-gcm
   name: '[GB] 14-peasoft | ss-GB-1625... #1 · b14f63'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -2398,23 +2585,11 @@ proxies:
   server: 185.164.175.81
   type: ss
 - cipher: aes-256-gcm
-  name: '[FR] 14-peasoft | ss-FR-1615... #4 · b2007a'
+  name: '[FR] 14-peasoft | ss-FR-1615... #3 · b2007a'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 167.17.64.22
   type: ss
-- name: '[SG] 14-peasoft | 新加坡 | SGP #2 · b3c2cd'
-  network: ws
-  port: 443
-  server: 158.178.233.216
-  tls: false
-  type: vless
-  udp: true
-  uuid: 1b03a5f0-46c7-4e33-a019-6412935d58ef
-  ws-opts:
-    headers:
-      Host: 158.178.233.216
-    path: /
 - name: '[US] 14-peasoft | US_speednode_0237 · b49bb5'
   password: None
   port: 9002
@@ -2423,6 +2598,13 @@ proxies:
   tls: true
   type: http
   udp: true
+- name: '[US] 14-peasoft | US_39 · b515c5'
+  port: 443
+  server: 149.34.248.65
+  skip-cert-verify: true
+  sni: 149.34.248.65
+  tls: true
+  type: http
 - name: '[FR] 14-peasoft | vless-FR-1... · b516a5'
   network: ws
   port: 80
@@ -2455,14 +2637,27 @@ proxies:
   port: 19999
   server: 93.177.115.81
   type: ss
+- alterId: '0'
+  cipher: auto
+  name: '[DE] 14-peasoft | 德国 | DEU #7 · b708e4'
+  network: tcp
+  port: 1270
+  server: 64.204.147.89
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
 - cipher: aes-256-gcm
-  name: '[JP] 14-peasoft | ss-JP-1625... #15 · b7724d'
+  name: '[JP] 14-peasoft | ss-JP-1625... #16 · b7724d'
   password: '123456'
   port: 5555
   server: 8.216.14.94
   type: ss
 - cipher: aes-256-gcm
-  name: '[FR] 14-peasoft | ss-FR-1615... #2 · b7a479'
+  name: '[FR] 14-peasoft | ss-FR-1615... #1 · b7a479'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 172.99.189.142
@@ -2470,7 +2665,7 @@ proxies:
 - alpn:
   - http/1.1
   client-fingerprint: chrome
-  name: '[DE] 14-peasoft | vless-DE-1... #6 · b88e51'
+  name: '[DE] 14-peasoft | vless-DE-1... #7 · b88e51'
   network: ws
   port: 443
   server: www.hltv.org
@@ -2489,6 +2684,12 @@ proxies:
   tls: true
   type: http
   udp: true
+- cipher: aes-256-gcm
+  name: '[DE] 14-peasoft | ss- #4 · b8d19d'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 151.242.31.117
+  type: ss
 - name: '[US] 14-peasoft | US_speednode_0239 · ba0938'
   password: 'null'
   port: 9002
@@ -2498,17 +2699,6 @@ proxies:
   type: http
   udp: true
   username: 'null'
-- alterId: '0'
-  cipher: auto
-  name: '[BR] 14-peasoft | 巴西 | BRA 5 · bcd152'
-  port: 1270
-  server: 151.244.213.26
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - name: '[SG] 14-peasoft | SG_speednode_0134 · bce432'
   port: 443
   server: 154.26.138.253
@@ -2516,18 +2706,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- alpn:
-  - h3
-  auth-str: github.com/Alvin9999-newpac/fanqiang
-  auth_str: github.com/Alvin9999-newpac/fanqiang
-  down: 55
-  name: '[US] 14-peasoft | 美国 | USA 8 · bcf6c9'
-  port: 22335
-  server: 198.200.57.142
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 11
 - name: '[US] 14-peasoft | US_speednode_0204 · bd1644'
   password: None
   port: 9002
@@ -2556,12 +2734,35 @@ proxies:
   tls: true
   type: http
   udp: true
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  name: '[EE] 14-peasoft | 爱沙尼亚 | EST #1 · bfa025'
+  network: xhttp
+  port: 8443
+  server: 132.243.65.220
+  servername: ee3.relayhub.icu
+  tls: true
+  type: vless
+  udp: true
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  xhttp-opts:
+    mode: packet-up
+    path: /connect
 - cipher: aes-256-gcm
   name: '[US] 14-peasoft | ss-US-1626... #4 · c05e23'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 158.173.4.9
   type: ss
+- name: '[MX] 14-peasoft | MX_3 · c140ce'
+  password: VvUAFi2E
+  port: 62000
+  server: 72.57.228.87
+  skip-cert-verify: true
+  type: socks5
+  username: UBXich0K
 - name: '[RO] 14-peasoft | RO_speednode_0086 · c1ba2b'
   password: 'null'
   port: 9002
@@ -2613,18 +2814,13 @@ proxies:
   type: http
   udp: true
   username: 'null'
-- alpn:
-  - ''
-  alterId: '0'
-  cipher: auto
-  name: '[US] 14-peasoft | 美国 | USA 7 · c52bcf'
-  port: 55590
-  server: hs.tkgcloud.cn
-  skip-cert-verify: true
-  tls: false
-  type: vmess
+- cipher: aes-256-gcm
+  name: '[ZA] 14-peasoft | ZA_1 · c5553e'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 217.217.207.18
+  type: ss
   udp: true
-  uuid: 0ce793cc-4078-4518-960a-892130488fd0
 - name: '[RO] 14-peasoft | RO_speednode_0070 · c58ae6'
   port: 9002
   server: 193.176.84.37
@@ -2633,7 +2829,7 @@ proxies:
   type: http
   udp: true
 - cipher: aes-256-gcm
-  name: '[SG] 14-peasoft | ss-SG-1615... #2 · c5ca34'
+  name: '[SG] 14-peasoft | ss- #11 · c5ca34'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 149.88.107.47
@@ -2663,12 +2859,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[JP] 14-peasoft | JP_1 · c826b2'
-  port: 443
-  server: 18.182.134.122
-  skip-cert-verify: true
-  tls: true
-  type: http
 - cipher: aes-256-gcm
   name: '[CA] 14-peasoft | ss-CA-1625... #3 · c84256'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -2693,11 +2883,12 @@ proxies:
   tls: false
   type: hysteria2
 - cipher: aes-256-gcm
-  name: '[BR] 14-peasoft | ss-BR-1626... #1 · c9b5a7'
+  name: '[BR] 14-peasoft | 巴西 | BRA #1 · c9b5a7'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 151.244.213.27
   type: ss
+  udp: true
 - name: '[RO] 14-peasoft | RO_speednode_0113 · c9db6e'
   port: 9002
   server: 193.176.84.38
@@ -2729,18 +2920,6 @@ proxies:
   type: http
   udp: true
   username: 'null'
-- name: '[KR] 14-peasoft | 韩国 | KOR #2 · cbeab8'
-  network: ws
-  port: 443
-  server: 138.2.117.188
-  tls: false
-  type: vless
-  udp: true
-  uuid: 313ea226-1bca-4f7b-b4a2-fbf0bbe470b3
-  ws-opts:
-    headers:
-      Host: 138.2.117.188
-    path: /
 - name: '[US] 14-peasoft | US_speednode_0233 · cce99f'
   password: None
   port: 9002
@@ -2748,6 +2927,39 @@ proxies:
   skip-cert-verify: true
   tls: true
   type: http
+  udp: true
+- ip: 172.16.0.2/32
+  keepalive: '5'
+  mtu: 1280
+  name: '[US] 14-peasoft | US_3 · cceae2'
+  persistent-keepalive: '5'
+  port: 4500
+  private-key: QB+xyMCK7DvH59ditStC1knU3bhSVJfbzpgvbSj/plI=
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  reserved:
+  - 111
+  - 85
+  - 82
+  server: 162.159.192.5
+  type: wireguard
+  udp: true
+  wnoise: quic
+  wnoisecount: '5'
+  wnoisedelay: '5'
+  wpayloadsize: 40-90
+- ip: 172.16.0.2/32
+  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
+  mtu: 1280
+  name: '[US] 14-peasoft | US_1 · cd6ddf'
+  port: 8742
+  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  reserved:
+  - 0
+  - 0
+  - 0
+  server: 8.6.112.207
+  type: wireguard
   udp: true
 - cipher: aes-256-gcm
   name: '[NZ] 14-peasoft | ss-NZ-1626... · ce3e8c'
@@ -2770,7 +2982,7 @@ proxies:
   server: 93.177.115.63
   type: ss
 - cipher: aes-256-gcm
-  name: '[JP] 14-peasoft | ss-JP-1625... #9 · d02898'
+  name: '[JP] 14-peasoft | ss-JP-1625... #10 · d02898'
   password: '123456'
   port: 5555
   server: 8.216.15.30
@@ -2807,7 +3019,7 @@ proxies:
   type: trojan
 - alterId: '0'
   cipher: auto
-  name: '[DE] 14-peasoft | 德国 | DEU 9 · d17c34'
+  name: '[DE] 14-peasoft | 德国 | DEU 3 · d17c34'
   port: 1270
   server: 64.204.147.161
   servername: xmfhlpy.com
@@ -2847,7 +3059,7 @@ proxies:
   server: 149.88.106.74
   type: ss
 - cipher: aes-256-gcm
-  name: '[BR] 14-peasoft | 巴西 | BRA #7 · d5099a'
+  name: '[BR] 14-peasoft | 巴西 | BRA #4 · d5099a'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 151.244.213.9
@@ -2876,6 +3088,21 @@ proxies:
   port: 19999
   server: 198.244.202.215
   type: ss
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: '20'
+  name: '[US] 14-peasoft | US_33 · d70c40'
+  password: dongtaiwang.com
+  port: 35678
+  server: 204.202.24.21
+  servername: www.bing.com
+  skip-cert-verify: true
+  sni: www.bing.com
+  tls: true
+  type: hysteria
+  up: '20'
+  x-toolall-mihomo: true
 - name: '[US] 14-peasoft | US_speednode_0289 · d72209'
   port: 443
   server: 3.224.225.34
@@ -2893,7 +3120,7 @@ proxies:
   udp: true
 - alterId: '0'
   cipher: auto
-  name: '[DE] 14-peasoft | 德国 | DEU 3 · d7f1ae'
+  name: '[DE] 14-peasoft | 德国 | DEU 4 · d7f1ae'
   port: 1270
   server: 64.204.147.251
   servername: xmfhlpy.com
@@ -2940,13 +3167,28 @@ proxies:
   type: http
   udp: true
   username: 'null'
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: '100'
+  name: '[US] 14-peasoft | US_31 · dbd1b3'
+  password: dongtaiwang.com
+  port: 35678
+  server: 204.202.24.20
+  servername: www.bing.com
+  skip-cert-verify: true
+  sni: www.bing.com
+  tls: true
+  type: hysteria
+  up: '100'
+  x-toolall-mihomo: true
 - cipher: aes-256-gcm
   name: '[CH] 14-peasoft | ss-CH-1626... · dbe242'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 82.153.233.9
   type: ss
-- name: '[GB] 14-peasoft | vless-GB-1... · dbf17e'
+- name: '[GB] 14-peasoft | vless-GB-1... #1 · dbf17e'
   port: 4443
   server: 57.129.131.200
   tls: false
@@ -2966,7 +3208,7 @@ proxies:
   server: 8.216.17.52
   type: ss
 - cipher: aes-256-gcm
-  name: '[JP] 14-peasoft | ss-JP-1625... #14 · dcf715'
+  name: '[JP] 14-peasoft | ss-JP-1625... #15 · dcf715'
   password: '123456'
   port: 5555
   server: 8.216.9.217
@@ -2978,13 +3220,6 @@ proxies:
   skip-cert-verify: true
   tls: true
   type: http
-  udp: true
-- cipher: chacha20-ietf-poly1305
-  name: '[US] 14-peasoft | 美国 | RUS #1 · dd0f74'
-  password: wVLeGJNfDXwqQflLCSryq2
-  port: 41697
-  server: 31.77.143.194
-  type: ss
   udp: true
 - cipher: aes-256-gcm
   name: '[FI] 14-peasoft | ss-FI-1621... · de2b0d'
@@ -3013,7 +3248,7 @@ proxies:
   auth-str: github.com/Alvin9999-newpac/fanqiang
   auth_str: github.com/Alvin9999-newpac/fanqiang
   down: 20
-  name: '[FR] 14-peasoft | 法国 | FRA · df7010'
+  name: '[FR] 14-peasoft | 法国 | FRA 2 · df7010'
   port: 55668
   server: 195.154.44.227
   skip-cert-verify: true
@@ -3028,20 +3263,20 @@ proxies:
   type: http
   udp: true
   username: 'null'
-- name: '[BE] 14-peasoft | BE_1 · e0f784'
-  port: 443
-  server: 146.70.123.98
+- cipher: aes-256-gcm
+  name: '[JP] 14-peasoft | ss-JP-1625... #9 · e23f6b'
+  password: '123456'
+  port: 5555
+  server: 8.216.9.42
+  type: ss
+- name: '[US] 14-peasoft | US_37 · e43d2f'
+  port: 9443
+  server: 38.95.111.226
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
   x-toolall-mihomo: true
-- cipher: aes-256-gcm
-  name: '[JP] 14-peasoft | ss · e23f6b'
-  password: '123456'
-  port: 5555
-  server: 8.216.9.42
-  type: ss
 - name: '[US] 14-peasoft | US_speednode_0206 · e466bb'
   password: None
   port: 9002
@@ -3050,6 +3285,18 @@ proxies:
   tls: true
   type: http
   udp: true
+- name: '[US] 14-peasoft | US_speednode_0215 · e49484'
+  password: 'null'
+  port: 9002
+  server: 138.199.35.217
+  skip-cert-verify: true
+  sni: 138.199.35.217
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+  username: 'null'
+  x-toolall-mihomo: true
 - name: '[TH] 14-peasoft | vless-TH-1... · e4cb28'
   network: ws
   port: 80
@@ -3086,22 +3333,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  name: '[EE] 14-peasoft | 爱沙尼亚 | EST #1 · e8999a'
-  network: xhttp
-  port: 8443
-  server: 132.243.65.36
-  servername: ee1.relayhub.icu
-  tls: true
-  type: vless
-  udp: true
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  xhttp-opts:
-    mode: packet-up
-    path: /connect
 - name: '[FR] 14-peasoft | FR_speednode_0021 · e8b704'
   password: 0720c874-35e8-11ef-aa88-f23c913c8d2b
   port: 443
@@ -3165,22 +3396,10 @@ proxies:
   type: http
   udp: true
 - cipher: aes-256-gcm
-  name: '[MX] 14-peasoft | ss-MX-1626... · ee1089'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 151.242.20.27
-  type: ss
-- cipher: aes-256-gcm
   name: '[CH] 14-peasoft | ss-CH-1625... #1 · ef33b4'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 186.190.215.177
-  type: ss
-- cipher: aes-256-gcm
-  name: '[CH] 14-peasoft | ss-CH-1625... #6 · ef819d'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 186.190.215.207
   type: ss
 - cipher: aes-256-gcm
   name: '[IT] 14-peasoft | ss-IT-1619... #1 · efa006'
@@ -3195,6 +3414,13 @@ proxies:
   skip-cert-verify: true
   sni: www.biliimg.com
   type: trojan
+- cipher: aes-256-gcm
+  name: '[BR] 14-peasoft | BR_8 · f04566'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 151.244.213.36
+  type: ss
+  udp: true
 - name: '[RO] 14-peasoft | RO_speednode_0098 · f09086'
   port: 9002
   server: 193.176.84.31
@@ -3244,13 +3470,7 @@ proxies:
   type: http
   udp: true
 - cipher: aes-256-gcm
-  name: '[CH] 14-peasoft | ss-CH-1625... #7 · f59058'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 79.127.184.75
-  type: ss
-- cipher: aes-256-gcm
-  name: '[FR] 14-peasoft | ss-FR-1615... #3 · f59a1e'
+  name: '[FR] 14-peasoft | ss-FR-1615... #2 · f59a1e'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 167.17.64.175
@@ -3277,7 +3497,7 @@ proxies:
 - alpn:
   - http/1.1
   client-fingerprint: chrome
-  name: '[SG] 14-peasoft | vless-SG-1... #4 · f7ee2c'
+  name: '[SG] 14-peasoft | vless-SG-1... #5 · f7ee2c'
   network: ws
   port: 443
   server: 104.18.37.154
@@ -3317,15 +3537,9 @@ proxies:
   tls: true
   type: http
   udp: true
-- cipher: chacha20-ietf-poly1305
-  name: '[NL] 14-peasoft | ss- #6 · f9de2a'
-  password: CJmTCCx7Ltud
-  port: 443
-  server: 108.181.122.170
-  type: ss
 - alterId: '0'
   cipher: auto
-  name: '[BR] 14-peasoft | 巴西 | BRA 6 · fa0ebe'
+  name: '[BR] 14-peasoft | 巴西 | BRA 13 · fa0ebe'
   port: 1270
   server: 151.244.213.62
   servername: xmfhlpy.com
@@ -3400,6 +3614,12 @@ proxies:
   tls: true
   type: http
   udp: true
+- cipher: aes-128-gcm
+  name: '[GB] 14-peasoft | ss-GB-7957... · fda4e5'
+  password: shadowsocks
+  port: 443
+  server: 141.98.101.182
+  type: ss
 - name: '[US] 14-peasoft | US_speednode_0252 · fdbda7'
   password: None
   port: 9002
@@ -3439,12 +3659,6 @@ proxies:
   type: socks5
   udp: true
   username: ks8783236c597
-- cipher: chacha20-ietf-poly1305
-  name: '[NL] 14-peasoft | ss-NL-1452... #3 · ff3317'
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  port: 8080
-  server: 82.38.31.213
-  type: ss
 - name: '[DE] 14-peasoft | 德国_speednode_0013 · ff4732'
   port: 9002
   server: 158.173.154.5
