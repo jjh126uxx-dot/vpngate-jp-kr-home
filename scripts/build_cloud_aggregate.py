@@ -29,6 +29,7 @@ import argparse
 import copy
 import ipaddress
 import json
+import time
 import os
 import re
 import sys
@@ -60,6 +61,7 @@ _CONFIRMED_DEAD_NAMES: set[str] = set()
 # Prevent background dial failures from kicking off simultaneous thousand-node health sweeps.
 MAX_FAILED_TIMES = 100
 PROBE_TIMEOUT_MS = 2500
+LIVE_PROBE_TTL_SECONDS = 6 * 3600
 
 # Placeholder endpoints used by subscription templates purely to display traffic/quota/website banners.
 PLACEHOLDER_SERVERS = {
@@ -1024,6 +1026,26 @@ def build_from_documents(
             if isinstance(n, dict) and not is_info_entry(n) and n.get("server") and not is_loopback_server(n.get("server"))
         }
         geo.prepare(all_hosts)
+        # Fresh live-probe overlay (probed with FlClashCore delay test within the last 6 hours):
+        # Prevents a dead "historically alive" node from sitting at index 0 of an auto-select pool
+        # (in Concord an untested url-test picks members.nodes().first()!).
+        live_probe_by_name: dict[str, dict] = {}
+        lp_file = Path(__file__).resolve().parent.parent / "live-probe-cache.json"
+        if lp_file.exists():
+            try:
+                lp_doc = json.loads(lp_file.read_text(encoding="utf-8"))
+                lp_ts = float(lp_doc.get("checked_at") or 0)
+                if 0 < (time.time() - lp_ts) <= LIVE_PROBE_TTL_SECONDS:
+                    for _nm, _res in (lp_doc.get("results") or {}).items():
+                        live_probe_by_name[_nm] = {
+                            "checked_at": lp_ts,
+                            "rtt_ms": int(_res) if isinstance(_res, (int, float)) and _res > 0 else 999999,
+                            "alive": bool(isinstance(_res, (int, float)) and _res > 0),
+                            "source": "live-probe-cache",
+                        }
+            except Exception:
+                live_probe_by_name = {}
+
         all_nodes: list[dict] = []
         meta_by_name: dict[str, tuple[bool, str, bool]] = {}
         node_stats: dict[str, tuple[bool, int]] = {}
@@ -1049,6 +1071,13 @@ def build_from_documents(
                 except (TypeError, ValueError):
                     rtt_val = 999999
                 node_stats[n["name"]] = (alive_flag, rtt_val)
+                lp = live_probe_by_name.get(n["name"])
+                if lp is not None:
+                    alive_flag = bool(lp["alive"])
+                    rtt_val = int(lp["rtt_ms"]) if alive_flag else 999999
+                    node_stats[n["name"]] = (alive_flag, rtt_val)
+                    if not alive_flag:
+                        confirmed_dead.add(n["name"])
                 all_nodes.append(n)
         global _CONFIRMED_DEAD_NAMES
         _CONFIRMED_DEAD_NAMES = confirmed_dead
