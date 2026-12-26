@@ -4,14 +4,14 @@
 
 三条地址指向的都是同一个文件：本仓库根目录的 [`cloud-aggregate.yaml`](./cloud-aggregate.yaml)（`main` 分支），区别只在下载线路。
 
-1. **国内加速首选（Gcore CDN）**
+1. **国内加速首选（jsDelivr 官方默认 CDN，实时同步）**
    ```text
-   https://gcore.jsdelivr.net/gh/jjh126uxx-dot/vpngate-jp-kr-home@main/cloud-aggregate.yaml
+   https://cdn.jsdelivr.net/gh/jjh126uxx-dot/vpngate-jp-kr-home@main/cloud-aggregate.yaml
    ```
 
-2. **国内备用加速（Fastly CDN）**
+2. **国内加速备用（jsDelivr Cloudflare 线路，实时同步）**
    ```text
-   https://fastly.jsdelivr.net/gh/jjh126uxx-dot/vpngate-jp-kr-home@main/cloud-aggregate.yaml
+   https://testingcf.jsdelivr.net/gh/jjh126uxx-dot/vpngate-jp-kr-home@main/cloud-aggregate.yaml
    ```
 
 3. **GitHub 官方源文件直连（RAW）**
