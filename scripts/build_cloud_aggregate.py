@@ -58,6 +58,7 @@ INTERVAL = 86400
 TOP_AUTO_POOL_SIZE = 160
 TOP_AUTO_PER_COUNTRY_CAP = 10
 _CONFIRMED_DEAD_NAMES: set[str] = set()
+_FRESH_ALIVE_NAMES: set[str] = set()
 # Prevent background dial failures from kicking off simultaneous thousand-node health sweeps.
 MAX_FAILED_TIMES = 100
 PROBE_TIMEOUT_MS = 2500
@@ -448,15 +449,19 @@ def build_cloud_groups(
 
     def sort_names(names: list[str]) -> list[str]:
 
-        # Verified-alive lowest historical RTT first -> immediate best initial pick at t=0 before any manual test.
+        # Strict tiering: freshly verified-alive FIRST (never outranked by 58-hour-old dead nodes with tiny historical RTT).
 
-        alive = sorted([n for n in names if is_alive(n)], key=lambda n: (rtt_of(n), n))
+        # Concord url-test picks members.nodes().first() when a node has NO measured delay for the test URL!
+
+        fresh_alive = sorted([n for n in names if is_alive(n) and n in _FRESH_ALIVE_NAMES], key=lambda n: (rtt_of(n), n))
+
+        stale_alive = sorted([n for n in names if is_alive(n) and n not in _FRESH_ALIVE_NAMES], key=lambda n: (rtt_of(n), n))
 
         untested = sorted([n for n in names if not is_alive(n) and n not in _CONFIRMED_DEAD_NAMES], key=lambda n: n)
 
         dead = sorted([n for n in names if n in _CONFIRMED_DEAD_NAMES and not is_alive(n)], key=lambda n: n)
 
-        return alive + untested + dead
+        return fresh_alive + stale_alive + untested + dead
 
 
 
@@ -534,7 +539,7 @@ def build_cloud_groups(
 
             break
 
-        alive_c = sorted([n for n in normal_by_cc_all[c] if is_alive(n)], key=lambda n: (rtt_of(n), n))
+        alive_c = sorted([n for n in normal_by_cc_all[c] if is_alive(n)], key=lambda n: (0 if n in _FRESH_ALIVE_NAMES else 1, rtt_of(n), n))
 
         for n in alive_c[:TOP_AUTO_PER_COUNTRY_CAP]:
 
@@ -558,7 +563,7 @@ def build_cloud_groups(
 
                 top_set_seen.add(n)
 
-    top_set.sort(key=lambda n: (rtt_of(n), n))
+    top_set.sort(key=lambda n: (0 if n in _FRESH_ALIVE_NAMES else 1, rtt_of(n), n))
 
 
 
