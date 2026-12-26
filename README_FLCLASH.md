@@ -5,7 +5,8 @@
 ## 导入地址（已更新，请以全量内嵌聚合为准）
 
 **当前主推（全量节点内嵌，含私有源自内嵌节点、零漏节点、无后台乱跳的自动选择）：**
-- 国内首选 jsDelivr（官方 CDN）：`https://cdn.jsdelivr.net/gh/jjh126uxx-dot/vpngate-jp-kr-home@main/cloud-aggregate.yaml`
+- 最实时首选（RAW 直连）：`https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/cloud-aggregate.yaml`
+- 国内加速首选 jsDelivr（官方 CDN）：`https://cdn.jsdelivr.net/gh/jjh126uxx-dot/vpngate-jp-kr-home@main/cloud-aggregate.yaml`
 - 备用加速（jsDelivr Cloudflare 线路）：`https://testingcf.jsdelivr.net/gh/jjh126uxx-dot/vpngate-jp-kr-home@main/cloud-aggregate.yaml`
 - GitHub RAW 直连：`https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/cloud-aggregate.yaml`
 

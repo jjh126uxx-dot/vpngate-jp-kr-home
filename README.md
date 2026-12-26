@@ -4,19 +4,19 @@
 
 三条地址指向的都是同一个文件：本仓库根目录的 [`cloud-aggregate.yaml`](./cloud-aggregate.yaml)（`main` 分支），区别只在下载线路。
 
-1. **国内加速首选（jsDelivr 官方默认 CDN，实时同步）**
+1. **最实时首选（GitHub 官方 RAW 直连，更新后立即生效，实测 ~0.8s）**
+   ```text
+   https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/cloud-aggregate.yaml
+   ```
+
+2. **加速首选（jsDelivr 官方 CDN，实测 ~0.7s）**
    ```text
    https://cdn.jsdelivr.net/gh/jjh126uxx-dot/vpngate-jp-kr-home@main/cloud-aggregate.yaml
    ```
 
-2. **国内加速备用（jsDelivr Cloudflare 线路，实时同步）**
+3. **加速备用（jsDelivr Cloudflare 线路，实测 ~0.8s）**
    ```text
    https://testingcf.jsdelivr.net/gh/jjh126uxx-dot/vpngate-jp-kr-home@main/cloud-aggregate.yaml
-   ```
-
-3. **GitHub 官方源文件直连（RAW）**
-   ```text
-   https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/cloud-aggregate.yaml
    ```
 
 ## 这三条地址是怎么来的？以后自己去哪里找？
@@ -34,7 +34,7 @@
    - jsDelivr Cloudflare 线路前缀：`https://testingcf.jsdelivr.net/gh/` + `jjh126uxx-dot/vpngate-jp-kr-home@main/cloud-aggregate.yaml`
 
 ## 使用与自动更新说明
-- **旧链接换一下**：早期 `gcore.jsdelivr.net` / `fastly.jsdelivr.net` 的 `@main` 链接在部分网络下会被第三方缓存层长期缓存（实测 11 小时以上仍返回旧文件，加参数也清不掉）。订阅旧链接点「更新订阅」可能一直拿到旧配置，请换用上面三条链接。
+- **CDN 缓存与旧链接说明**：`raw.githubusercontent.com` 在仓库更新后数秒内立即生效；`jsdelivr.net` 系列走 CDN 边缘缓存（约几十分钟到数小时刷新一次，部分旧域名 `gcore`/`fastly` 的 `@main` 缓存可达 11 小时以上且清缓存清不掉）。**追求刚更新就马上拿到最新内容用第 1 条 RAW 链接；追求国内下载稳定快用第 2、3 条**。如果朋友还在用早期 `gcore`/`fastly` 链接，请直接换成上面三条。
 - **测速慢 / 卡片亮灰色时钟怎么办**：左下角 `🕐` 时钟表示「排队中」。FlClash 客户端写死了全局 32 个并发车道，且切标签不会取消已排队的测速。一旦在「🧭 节点总控」「🌍 全部节点」「🇺🇸 美国」这种几百上千节点的页面点了右上角闪电 ⚡，后面所有国家都要排长队亮钟。本订阅已把每个节点的超时压到 2.5 秒（单节点从最长 8 秒降到 2.5 秒，整批速度实测快近 3 倍）。最快用法：① 直接单点卡片上的延迟数字/⚡ 测单个节点（插队直测不排队）；② 不要在「全部节点 / 总控 / 美国」点整组 ⚡；③ 若队列已堵死，重启一下 FlClash 或开关一次代理引擎即可清空队列。
 - **导入**：FlClash → 配置 → `+` → URL 导入，粘贴上面任意一条即可（三条内容一致，不用重复添加）。公开链接可直接分享给别人。
 - **选节点（重要）**：实际出口由 `🧭 节点总控` 决定。用默认的「节点总控」模式时：直接在 `🧭 节点总控` 里点「🇯🇵 日本」即可切到日本（默认用该国自动优选）；若想用某个国家的具体节点，先进顶栏 `🇯🇵 日本` 选中该节点，再到 `🧭 节点总控` 里点 `🇯🇵 日本` 那张卡，出口就是刚选的那个节点（不要切到 `全部节点` 去选，除非你想用全部节点池）。点任何选择后，FlClash 客户端自身有写死的 0.6 秒点击防抖和 0.6 秒列表刷新，约 1 秒左右生效属客户端原生节奏。
