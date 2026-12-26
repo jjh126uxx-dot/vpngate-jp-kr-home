@@ -58,13 +58,6 @@ proxies:
   sni: de2.jey.cc.cd
   tls: false
   type: hysteria2
-- name: '[UA] 30-yy1588133 | trojan-UA-... · 01c5d7'
-  password: e9f9014a-5c7e-4110-92bf-3823df3d1398
-  port: 55619
-  server: 152.175.12.244
-  skip-cert-verify: true
-  sni: www.biliimg.com
-  type: trojan
 - name: '[RO] 30-yy1588133 | RO_speednode_0096 · 01f956'
   password: 'null'
   port: 9002
@@ -88,7 +81,7 @@ proxies:
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - alterId: '0'
   cipher: auto
-  name: '[BR] 30-yy1588133 | 巴西 | BRA 8 · 02433a'
+  name: '[BR] 30-yy1588133 | 巴西 | BRA 11 · 02433a'
   port: 11371
   server: 151.244.213.33
   servername: xmfhlpy.com
@@ -122,6 +115,12 @@ proxies:
   port: 19999
   server: 158.173.134.9
   type: ss
+- name: '[FR] 30-yy1588133 | FR - zhuhai.uk 02 · 02d912'
+  type: http
+  server: 141.94.16.250
+  port: 443
+  tls: true
+  skip-cert-verify: true
 - name: '[NL] 30-yy1588133 | U ukn[ ] · 039f43'
   password: freeuser1
   port: 9251
@@ -190,20 +189,6 @@ proxies:
   type: hysteria
   up: '20'
   x-toolall-mihomo: true
-- ip: 172.16.0.2/32
-  ipv6: 2606:4700:110:87d9:118e:a4cc:8d4d:f827/128
-  mtu: 1280
-  name: '[US] 30-yy1588133 | US_3 · 062f43'
-  port: 1387
-  private-key: x54c2sqnoNG/zWZxtShcWQqc9qMbPrp0bZw1TehnbaY=
-  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
-  reserved:
-  - 0
-  - 0
-  - 0
-  server: 8.6.112.251
-  type: wireguard
-  udp: true
 - alterId: '0'
   cipher: auto
   name: '[US] 30-yy1588133 | 美国4 · 06521a'
@@ -256,12 +241,6 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[HK] 30-yy1588133 | HK - zhuhai.uk · 08c9aa'
-  type: socks5
-  server: 47.242.19.215
-  port: 8899
-  username: admin
-  password: admin
 - alpn:
   - h3
   auth-str: dongtaiwang.com
@@ -311,6 +290,17 @@ proxies:
   tls: true
   type: http
   udp: true
+- alterId: '0'
+  cipher: auto
+  name: '[BR] 30-yy1588133 | 巴西 | BRA 8 · 0b6db8'
+  port: 11371
+  server: 151.244.213.60
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - name: '[US] 30-yy1588133 | US_speednode_0265 · 0b8934'
   port: 9002
   server: 138.199.35.210
@@ -405,20 +395,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[DE] 30-yy1588133 | 德国 | DEU 22 · 0f9f8e'
-  server: 196.196.148.187
-  port: 443
-  type: vless
-  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: HTvcrX7gBbvxwZ_0Ok-P8fB_3tYJI_AxdnLi6qzpW2Q
-    short-id: 217d9020b82aa769
-  servername: 33999at.de22.hopnode.icu
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
 - cipher: aes-256-gcm
   name: '[CA] 30-yy1588133 | ss-CA-1626... #1 · 0ff7d0'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -469,20 +445,6 @@ proxies:
   port: 8080
   server: 178.83.185.156
   type: ss
-- name: '[FR] 30-yy1588133 | FR - zhuhai.uk 03 · 11c262'
-  type: vless
-  server: 164.138.2.35
-  port: 8443
-  uuid: 5d01aab9-4daf-4d0b-b4b7-467774895419
-  udp: true
-  network: tcp
-  flow: xtls-rprx-vision
-  tls: true
-  servername: apple.com
-  client-fingerprint: edge
-  reality-opts:
-    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
-    short-id: 6ba85179e30d4fc2
 - name: '[NL] 30-yy1588133 | D hos[ ] · 11e3c4'
   password: 'null'
   port: 9002
@@ -491,6 +453,22 @@ proxies:
   tls: true
   type: http
   username: 'null'
+- alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  name: '[US] 30-yy1588133 | 美国 | USA #2 · 11f1e8'
+  network: ws
+  port: 443
+  server: 104.18.99.69
+  servername: xx.jimobenpao.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  ws-opts:
+    headers:
+      Host: xx.jimobenpao.com
+    path: /
 - name: '[NL] 30-yy1588133 | 荷兰_speednode_0019 · 1202c8'
   port: 19362
   server: 51.159.225.197
@@ -541,12 +519,23 @@ proxies:
   server: 167.17.64.27
   type: ss
 - cipher: aes-256-gcm
-  name: '[DE] 30-yy1588133 | 德国 | DEU #11 · 132b3e'
+  name: '[DE] 30-yy1588133 | ss-DE-1626... #7 · 132b3e'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 82.153.62.145
   type: ss
+- name: '[AU] 30-yy1588133 | 澳大利亚 | AUS · 138382'
+  network: ws
+  port: 8443
+  server: 203.57.51.177
+  tls: false
+  type: vless
   udp: true
+  uuid: cc6d1712-d08a-4462-b468-772f3aa772d9
+  ws-opts:
+    headers:
+      Host: 203.57.51.177
+    path: /
 - alterId: '0'
   cipher: auto
   name: '[US] 30-yy1588133 | D hos[ ] · 13ce61'
@@ -588,8 +577,16 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[JP] 30-yy1588133 | JP - zhuhai.uk · 1541c7'
+  type: http
+  server: jpgmo102-cdn-route.couldflare-cdn.com
+  port: 443
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+  password: exaxgqkKkd0TAMrCxeonWg==
+  tls: true
+  sni: jpgmo102-cdn-route.couldflare-cdn.com
 - cipher: aes-256-gcm
-  name: '[JP] 30-yy1588133 | ss-JP-1625... #19 · 15504c'
+  name: '[JP] 30-yy1588133 | ss-JP-1625... #17 · 15504c'
   password: '123456'
   port: 5555
   server: 47.74.18.249
@@ -614,12 +611,11 @@ proxies:
   udp: true
   x-toolall-mihomo: true
 - cipher: aes-256-gcm
-  name: '[BR] 30-yy1588133 | 巴西 | BRA #3 · 16baa3'
+  name: '[BR] 30-yy1588133 | ss-BR-1627... #1 · 16baa3'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 151.244.213.54
   type: ss
-  udp: true
 - name: '[NL] 30-yy1588133 | NL-82.38.31.206-5967 · 16c897'
   server: 82.38.31.206
   port: 8080
@@ -713,13 +709,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- cipher: aes-256-gcm
-  name: '[GB] 30-yy1588133 | 英国 | GBR #2 · 1b8374'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 38.114.120.97
-  type: ss
-  udp: true
 - alterId: '0'
   cipher: auto
   name: '[KZ] 30-yy1588133 | C hos[ ] · 1bba37'
@@ -762,12 +751,34 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- alterId: '0'
+  cipher: auto
+  name: '[US] 30-yy1588133 | 美国 | USA 5 · 1d576e'
+  port: 1270
+  server: 38.86.135.39
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - cipher: aes-256-gcm
-  name: '[JP] 30-yy1588133 | ss-JP-1625... #12 · 1d75ae'
+  name: '[JP] 30-yy1588133 | ss-JP-1625... #10 · 1d75ae'
   password: '123456'
   port: 5555
   server: 8.216.18.170
   type: ss
+- name: '[KR] 30-yy1588133 | KR - zhuhai.uk · 1dcc83'
+  type: vless
+  server: 89.19.49.175
+  port: 443
+  uuid: 7e2f2c84-98dc-46a5-a641-83bd90625bd2
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.ubuntu.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: LXK0Tpr1hvjmn46-5LmXg3S_vcpmAZPmoi19jQK_7DE
+    short-id: f0b83ca39040cf62
 - name: '[IT] 30-yy1588133 | trojan-IT-... · 1de5ba'
   password: eadc39f6-48cf-4f35-b786-7d8606bb01a8
   port: 55619
@@ -776,7 +787,7 @@ proxies:
   sni: www.biliimg.com
   type: trojan
 - cipher: chacha20-ietf-poly1305
-  name: '[NL] 30-yy1588133 | ss-NL-1452... #4 · 1e2aad'
+  name: '[NL] 30-yy1588133 | ss-NL-1452... #2 · 1e2aad'
   password: k1dBOmOB4oqi7Ump37a1bQ
   port: 8080
   server: 193.29.139.198
@@ -844,38 +855,12 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- ip: 172.16.0.2/32
-  keepalive: '5'
-  mtu: 1280
-  name: '[US] 30-yy1588133 | US_5 · 21b1d9'
-  persistent-keepalive: '5'
-  port: 987
-  presharedkey: ''
-  private-key: GJTd46xB/fjfi6vyJmpxUiNrNdjZTW0Qhi7b0PkER1Y=
-  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
-  reserved:
-  - 175
-  - 93
-  - 41
-  server: 188.114.97.6
-  type: wireguard
-  udp: true
-  wnoise: quic
-  wnoisecount: '15'
-  wnoisedelay: 1-2
-  wpayloadsize: 5-10
 - name: '[DE] 30-yy1588133 | DE-82.153.62.136-0268 · 21c91d'
   server: 82.153.62.136
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- cipher: chacha20-ietf-poly1305
-  name: '[NL] 30-yy1588133 | ss-NL-1143... · 22648b'
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  port: 8080
-  server: 82.38.31.198
-  type: ss
 - name: '[US] 30-yy1588133 | US-68.67.199.171-0155 · 228c4c'
   server: 68.67.199.171
   port: 19999
@@ -913,26 +898,24 @@ proxies:
   sni: qq.edgeo.site
   type: hysteria2
   x-toolall-mihomo: true
-- client-fingerprint: chrome
-  name: '[AM] 30-yy1588133 | 亚美尼亚 | ESP #1 · 22d877'
-  network: xhttp
-  port: 443
-  server: 157.228.69.149
-  servername: es1.efv.me
-  tls: true
-  type: vless
-  udp: true
-  uuid: a44e64bc-72fb-41e6-97ac-54ab1b97d7b9
-  xhttp-opts:
-    host: es1.efv.me
-    mode: stream-one
-    path: /api/v2/upload/3fbb8f8682ada65ff65a0ae3
 - name: '[PH] 30-yy1588133 | D hos · 234a08'
   password: jpmqsctc
   port: 42000
   server: 103.18.230.166
   type: socks5
   username: um3v8zkl
+- name: '[US] 30-yy1588133 | 美国 | USA 2 · 2372df'
+  network: ws
+  port: 8443
+  server: 146.235.213.231
+  tls: false
+  type: vless
+  udp: true
+  uuid: 1a7bd342-f410-4d08-bd52-124ac97f01df
+  ws-opts:
+    headers:
+      Host: 146.235.213.231
+    path: /
 - name: '[SG] 30-yy1588133 | SG_speednode_0143 · 237e11'
   port: 443
   server: 154.26.138.246
@@ -948,17 +931,17 @@ proxies:
   type: http
   udp: true
   x-toolall-mihomo: true
-- alterId: '0'
-  cipher: auto
-  name: '[GB] 30-yy1588133 | 英国 | GBR · 23a9b9'
-  port: 1270
-  server: 38.114.120.97
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
+- name: '[GB] 30-yy1588133 | 英国 华盛顿Cogent通信公司 · 23a9b9'
   type: vmess
-  udp: true
+  server: 38.114.120.97
+  port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
 - name: '[TH] 30-yy1588133 | C hos · 23fab8'
   password: zku3Z7LD
   port: 42000
@@ -977,23 +960,6 @@ proxies:
   port: 8388
   server: 152.53.1.57
   type: ss
-- name: '[NL] 30-yy1588133 | 荷兰 | DEU 16 · 243aee'
-  server: r8.pythonmakemigreat.wiki
-  port: 8443
-  type: vless
-  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
-  tls: true
-  reality-opts:
-    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
-  servername: cdn.study.golangwikito.cfd
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: cdn.study.golangwikito.cfd
-    mode: packet-up
-    x-padding-bytes: 100-500
-  udp: true
 - cipher: aes-256-gcm
   name: '[IT] 30-yy1588133 | ss-IT-1619... #3 · 24e8f8'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -1039,6 +1005,20 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- ip: 172.16.0.2/32
+  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
+  mtu: 1280
+  name: '[US] 30-yy1588133 | US_1 · 267e61'
+  port: 908
+  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  reserved:
+  - 0
+  - 0
+  - 0
+  server: 8.6.112.58
+  type: wireguard
+  udp: true
 - cipher: aes-256-gcm
   name: '[FR] 30-yy1588133 | ss-FR-1625... · 26e2e7'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -1150,6 +1130,18 @@ proxies:
   tls: true
   type: http
   username: 'null'
+- name: '[US] 30-yy1588133 | 美国 | USA #6 · 29d24d'
+  network: ws
+  port: 443
+  server: 192.9.150.46
+  tls: false
+  type: vless
+  udp: true
+  uuid: ac1b5675-ee9a-4501-82e9-49f1944d7aa0
+  ws-opts:
+    headers:
+      Host: 192.9.150.46
+    path: /
 - name: '[NL] 30-yy1588133 | NL_speednode_0061 · 2a1df5'
   port: 9002
   server: 84.17.47.150
@@ -1269,12 +1261,6 @@ proxies:
   tls: true
   type: vless
   uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
-- name: '[US] 30-yy1588133 | US - zhuhai.uk 04 · 2d2c02'
-  type: http
-  server: 20.42.108.114
-  port: 443
-  tls: true
-  skip-cert-verify: true
 - name: '[GR] 30-yy1588133 | C hos[ ] · 2d506b'
   password: ''
   port: 443
@@ -1386,7 +1372,7 @@ proxies:
     method: GET
     path:
     - /
-  name: '[DE] 30-yy1588133 | 德国 | DEU #7 · 3005f0'
+  name: '[DE] 30-yy1588133 | 德国 | DEU #16 · 3005f0'
   network: http
   port: 2091
   server: 83ba93671d.xorvia.ir
@@ -1400,6 +1386,22 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[US] 30-yy1588133 | 美国 | USA 4 · 314647'
+  server: 9.247.54.226
+  port: 443
+  type: vless
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  tls: true
+  reality-opts:
+    public-key: LsaTohbE6CqCH9UbYKwIybVXG3E5Wgz_X9czqas2LAI
+    short-id: 9acff4d98e2fbcc6
+  servername: 35295cx.us8.h1clayd.click
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /1812842934d4
+    host: 35295cx.us8.h1clayd.click
+  udp: true
 - name: '[NL] 30-yy1588133 | NL-193.29.139.147-0341 · 31827f'
   server: 193.29.139.147
   port: 8080
@@ -1460,19 +1462,6 @@ proxies:
   type: http
   udp: true
   username: 'null'
-- alterId: '0'
-  cipher: auto
-  name: '[DE] 30-yy1588133 | 德国 | DEU #21 · 34d8e6'
-  network: tcp
-  port: 1270
-  server: 82.153.62.44
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  xudp: true
 - client-fingerprint: firefox
   flow: xtls-rprx-vision
   name: '[AM] 30-yy1588133 | A res[ ] · 35115a'
@@ -1534,6 +1523,12 @@ proxies:
   type: hysteria
   up: '20'
   x-toolall-mihomo: true
+- name: '[HK] 30-yy1588133 | HK - zhuhai.uk 02 · 360ac6'
+  type: socks5
+  server: 8.217.208.190
+  port: 3060
+  username: '123'
+  password: '123'
 - cipher: 2022-blake3-chacha20-poly1305
   name: '[DE] 30-yy1588133 | D mob[ ] · 362426'
   password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
@@ -1666,7 +1661,7 @@ proxies:
   type: http
 - alterId: '0'
   cipher: auto
-  name: '[BR] 30-yy1588133 | 巴西 | BRA 11 · 39b03f'
+  name: '[BR] 30-yy1588133 | 巴西 | BRA 13 · 39b03f'
   port: 1270
   server: 151.244.213.53
   servername: xmfhlpy.com
@@ -1675,12 +1670,6 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: '[US] 30-yy1588133 | US - zhuhai.uk 02 · 39bfd0'
-  type: http
-  server: 137.175.22.116
-  port: 443
-  tls: true
-  skip-cert-verify: true
 - name: '[NL] 30-yy1588133 | U ukn[ ] · 3a7328'
   password: freeuser1
   port: 9251
@@ -1727,20 +1716,6 @@ proxies:
   skip-cert-verify: true
   tls: true
   type: http
-  udp: true
-- name: '[NL] 30-yy1588133 | 荷兰 | POL 2 · 3d1b7b'
-  server: 212.2.34.190
-  port: 443
-  type: vless
-  uuid: 5e080dc4-90ba-4cf1-b87b-cb6c1618c441
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: OjLew3k2i-OMQApqO51ESZywLjXGpYr2CVEy7TE0mWk
-    short-id: 9efb5271d6c5a1c1
-  servername: 3f5607t.nl16.dunmore.icu
-  client-fingerprint: firefox
-  network: tcp
   udp: true
 - name: '[US] 30-yy1588133 | D hos[ ] · 3dc176'
   port: 9002
@@ -1807,12 +1782,6 @@ proxies:
   type: http
   udp: true
   x-toolall-mihomo: true
-- name: '[TH] 30-yy1588133 | TH - zhuhai.uk 07 · 40bbfc'
-  type: socks5
-  server: 82.47.154.48
-  port: 42000
-  username: userMGEj
-  password: KsySvCAP
 - alpn:
   - h3
   auth-str: dongtaiwang.com
@@ -2048,7 +2017,7 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - cipher: aes-256-gcm
-  name: '[JP] 30-yy1588133 | ss-JP-1625... #14 · 49da90'
+  name: '[JP] 30-yy1588133 | ss-JP-1625... #12 · 49da90'
   password: '123456'
   port: 5555
   server: 8.216.6.223
@@ -2090,14 +2059,16 @@ proxies:
   type: http
   udp: true
   username: 'null'
-- name: '[US] 30-yy1588133 | US - zhuhai.uk 07 · 4b4aba'
-  type: anytls
-  server: us014.fjolskylduoryggisverndar.com
-  port: 443
-  password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
-  udp: true
-  sni: us014.fjolskylduoryggisverndar.com
+- auth: kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU
+  name: '[NL] 30-yy1588133 | 荷兰 | NLD · 4c0885'
+  obfs: salamander
+  obfs-password: wyoOcudctAvHXATWFq6_2dNYgOD3htWY
+  password: kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU
+  port: 47751
+  server: 172.233.38.91
   skip-cert-verify: true
+  sni: api.push.apple.com
+  type: hysteria2
 - cipher: aes-256-gcm
   name: '[CA] 30-yy1588133 | ss-CA-1625... #2 · 4c2e14'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -2170,6 +2141,13 @@ proxies:
   server: 144.225.47.161
   type: socks5
   username: Tek2x6av
+- cipher: aes-256-gcm
+  name: '[DE] 30-yy1588133 | DE_5 · 4e75fc'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 152.233.20.235
+  type: ss
+  udp: true
 - name: '[DE] 30-yy1588133 | DE-64.204.147.108-0236 · 4ee669'
   server: 64.204.147.108
   port: 19999
@@ -2182,6 +2160,14 @@ proxies:
   server: 87.84.49.245
   type: socks5
   username: ks878449260d
+- name: '[GB] 30-yy1588133 | GB - zhuhai.uk · 4f7419'
+  type: http
+  server: 206.189.118.214
+  port: 443
+  username: testuser1
+  password: e4b72b531a2d10900519
+  tls: true
+  skip-cert-verify: true
 - name: '[HK] 30-yy1588133 | D hos[ ] · 4f7c93'
   password: 'null'
   port: 443
@@ -2312,7 +2298,7 @@ proxies:
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   x-toolall-mihomo: true
 - cipher: aes-256-gcm
-  name: '[JP] 30-yy1588133 | ss-JP-1625... #22 · 5426a7'
+  name: '[JP] 30-yy1588133 | ss-JP-1625... #20 · 5426a7'
   password: '123456'
   port: 5555
   server: 8.216.17.189
@@ -2392,25 +2378,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- ip: 172.16.0.2/32
-  keepalive: '5'
-  mtu: 1280
-  name: '[US] 30-yy1588133 | US_6 · 5705c0'
-  persistent-keepalive: '5'
-  port: 500
-  private-key: mHj04J164X9hgzAVq4BlB0hc/SK3QPbgl7JF+/anXU0=
-  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
-  reserved:
-  - 99
-  - 166
-  - 252
-  server: 162.159.192.6
-  type: wireguard
-  udp: true
-  wnoise: quic
-  wnoisecount: '5'
-  wnoisedelay: '5'
-  wpayloadsize: 40-90
 - name: '[JP] 30-yy1588133 | D mob[ ] · 572229'
   password: ''
   port: 443
@@ -2505,7 +2472,7 @@ proxies:
   server: 82.38.31.216
   type: ss
 - cipher: aes-256-gcm
-  name: '[JP] 30-yy1588133 | ss-JP-1625... #11 · 5acf80'
+  name: '[JP] 30-yy1588133 | ss- #1 · 5acf80'
   password: '123456'
   port: 5555
   server: 8.216.6.19
@@ -2663,24 +2630,18 @@ proxies:
   tls: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: '[SE] 30-yy1588133 | 瑞典 | DEU 20 · 5fddf7'
-  server: kx7.pythonmakemigreat.wiki
-  port: 8443
+- name: '[DE] 30-yy1588133 | 德国 | DEU #4 · 5f1f5b'
+  network: ws
+  port: 443
+  server: 152.53.33.156
+  tls: false
   type: vless
-  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
-  tls: true
-  reality-opts:
-    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
-    short-id: 40a4b9403abe554c
-  servername: cdn.study.golangwikito.cfd
-  client-fingerprint: safari
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: cdn.study.golangwikito.cfd
-    mode: packet-up
-    x-padding-bytes: 100-500
   udp: true
+  uuid: 9056b54b-fee1-4c05-a7a2-bacfb296eb7a
+  ws-opts:
+    headers:
+      Host: 152.53.33.156
+    path: /
 - name: '[US] 30-yy1588133 | US_speednode_0214 · 60020c'
   password: None
   port: 9002
@@ -2690,12 +2651,41 @@ proxies:
   type: http
   udp: true
   username: 'null'
+- name: '[US] 30-yy1588133 | US - zhuhai.uk 03 · 605aca'
+  type: http
+  server: 152.233.50.145
+  port: 9443
+  tls: true
+  skip-cert-verify: true
 - cipher: aes-256-gcm
   name: '[CH] 30-yy1588133 | ss-CH-1625... · 607624'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 186.190.215.60
   type: ss
+- alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  name: '[SG] 30-yy1588133 | 新加坡 | 新加坡 #9 · 621ee5'
+  network: ws
+  port: 443
+  server: 172.67.67.89
+  servername: xx.jimobenpao.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  ws-opts:
+    headers:
+      Host: xx.jimobenpao.com
+    path: /
+- name: '[US] 30-yy1588133 | US - zhuhai.uk 02 · 622f11'
+  type: http
+  server: 38.28.193.39
+  port: 443
+  tls: true
+  sni: 38.28.193.39
+  skip-cert-verify: true
 - name: '[US] 30-yy1588133 | D hos[ ] · 62896f'
   password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
   port: 443
@@ -2704,6 +2694,13 @@ proxies:
   type: anytls
   udp: true
   x-toolall-mihomo: true
+- cipher: aes-256-gcm
+  name: '[US] 30-yy1588133 | 美国 | USA · 62949f'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 38.86.135.39
+  type: ss
+  udp: true
 - client-fingerprint: chrome
   grpc-opts:
     grpc-service-name: 929bd1552ca3
@@ -2787,6 +2784,19 @@ proxies:
   tls: true
   type: http
   udp: true
+- name: '[CH] 30-yy1588133 | 瑞士 | CHE · 64a268'
+  server: 178.94.213.16
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
+  network: tcp
 - cipher: aes-256-gcm
   name: '[US] 30-yy1588133 | ss-US-1626... #2 · 65186c'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -2897,15 +2907,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[BR] 30-yy1588133 | BR - zhuhai.uk · 69a2df'
-  type: http
-  server: 134.65.17.77
-  port: 443
-  username: 'null'
-  password: 'null'
-  tls: true
-  sni: 134.65.17.77
-  skip-cert-verify: true
 - alpn:
   - h3
   auth-str: dongtaiwang.com
@@ -2970,6 +2971,18 @@ proxies:
   type: vless
   uuid: 7914b0c4-dbef-437c-8034-13f45ea204ea
   x-toolall-mihomo: true
+- name: '[US] 30-yy1588133 | 美国 | USA #8 · 6d717d'
+  network: ws
+  port: 8443
+  server: 45.61.188.158
+  tls: false
+  type: vless
+  udp: true
+  uuid: 609a5fff-733e-4ceb-b8c5-fb5b6da89382
+  ws-opts:
+    headers:
+      Host: 45.61.188.158
+    path: /
 - name: '[US] 30-yy1588133 | US_speednode_0229 · 6d791f'
   password: 'null'
   port: 9002
@@ -2995,13 +3008,6 @@ proxies:
       Host: specialforces.asia
     path: /
   x-toolall-mihomo: true
-- cipher: 2022-blake3-chacha20-poly1305
-  name: '[DE] 30-yy1588133 | 德国 | DEU #3 · 6d8d80'
-  password: QZ3CXqhkg4R9gPFkT/NRXEJOBR3UgF9y/o0ZYZH3ul0=
-  port: 443
-  server: 52.215.204.80
-  type: ss
-  udp: true
 - name: '[RO] 30-yy1588133 | D hos[ ] · 6d90a3'
   password: 'null'
   port: 9002
@@ -3046,13 +3052,18 @@ proxies:
   port: 19999
   server: 178.93.212.36
   type: ss
-- name: '[DE] 30-yy1588133 | DE - zhuhai.uk 03 · 6fe549'
-  type: http
-  server: 64.31.39.228
-  port: 443
-  tls: true
-  sni: 64.31.39.228
-  skip-cert-verify: true
+- name: '[SG] 30-yy1588133 | 新加坡 | SGP #1 · 704f68'
+  network: ws
+  port: 8443
+  server: 138.2.100.146
+  tls: false
+  type: vless
+  udp: true
+  uuid: 4e45bb9e-df5c-430d-8204-d43b12ae528a
+  ws-opts:
+    headers:
+      Host: 138.2.100.146
+    path: /
 - name: '[US] 30-yy1588133 | US-38.121.43.38-0222 · 70df5b'
   server: 38.121.43.38
   port: 19999
@@ -3060,7 +3071,13 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - cipher: chacha20-ietf-poly1305
-  name: '[NL] 30-yy1588133 | ss-NL-1452... #2 · 715c17'
+  name: '[KR] 30-yy1588133 | ss- #2 · 712da3'
+  password: '12242'
+  port: 10099
+  server: 115.161.136.145
+  type: ss
+- cipher: chacha20-ietf-poly1305
+  name: '[NL] 30-yy1588133 | ss- #4 · 715c17'
   password: k1dBOmOB4oqi7Ump37a1bQ
   port: 8080
   server: 82.38.31.207
@@ -3103,25 +3120,11 @@ proxies:
   type: http
   udp: true
 - cipher: aes-256-gcm
-  name: '[MY] 30-yy1588133 | ss-MY-1625... · 74045c'
+  name: '[MY] 30-yy1588133 | ss- #3 · 74045c'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 152.233.3.33
   type: ss
-- name: '[DE] 30-yy1588133 | 德国 | DEU · 7416ae'
-  server: 151.242.31.25
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: random
-  network: tcp
-  udp: true
 - name: '[US] 30-yy1588133 | US_speednode_0277 · 742952'
   port: 443
   server: 137.175.22.52
@@ -3169,11 +3172,6 @@ proxies:
   port: 19999
   server: 23.162.152.22
   type: ss
-- name: '[NL] 30-yy1588133 | NL_10 · 760141'
-  port: 1007
-  server: 57.128.231.218
-  skip-cert-verify: true
-  type: socks5
 - name: '[US] 30-yy1588133 | US_speednode_0207 · 76842b'
   password: None
   port: 9002
@@ -3212,7 +3210,7 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - cipher: aes-256-gcm
-  name: '[JP] 30-yy1588133 | ss-JP-1625... #13 · 780a73'
+  name: '[JP] 30-yy1588133 | ss-JP-1625... #11 · 780a73'
   password: '123456'
   port: 5555
   server: 8.211.130.59
@@ -3223,13 +3221,37 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[US] 30-yy1588133 | 美国 | USA 3 · 784de6'
+  network: ws
+  port: 443
+  server: 152.67.255.223
+  tls: false
+  type: vless
+  udp: true
+  uuid: 21c3e20d-f0e2-4d6c-b489-bc8801686fed
+  ws-opts:
+    headers:
+      Host: 152.67.255.223
+    path: /
 - name: '[US] 30-yy1588133 | US-38.121.43.231-0218 · 7943ac'
   server: 38.121.43.231
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[BR] 30-yy1588133 | ProxyPool | 巴西 | BRA 7 · 7a2dcf'
+- name: '[US] 30-yy1588133 | 美国 | USA #3 · 79b541'
+  network: ws
+  port: 8443
+  server: 209.141.46.247
+  tls: false
+  type: vless
+  udp: true
+  uuid: 9b5d497d-06fd-4a0a-b4de-650d1a21e384
+  ws-opts:
+    headers:
+      Host: 209.141.46.247
+    path: /
+- name: '[BR] 30-yy1588133 | ProxyPool | 巴西 | BRA 5 · 7a2dcf'
   server: 151.244.213.25
   port: 52014
   type: vless
@@ -3243,20 +3265,20 @@ proxies:
   client-fingerprint: random
   network: tcp
   udp: true
-- name: '[BR] 30-yy1588133 | 巴西 | BRA 5 · 7a9cd5'
+- name: '[BR] 30-yy1588133 | BR - zhuhai.uk 01 · 7a9cd5'
+  type: vless
   server: 151.244.213.7
   port: 52014
-  type: vless
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
+  udp: true
+  network: tcp
   flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: random
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: random
-  network: tcp
-  udp: true
 - name: '[RO] 30-yy1588133 | RO_speednode_0111 · 7acf6a'
   port: 9002
   server: 193.176.84.29
@@ -3270,6 +3292,20 @@ proxies:
   type: ss
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
+- client-fingerprint: chrome
+  name: '[IT] 30-yy1588133 | 意大利 | ITA #2 · 7b1162'
+  network: ws
+  port: 7443
+  server: 201.24.113.15
+  servername: rockdash113.argonaft2.online
+  tls: true
+  type: vless
+  udp: true
+  uuid: 69d4ab17-6127-4dd2-a5da-b583f29c1993
+  ws-opts:
+    headers:
+      Host: rockdash113.argonaft2.online
+    path: /api
 - name: '[DE] 30-yy1588133 | C hos[ ] · 7b1cd1'
   password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
   port: 443
@@ -3278,12 +3314,6 @@ proxies:
   type: anytls
   udp: true
   x-toolall-mihomo: true
-- name: '[US] 30-yy1588133 | US_35 · 7b754a'
-  port: 443
-  server: 167.88.60.242
-  skip-cert-verify: true
-  tls: true
-  type: http
 - cipher: aes-256-gcm
   name: '[SG] 30-yy1588133 | 新加坡2 · 7b7683'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -3304,23 +3334,6 @@ proxies:
   type: vless
   uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
   x-toolall-mihomo: true
-- name: '[DE] 30-yy1588133 | 德国 | DEU 10 · 7d5098'
-  server: ab9f61x.de27.hopnode.icu
-  port: 443
-  type: vless
-  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
-  tls: true
-  reality-opts:
-    public-key: dUaGw_Y9L3CegLxlRNaOZfzWM5hOCxCfDUthiBAjb2s
-    short-id: e7679b0c4e887974
-  servername: ab9f61x.de27.hopnode.icu
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /cc16e528cd9d
-    host: ab9f61x.de27.hopnode.icu
-    mode: auto
-  udp: true
 - cipher: 2022-blake3-chacha20-poly1305
   name: '[DE] 30-yy1588133 | D mob[ ] · 7d84ca'
   password: 1D5X8ualiJ/ce/3+wgcKASZlj+OC7zIoHYUUkTuQ3N8=
@@ -3455,7 +3468,7 @@ proxies:
   sni: www.biliimg.com
   type: trojan
 - cipher: chacha20-ietf-poly1305
-  name: '[NL] 30-yy1588133 | ss-NL-1452... #3 · 8197cd'
+  name: '[NL] 30-yy1588133 | ss- #5 · 8197cd'
   password: k1dBOmOB4oqi7Ump37a1bQ
   port: 8080
   server: 82.38.31.203
@@ -3498,7 +3511,7 @@ proxies:
   type: http
   udp: true
 - cipher: aes-256-gcm
-  name: '[JP] 30-yy1588133 | ss-JP-1625... #21 · 83a9ba'
+  name: '[JP] 30-yy1588133 | ss-JP-1625... #19 · 83a9ba'
   password: '123456'
   port: 5555
   server: 8.209.221.90
@@ -3516,6 +3529,12 @@ proxies:
   skip-cert-verify: true
   sni: www.biliimg.com
   type: trojan
+- cipher: aes-256-gcm
+  name: '[US] 30-yy1588133 | 美国 | USA #5 · 83fc23'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 66.163.114.246
+  type: ss
 - name: '[SG] 30-yy1588133 | SG-158.173.142.209-5918 · 842d12'
   server: 158.173.142.209
   port: 19999
@@ -3534,21 +3553,6 @@ proxies:
   port: 19999
   server: 149.7.16.66
   type: ss
-- name: '[TH] 30-yy1588133 | TH - zhuhai.uk 06 · 848087'
-  type: socks5
-  server: 82.47.154.22
-  port: 42000
-  username: userMGEj
-  password: KsySvCAP
-- name: '[DE] 30-yy1588133 | DE - zhuhai.uk · 849a31'
-  type: http
-  server: 158.173.154.4
-  port: 9002
-  username: 'null'
-  password: 'null'
-  tls: true
-  sni: 158.173.154.4
-  skip-cert-verify: true
 - name: '[DE] 30-yy1588133 | DE-82.153.62.190-0233 · 851100'
   server: 82.153.62.190
   port: 19999
@@ -3592,6 +3596,13 @@ proxies:
   port: 5555
   server: 8.216.18.189
   type: ss
+- name: '[TH] 30-yy1588133 | TH - zhuhai.uk · 86699e'
+  type: http
+  server: 103.58.150.11
+  port: 9443
+  tls: true
+  sni: 103.58.150.11
+  skip-cert-verify: true
 - name: '[US] 30-yy1588133 | US_speednode_0198 · 86d6e4'
   port: 9002
   server: 138.199.35.203
@@ -3606,12 +3617,6 @@ proxies:
   skip-cert-verify: true
   sni: www.biliimg.com
   type: trojan
-- name: '[FR] 30-yy1588133 | FR_1 · 87860e'
-  port: 9443
-  server: 213.139.9.142
-  skip-cert-verify: true
-  tls: true
-  type: http
 - name: '[PL] 30-yy1588133 | trojan-PL-... · 87d285'
   password: 9a08e96f-d240-4464-aa11-9303fe9af3bf
   port: 55619
@@ -3626,25 +3631,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- ip: 172.16.0.2/32
-  keepalive: '5'
-  mtu: 1280
-  name: '[US] 30-yy1588133 | Other_2 · 88dba0'
-  persistent-keepalive: '5'
-  port: 500
-  private-key: 6MOHNyxgcVe2ohk/L50VCvNoAD1dKsVQ+DO/r0GLgk8=
-  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
-  reserved:
-  - 228
-  - 192
-  - 229
-  server: 162.159.192.4
-  type: wireguard
-  udp: true
-  wnoise: quic
-  wnoisecount: '5'
-  wnoisedelay: '5'
-  wpayloadsize: 40-90
 - name: '[SG] 30-yy1588133 | SG_speednode_0128 · 8914af'
   port: 443
   server: 154.26.138.241
@@ -3695,18 +3681,6 @@ proxies:
   server: 144.225.47.106
   type: socks5
   username: DJy1T0dt
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: 55 Mbps
-  name: '[US] 30-yy1588133 | US_32 · 8ab2eb'
-  port: 11008
-  protocol: udp
-  server: 38.6.222.132
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 11 Mbps
 - name: '[DE] 30-yy1588133 | DE_speednode_0005 · 8abce9'
   port: 443
   server: 213.109.163.119
@@ -3811,25 +3785,6 @@ proxies:
   type: vless
   uuid: f50c6965-df53-46fb-8015-bb7633af6835
   x-toolall-mihomo: true
-- ip: 172.16.0.2/32
-  keepalive: '5'
-  mtu: 1280
-  name: '[US] 30-yy1588133 | US_7 · 8f6d5c'
-  persistent-keepalive: '5'
-  port: 4500
-  private-key: 2DpN1E4RZmiBm7x2vlr6vFcIkjixfcTYZtGMlKYPZEM=
-  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
-  reserved:
-  - 125
-  - 168
-  - 120
-  server: 162.159.192.7
-  type: wireguard
-  udp: true
-  wnoise: quic
-  wnoisecount: '5'
-  wnoisedelay: '5'
-  wpayloadsize: 40-90
 - name: '[NL] 30-yy1588133 | U ukn[ ] · 900b15'
   password: freeuser1
   port: 9251
@@ -3849,11 +3804,6 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[JP] 30-yy1588133 | JP - zhuhai.uk · 90c8b3'
-  type: http
-  server: fan.587475.xyz
-  port: 443
-  tls: true
 - client-fingerprint: random
   flow: xtls-rprx-vision
   name: '[BR] 30-yy1588133 | A res[ ] · 911d08'
@@ -3885,23 +3835,6 @@ proxies:
   type: http
   udp: true
   x-toolall-mihomo: true
-- alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  name: '[US] 30-yy1588133 | US_1 · 92133c'
-  network: xhttp
-  port: 8443
-  server: us1.relaysurf.icu
-  servername: us1.relaysurf.icu
-  tls: true
-  type: vless
-  udp: true
-  uuid: 3a4a4cef-d1b9-4b7e-9f92-038208791fb9
-  xhttp-opts:
-    host: us1.relaysurf.icu
-    mode: packet-up
-    path: /connect
 - alpn:
   - http/1.1
   client-fingerprint: chrome
@@ -4015,12 +3948,6 @@ proxies:
   port: 19999
   server: 84.20.4.84
   type: ss
-- name: '[AU] 30-yy1588133 | AU_1 · 96e7e1'
-  port: 443
-  server: 103.62.50.130
-  skip-cert-verify: true
-  tls: true
-  type: http
 - cipher: aes-256-gcm
   name: '[CH] 30-yy1588133 | ss-CH-1625... #3 · 97031b'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -4214,6 +4141,20 @@ proxies:
   type: hysteria
   up: '20'
   x-toolall-mihomo: true
+- name: '[BR] 30-yy1588133 | ProxyPool | 巴西 | BRA 6 · 9bf42d'
+  server: 151.244.213.43
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
+  network: tcp
+  udp: true
 - name: '[BR] 30-yy1588133 | 巴西 · 9c206b'
   password: 21a94b87-449a-4542-8537-af5f97599d5b
   port: 33000
@@ -4247,7 +4188,7 @@ proxies:
   username: ''
   x-toolall-mihomo: true
 - cipher: aes-256-gcm
-  name: '[JP] 30-yy1588133 | ss-JP-1625... #15 · 9e4dfa'
+  name: '[JP] 30-yy1588133 | ss-JP-1625... #13 · 9e4dfa'
   password: '123456'
   port: 5555
   server: 47.74.17.125
@@ -4298,7 +4239,7 @@ proxies:
   username: 'null'
   x-toolall-mihomo: true
 - cipher: aes-256-gcm
-  name: '[JP] 30-yy1588133 | ss-JP-1625... #18 · 9f65a8'
+  name: '[JP] 30-yy1588133 | ss-JP-1625... #16 · 9f65a8'
   password: '123456'
   port: 6666
   server: 8.216.7.10
@@ -4352,6 +4293,18 @@ proxies:
   port: 19999
   server: 38.109.228.110
   type: ss
+- name: '[US] 30-yy1588133 | 美国 | USA #1 · a2cfdd'
+  network: ws
+  port: 8443
+  server: 192.9.228.125
+  tls: false
+  type: vless
+  udp: true
+  uuid: a71a3430-f22e-4317-b0c8-6dadf2b2c9e4
+  ws-opts:
+    headers:
+      Host: 192.9.228.125
+    path: /
 - cipher: aes-256-gcm
   name: '[EE] 30-yy1588133 | ss-EE-1626... · a3d216'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -4410,6 +4363,18 @@ proxies:
   type: hysteria
   up: '11'
   x-toolall-mihomo: true
+- name: '[CA] 30-yy1588133 | 加拿大 | CAN #1 · a56984'
+  network: ws
+  port: 443
+  server: 72.11.145.148
+  tls: false
+  type: vless
+  udp: true
+  uuid: f9bd681c-8f9c-4043-acc5-c07422add23c
+  ws-opts:
+    headers:
+      Host: 72.11.145.148
+    path: /
 - cipher: 2022-blake3-chacha20-poly1305
   name: '[DE] 30-yy1588133 | D mob[ ] · a57d31'
   password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
@@ -4473,24 +4438,11 @@ proxies:
   server: 3.127.220.86
   type: ss
 - cipher: aes-256-gcm
-  name: '[JP] 30-yy1588133 | ss-JP-1625... #20 · aaa138'
+  name: '[JP] 30-yy1588133 | ss-JP-1625... #18 · aaa138'
   password: '123456'
   port: 5555
   server: 8.209.249.190
   type: ss
-- name: '[DE] 30-yy1588133 | 德国 | DEU 13 · aab1e0'
-  server: c3c488t.de27.hopnode.icu
-  port: 443
-  type: vless
-  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
-  tls: true
-  reality-opts:
-    public-key: Zk12GHYB5_2cNFgJuHRQCN_VGIZfO7qhBuPsRlabalg
-    short-id: 755b0495328ac861
-  servername: c3c488t.de27.hopnode.icu
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
 - cipher: aes-256-gcm
   name: '[FR] 30-yy1588133 | ss-FR-1626... #1 · ab9bbd'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -4510,12 +4462,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[US] 30-yy1588133 | US_34 · ac1f47'
-  port: 7131
-  server: 06HALSKTQFO3HQCVS1IVTGGV4727B29A8BK926MCF4BP78B495PSSPQRSS.by-us-fmt-5-edge-4.bringyour.com
-  skip-cert-verify: true
-  tls: true
-  type: http
 - name: '[NL] 30-yy1588133 | U ukn[ ] · acc55d'
   password: freeuser1
   port: 9251
@@ -4523,6 +4469,13 @@ proxies:
   tls: true
   type: http
   username: freeuser1
+- name: '[US] 30-yy1588133 | US - zhuhai.uk · acd099'
+  type: http
+  server: 162.191.87.112
+  port: 8443
+  tls: true
+  sni: 162.191.87.112
+  skip-cert-verify: true
 - cipher: aes-256-gcm
   name: '[GB] 30-yy1588133 | ss-GB-1625... #5 · ace780'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -4592,20 +4545,6 @@ proxies:
   server: 102.129.139.97
   type: socks5
   username: 6ymFhLgB
-- ip: 172.16.0.2/32
-  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
-  mtu: 1280
-  name: '[US] 30-yy1588133 | US_4 · aee8d8'
-  port: 3854
-  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
-  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
-  reserved:
-  - 0
-  - 0
-  - 0
-  server: 8.6.112.134
-  type: wireguard
-  udp: true
 - alpn:
   - h3
   auth-str: dongtaiwang.com
@@ -4676,6 +4615,17 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- alterId: '0'
+  cipher: auto
+  name: '[DE] 30-yy1588133 | 德国 | DEU 17 · b08abf'
+  port: 1270
+  server: 82.153.62.44
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - alpn:
   - h3
   auth-str: dongtaiwang.com
@@ -4697,20 +4647,6 @@ proxies:
   port: 19999
   server: 149.7.16.30
   type: ss
-- client-fingerprint: firefox
-  name: '[SC] 30-yy1588133 | SC_14 · b173e4'
-  network: xhttp
-  port: 8443
-  server: 103.27.157.212
-  servername: de1.relaysurf.icu
-  tls: true
-  type: vless
-  udp: true
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  xhttp-opts:
-    mode: packet-up
-    path: /connect
-  xudp: true
 - cipher: aes-256-gcm
   name: '[IT] 30-yy1588133 | ss-IT-1597... · b1dc9e'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -4735,6 +4671,18 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[SG] 30-yy1588133 | 新加坡 | SGP #2 · b3c2cd'
+  network: ws
+  port: 443
+  server: 158.178.233.216
+  tls: false
+  type: vless
+  udp: true
+  uuid: 1b03a5f0-46c7-4e33-a019-6412935d58ef
+  ws-opts:
+    headers:
+      Host: 158.178.233.216
+    path: /
 - name: '[DE] 30-yy1588133 | DE-82.153.62.27-0244 · b47651'
   server: 82.153.62.27
   port: 19999
@@ -4777,20 +4725,6 @@ proxies:
     headers:
       Host: ov-france1.09vpn.com
     path: /vless/
-- ip: 172.16.0.2/32
-  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
-  mtu: 1280
-  name: '[US] 30-yy1588133 | US_2 · b52174'
-  port: 1180
-  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
-  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
-  reserved:
-  - 0
-  - 0
-  - 0
-  server: 8.6.112.246
-  type: wireguard
-  udp: true
 - name: '[AE] 30-yy1588133 | trojan-AE-... · b6694e'
   password: 0bb3b49a-7573-4d28-bf0c-d3f7777d8f9b
   port: 55619
@@ -4805,7 +4739,7 @@ proxies:
   server: 93.177.115.81
   type: ss
 - cipher: aes-256-gcm
-  name: '[JP] 30-yy1588133 | ss-JP-1625... #17 · b7724d'
+  name: '[JP] 30-yy1588133 | ss-JP-1625... #15 · b7724d'
   password: '123456'
   port: 5555
   server: 8.216.14.94
@@ -4918,7 +4852,7 @@ proxies:
   x-toolall-mihomo: true
 - alterId: '0'
   cipher: auto
-  name: '[BR] 30-yy1588133 | 巴西 | BRA 16 · bcd152'
+  name: '[BR] 30-yy1588133 | 巴西 | BRA 5 · bcd152'
   port: 1270
   server: 151.244.213.26
   servername: xmfhlpy.com
@@ -4961,7 +4895,7 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[TR] 30-yy1588133 | 土耳其 | TUR 2 · be0618'
+- name: '[TR] 30-yy1588133 | 土耳其 | TUR · be0618'
   server: 164.5.225.111
   port: 443
   type: vless
@@ -4986,8 +4920,7 @@ proxies:
   - h2
   - http/1.1
   client-fingerprint: chrome
-  encryption: none
-  name: '[EE] 30-yy1588133 | 爱沙尼亚 | EST #1 · bfa025'
+  name: '[EE] 30-yy1588133 | 爱沙尼亚 | EST · bfa025'
   network: xhttp
   port: 8443
   server: 132.243.65.220
@@ -4999,47 +4932,19 @@ proxies:
   xhttp-opts:
     mode: packet-up
     path: /connect
-  xudp: true
+- name: '[AL] 30-yy1588133 | AL - zhuhai.uk · bff38a'
+  type: http
+  server: 91.92.250.33
+  port: 443
+  tls: true
+  sni: 91.92.250.33
+  skip-cert-verify: true
 - cipher: aes-256-gcm
   name: '[US] 30-yy1588133 | ss-US-1626... #4 · c05e23'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 158.173.4.9
   type: ss
-- name: '[PL] 30-yy1588133 | 波兰 | KOR · c0607c'
-  server: 5852aax.pl7.fernpath.top
-  port: 443
-  type: vless
-  uuid: d667b167-9fb1-46b9-a1fc-0893028bc8da
-  tls: true
-  reality-opts:
-    public-key: H4v527IkwSBPHiYJ_X4MNt6hBM4OZ1PF8WYoX_9GEQ8
-    short-id: c03a3603d7c73b68
-  servername: 5852aax.pl7.fernpath.top
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /6f05d6ead046
-    host: 5852aax.pl7.fernpath.top
-    mode: auto
-  udp: true
-- name: '[LV] 30-yy1588133 | 拉脱维亚 | LVA 2 · c0a541'
-  server: 144.31.174.188
-  port: 17443
-  type: vless
-  uuid: cbc642b4-1b87-4eab-aa3b-79ac296483ff
-  tls: true
-  reality-opts:
-    public-key: kDEc42JBZxig3BrLD3V1ofs3oJZk15-ANWN-rM0JW10
-    short-id: f28145401b4f633a
-  servername: www.samsung.com
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: www.samsung.com
-    mode: auto
-  udp: true
 - client-fingerprint: firefox
   flow: xtls-rprx-vision
   name: '[DE] 30-yy1588133 | A res[ ] · c0d98e'
@@ -5099,20 +5004,26 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[NL] 30-yy1588133 | 荷兰 · c3ba6f'
-  password: 04920673-035c-410d-94e4-5b1469d3fb6f
-  port: 42848
-  server: 171.22.183.158
-  skip-cert-verify: false
-  sni: 171.22.183.158
-  tls: false
-  type: hysteria2
 - name: '[BE] 30-yy1588133 | BE-188.191.111.19-0242 · c3c0ea'
   server: 188.191.111.19
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[DE] 30-yy1588133 | 德国+ · c3d092'
+  type: vless
+  server: 151.242.31.25
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  skip-cert-verify: true
+  servername: cloudflare.com
+  client-fingerprint: random
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
 - name: '[DE] 30-yy1588133 | C hos[ ] · c3d2be'
   password: None
   port: 443
@@ -5155,7 +5066,7 @@ proxies:
   - ''
   alterId: '0'
   cipher: auto
-  name: '[US] 30-yy1588133 | 美国 | USA 2 · c52bcf'
+  name: '[US] 30-yy1588133 | 美国 | USA 7 · c52bcf'
   port: 55590
   server: hs.tkgcloud.cn
   skip-cert-verify: true
@@ -5198,6 +5109,12 @@ proxies:
   server: 202.155.99.119
   type: socks5
   username: gebHTLF6
+- name: '[FR] 30-yy1588133 | FR - zhuhai.uk · c76e90'
+  type: http
+  server: 80.15.99.54
+  port: 8090
+  tls: true
+  skip-cert-verify: true
 - name: '[US] 30-yy1588133 | US_speednode_0203 · c77957'
   password: None
   port: 9002
@@ -5299,6 +5216,19 @@ proxies:
   port: 19999
   server: 79.176.255.9
   type: ss
+- name: '[NL] 30-yy1588133 | 荷兰+罗德岛州普罗维登斯市布朗大学 · cb0d3f'
+  type: vless
+  server: 138.16.160.132
+  port: 443
+  uuid: Fluffy_VPN-IrUwcGXw
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  skip-cert-verify: true
+  servername: ya.ru
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: lkZzqxPF5q1EkMvxjoBIMwBDqtaz3Adsv18--DH-JUY
 - name: '[NL] 30-yy1588133 | NL_speednode_0048 · cb30b3'
   password: 'null'
   port: 443
@@ -5314,6 +5244,18 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[KR] 30-yy1588133 | 韩国 | KOR #2 · cbeab8'
+  network: ws
+  port: 443
+  server: 138.2.117.188
+  tls: false
+  type: vless
+  udp: true
+  uuid: 313ea226-1bca-4f7b-b4a2-fbf0bbe470b3
+  ws-opts:
+    headers:
+      Host: 138.2.117.188
+    path: /
 - name: '[DE] 30-yy1588133 | DE-82.153.62.9-0249 · cc4c0a'
   server: 82.153.62.9
   port: 19999
@@ -5334,20 +5276,6 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- ip: 172.16.0.2/32
-  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
-  mtu: 1280
-  name: '[US] 30-yy1588133 | US_1 · cd6ddf'
-  port: 8742
-  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
-  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
-  reserved:
-  - 0
-  - 0
-  - 0
-  server: 8.6.112.207
-  type: wireguard
-  udp: true
 - cipher: aes-256-gcm
   name: '[NZ] 30-yy1588133 | ss-NZ-1626... · ce3e8c'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -5385,7 +5313,7 @@ proxies:
   username: ''
   x-toolall-mihomo: true
 - cipher: aes-256-gcm
-  name: '[JP] 30-yy1588133 | ss-JP-1625... #10 · d02898'
+  name: '[JP] 30-yy1588133 | ss-JP-1625... #9 · d02898'
   password: '123456'
   port: 5555
   server: 8.216.15.30
@@ -5440,19 +5368,6 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- alterId: '0'
-  cipher: auto
-  name: '[DE] 30-yy1588133 | DE_7 · d2cc09'
-  network: tcp
-  port: 1270
-  server: 64.204.147.251
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  xudp: true
 - cipher: aes-256-gcm
   name: '[PT] 30-yy1588133 | ss-PT-1625... · d304c0'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -5517,20 +5432,6 @@ proxies:
     headers:
       host: us.tofreedom.ru
     path: /lv-ws
-- name: '[TR] 30-yy1588133 | 土耳其 | TUR · d51c6f'
-  server: 6eceedt.tr2.safetunn.shop
-  port: 443
-  type: vless
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
-    short-id: 35743ad235e9b7aa
-  servername: 6eceedt.tr2.safetunn.shop
-  client-fingerprint: firefox
-  network: tcp
-  udp: true
 - client-fingerprint: chrome
   name: '[US] 30-yy1588133 | D hos[ ] · d55646'
   network: tcp
@@ -5651,6 +5552,17 @@ proxies:
   tls: true
   type: http
   udp: true
+- alterId: '0'
+  cipher: auto
+  name: '[DE] 30-yy1588133 | 德国 | DEU 3 · d7f1ae'
+  port: 1270
+  server: 64.204.147.251
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - cipher: aes-256-gcm
   name: '[JP] 30-yy1588133 | ss-JP-1625... #5 · d812f1'
   password: '123456'
@@ -5725,19 +5637,6 @@ proxies:
   tls: false
   type: vless
   uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
-- client-fingerprint: chrome
-  name: '[SE] 30-yy1588133 | vless- #1 · dc1a26'
-  network: ws
-  port: 443
-  server: 104.21.84.217
-  servername: ws.holograms.media
-  tls: true
-  type: vless
-  uuid: 14288ba3-e8e7-4287-bd29-992eb1c40958
-  ws-opts:
-    headers:
-      Host: ws.holograms.media
-    path: /ws
 - name: '[RO] 30-yy1588133 | RO_speednode_0122 · dc7a3b'
   port: 9002
   server: 193.176.84.23
@@ -5751,16 +5650,8 @@ proxies:
   port: 5555
   server: 8.216.17.52
   type: ss
-- name: '[NL] 30-yy1588133 | NL - zhuhai.uk 03 · dc9ad4'
-  type: http
-  server: 51.159.225.197
-  port: 19362
-  username: 'null'
-  password: 'null'
-  tls: true
-  skip-cert-verify: true
 - cipher: aes-256-gcm
-  name: '[JP] 30-yy1588133 | ss-JP-1625... #16 · dcf715'
+  name: '[JP] 30-yy1588133 | ss-JP-1625... #14 · dcf715'
   password: '123456'
   port: 5555
   server: 8.216.9.217
@@ -5820,17 +5711,31 @@ proxies:
   type: ss
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
-- alterId: '0'
-  cipher: auto
-  name: '[BR] 30-yy1588133 | 巴西 | BRA 4 · e07fa5'
-  port: 1270
-  server: 151.244.213.35
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
+- name: '[BR] 30-yy1588133 | 巴西 · e07fa5'
   type: vmess
-  udp: true
+  server: 151.244.213.35
+  port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+- name: '[GB] 30-yy1588133 | 英国 | GBR · e0c157'
+  server: 38.114.120.97
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
+  network: tcp
+  udp: true
 - name: '[US] 30-yy1588133 | D hos[ ] · e0d719'
   password: 'null'
   port: 9002
@@ -5851,7 +5756,7 @@ proxies:
   udp: true
   x-toolall-mihomo: true
 - cipher: aes-256-gcm
-  name: '[JP] 30-yy1588133 | ss-JP-1625... #9 · e23f6b'
+  name: '[JP] 30-yy1588133 | ss · e23f6b'
   password: '123456'
   port: 5555
   server: 8.216.9.42
@@ -5998,22 +5903,11 @@ proxies:
   tls: true
   type: http
   udp: true
-- alterId: '0'
-  cipher: auto
-  name: '[BR] 30-yy1588133 | 巴西 | BRA · e835d0'
-  port: 11371
-  server: 151.244.213.6
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - alpn:
   - h2
   - http/1.1
   client-fingerprint: chrome
-  name: '[EE] 30-yy1588133 | 爱沙尼亚 | EST #3 · e8999a'
+  name: '[EE] 30-yy1588133 | 爱沙尼亚 | EST #1 · e8999a'
   network: xhttp
   port: 8443
   server: 132.243.65.36
@@ -6131,12 +6025,6 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[TH] 30-yy1588133 | TH - zhuhai.uk 05 · edc3d5'
-  type: socks5
-  server: 87.84.49.206
-  port: 62000
-  username: ks878449260d
-  password: YlRoWvE0dL_cUqS94wPeKnA4
 - name: '[RO] 30-yy1588133 | RO_speednode_0106 · edcc5f'
   password: None
   port: 9002
@@ -6231,7 +6119,7 @@ proxies:
   port: 19999
   server: 186.190.215.171
   type: ss
-- name: '[BR] 30-yy1588133 | 巴西 | BRA 2 · f1b0c3'
+- name: '[BR] 30-yy1588133 | 巴西 | BRA 7 · f1b0c3'
   server: 151.244.213.52
   port: 52014
   type: vless
@@ -6312,23 +6200,6 @@ proxies:
   server: 151.246.108.69
   type: socks5
   username: h87527jJ
-- name: '[SE] 30-yy1588133 | ProxyPool | 瑞典 | DEU 9 · f5feb9'
-  server: r8.pythonmakemigreat.wiki
-  port: 443
-  type: vless
-  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
-  tls: true
-  reality-opts:
-    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
-  servername: cdn.study.golangwikito.cfd
-  client-fingerprint: ios
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: cdn.study.golangwikito.cfd
-    mode: packet-up
-    x-padding-bytes: 100-500
-  udp: true
 - cipher: aes-256-gcm
   name: '[IL] 30-yy1588133 | ss-IL-1626... · f612ae'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -6429,8 +6300,16 @@ proxies:
   tls: true
   type: http
   udp: true
+- name: '[NL] 30-yy1588133 | NL - zhuhai.uk 02 · f9bfca'
+  type: http
+  server: 84.17.47.126
+  port: 9002
+  username: 'null'
+  password: 'null'
+  tls: true
+  skip-cert-verify: true
 - cipher: chacha20-ietf-poly1305
-  name: '[NL] 30-yy1588133 | ss-NL-1389... · f9de2a'
+  name: '[NL] 30-yy1588133 | ss- #6 · f9de2a'
   password: CJmTCCx7Ltud
   port: 443
   server: 108.181.122.170
@@ -6446,7 +6325,7 @@ proxies:
   username: 'null'
 - alterId: '0'
   cipher: auto
-  name: '[BR] 30-yy1588133 | 巴西 | BRA 10 · fa0ebe'
+  name: '[BR] 30-yy1588133 | 巴西 | BRA 6 · fa0ebe'
   port: 1270
   server: 151.244.213.62
   servername: xmfhlpy.com
@@ -6606,7 +6485,7 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - cipher: chacha20-ietf-poly1305
-  name: '[NL] 30-yy1588133 | ss-NL-1452... #5 · ff3317'
+  name: '[NL] 30-yy1588133 | ss-NL-1452... #3 · ff3317'
   password: k1dBOmOB4oqi7Ump37a1bQ
   port: 8080
   server: 82.38.31.213

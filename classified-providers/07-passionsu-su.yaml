@@ -5,26 +5,21 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[DE] 07-passionsu-su | [ermaozi] ProxyPool | 德国 | DEU 8 · 00ff19'
-  server: 64.204.147.25
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
+- client-fingerprint: random
   flow: xtls-rprx-vision
+  name: '[DE] 07-passionsu-su | C hos[ ] · 00ff19'
+  network: tcp
+  packet-encoding: xudp
+  port: 52014
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
+  server: 64.204.147.25
   servername: cloudflare.com
-  client-fingerprint: random
-  network: tcp
-  udp: true
-- cipher: aes-256-gcm
-  name: '[IS] 07-passionsu-su | [ermaozi] ss-IS-1625... #1 · 011b59'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 45.133.192.254
-  type: ss
+  tls: true
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  x-toolall-mihomo: true
 - alpn:
   - http/1.1
   client-fingerprint: chrome
@@ -47,6 +42,12 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[PL] 07-passionsu-su | [AutoMerge] PL_1 · 017e48'
+  port: 443
+  server: 37.120.156.18
+  skip-cert-verify: true
+  tls: true
+  type: http
 - name: '[DE] 07-passionsu-su | [ermaozi] Telegram #18 · 0194e6'
   obfs: salamander
   obfs-password: Telegram@vpnjey
@@ -57,16 +58,6 @@ proxies:
   sni: de2.jey.cc.cd
   tls: false
   type: hysteria2
-- name: '[BR] 07-passionsu-su | [Pawdroid] 巴西 · 01e835'
-  type: vmess
-  server: 151.244.213.33
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
 - name: '[TH] 07-passionsu-su | D hos[ ] · 01fcbd'
   password: 1pB7HV6u
   port: 42000
@@ -79,6 +70,17 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- alterId: '0'
+  cipher: auto
+  name: '[BR] 07-passionsu-su | [ermaozi] 巴西 | BRA 4 · 02433a'
+  port: 11371
+  server: 151.244.213.33
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - cipher: aes-256-gcm
   name: '[GB] 07-passionsu-su | [ermaozi] ss-GB-1626... · 02aa2e'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -144,7 +146,18 @@ proxies:
   type: vless
   uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
   x-toolall-mihomo: true
-- name: '[GB] 07-passionsu-su | [roosterkid] [ ] vless-GB (2) · 06802d'
+- alterId: '0'
+  cipher: auto
+  name: '[US] 07-passionsu-su | [ermaozi] 美国4 · 06521a'
+  port: 11371
+  server: 188.208.49.15
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: '[GB] 07-passionsu-su | [roosterkid] [ ] vless-GB · 06802d'
   type: vless
   server: 57.129.131.200
   port: 4443
@@ -182,20 +195,23 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[US] 07-passionsu-su | D hos[ ] · 091f76'
+  password: ''
+  port: 9002
+  server: 138.199.35.200
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+  username: ''
+  x-toolall-mihomo: true
 - cipher: aes-256-gcm
   name: '[CZ] 07-passionsu-su | [ermaozi] ss-CZ-1625... · 09b19f'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 152.233.16.130
   type: ss
-- name: '[RO] 07-passionsu-su | [ermaozi] RO_speednode_0110 · 09e945'
-  password: None
-  port: 9002
-  server: 193.176.84.23
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
 - cipher: aes-256-gcm
   name: '[CH] 07-passionsu-su | [ermaozi] ss-CH-1626... #1 · 0a53c1'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -209,13 +225,30 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[US] 07-passionsu-su | [ermaozi] US_speednode_0229 · 0b8934'
+- alterId: '0'
+  cipher: auto
+  name: '[BR] 07-passionsu-su | [ermaozi] 巴西 | BRA 7 · 0b6db8'
+  port: 11371
+  server: 151.244.213.60
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: '[US] 07-passionsu-su | [ermaozi] US_speednode_0265 · 0b8934'
   port: 9002
   server: 138.199.35.210
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
+- name: '[CA] 07-passionsu-su | [AutoMerge] CA_1 · 0b8baf'
+  port: 443
+  server: 206.223.183.21
+  skip-cert-verify: true
+  tls: true
+  type: http
 - name: '[BE] 07-passionsu-su | BE-188.191.111.59-0247 · 0bb5b8'
   server: 188.191.111.59
   port: 19999
@@ -228,6 +261,15 @@ proxies:
   server: 87.84.49.140
   type: socks5
   username: ks878449260d
+- name: '[US] 07-passionsu-su | [AutoMerge] US_19 | R002-260618 · 0cceda'
+  port: 9443
+  server: 149.102.227.91
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+  x-toolall-mihomo: true
 - name: '[SG] 07-passionsu-su | [ermaozi] #3 · 0d9029'
   password: ff7af332-575f-4078-b4cc-0c6945a90fa6
   port: 443
@@ -269,7 +311,7 @@ proxies:
   type: http
   udp: true
 - cipher: aes-256-gcm
-  name: '[CA] 07-passionsu-su | [ermaozi] ss-CA-1626... · 0ff7d0'
+  name: '[CA] 07-passionsu-su | [ermaozi] ss-CA-1626... #1 · 0ff7d0'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 178.93.212.63
@@ -288,6 +330,12 @@ proxies:
   tls: true
   type: http
   udp: true
+- name: '[IT] 07-passionsu-su | D hos · 115024'
+  password: JdFlrZhqHP
+  port: 1080
+  server: 69.16.157.244
+  type: socks5
+  username: ufCobhydz4Wd
 - name: '[US] 07-passionsu-su | US-169.197.142.68-0250 · 116b30'
   server: 169.197.142.68
   port: 19999
@@ -314,23 +362,15 @@ proxies:
   reality-opts:
     public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
     short-id: 6ba85179e30d4fc2
-- name: '[NL] 07-passionsu-su | [ermaozi] 荷兰_speednode_0019 · 1202c8'
-  port: 19362
-  server: 51.159.225.197
-  skip-cert-verify: true
-  tls: true
+- name: '[NL] 07-passionsu-su | [zhuhaiuk] NL - zhuhai.uk · 1202c8'
   type: http
-  udp: true
+  server: 51.159.225.197
+  port: 19362
+  tls: true
+  skip-cert-verify: true
 - name: '[RO] 07-passionsu-su | [ermaozi] RO_speednode_0096 · 121d98'
   port: 9002
   server: 193.176.84.36
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-- name: '[US] 07-passionsu-su | [ermaozi] US_speednode_0216 · 1248a9'
-  port: 9002
-  server: 138.199.35.205
   skip-cert-verify: true
   tls: true
   type: http
@@ -347,13 +387,12 @@ proxies:
   port: 19999
   server: 167.17.64.27
   type: ss
-- cipher: aes-256-gcm
-  name: '[DE] 07-passionsu-su | [ermaozi] 德国 | DEU #1 · 132b3e'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 82.153.62.145
+- name: '[DE] 07-passionsu-su | [roosterkid] [ ] ss-DE · 132b3e'
   type: ss
-  udp: true
+  server: 82.153.62.145
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - alterId: '0'
   cipher: auto
   name: '[US] 07-passionsu-su | D hos[ ] · 13ce61'
@@ -367,28 +406,11 @@ proxies:
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   x-toolall-mihomo: true
 - cipher: aes-256-gcm
-  name: '[CA] 07-passionsu-su | [ermaozi] ss-CA-1625... #3 · 14a0e7'
+  name: '[CA] 07-passionsu-su | [ermaozi] ss-CA-1625... #4 · 14a0e7'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 178.93.212.153
   type: ss
-- name: '[PL] 07-passionsu-su | [ermaozi] 波兰 | POL · 1530e8'
-  server: 19636dx.pl15.hollins.pics
-  port: 443
-  type: vless
-  uuid: 8bb9eb74-b75c-42a5-8679-eec47e8169ec
-  tls: true
-  reality-opts:
-    public-key: ildGPZpxpu1jNk2WeZS5_pOU_z5UkiaxIXEO7GdpazM
-    short-id: 466cbc3ae8aac71c
-  servername: 19636dx.pl15.hollins.pics
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /b8781628721c
-    host: 19636dx.pl15.hollins.pics
-    mode: auto
-  udp: true
 - name: '[US] 07-passionsu-su | US-216.122.186.18-0160 · 153896'
   server: 216.122.186.18
   port: 19999
@@ -396,11 +418,18 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - cipher: aes-256-gcm
-  name: '[JP] 07-passionsu-su | [ermaozi] ss-JP-1625... #17 · 15504c'
+  name: '[JP] 07-passionsu-su | [ermaozi] ss-JP-1625... #18 · 15504c'
   password: '123456'
   port: 5555
   server: 47.74.18.249
   type: ss
+- name: '[US] 07-passionsu-su | [ermaozi] US_speednode_0226 · 159e35'
+  port: 9002
+  server: 138.199.35.198
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
 - name: '[NL] 07-passionsu-su | [ermaozi] NL_speednode_0052 · 16421a'
   port: 9002
   server: 84.17.47.124
@@ -408,18 +437,30 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[BR] 07-passionsu-su | [roosterkid] [ ] ss-BR · 16baa3'
-  type: ss
-  server: 151.244.213.54
-  port: 19999
-  cipher: aes-256-gcm
+- cipher: aes-256-gcm
+  name: '[BR] 07-passionsu-su | [ermaozi] 巴西 | BRA #3 · 16baa3'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 151.244.213.54
+  type: ss
+  udp: true
 - name: '[US] 07-passionsu-su | US-185.230.230.18-0193 · 16d519'
   server: 185.230.230.18
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- alterId: '0'
+  cipher: auto
+  name: '[LT] 07-passionsu-su | [ermaozi] 立陶宛 | LTU · 171afa'
+  port: 11371
+  server: 87.86.208.6
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - name: '[NL] 07-passionsu-su | NL-82.38.31.189-5808 · 176dab'
   server: 82.38.31.189
   port: 8080
@@ -432,14 +473,12 @@ proxies:
   server: 72.57.228.30
   type: socks5
   username: UBXich0K
-- name: '[RO] 07-passionsu-su | [ermaozi] RO_speednode_0115 · 19e3a5'
-  password: None
-  port: 9002
-  server: 193.176.84.22
+- name: '[CZ] 07-passionsu-su | [AutoMerge] CZ_1 · 194e23'
+  port: 443
+  server: 185.216.35.130
   skip-cert-verify: true
   tls: true
   type: http
-  udp: true
 - name: '[NL] 07-passionsu-su | NL-82.38.31.210-0262 · 1a3142'
   server: 82.38.31.210
   port: 8080
@@ -452,13 +491,6 @@ proxies:
   skip-cert-verify: true
   tls: true
   type: http
-  udp: true
-- name: '[GB] 07-passionsu-su | [ermaozi] 英国 | GBR 2 · 1b8374'
-  server: 38.114.120.97
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - alterId: '0'
   cipher: auto
@@ -473,6 +505,13 @@ proxies:
   uuid: 34417210-fdd7-4168-f99f-9b68e8874a7d
   ws-opts:
     path: /7788/secret
+- name: '[RO] 07-passionsu-su | [ermaozi] RO_speednode_0121 · 1c55b6'
+  port: 9002
+  server: 193.176.84.39
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
 - name: '[US] 07-passionsu-su | US-152.233.17.98-0177 · 1cb686'
   server: 152.233.17.98
   port: 19999
@@ -492,7 +531,7 @@ proxies:
   server: 193.29.139.198
   type: ss
 - cipher: aes-256-gcm
-  name: '[DE] 07-passionsu-su | [ermaozi] ss- #6 · 1fc5c0'
+  name: '[DE] 07-passionsu-su | [ermaozi] ss-DE-1626... #3 · 1fc5c0'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 64.204.147.180
@@ -528,6 +567,17 @@ proxies:
   server: 151.246.108.99
   type: socks5
   username: h87527jJ
+- alterId: '0'
+  cipher: auto
+  name: '[US] 07-passionsu-su | [ermaozi] 美国 | USA · 216775'
+  port: 11371
+  server: 45.43.192.6
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - name: '[US] 07-passionsu-su | US-76.9.109.81-0162 · 217bf8'
   server: 76.9.109.81
   port: 19999
@@ -547,7 +597,7 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - cipher: chacha20-ietf-poly1305
-  name: '[NL] 07-passionsu-su | [ermaozi] ss-NL-1143... · 22648b'
+  name: '[NL] 07-passionsu-su | ss-NL-1143... · 22648b'
   password: k1dBOmOB4oqi7Ump37a1bQ
   port: 8080
   server: 82.38.31.198
@@ -558,22 +608,20 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[RO] 07-passionsu-su | [ermaozi] RO_speednode_0118 · 22b54c'
-  password: None
-  port: 9002
-  server: 193.176.84.39
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-- name: '[DE] 07-passionsu-su | C hos[ ] · 22bf67'
-  password: f50c6965-df53-46fb-8015-bb7633af6835
-  port: 57733
+- cipher: 2022-blake3-chacha20-poly1305
+  name: '[DE] 07-passionsu-su | D mob[ ] · 22bb9c'
+  password: Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=
+  port: 443
+  server: 18.170.86.246
+  type: ss
+- name: '[DE] 07-passionsu-su | [ermaozi] ProxyPool | 德国 | DEU · 22bf67'
   server: 45.132.245.195
-  skip-cert-verify: true
-  sni: qq.edgeo.site
+  port: 57733
   type: hysteria2
-  x-toolall-mihomo: true
+  password: f50c6965-df53-46fb-8015-bb7633af6835
+  auth: f50c6965-df53-46fb-8015-bb7633af6835
+  sni: qq.edgeo.site
+  skip-cert-verify: true
 - name: '[PH] 07-passionsu-su | D hos · 234a08'
   password: jpmqsctc
   port: 42000
@@ -587,17 +635,25 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[GB] 07-passionsu-su | [ermaozi] 英国 | GBR · 23a9b9'
-  server: 38.114.120.97
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
+- name: '[GB] 07-passionsu-su | [AutoMerge] GB_2 · 2396e6'
+  port: 443
+  server: 212.102.63.31
   skip-cert-verify: true
-  servername: xmfhlpy.com
+  tls: true
+  type: http
   udp: true
+  x-toolall-mihomo: true
+- alterId: '0'
+  cipher: auto
+  name: '[SG] 07-passionsu-su | [ermaozi] 新加坡 | SGP · 23b855'
+  port: 1270
+  server: 91.124.168.8
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - name: '[TH] 07-passionsu-su | C hos · 23fab8'
   password: zku3Z7LD
   port: 42000
@@ -616,37 +672,12 @@ proxies:
   port: 8388
   server: 152.53.1.57
   type: ss
-- name: '[NL] 07-passionsu-su | [ermaozi] 荷兰 | DEU 16 · 243aee'
-  server: r8.pythonmakemigreat.wiki
-  port: 8443
-  type: vless
-  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
-  tls: true
-  reality-opts:
-    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
-  servername: cdn.study.golangwikito.cfd
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: cdn.study.golangwikito.cfd
-    mode: packet-up
-    x-padding-bytes: 100-500
-  udp: true
 - cipher: aes-256-gcm
   name: '[IT] 07-passionsu-su | [ermaozi] ss-IT-1619... #3 · 24e8f8'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.90
   type: ss
-- name: '[US] 07-passionsu-su | D hos[ ] · 250d1c'
-  password: None
-  port: 8090
-  server: 209.148.53.153
-  skip-cert-verify: true
-  sni: 209.148.53.153
-  tls: true
-  type: http
 - cipher: 2022-blake3-chacha20-poly1305
   name: '[DE] 07-passionsu-su | D mob[ ] · 252942'
   password: VuOgWqU2a8Ew0W8VwTVzXC/gevVkZKdzHxXmEnfrC4Y=
@@ -684,13 +715,6 @@ proxies:
   port: 19999
   server: 38.109.228.162
   type: ss
-- name: '[NL] 07-passionsu-su | #1 · 26f0b0'
-  password: 04920673-035c-410d-94e4-5b1469d3fb6f
-  port: 42848
-  server: 91.211.27.231
-  sni: 91.211.27.231
-  tls: false
-  type: hysteria2
 - name: '[US] 07-passionsu-su | US-76.9.109.54-0157 · 26fc79'
   server: 76.9.109.54
   port: 19999
@@ -716,6 +740,22 @@ proxies:
   tls: true
   type: http
   username: freeuser1
+- name: '[NL] 07-passionsu-su | [ermaozi] NL_speednode_0056 · 288b8d'
+  port: 9002
+  server: 84.17.47.123
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: '[US] 07-passionsu-su | D hos[ ] · 28b5f2'
+  port: 443
+  server: 149.22.88.65
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+  x-toolall-mihomo: true
 - name: '[TH] 07-passionsu-su | D hos · 28eadb'
   password: 1pB7HV6u
   port: 42000
@@ -734,17 +774,7 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- alterId: '0'
-  cipher: auto
-  name: '[SG] 07-passionsu-su | [ermaozi] 新加坡 | #1 · 297c26'
-  network: tcp
-  port: 11371
-  server: 91.124.168.6
-  servername: xmfhlpy.com
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: '[NL] 07-passionsu-su | [ermaozi] NL_speednode_0062 · 2a1df5'
+- name: '[NL] 07-passionsu-su | [ermaozi] NL_speednode_0061 · 2a1df5'
   port: 9002
   server: 84.17.47.150
   skip-cert-verify: true
@@ -758,10 +788,9 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[NL] 07-passionsu-su | [ermaozi] NL_speednode_0054 · 2ab37a'
-  password: None
+- name: '[US] 07-passionsu-su | [ermaozi] US_speednode_0195 · 2a8517'
   port: 9002
-  server: 84.17.47.148
+  server: 138.199.35.197
   skip-cert-verify: true
   tls: true
   type: http
@@ -784,13 +813,13 @@ proxies:
   username: ''
   x-toolall-mihomo: true
 - cipher: aes-256-gcm
-  name: '[IT] 07-passionsu-su | [ermaozi] ss-IT-1625... · 2bedf3'
+  name: '[IT] 07-passionsu-su | [ermaozi] ss-IT-1625... #1 · 2bedf3'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.119
   type: ss
 - cipher: aes-256-gcm
-  name: '[NL] 07-passionsu-su | [ermaozi] ss-NL-1626... #1 · 2c88b0'
+  name: '[NL] 07-passionsu-su | [ermaozi] ss-NL-1626... · 2c88b0'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 217.217.212.36
@@ -801,6 +830,14 @@ proxies:
   port: 19999
   server: 93.177.115.72
   type: ss
+- name: '[US] 07-passionsu-su | [ermaozi] US_speednode_0197 · 2ce02f'
+  password: None
+  port: 9002
+  server: 138.199.35.205
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
 - client-fingerprint: firefox
   grpc-opts:
     grpc-service-name: 138-124-86-230-sslip-io
@@ -812,6 +849,24 @@ proxies:
   tls: true
   type: vless
   uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
+- name: '[PL] 07-passionsu-su | [zhuhaiuk] PL - zhuhai.uk · 2cf983'
+  type: http
+  server: 151.115.54.133
+  port: 443
+  password: None
+  tls: true
+  sni: 151.115.54.133
+  skip-cert-verify: true
+- name: '[GR] 07-passionsu-su | C hos[ ] · 2d506b'
+  password: ''
+  port: 443
+  server: 149.22.85.78
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: ''
+  x-toolall-mihomo: true
 - cipher: aes-256-gcm
   name: '[AU] 07-passionsu-su | [ermaozi] ss-AU-1625... · 2ded26'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -826,14 +881,30 @@ proxies:
   type: http
   udp: true
   x-toolall-mihomo: true
+- name: '[TH] 07-passionsu-su | A res · 2e08dc'
+  password: -D3s0GRfhYcd9Z4vaBy04ina
+  port: 62000
+  server: 87.83.236.160
+  type: socks5
+  username: ks8783236c597
 - name: '[DE] 07-passionsu-su | DE-82.153.62.117-0255 · 2e87aa'
   server: 82.153.62.117
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[US] 07-passionsu-su | [AutoMerge] US_17 | K001-260618 · 2ea0cb'
+  password: tta09q3b
+  port: 62000
+  server: 23.230.200.136
+  skip-cert-verify: true
+  sub_tag: K001-260618
+  type: socks5
+  udp: true
+  username: uqywawrz
+  x-toolall-mihomo: true
 - cipher: aes-256-gcm
-  name: '[ES] 07-passionsu-su | [ermaozi] ss- #11 · 2eccea'
+  name: '[ES] 07-passionsu-su | [ermaozi] ss-ES-1625... #2 · 2eccea'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 93.177.115.9
@@ -851,7 +922,7 @@ proxies:
   server: 45.159.13.9
   type: ss
 - cipher: aes-256-gcm
-  name: '[CA] 07-passionsu-su | [ermaozi] ss-CA-1625... #4 · 2f3846'
+  name: '[CA] 07-passionsu-su | [ermaozi] ss-CA-1625... #5 · 2f3846'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 178.93.212.72
@@ -871,34 +942,51 @@ proxies:
     headers:
       Host: xx.jimobenpao.com
     path: /
-- name: '[DE] 07-passionsu-su | [ermaozi] ProxyPool | 德国 | DEU 7 · 3005f0'
-  server: 83ba93671d.xorvia.ir
-  port: 2091
-  type: vless
-  uuid: 152a0c84-82e4-4013-87f0-9389077dcb70
-  tls: false
-  encryption: mlkem768x25519plus.native.0rtt.Eo1Ivu7F9ccWpcMaZHHcB0tD5jk9xATf51LoXF0ChlI
-  network: http
+- encryption: mlkem768x25519plus.native.0rtt.Eo1Ivu7F9ccWpcMaZHHcB0tD5jk9xATf51LoXF0ChlI
   http-opts:
+    headers:
+      Host:
+      - tgju.org/?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI
     method: GET
     path:
     - /
-    headers:
-      Host:
-      - tgju.org//?Telegram---@iranping24---@iranping24---@iranping24---@iranping24---@iranping24---@iranping24---@iranping24/
+  name: '[DE] 07-passionsu-su | [ermaozi] 德国 | DEU #4 · 3005f0'
+  network: http
+  port: 2091
+  server: 83ba93671d.xorvia.ir
+  tls: false
+  type: vless
   udp: true
+  uuid: 152a0c84-82e4-4013-87f0-9389077dcb70
+- alterId: '0'
+  cipher: auto
+  name: '[BR] 07-passionsu-su | [AutoMerge] BR_5 · 310c4c'
+  network: tcp
+  port: 1270
+  server: 151.244.213.62
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
 - name: '[DE] 07-passionsu-su | DE-64.204.147.207-0224 · 311649'
   server: 64.204.147.207
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[NL] 07-passionsu-su | NL-193.29.139.147-0290 · 31827f'
-  server: 193.29.139.147
-  port: 8080
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
+- name: '[US] 07-passionsu-su | D hos[ ] · 322cef'
+  port: 9002
+  server: 138.199.35.214
+  skip-cert-verify: true
+  sni: 138.199.35.214
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+  x-toolall-mihomo: true
 - name: '[US] 07-passionsu-su | [ermaozi] US_speednode_0279 · 322e78'
   password: e4b72b531a2d10900519
   port: 443
@@ -908,6 +996,12 @@ proxies:
   type: http
   udp: true
   username: testuser1
+- name: '[FR] 07-passionsu-su | [AutoMerge] FR_5 · 32e763'
+  port: 443
+  server: 149.102.245.65
+  skip-cert-verify: true
+  tls: true
+  type: http
 - name: '[US] 07-passionsu-su | D hos[ ] · 33c677'
   password: ''
   port: 9002
@@ -919,12 +1013,35 @@ proxies:
   udp: true
   username: ''
   x-toolall-mihomo: true
+- name: '[US] 07-passionsu-su | D hos[ ] · 34095c'
+  password: ''
+  port: 9443
+  server: 38.95.111.226
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: ''
+  x-toolall-mihomo: true
 - name: '[NL] 07-passionsu-su | NL-193.29.139.168-0272 · 343aaa'
   server: 193.29.139.168
   port: 8080
   type: ss
   cipher: chacha20-ietf-poly1305
   password: QCXDxuDlTTMD7jtgHUjIoj
+- alterId: '0'
+  cipher: auto
+  name: '[DE] 07-passionsu-su | [AutoMerge] 德国 | DEU #9 · 34d8e6'
+  network: tcp
+  port: 1270
+  server: 82.153.62.44
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
 - client-fingerprint: safari
   name: '[NL] 07-passionsu-su | C hos[ ] · 357e17'
   network: tcp
@@ -938,15 +1055,18 @@ proxies:
   type: vless
   uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
   x-toolall-mihomo: true
-- name: '[NL] 07-passionsu-su | D hos[ ] · 362463'
-  password: None
-  port: 9002
-  server: 84.17.47.123
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  x-toolall-mihomo: true
+- name: '[HK] 07-passionsu-su | [zhuhaiuk] HK - zhuhai.uk · 360ac6'
+  type: socks5
+  server: 8.217.208.190
+  port: 3060
+  username: '123'
+  password: '123'
+- cipher: 2022-blake3-chacha20-poly1305
+  name: '[DE] 07-passionsu-su | D mob[ ] · 362426'
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  port: 443
+  server: 8.211.57.86
+  type: ss
 - cipher: aes-256-gcm
   name: '[MD] 07-passionsu-su | [ermaozi] ss-MD-1626... · 365a6a'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -954,7 +1074,7 @@ proxies:
   server: 158.173.196.82
   type: ss
 - cipher: aes-256-gcm
-  name: '[CA] 07-passionsu-su | [ermaozi] ss- #2 · 368c35'
+  name: '[CA] 07-passionsu-su | [ermaozi] ss-CA-1626... · 368c35'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 178.93.212.18
@@ -966,7 +1086,7 @@ proxies:
   server: 57.131.27.21
   type: ss
 - cipher: chacha20-ietf-poly1305
-  name: '[RU] 07-passionsu-su | [ermaozi] ss · 36e91a'
+  name: '[RU] 07-passionsu-su | [ermaozi] ss-RU-1490... · 36e91a'
   password: LNc9h/4NA9Q6ZHNeYHoT5X/fR9aoE9KQR1SWhVDHBog=
   port: 43558
   server: 130.49.189.158
@@ -992,15 +1112,13 @@ proxies:
   port: 443
   server: 34.242.86.74
   type: ss
-- alterId: '0'
-  cipher: auto
-  name: '[DE] 07-passionsu-su | D hos[ ] · 385c03'
-  port: 11371
-  server: 64.204.147.69
-  servername: xmfhlpy.com
+- name: '[RO] 07-passionsu-su | [ermaozi] RO_speednode_0112 · 391327'
+  port: 9002
+  server: 193.176.84.40
+  skip-cert-verify: true
   tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  type: http
+  udp: true
 - name: '[IT] 07-passionsu-su | IT-202.50.253.128-0316 · 393d9a'
   server: 202.50.253.128
   port: 19999
@@ -1013,17 +1131,17 @@ proxies:
   type: ss
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
-- alterId: '0'
-  cipher: auto
-  name: '[BR] 07-passionsu-su | [ermaozi] 巴西 | BRA 9 · 39b03f'
-  port: 1270
+- name: '[BR] 07-passionsu-su | [ermaozi] ProxyPool | 巴西 | BRA 8 · 39b03f'
   server: 151.244.213.53
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
+  port: 1270
   type: vmess
-  udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
 - name: '[DE] 07-passionsu-su | DE-151.242.31.27-5877 · 3a577f'
   server: 151.242.31.27
   port: 19999
@@ -1038,12 +1156,12 @@ proxies:
   type: http
   username: freeuser1
 - cipher: aes-256-gcm
-  name: '[FR] 07-passionsu-su | [ermaozi] ss- #12 · 3b4997'
+  name: '[FR] 07-passionsu-su | [ermaozi] ss-FR-1626... · 3b4997'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 167.17.64.87
   type: ss
-- name: '[JP] 07-passionsu-su | JP_1 · 3c19fa'
+- name: '[JP] 07-passionsu-su | [AutoMerge] JP_2 · 3c19fa'
   password: ZWCdC3C1
   port: 42000
   server: 103.248.150.166
@@ -1056,12 +1174,30 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[SG] 07-passionsu-su | [ermaozi] SG_speednode_0136 · 3e0e27'
-  port: 443
-  server: 154.26.139.14
+- alterId: '0'
+  cipher: auto
+  name: '[AT] 07-passionsu-su | [ermaozi] 奥地利 | AUT · 3d0bcd'
+  port: 1270
+  server: 82.110.60.44
+  servername: xmfhlpy.com
   skip-cert-verify: true
   tls: true
-  type: http
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: '[NL] 07-passionsu-su | [ermaozi] ProxyPool | 荷兰 | NLD · 3d1b7b'
+  server: 212.2.34.190
+  port: 443
+  type: vless
+  uuid: 5e080dc4-90ba-4cf1-b87b-cb6c1618c441
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: OjLew3k2i-OMQApqO51ESZywLjXGpYr2CVEy7TE0mWk
+    short-id: 9efb5271d6c5a1c1
+  servername: 3f5607t.nl16.dunmore.icu
+  client-fingerprint: firefox
+  network: tcp
   udp: true
 - name: '[MX] 07-passionsu-su | D hos · 3e99f3'
   password: DJy1T0dt
@@ -1069,6 +1205,13 @@ proxies:
   server: 144.225.47.8
   type: socks5
   username: Tek2x6av
+- name: '[US] 07-passionsu-su | [ermaozi] US_speednode_0253 · 3ec93f'
+  port: 9002
+  server: 138.199.35.195
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
 - name: '[US] 07-passionsu-su | US-76.9.109.45-0150 · 3ef7eb'
   server: 76.9.109.45
   port: 19999
@@ -1100,23 +1243,14 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[DE] 07-passionsu-su | [ermaozi] 德国_speednode_0011 · 408e90'
+- name: '[DE] 07-passionsu-su | D hos[ ] · 408e90'
   port: 9002
   server: 158.173.154.1
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
-- alterId: '0'
-  cipher: auto
-  name: '[US] 07-passionsu-su | [ermaozi] 美国4 · 40ea34'
-  network: tcp
-  port: 11371
-  server: 188.208.49.15
-  servername: xmfhlpy.com
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  x-toolall-mihomo: true
 - name: '[US] 07-passionsu-su | D hos[ ] · 4166c0'
   port: 7615
   server: 47.90.206.169
@@ -1135,21 +1269,25 @@ proxies:
   port: 19999
   server: 149.88.107.74
   type: ss
+- name: '[CA] 07-passionsu-su | [zhuhaiuk] CA - zhuhai.uk · 420b35'
+  type: http
+  server: 4.172.245.121
+  port: 443
+  tls: true
+  skip-cert-verify: true
 - name: '[ES] 07-passionsu-su | ES-151.247.78.45-0267 · 425014'
   server: 151.247.78.45
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[US] 07-passionsu-su | D hos[ ] · 4252d3'
+- name: '[US] 07-passionsu-su | [ermaozi] US_speednode_0262 · 4252d3'
   port: 9002
   server: 138.199.35.216
   skip-cert-verify: true
-  sub_tag: R002-260618
   tls: true
   type: http
   udp: true
-  x-toolall-mihomo: true
 - alpn:
   - http/1.1
   client-fingerprint: chrome
@@ -1183,6 +1321,12 @@ proxies:
     headers:
       Host: 95.174.68.188
     path: /vless
+- name: '[US] 07-passionsu-su | D hos[ ] · 43dc35'
+  port: 8090
+  server: 209.148.53.153
+  skip-cert-verify: true
+  tls: true
+  type: http
 - cipher: aes-256-gcm
   name: '[BR] 07-passionsu-su | A res[ ] · 44ec5c'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -1201,13 +1345,26 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[US] 07-passionsu-su | [ermaozi] US_speednode_0269 · 462bd6'
+- name: '[GB] 07-passionsu-su | [ermaozi] 英国 | BEL · 459848'
+  server: 212.135.82.6
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
+- name: '[US] 07-passionsu-su | D hos[ ] · 462bd6'
   port: 9002
   server: 138.199.35.199
   skip-cert-verify: true
+  sub_tag: R002-260618
   tls: true
   type: http
   udp: true
+  x-toolall-mihomo: true
 - name: '[DE] 07-passionsu-su | [ermaozi] DE_speednode_0007 · 465b77'
   password: e4b72b531a2d10900519
   port: 443
@@ -1217,6 +1374,13 @@ proxies:
   type: http
   udp: true
   username: testuser1
+- name: '[RO] 07-passionsu-su | [ermaozi] RO_speednode_0085 · 4681f4'
+  port: 9002
+  server: 193.176.84.30
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
 - alterId: '0'
   cipher: auto
   client-fingerprint: firefox
@@ -1235,31 +1399,35 @@ proxies:
   x-toolall-mihomo: true
 - alterId: '0'
   cipher: auto
-  name: '[IT] 07-passionsu-su | D hos[ ] · 47b5c4'
-  port: 11371
-  server: 202.50.253.69
+  name: '[BE] 07-passionsu-su | [ermaozi] 比利时 | BEL 2 · 47626b'
+  port: 1270
+  server: 82.152.192.52
   servername: xmfhlpy.com
+  skip-cert-verify: true
   tls: true
   type: vmess
+  udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- cipher: 2022-blake3-chacha20-poly1305
-  name: '[DE] 07-passionsu-su | D mob[ ] · 484511'
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  port: 443
-  server: 8.211.10.54
-  type: ss
+- name: '[SG] 07-passionsu-su | [ermaozi] ProxyPool | 新加坡 | SGP 4 · 47d336'
+  server: 91.124.168.16
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
+  network: tcp
+  udp: true
 - name: '[IT] 07-passionsu-su | IT-202.50.253.18-0340 · 48a99c'
   server: 202.50.253.18
   port: 2999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- cipher: aes-256-gcm
-  name: '[JP] 07-passionsu-su | [ermaozi] ss- #20 · 49da90'
-  password: '123456'
-  port: 5555
-  server: 8.216.6.223
-  type: ss
 - cipher: chacha20-ietf-poly1305
   name: '[ES] 07-passionsu-su | [ermaozi] ss-ES-1443... · 4a7ecc'
   password: qItG8SueYQcP
@@ -1278,42 +1446,18 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[NL] 07-passionsu-su | [zhuhaiuk] NL - zhuhai.uk · 4c0885'
-  type: hysteria2
-  server: 172.233.38.91
-  port: 47751
-  password: kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU
-  sni: api.push.apple.com
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: wyoOcudctAvHXATWFq6_2dNYgOD3htWY
-- name: '[RO] 07-passionsu-su | [ermaozi] RO_speednode_0082 · 4c1f52'
+- name: '[RO] 07-passionsu-su | D hos[ ] · 4c1f52'
   port: 9002
   server: 193.176.84.27
   skip-cert-verify: true
   tls: true
   type: http
-  udp: true
 - cipher: aes-256-gcm
-  name: '[CA] 07-passionsu-su | [ermaozi] ss- #3 · 4c2e14'
+  name: '[CA] 07-passionsu-su | [ermaozi] ss-CA-1625... #2 · 4c2e14'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 178.93.212.198
   type: ss
-- name: '[SE] 07-passionsu-su | [ermaozi] 瑞典 | SWE · 4c3f92'
-  server: 6d0d3ct.se5.h1clayd.shop
-  port: 443
-  type: vless
-  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
-  tls: true
-  packet-encoding: xudp
-  reality-opts:
-    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
-    short-id: 5d790b096b251cd7
-  servername: 6d0d3ct.se5.h1clayd.shop
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
 - name: '[MX] 07-passionsu-su | D hos · 4d06c3'
   password: KsPAxZGn
   port: 42000
@@ -1336,14 +1480,14 @@ proxies:
   port: 19999
   server: 95.177.109.35
   type: ss
-- name: '[HK] 07-passionsu-su | HK_1 · 4d92df'
+- name: '[HK] 07-passionsu-su | D hos · 4d92df'
   password: pLBgZ2mOWDopvTI6CUWu5ZkI
   port: 31003
   server: 2.26.204.46
   type: socks5
   username: socks
 - cipher: aes-256-gcm
-  name: '[ES] 07-passionsu-su | [ermaozi] ss- #8 · 4da514'
+  name: '[ES] 07-passionsu-su | [ermaozi] ss-ES-1626... #1 · 4da514'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 93.177.115.99
@@ -1374,6 +1518,12 @@ proxies:
   tls: true
   type: http
   udp: true
+- name: '[FR] 07-passionsu-su | [roosterkid] [ ] ss-FR · 4ff9af'
+  type: ss
+  server: 79.137.99.183
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: '[ID] 07-passionsu-su | D hos[ ] · 502dc1'
   password: KzL82W3E
   port: 62000
@@ -1393,21 +1543,24 @@ proxies:
   type: ss
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
+- alterId: '0'
+  cipher: auto
+  name: '[DE] 07-passionsu-su | D hos[ ] · 50a4d5'
+  port: 11371
+  server: 64.204.147.69
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  x-toolall-mihomo: true
 - cipher: chacha20-ietf-poly1305
   name: '[NL] 07-passionsu-su | [ermaozi] ss-NL-1564... · 512182'
   password: oZIoA69Q8yhcQV8ka3Pa3A
   port: 8080
   server: 82.38.31.46
   type: ss
-- name: '[SG] 07-passionsu-su | [roosterkid] [ ] vless-SG · 513062'
-  type: vless
-  server: specialforces.asia
-  port: 443
-  uuid: ced310d4-b55a-484a-a048-7d5151347c55
-  encryption: none
-  tls: true
-  servername: m.zoom.us
-  skip-cert-verify: true
 - cipher: aes-256-gcm
   name: '[CA] 07-passionsu-su | [ermaozi] ss-CA-1625... #1 · 516a61'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -1447,6 +1600,31 @@ proxies:
     headers:
       Host: xx.jimobenpao.com
     path: /
+- cipher: aes-256-gcm
+  name: '[SG] 07-passionsu-su | [ermaozi] 新加坡 | SGP #3 · 528331'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 91.124.168.18
+  type: ss
+  udp: true
+- name: '[HK] 07-passionsu-su | [zhuhaiuk] HK - zhuhai.uk 02 · 52d6b5'
+  type: socks5
+  server: 8.210.157.145
+  port: 6666
+  username: '6666'
+  password: '6666'
+- name: '[DE] 07-passionsu-su | [zhuhaiuk] DE - zhuhai.uk · 52fb91'
+  type: vless
+  server: c3c488t.de27.hopnode.icu
+  port: 443
+  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
+  tls: true
+  servername: c3c488t.de27.hopnode.icu
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: Zk12GHYB5_2cNFgJuHRQCN_VGIZfO7qhBuPsRlabalg
+    short-id: 755b0495328ac861
 - client-fingerprint: chrome
   name: '[US] 07-passionsu-su | C hos[ ] · 537d86'
   network: tcp
@@ -1460,20 +1638,25 @@ proxies:
   type: vless
   uuid: 0c537c79-8bf2-450b-a713-6cbe938df91c
   x-toolall-mihomo: true
-- client-fingerprint: random
-  flow: xtls-rprx-vision
-  name: '[PH] 07-passionsu-su | U ukn[ ] · 53a72b'
-  network: tcp
+- name: '[PH] 07-passionsu-su | [ermaozi] 菲律宾 | PHL · 53a72b'
+  server: 217.119.143.9
   port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  flow: xtls-rprx-vision
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
-  server: 217.119.143.9
   servername: cloudflare.com
-  tls: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  x-toolall-mihomo: true
+  client-fingerprint: random
+  network: tcp
+- cipher: aes-256-gcm
+  name: '[JP] 07-passionsu-su | [ermaozi] ss-JP-1625... #21 · 5426a7'
+  password: '123456'
+  port: 5555
+  server: 8.216.17.189
+  type: ss
 - client-fingerprint: random
   name: '[SE] 07-passionsu-su | C hos[ ] · 54ab70'
   network: tcp
@@ -1488,12 +1671,13 @@ proxies:
   type: vless
   uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
   x-toolall-mihomo: true
-- name: '[SG] 07-passionsu-su | [zhuhaiuk] SG - zhuhai.uk 02 · 5545ee'
-  type: http
-  server: 154.26.138.216
+- name: '[SG] 07-passionsu-su | [ermaozi] SG_speednode_0149 · 5545ee'
   port: 443
-  tls: true
+  server: 154.26.138.216
   skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
 - name: '[TH] 07-passionsu-su | D hos · 555c64'
   password: VAwyJQX0iKMJiyCw5UVK9wGH
   port: 42000
@@ -1514,7 +1698,7 @@ proxies:
   password: k1dBOmOB4oqi7Ump37a1bQ
 - alterId: '0'
   cipher: auto
-  name: '[DE] 07-passionsu-su | [ermaozi] 德国 | DEU 8 · 58586b'
+  name: '[DE] 07-passionsu-su | [ermaozi] 德国 | DEU · 58586b'
   port: 1270
   server: 64.204.147.89
   servername: xmfhlpy.com
@@ -1523,24 +1707,14 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: '[US] 07-passionsu-su | US_speednode_0253 · 58e6bc'
-  port: 9002
-  server: 138.199.35.195
-  skip-cert-verify: true
-  sni: 138.199.35.195
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-  x-toolall-mihomo: true
 - cipher: aes-256-gcm
-  name: '[US] 07-passionsu-su | [ermaozi] ss-US-1627... · 58ed14'
+  name: '[US] 07-passionsu-su | ss-US-1627... · 58ed14'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 216.106.176.112
   type: ss
 - cipher: aes-256-gcm
-  name: '[ES] 07-passionsu-su | [ermaozi] ss- #10 · 5908bd'
+  name: '[ES] 07-passionsu-su | [ermaozi] ss- #1 · 5908bd'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 93.177.115.18
@@ -1564,25 +1738,36 @@ proxies:
   server: 82.38.31.216
   type: ss
 - cipher: aes-256-gcm
-  name: '[DE] 07-passionsu-su | [ermaozi] ss- #5 · 5af522'
+  name: '[DE] 07-passionsu-su | [ermaozi] ss-DE-1626... #1 · 5af522'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 82.153.62.54
   type: ss
+- name: '[DE] 07-passionsu-su | [Pawdroid] 德国 加州 · 5b0552'
+  type: vmess
+  server: 64.204.147.161
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
 - cipher: aes-256-gcm
   name: '[IT] 07-passionsu-su | [ermaozi] ss-IT-1619... · 5b152f'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 2999
   server: 202.50.253.36
   type: ss
-- name: '[US] 07-passionsu-su | [ermaozi] US_speednode_0189 · 5b665d'
+- name: '[US] 07-passionsu-su | [ermaozi] US_speednode_0259 · 5b665d'
   port: 9002
   server: 138.199.35.208
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
-- name: '[NL] 07-passionsu-su | C hos[ ] · 5bb049'
+- auth: kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU
+  name: '[NL] 07-passionsu-su | [ermaozi] 荷兰 | NLD · 5bb049'
   obfs: salamander
   obfs-password: wyoOcudctAvHXATWFq6_2dNYgOD3htWY
   password: kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU
@@ -1591,20 +1776,29 @@ proxies:
   skip-cert-verify: true
   sni: api.push.apple.com
   type: hysteria2
-  x-toolall-mihomo: true
 - cipher: aes-256-gcm
-  name: '[CH] 07-passionsu-su | [ermaozi] ss- #4 · 5c00c8'
+  name: '[CH] 07-passionsu-su | [ermaozi] ss-CH-1625... #5 · 5c00c8'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 23.166.88.147
   type: ss
-- name: '[NL] 07-passionsu-su | [ermaozi] NL_speednode_0067 · 5c3cad'
-  port: 9002
+- name: '[NL] 07-passionsu-su | [zhuhaiuk] NL - zhuhai.uk 03 · 5c3cad'
+  type: http
   server: 84.17.47.147
+  port: 9002
+  tls: true
+  skip-cert-verify: true
+- alterId: '0'
+  cipher: auto
+  name: '[US] 07-passionsu-su | [ermaozi] 美国 | USA 2 · 5c8af8'
+  port: 1270
+  server: 193.151.161.8
+  servername: xmfhlpy.com
   skip-cert-verify: true
   tls: true
-  type: http
+  type: vmess
   udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - name: '[IT] 07-passionsu-su | IT-202.50.253.9-0332 · 5c8d48'
   server: 202.50.253.9
   port: 2999
@@ -1617,6 +1811,13 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[RO] 07-passionsu-su | [ermaozi] RO_speednode_0075 · 5d226f'
+  port: 9002
+  server: 193.176.84.35
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
 - alterId: '0'
   cipher: auto
   name: '[US] 07-passionsu-su | C hos[ ] · 5d466c'
@@ -1629,14 +1830,27 @@ proxies:
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   x-toolall-mihomo: true
-- name: '[US] 07-passionsu-su | [ermaozi] US_speednode_0283 · 5d509b'
+- name: '[US] 07-passionsu-su | D hos[ ] · 5d509b'
   password: None
   port: 9002
   server: 138.199.35.206
   skip-cert-verify: true
+  sub_tag: R002-260618
   tls: true
   type: http
   udp: true
+  x-toolall-mihomo: true
+- name: '[US] 07-passionsu-su | D hos[ ] · 5d61d7'
+  password: ''
+  port: 9002
+  server: 138.199.35.207
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+  username: ''
+  x-toolall-mihomo: true
 - alpn:
   - h3
   name: '[CZ] 07-passionsu-su | A+ mob[ ] · 5d8053'
@@ -1646,61 +1860,26 @@ proxies:
   sni: hy2-us.tofreedom.ru
   type: hysteria2
   x-toolall-mihomo: true
-- client-fingerprint: chrome
-  name: '[AM] 07-passionsu-su | [ermaozi] 亚美尼亚 | ESP #2 · 5dda8a'
-  network: xhttp
-  port: 443
+- name: '[AM] 07-passionsu-su | [ermaozi] 亚美尼亚 | RUS · 5dda8a'
   server: es1.efv.me
-  servername: es1.efv.me
-  tls: true
+  port: 443
   type: vless
-  udp: true
   uuid: a44e64bc-72fb-41e6-97ac-54ab1b97d7b9
+  tls: true
+  servername: es1.efv.me
+  client-fingerprint: chrome
+  network: xhttp
   xhttp-opts:
+    path: /api/v2/upload/3fbb8f8682ada65ff65a0ae3
     host: es1.efv.me
     mode: stream-one
-    path: /api/v2/upload/3fbb8f8682ada65ff65a0ae3
+  udp: true
 - cipher: 2022-blake3-chacha20-poly1305
   name: '[DE] 07-passionsu-su | D mob[ ] · 5e202c'
   password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
   port: 443
   server: 47.254.142.167
   type: ss
-- alterId: '0'
-  cipher: auto
-  name: '[BR] 07-passionsu-su | A res[ ] · 5ec52c'
-  port: 11371
-  server: 151.244.213.42
-  servername: xmfhlpy.com
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: '[SE] 07-passionsu-su | [ermaozi] 瑞典 | DEU 20 · 5fddf7'
-  server: kx7.pythonmakemigreat.wiki
-  port: 8443
-  type: vless
-  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
-  tls: true
-  reality-opts:
-    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
-    short-id: 40a4b9403abe554c
-  servername: cdn.study.golangwikito.cfd
-  client-fingerprint: safari
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: cdn.study.golangwikito.cfd
-    mode: packet-up
-    x-padding-bytes: 100-500
-  udp: true
-- name: '[US] 07-passionsu-su | [ermaozi] US_speednode_0214 · 60020c'
-  password: None
-  port: 9002
-  server: 138.199.35.201
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
 - cipher: aes-256-gcm
   name: '[CH] 07-passionsu-su | [ermaozi] ss-CH-1625... · 607624'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -1726,12 +1905,41 @@ proxies:
   port: 19999
   server: 151.247.88.27
   type: ss
+- client-fingerprint: firefox
+  grpc-opts:
+    grpc-service-name: f2f5fad2c5c2
+  name: '[FI] 07-passionsu-su | A res[ ] · 62ec86'
+  network: grpc
+  port: 443
+  reality-opts:
+    public-key: McJlRg7CqztfclP5SO-VabRSImxBhLl7SqY6IBmlIHk
+    short-id: 0962c67e1369530c
+  server: 82.41.162.246
+  servername: de09b2g.fi-p2.safetunn.shop
+  tls: true
+  type: vless
+  uuid: 6ef0be70-f97a-449e-8172-3e7b81b65747
+  x-toolall-mihomo: true
+- name: '[NZ] 07-passionsu-su | [roosterkid] [ ] ss-NZ · 63517d'
+  type: ss
+  server: 151.241.36.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - cipher: chacha20-ietf-poly1305
   name: '[NL] 07-passionsu-su | [ermaozi] ss-NL-1451... · 63d935'
   password: k1dBOmOB4oqi7Ump37a1bQ
   port: 8080
   server: 82.38.31.178
   type: ss
+- name: '[DE] 07-passionsu-su | [ermaozi] DE_speednode_0006 · 63f149'
+  password: None
+  port: 443
+  server: 193.233.75.115
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
 - cipher: aes-256-gcm
   name: '[US] 07-passionsu-su | [ermaozi] ss-US-1626... #2 · 65186c'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -1739,11 +1947,21 @@ proxies:
   server: 67.220.74.31
   type: ss
 - cipher: aes-256-gcm
-  name: '[DE] 07-passionsu-su | [ermaozi] ss-DE-1626... #3 · 65217f'
+  name: '[DE] 07-passionsu-su | [ermaozi] ss-DE-1626... #5 · 65217f'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 82.153.62.99
   type: ss
+- name: '[EC] 07-passionsu-su | D hos[ ] · 652f54'
+  password: ''
+  port: 9443
+  server: 38.165.231.71
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: ''
+  x-toolall-mihomo: true
 - alterId: '0'
   cipher: auto
   name: '[BR] 07-passionsu-su | A res[ ] · 653a1b'
@@ -1760,30 +1978,33 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - cipher: aes-256-gcm
-  name: '[JP] 07-passionsu-su | [ermaozi] ss-JP-1625... #1 · 661543'
+  name: '[JP] 07-passionsu-su | [ermaozi] ss-JP-1625... · 661543'
   password: '123456'
   port: 5555
   server: 8.209.245.25
   type: ss
+- name: '[FR] 07-passionsu-su | [zhuhaiuk] FR - zhuhai.uk · 66368f'
+  type: http
+  server: 141.94.16.250
+  port: 443
+  tls: true
+  sni: 141.94.16.250
+  skip-cert-verify: true
 - name: '[ID] 07-passionsu-su | D hos · 6640af'
   password: APJ7RmY9
   port: 62000
   server: 202.155.99.180
   type: socks5
   username: gebHTLF6
-- cipher: aes-256-gcm
-  name: '[GB] 07-passionsu-su | [ermaozi] ss-GB-1625... #3 · 668097'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 172.99.190.64
-  type: ss
-- name: '[US] 07-passionsu-su | [ermaozi] US_speednode_0247 · 66d363'
+- name: '[US] 07-passionsu-su | D hos[ ] · 66d363'
   port: 9002
   server: 138.199.35.196
   skip-cert-verify: true
+  sub_tag: R002-260618
   tls: true
   type: http
   udp: true
+  x-toolall-mihomo: true
 - name: '[DE] 07-passionsu-su | DE-82.153.62.72-0258 · 6704c1'
   server: 82.153.62.72
   port: 19999
@@ -1803,20 +2024,17 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - cipher: aes-256-gcm
-  name: '[IT] 07-passionsu-su | [ermaozi] ss- #18 · 686d03'
+  name: '[IT] 07-passionsu-su | [ermaozi] ss-IT-1625... · 686d03'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 202.50.253.101
   type: ss
-- client-fingerprint: chrome
-  name: '[DE] 07-passionsu-su | 德国_speednode_0047 · 6964d3'
-  network: tcp
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  port: 20003
-  server: sclass-c2.catcat321.com
+- name: '[US] 07-passionsu-su | D hos[ ] · 688201'
+  port: 443
+  server: 68.235.56.59
   skip-cert-verify: true
-  type: trojan
-  udp: true
+  tls: true
+  type: http
 - name: '[SG] 07-passionsu-su | [ermaozi] SG_speednode_0144 · 696c78'
   port: 443
   server: 154.26.138.229
@@ -1824,6 +2042,21 @@ proxies:
   tls: true
   type: http
   udp: true
+- alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  name: '[JP] 07-passionsu-su | [ermaozi] vless-JP-1... #1 · 69f8cd'
+  network: ws
+  port: 443
+  server: 172.64.150.17
+  servername: xx.jimobenpao.com
+  tls: true
+  type: vless
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  ws-opts:
+    headers:
+      Host: xx.jimobenpao.com
+    path: /
 - name: '[NL] 07-passionsu-su | U ukn[ ] · 6a3086'
   password: freeuser1
   port: 9251
@@ -1847,13 +2080,24 @@ proxies:
   type: http
   udp: true
   x-toolall-mihomo: true
-- name: '[RO] 07-passionsu-su | D hos[ ] · 6b5245'
-  port: 9002
-  server: 193.176.84.35
+- name: '[US] 07-passionsu-su | [ermaozi] US_5 · 6b4cd5'
+  port: 443
+  server: 104.168.83.114
   skip-cert-verify: true
-  sni: 193.176.84.35
   tls: true
   type: http
+- alterId: '0'
+  cipher: auto
+  name: '[BR] 07-passionsu-su | A res[ ] · 6ba9e4'
+  port: 11371
+  server: 151.244.213.42
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  x-toolall-mihomo: true
 - name: '[SE] 07-passionsu-su | [ermaozi] SE_speednode_0124 · 6bf971'
   port: 8443
   server: 77.221.136.60
@@ -1880,43 +2124,34 @@ proxies:
   type: vless
   uuid: 7914b0c4-dbef-437c-8034-13f45ea204ea
   x-toolall-mihomo: true
-- name: '[DE] 07-passionsu-su | [ermaozi] 德国 | DEU 3 · 6d8d80'
-  server: 52.215.204.80
-  port: 443
-  type: ss
-  cipher: 2022-blake3-chacha20-poly1305
-  password: QZ3CXqhkg4R9gPFkT/NRXEJOBR3UgF9y/o0ZYZH3ul0=
-  udp: true
+- alpn:
+  - h2
+  client-fingerprint: chrome
+  name: '[SG] 07-passionsu-su | C hos[ ] · 6d7fc6'
+  network: ws
+  port: 2096
+  server: news.zoom.us
+  servername: specialforces.asia
+  tls: true
+  type: vless
+  uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
+  ws-opts:
+    headers:
+      Host: specialforces.asia
+    path: /
+  x-toolall-mihomo: true
 - name: '[ID] 07-passionsu-su | D hos · 6df0b7'
   password: APJ7RmY9
   port: 62000
   server: 202.155.99.222
   type: socks5
   username: gebHTLF6
-- alterId: '0'
-  cipher: auto
-  name: '[DE] 07-passionsu-su | [ermaozi] 德国 | DEU 6 · 6e1762'
-  port: 1270
-  server: 64.204.147.53
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - name: '[US] 07-passionsu-su | US-68.67.199.225-0169 · 6ea3a2'
   server: 68.67.199.225
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[US] 07-passionsu-su | [ermaozi] US_speednode_0245 · 6ebb02'
-  port: 9002
-  server: 138.199.35.207
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
 - cipher: aes-256-gcm
   name: '[SE] 07-passionsu-su | [ermaozi] ss-SE-1615... · 6f4a5e'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -1929,6 +2164,12 @@ proxies:
   port: 19999
   server: 178.93.212.36
   type: ss
+- name: '[US] 07-passionsu-su | [roosterkid] [ ] ss-US · 704045'
+  type: ss
+  server: 38.64.138.103
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: '[US] 07-passionsu-su | US-38.121.43.38-0238 · 70df5b'
   server: 38.121.43.38
   port: 19999
@@ -1953,12 +2194,22 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[SG] 07-passionsu-su | [zhuhaiuk] SG - zhuhai.uk · 72e2bb'
-  type: http
-  server: 154.26.138.248
+- name: '[US] 07-passionsu-su | D hos[ ] · 72d2e7'
   port: 443
-  tls: true
+  server: 137.175.22.41
   skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+  x-toolall-mihomo: true
+- name: '[SG] 07-passionsu-su | [ermaozi] SG_speednode_0132 · 72e2bb'
+  port: 443
+  server: 154.26.138.248
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
 - name: '[US] 07-passionsu-su | US-40.27.216.72-0191 · 739832'
   server: 40.27.216.72
   port: 19999
@@ -1973,12 +2224,12 @@ proxies:
   type: http
   udp: true
 - cipher: aes-256-gcm
-  name: '[MY] 07-passionsu-su | [ermaozi] ss- #23 · 74045c'
+  name: '[MY] 07-passionsu-su | [ermaozi] ss-MY-1625... · 74045c'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 152.233.3.33
   type: ss
-- name: '[DE] 07-passionsu-su | [ermaozi] 德国 | DEU · 7416ae'
+- name: '[DE] 07-passionsu-su | [ermaozi] 德国 | DEU 10 · 7416ae'
   server: 151.242.31.25
   port: 52014
   type: vless
@@ -1999,17 +2250,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[MX] 07-passionsu-su | [ermaozi] 墨西哥 | MEX · 74d871'
-  server: 151.242.20.26
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
 - cipher: aes-256-gcm
   name: '[NL] 07-passionsu-su | [ermaozi] ss-NL-1625... · 74dcbb'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -2023,12 +2263,12 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - cipher: aes-256-gcm
-  name: '[FR] 07-passionsu-su | [ermaozi] ss- #13 · 750e4e'
+  name: '[FR] 07-passionsu-su | [ermaozi] ss- #3 · 750e4e'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 23.162.152.22
   type: ss
-- name: '[NL] 07-passionsu-su | NL_10 · 760141'
+- name: '[NL] 07-passionsu-su | [AutoMerge] NL_6 · 760141'
   port: 1007
   server: 57.128.231.218
   skip-cert-verify: true
@@ -2039,28 +2279,31 @@ proxies:
   type: ss
   cipher: aes-128-cfb
   password: shadowsocks
+- name: '[US] 07-passionsu-su | [ermaozi] US_speednode_0191 · 779bb0'
+  port: 443
+  server: 23.133.176.14
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
 - name: '[TW] 07-passionsu-su | TW-136.176.200.9-0240 · 77f0d6'
   server: 136.176.200.9
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- cipher: aes-256-gcm
+  name: '[JP] 07-passionsu-su | [ermaozi] ss-JP-1625... #12 · 780a73'
+  password: '123456'
+  port: 5555
+  server: 8.211.130.59
+  type: ss
 - name: '[CA] 07-passionsu-su | CA-178.93.212.171-0212 · 782f5c'
   server: 178.93.212.171
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[BR] 07-passionsu-su | [Pawdroid] 巴西 (2) · 78d26a'
-  type: vmess
-  server: 151.244.213.51
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
 - name: '[US] 07-passionsu-su | US-38.121.43.231-0219 · 7943ac'
   server: 38.121.43.231
   port: 19999
@@ -2073,22 +2316,8 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[BR] 07-passionsu-su | [ermaozi] ProxyPool | 巴西 | BRA 7 · 7a2dcf'
+- name: '[BR] 07-passionsu-su | [ermaozi] ProxyPool | 巴西 | BRA 6 · 7a2dcf'
   server: 151.244.213.25
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: random
-  network: tcp
-  udp: true
-- name: '[BR] 07-passionsu-su | [ermaozi] 巴西 | BRA 5 · 7a9cd5'
-  server: 151.244.213.7
   port: 52014
   type: vless
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
@@ -2114,12 +2343,38 @@ proxies:
   type: ss
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
-- name: '[SG] 07-passionsu-su | [roosterkid] [ ] ss-SG · 7b7683'
-  type: ss
-  server: 91.124.168.9
-  port: 19999
-  cipher: aes-256-gcm
+- name: '[BR] 07-passionsu-su | [zhuhaiuk] BR - zhuhai.uk · 7b3c13'
+  type: http
+  server: 134.65.17.77
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: '[US] 07-passionsu-su | [AutoMerge] US_24 · 7b754a'
+  port: 443
+  server: 167.88.60.242
+  skip-cert-verify: true
+  tls: true
+  type: http
+- cipher: aes-256-gcm
+  name: '[SG] 07-passionsu-su | [ermaozi] 新加坡2 · 7b7683'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 91.124.168.9
+  type: ss
+  udp: true
+- client-fingerprint: firefox
+  name: '[SE] 07-passionsu-su | C hos[ ] · 7ce6b9'
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
+    short-id: 5d790b096b251cd7
+  server: 6d0d3ct.se5.h1clayd.shop
+  servername: 6d0d3ct.se5.h1clayd.shop
+  tls: true
+  type: vless
+  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
+  x-toolall-mihomo: true
 - cipher: 2022-blake3-chacha20-poly1305
   name: '[DE] 07-passionsu-su | D mob[ ] · 7d84ca'
   password: 1D5X8ualiJ/ce/3+wgcKASZlj+OC7zIoHYUUkTuQ3N8=
@@ -2158,19 +2413,17 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[EE] 07-passionsu-su | [ermaozi] 爱沙尼亚 | EST 2 · 7fe1d4'
-  server: 132.243.65.76
-  port: 8443
-  type: vless
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+- alterId: '0'
+  cipher: auto
+  name: '[ID] 07-passionsu-su | [ermaozi] 印尼 | IDN · 7f86fb'
+  port: 1270
+  server: 87.229.48.17
+  servername: xmfhlpy.com
+  skip-cert-verify: true
   tls: true
-  servername: ee2.relaysurf.icu
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /connect
-    mode: packet-up
+  type: vmess
   udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - name: '[FR] 07-passionsu-su | C hos[ ] · 80e6cb'
   password: freeuser1
   port: 9251
@@ -2184,15 +2437,6 @@ proxies:
   port: 8080
   server: 82.38.31.203
   type: ss
-- name: '[KR] 07-passionsu-su | [ermaozi] vless-KR-1... · 819a1c'
-  network: ws
-  port: 25555
-  server: 152.69.226.63
-  tls: false
-  type: vless
-  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
-  ws-opts:
-    path: /
 - name: '[SG] 07-passionsu-su | [ermaozi] SG_speednode_0139 · 81f1da'
   port: 443
   server: 154.26.138.186
@@ -2200,14 +2444,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[TW] 07-passionsu-su | A res[ ] · 835ba2'
-  password: exaxgqkKkd0TAMrCxeonWg==
-  port: 1443
-  server: twmoon1-cdn-route.couldflare-cdn.com
-  sni: twmoon1-cdn-route.couldflare-cdn.com
-  tls: true
-  type: http
-  username: mrwdfNTD8M79LCukCieldrqZWqs=
 - name: '[SG] 07-passionsu-su | [ermaozi] SG_speednode_0135 · 83625a'
   port: 443
   server: 154.26.138.244
@@ -2215,14 +2451,8 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[JP] 07-passionsu-su | [roosterkid] [ ] ss · 83a845'
-  type: ss
-  server: 47.245.32.129
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
 - cipher: aes-256-gcm
-  name: '[JP] 07-passionsu-su | [ermaozi] ss- #22 · 83a9ba'
+  name: '[JP] 07-passionsu-su | [ermaozi] ss-JP-1625... #20 · 83a9ba'
   password: '123456'
   port: 5555
   server: 8.209.221.90
@@ -2233,15 +2463,20 @@ proxies:
   port: 19999
   server: 188.191.111.29
   type: ss
-- name: '[SG] 07-passionsu-su | [ermaozi] SG_speednode_0137 · 84348d'
+- name: '[TH] 07-passionsu-su | [zhuhaiuk] TH - zhuhai.uk 03 · 84162b'
+  type: socks5
+  server: 151.246.108.20
+  port: 42000
+  username: h87527jJ
+  password: fAgE2jqK
+- name: '[SG] 07-passionsu-su | C hos[ ] · 84348d'
   port: 443
   server: 154.26.139.7
   skip-cert-verify: true
   tls: true
   type: http
-  udp: true
 - cipher: aes-256-gcm
-  name: '[GB] 07-passionsu-su | [ermaozi] ss- #15 · 84372e'
+  name: '[GB] 07-passionsu-su | [ermaozi] ss-GB-1625... #3 · 84372e'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 149.7.16.66
@@ -2258,13 +2493,6 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[DE] 07-passionsu-su | D hos[ ] · 8564bb'
-  port: 443
-  server: 159.69.94.125
-  skip-cert-verify: true
-  sni: 159.69.94.125
-  tls: true
-  type: http
 - name: '[US] 07-passionsu-su | D hos[ ] · 8619b8'
   port: 443
   server: fan.226278.xyz
@@ -2291,6 +2519,18 @@ proxies:
   tls: true
   type: http
   udp: true
+- name: '[BA] 07-passionsu-su | [zhuhaiuk] BA - zhuhai.uk · 876e61'
+  type: http
+  server: 185.164.35.16
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: '[FR] 07-passionsu-su | [ermaozi] FR_2 · 87860e'
+  port: 9443
+  server: 213.139.9.142
+  skip-cert-verify: true
+  tls: true
+  type: http
 - name: '[US] 07-passionsu-su | D hos[ ] · 87a14b'
   port: 443
   server: fan.365747.xyz
@@ -2298,11 +2538,13 @@ proxies:
   sni: fan.365747.xyz
   tls: true
   type: http
-- name: '[ES] 07-passionsu-su | [zhuhaiuk] ES - zhuhai.uk · 87dbb4'
-  type: http
-  server: 06HAL61PQ37073NNVPMNJ8J5PF5AEHV24LMKC9E5V7TCS19NRHL4938IA0.by-us-fmt-5-edge-3.bringyour.com
-  port: 7119
+- name: '[RO] 07-passionsu-su | [ermaozi] RO_speednode_0109 · 882203'
+  port: 9002
+  server: 193.176.84.22
+  skip-cert-verify: true
   tls: true
+  type: http
+  udp: true
 - name: '[SG] 07-passionsu-su | [ermaozi] SG_speednode_0128 · 8914af'
   port: 443
   server: 154.26.138.241
@@ -2316,6 +2558,21 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[RO] 07-passionsu-su | [ermaozi] RO_speednode_0105 · 89c404'
+  password: None
+  port: 9002
+  server: 193.176.84.16
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: '[US] 07-passionsu-su | [ermaozi] US_speednode_0290 · 8a54e0'
+  port: 443
+  server: 162.217.114.50
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
 - name: '[MX] 07-passionsu-su | D hos · 8aa8e2'
   password: sZnD8GTz
   port: 42000
@@ -2336,7 +2593,7 @@ proxies:
   type: socks5
   username: y2stTQnf
 - cipher: aes-256-gcm
-  name: '[GB] 07-passionsu-su | [ermaozi] ss- #16 · 8c38b4'
+  name: '[GB] 07-passionsu-su | [ermaozi] ss-GB-1615... · 8c38b4'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 142.202.51.22
@@ -2361,16 +2618,10 @@ proxies:
   uuid: 1fc77a9a-def5-4dd1-8700-d588f630190a
   x-toolall-mihomo: true
 - cipher: aes-256-gcm
-  name: '[ES] 07-passionsu-su | [ermaozi] ss- #9 · 8d99ed'
+  name: '[ES] 07-passionsu-su | [ermaozi] ss-ES-1625... · 8d99ed'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 93.177.115.45
-  type: ss
-- cipher: aes-256-gcm
-  name: '[JP] 07-passionsu-su | [ermaozi] ss-JP-1625... #3 · 8dca86'
-  password: '123456'
-  port: 5555
-  server: 8.216.9.151
   type: ss
 - name: '[US] 07-passionsu-su | US-173.244.56.6-0220 · 8e0626'
   server: 173.244.56.6
@@ -2378,34 +2629,17 @@ proxies:
   type: ss
   cipher: aes-128-gcm
   password: shadowsocks
-- name: '[AT] 07-passionsu-su | [ermaozi] 奥地利 | AUT · 8e8142'
-  server: austria3.tofreedom.ru
-  port: 8443
-  type: vless
-  uuid: 0cbc7167-5ac4-54f0-a4b9-f5c72dc77bc7
+- name: '[CA] 07-passionsu-su | [AutoMerge] CA_2 · 8fabdc'
+  port: 9443
+  server: 23.169.224.34
+  skip-cert-verify: true
   tls: true
-  servername: austria3.tofreedom.ru
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: austria3.tofreedom.ru
-    mode: auto
-  udp: true
-- client-fingerprint: chrome
-  flow: xtls-rprx-vision
-  name: '[DE] 07-passionsu-su | C hos[ ] · 8f0889'
-  network: tcp
-  port: 31012
-  reality-opts:
-    public-key: 0gn5xUYhgS8PJZGSuJDhT3jNchLO4d0HN0a3r3mXEXw
-    short-id: 73c3c657
-  server: 45.132.245.195
-  servername: apple.com
-  tls: true
-  type: vless
-  uuid: f50c6965-df53-46fb-8015-bb7633af6835
-  x-toolall-mihomo: true
+  type: http
+- name: '[NL] 07-passionsu-su | [ermaozi] NL_3 · 8fe66c'
+  port: 1005
+  server: 57.128.231.218
+  skip-cert-verify: true
+  type: socks5
 - name: '[NL] 07-passionsu-su | U ukn[ ] · 900b15'
   password: freeuser1
   port: 9251
@@ -2425,26 +2659,61 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[BR] 07-passionsu-su | [zhuhaiuk] BR - zhuhai.uk 01 · 911d08'
-  type: vless
-  server: 151.244.213.61
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  network: tcp
+- client-fingerprint: random
   flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  client-fingerprint: random
+  name: '[BR] 07-passionsu-su | A res[ ] · 911d08'
+  network: tcp
+  packet-encoding: xudp
+  port: 52014
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
+  server: 151.244.213.61
+  servername: cloudflare.com
+  tls: true
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  x-toolall-mihomo: true
 - name: '[DE] 07-passionsu-su | DE-64.204.147.234-0233 · 911da2'
   server: 64.204.147.234
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  name: '[US] 07-passionsu-su | [ermaozi] 美国 | USA #7 · 92133c'
+  network: xhttp
+  port: 8443
+  server: us1.relaysurf.icu
+  servername: us1.relaysurf.icu
+  tls: true
+  type: vless
+  udp: true
+  uuid: 3a4a4cef-d1b9-4b7e-9f92-038208791fb9
+  xhttp-opts:
+    host: us1.relaysurf.icu
+    mode: packet-up
+    path: /connect
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: firefox
+  name: '[US] 07-passionsu-su | [AutoMerge] US_2 · 924df1'
+  network: xhttp
+  port: 8443
+  server: 132.243.212.124
+  servername: pl2.relaysurf.icu
+  tls: true
+  type: vless
+  udp: true
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  xhttp-opts:
+    mode: packet-up
+    path: /connect
+  xudp: true
 - cipher: aes-256-gcm
   name: '[CH] 07-passionsu-su | [ermaozi] ss-CH-1626... #2 · 92b597'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -2469,26 +2738,6 @@ proxies:
   port: 19999
   server: 38.99.82.25
   type: ss
-- client-fingerprint: firefox
-  flow: xtls-rprx-vision
-  name: '[NL] 07-passionsu-su | D hos[ ] · 935482'
-  port: 443
-  reality-opts:
-    public-key: z37XIezsPyfMgmdXyFd9qT4C4maDAs1OcRt-wfyrXVo
-    short-id: 9c2378562188c3cb
-  server: 212.46.33.89
-  servername: slowkd.sadiepinki.com
-  tls: true
-  type: vless
-  uuid: 7914b0c4-dbef-437c-8034-13f45ea204ea
-  x-toolall-mihomo: true
-- name: '[DE] 07-passionsu-su | [ermaozi] DE_speednode_0004 · 93b960'
-  port: 443
-  server: 193.233.75.115
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
 - client-fingerprint: chrome
   name: '[US] 07-passionsu-su | A res[ ] · 93d5af'
   network: tcp
@@ -2502,6 +2751,17 @@ proxies:
   type: vless
   uuid: 80183e62-bbbf-44bc-bf61-b668f0e4bbb4
   x-toolall-mihomo: true
+- alterId: '0'
+  cipher: auto
+  name: '[UA] 07-passionsu-su | [ermaozi] 乌克兰 | MEX · 9469c3'
+  port: 1270
+  server: 178.93.231.8
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - name: '[RO] 07-passionsu-su | [ermaozi] RO_speednode_0107 · 94976b'
   port: 9002
   server: 193.176.84.18
@@ -2528,16 +2788,6 @@ proxies:
   type: vless
   uuid: 64f1b1f0-6544-41c0-9ebf-c57997383b63
   x-toolall-mihomo: true
-- alterId: '0'
-  cipher: auto
-  name: '[US] 07-passionsu-su | 美国4 · 96ceeb'
-  network: tcp
-  port: 11371
-  server: 188.208.49.6
-  servername: xmfhlpy.com
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - cipher: aes-256-gcm
   name: '[PL] 07-passionsu-su | [ermaozi] ss-PL-1626... · 96d092'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -2595,7 +2845,7 @@ proxies:
   port: 19999
   server: 158.173.199.9
   type: ss
-- name: '[VN] 07-passionsu-su | VN_1 · 986518'
+- name: '[VN] 07-passionsu-su | B bus · 986518'
   password: 480w0Yy4
   port: 62000
   server: 221.133.22.51
@@ -2607,8 +2857,18 @@ proxies:
   port: 445
   server: 51.222.12.127
   type: ss
+- name: '[US] 07-passionsu-su | D hos[ ] · 989905'
+  password: ''
+  port: 443
+  server: 149.88.21.129
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: ''
+  x-toolall-mihomo: true
 - cipher: aes-256-gcm
-  name: '[DE] 07-passionsu-su | [ermaozi] ss-DE-1626... #4 · 98a648'
+  name: '[DE] 07-passionsu-su | [ermaozi] ss-DE-1626... #6 · 98a648'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 82.153.62.18
@@ -2619,6 +2879,13 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[US] 07-passionsu-su | [ermaozi] US_speednode_0199 · 999774'
+  port: 443
+  server: 137.175.22.96
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
 - name: '[US] 07-passionsu-su | U ukn[ ] · 99e412'
   password: freeuser1
   port: 9251
@@ -2632,15 +2899,17 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[RO] 07-passionsu-su | [ermaozi] RO_speednode_0087 · 9a02b8'
-  password: None
-  port: 9002
-  server: 193.176.84.37
+- alterId: '0'
+  cipher: auto
+  name: '[AT] 07-passionsu-su | [ermaozi] 奥地利 | GBR 2 · 9a4693'
+  port: 11371
+  server: 82.110.60.60
+  servername: xmfhlpy.com
   skip-cert-verify: true
   tls: true
-  type: http
-  udp: true
-- name: '[DE] 07-passionsu-su | D hos[ ] · 9a4fe4'
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: '[DE] 07-passionsu-su | [ermaozi] 德国_speednode_0014 · 9a4fe4'
   password: None
   port: 9002
   server: 158.173.154.4
@@ -2648,7 +2917,6 @@ proxies:
   tls: true
   type: http
   udp: true
-  x-toolall-mihomo: true
 - name: '[US] 07-passionsu-su | US-173.244.56.9-0227 · 9ab96a'
   server: 173.244.56.9
   port: 443
@@ -2662,7 +2930,7 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[TH] 07-passionsu-su | [Pawdroid] 泰国+麻省理工学院 · 9ba0e7'
+- name: '[TH] 07-passionsu-su | [roosterkid] [ ] vless-TH · 9ba0e7'
   type: vless
   server: aisplay.ais.co.th
   port: 80
@@ -2679,6 +2947,20 @@ proxies:
   port: 19999
   server: 151.247.44.9
   type: ss
+- name: '[BR] 07-passionsu-su | [ermaozi] 巴西 | BRA 10 · 9bf42d'
+  server: 151.244.213.43
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
+  network: tcp
+  udp: true
 - name: '[BR] 07-passionsu-su | [ermaozi] · 9c206b'
   password: 21a94b87-449a-4542-8537-af5f97599d5b
   port: 33000
@@ -2686,24 +2968,22 @@ proxies:
   sni: hy1.kipfel.dev
   tls: false
   type: hysteria2
-- name: '[US] 07-passionsu-su | A+ mob · 9d56f6'
-  password: tta09q3b
-  port: 62000
-  server: 23.230.200.136
-  type: socks5
-  username: uqywawrz
 - name: '[NL] 07-passionsu-su | NL-82.38.31.180-0281 · 9da95e'
   server: 82.38.31.180
   port: 8080
   type: ss
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
-- cipher: aes-256-gcm
-  name: '[JP] 07-passionsu-su | [ermaozi] ss-JP-1625... #13 · 9e4dfa'
-  password: '123456'
-  port: 5555
-  server: 47.74.17.125
-  type: ss
+- name: '[SG] 07-passionsu-su | U ukn[ ] · 9daade'
+  password: ''
+  port: 9443
+  server: 149.88.99.209
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: ''
+  x-toolall-mihomo: true
 - name: '[SG] 07-passionsu-su | [ermaozi] SG_speednode_0126 · 9f257c'
   port: 443
   server: 154.26.139.29
@@ -2711,12 +2991,16 @@ proxies:
   tls: true
   type: http
   udp: true
-- cipher: aes-256-gcm
-  name: '[JP] 07-passionsu-su | [ermaozi] ss-JP-1625... #16 · 9f65a8'
-  password: '123456'
-  port: 6666
-  server: 8.216.7.10
-  type: ss
+- name: '[BA] 07-passionsu-su | [AutoMerge] BA_1 | P002-260618 · a0e3e6'
+  password: None
+  port: 9443
+  server: 185.164.35.16
+  skip-cert-verify: true
+  sub_tag: P002-260618
+  tls: true
+  type: http
+  udp: true
+  x-toolall-mihomo: true
 - name: '[US] 07-passionsu-su | [ermaozi] US_speednode_0266 · a134d3'
   password: None
   port: 9002
@@ -2725,18 +3009,59 @@ proxies:
   tls: true
   type: http
   udp: true
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: firefox
+  name: '[EE] 07-passionsu-su | [AutoMerge] EE_1 · a1416a'
+  network: xhttp
+  port: 8443
+  server: 132.243.65.36
+  servername: ee1.relayhub.icu
+  tls: true
+  type: vless
+  udp: true
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  xhttp-opts:
+    mode: packet-up
+    path: /connect
+  xudp: true
 - name: '[DE] 07-passionsu-su | DE-82.153.62.36-0260 · a19808'
   server: 82.153.62.36
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- client-fingerprint: chrome
+  name: '[TW] 07-passionsu-su | [ermaozi] vless-TW-1... #5 · a1fee0'
+  network: ws
+  port: 443
+  server: www.garmin.com
+  servername: xx.jimobenpao.com
+  tls: true
+  type: vless
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  ws-opts:
+    headers:
+      Host: xx.jimobenpao.com
+    path: /
 - name: '[DE] 07-passionsu-su | DE-82.153.62.108-0225 · a26183'
   server: 82.153.62.108
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- alterId: '0'
+  cipher: auto
+  name: '[BR] 07-passionsu-su | [ermaozi] 巴西 | BRA 2 · a26799'
+  port: 11371
+  server: 151.244.213.51
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - cipher: aes-256-gcm
   name: '[FR] 07-passionsu-su | [ermaozi] ss-FR-1615... · a2a070'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -2744,7 +3069,7 @@ proxies:
   server: 38.109.228.110
   type: ss
 - cipher: aes-256-gcm
-  name: '[EE] 07-passionsu-su | [ermaozi] ss- #7 · a3d216'
+  name: '[EE] 07-passionsu-su | [ermaozi] ss-EE-1626... · a3d216'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 158.173.197.18
@@ -2762,7 +3087,7 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - cipher: aes-256-gcm
-  name: '[DE] 07-passionsu-su | [ermaozi] ss-DE-1626... #2 · a4e19c'
+  name: '[DE] 07-passionsu-su | [ermaozi] ss-DE-1626... #4 · a4e19c'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 64.204.147.81
@@ -2804,6 +3129,14 @@ proxies:
   port: 19999
   server: 202.50.253.63
   type: ss
+- name: '[CZ] 07-passionsu-su | [ermaozi] CZ_1 · a76e45'
+  port: 443
+  server: 185.216.35.66
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  x-toolall-mihomo: true
 - name: '[CH] 07-passionsu-su | CH-82.153.233.27-0291 · a77757'
   server: 82.153.233.27
   port: 19999
@@ -2816,24 +3149,12 @@ proxies:
   port: 19999
   server: 158.173.18.9
   type: ss
-- cipher: aes-256-gcm
-  name: '[JP] 07-passionsu-su | [ermaozi] ss- #21 · aaa138'
-  password: '123456'
-  port: 5555
-  server: 8.209.249.190
-  type: ss
-- name: '[DE] 07-passionsu-su | [ermaozi] 德国 | DEU 13 · aab1e0'
-  server: c3c488t.de27.hopnode.icu
+- name: '[DE] 07-passionsu-su | [ermaozi] DE_speednode_0003 · aa0c50'
   port: 443
-  type: vless
-  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
+  server: 159.69.94.125
+  skip-cert-verify: true
   tls: true
-  reality-opts:
-    public-key: Zk12GHYB5_2cNFgJuHRQCN_VGIZfO7qhBuPsRlabalg
-    short-id: 755b0495328ac861
-  servername: c3c488t.de27.hopnode.icu
-  client-fingerprint: chrome
-  network: tcp
+  type: http
   udp: true
 - name: '[BE] 07-passionsu-su | BE-82.152.192.250-0244 · aae977'
   server: 82.152.192.250
@@ -2842,13 +3163,13 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - cipher: aes-256-gcm
-  name: '[FR] 07-passionsu-su | [ermaozi] ss-FR-1626... · ab9bbd'
+  name: '[FR] 07-passionsu-su | [ermaozi] ss-FR-1626... #1 · ab9bbd'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 178.92.58.36
   type: ss
 - cipher: aes-256-gcm
-  name: '[DE] 07-passionsu-su | [ermaozi] ss-DE-1626... #1 · abe008'
+  name: '[DE] 07-passionsu-su | [ermaozi] ss-DE-1626... #2 · abe008'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 64.204.147.135
@@ -2860,12 +3181,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[US] 07-passionsu-su | US_34 · ac1f47'
-  port: 7131
-  server: 06HALSKTQFO3HQCVS1IVTGGV4727B29A8BK926MCF4BP78B495PSSPQRSS.by-us-fmt-5-edge-4.bringyour.com
-  skip-cert-verify: true
-  tls: true
-  type: http
 - name: '[NL] 07-passionsu-su | U ukn[ ] · acc55d'
   password: freeuser1
   port: 9251
@@ -2874,7 +3189,7 @@ proxies:
   type: http
   username: freeuser1
 - cipher: aes-256-gcm
-  name: '[GB] 07-passionsu-su | [ermaozi] ss-GB-1625... #4 · ace780'
+  name: '[GB] 07-passionsu-su | [ermaozi] ss-GB-1625... #5 · ace780'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 38.114.120.191
@@ -2885,12 +3200,6 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- cipher: aes-256-gcm
-  name: '[US] 07-passionsu-su | 美国3 · ad36d0'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 188.208.49.18
-  type: ss
 - name: '[US] 07-passionsu-su | US-76.9.109.9-0148 · ad38e2'
   server: 76.9.109.9
   port: 19999
@@ -2921,22 +3230,23 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[ID] 07-passionsu-su | ID_1 · ae3dc2'
+- name: '[ID] 07-passionsu-su | D hos[ ] · ae3dc2'
   password: RRWtX6XP
   port: 62000
   server: 203.84.138.59
   type: http
   username: 9tcjLp2W
-- name: '[DE] 07-passionsu-su | [roosterkid] [ ] vmess-DE · aebcfa'
-  type: vmess
-  server: 64.204.147.251
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
+- alterId: '0'
   cipher: auto
-  network: tcp
-  tls: true
+  name: '[DE] 07-passionsu-su | [ermaozi] 德国 | DEU 5 · ae881f'
+  port: 1270
+  server: 178.208.186.8
   servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - name: '[TH] 07-passionsu-su | C hos · aecf31'
   password: wJEDdr08
   port: 42000
@@ -2944,16 +3254,10 @@ proxies:
   type: socks5
   username: 6ymFhLgB
 - cipher: aes-256-gcm
-  name: '[GB] 07-passionsu-su | [ermaozi] ss-GB-1615... · af5470'
+  name: '[GB] 07-passionsu-su | [ermaozi] ss-GB-1615... #1 · af5470'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 38.114.120.221
-  type: ss
-- cipher: aes-128-gcm
-  name: '[GB] 07-passionsu-su | ss-GB-8004... · af64f0'
-  password: shadowsocks
-  port: 443
-  server: 141.98.101.178
   type: ss
 - client-fingerprint: firefox
   flow: xtls-rprx-vision
@@ -2994,74 +3298,105 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- alterId: '0'
-  cipher: auto
-  name: '[DE] 07-passionsu-su | [ermaozi] 德国 | DEU 9 · b08abf'
-  port: 1270
-  server: 82.153.62.44
-  servername: xmfhlpy.com
-  skip-cert-verify: true
+- name: '[TW] 07-passionsu-su | [ermaozi] TW_2 · b0f386'
+  password: exaxgqkKkd0TAMrCxeonWg==
+  port: 1443
+  server: twmoon1-cdn-route.couldflare-cdn.com
+  skip-cert-verify: false
+  sni: twmoon1-cdn-route.couldflare-cdn.com
   tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  type: http
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
 - cipher: aes-256-gcm
   name: '[GB] 07-passionsu-su | [ermaozi] ss-GB-1625... #1 · b14f63'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 149.7.16.30
   type: ss
-- client-fingerprint: firefox
-  name: '[SC] 07-passionsu-su | SC_14 · b173e4'
-  network: xhttp
-  port: 8443
-  server: 103.27.157.212
-  servername: de1.relaysurf.icu
-  tls: true
-  type: vless
-  udp: true
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  xhttp-opts:
-    mode: packet-up
-    path: /connect
-  xudp: true
 - cipher: aes-256-gcm
   name: '[IT] 07-passionsu-su | [ermaozi] ss-IT-1597... · b1dc9e'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 185.164.175.81
   type: ss
-- cipher: aes-256-gcm
-  name: '[FR] 07-passionsu-su | [ermaozi] ss-FR-1615... #3 · b2007a'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 167.17.64.22
-  type: ss
+- name: '[KR] 07-passionsu-su | [roosterkid] [ ] vless-KR · b24c05'
+  type: vless
+  server: 152.69.226.63
+  port: 25555
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+  encryption: none
+  network: ws
+  ws-opts:
+    path: /
+    headers: {}
 - name: '[VN] 07-passionsu-su | A res · b2c716'
   password: jHsK2gqs
   port: 62000
   server: 103.184.113.84
   type: socks5
   username: qT46DZLv
+- name: '[US] 07-passionsu-su | [ermaozi] ProxyPool | 美国 | USA 6 · b3017a'
+  server: 188.208.48.16
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
+  network: tcp
+  udp: true
 - name: '[BE] 07-passionsu-su | BE-188.191.111.39-0283 · b3b95b'
   server: 188.191.111.39
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[RO] 07-passionsu-su | [ermaozi] RO_speednode_0117 · b44656'
-  port: 9002
-  server: 193.176.84.17
+- name: '[NL] 07-passionsu-su | D hos[ ] · b3ce33'
+  password: ''
+  port: 443
+  server: 149.36.51.129
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
+  username: ''
+  x-toolall-mihomo: true
 - name: '[DE] 07-passionsu-su | DE-82.153.62.27-0229 · b47651'
   server: 82.153.62.27
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[US] 07-passionsu-su | D hos[ ] · b515c5'
+  port: 443
+  server: 149.34.248.65
+  skip-cert-verify: true
+  sni: 149.34.248.65
+  tls: true
+  type: http
+- alterId: '0'
+  cipher: auto
+  name: '[DE] 07-passionsu-su | [AutoMerge] 德国 | DEU #6 · b517af'
+  network: tcp
+  port: 1270
+  server: 64.204.147.53
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+- cipher: aes-256-gcm
+  name: '[JP] 07-passionsu-su | [ermaozi] ss-JP-1625... #22 · b5a262'
+  password: '123456'
+  port: 5555
+  server: 8.209.253.213
+  type: ss
 - name: '[IT] 07-passionsu-su | IT-202.50.253.99-0323 · b61608'
   server: 202.50.253.99
   port: 19999
@@ -3069,23 +3404,28 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - cipher: aes-256-gcm
-  name: '[ES] 07-passionsu-su | [ermaozi] ss-ES-1625... · b673a7'
+  name: '[ES] 07-passionsu-su | [ermaozi] ss-ES-1625... #1 · b673a7'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 93.177.115.81
   type: ss
 - cipher: aes-256-gcm
-  name: '[JP] 07-passionsu-su | [ermaozi] ss-JP-1625... #15 · b7724d'
+  name: '[JP] 07-passionsu-su | [ermaozi] ss-JP-1625... #16 · b7724d'
   password: '123456'
   port: 5555
   server: 8.216.14.94
   type: ss
 - cipher: aes-256-gcm
-  name: '[FR] 07-passionsu-su | [ermaozi] ss- #14 · b7a479'
+  name: '[FR] 07-passionsu-su | [ermaozi] ss-FR-1615... #2 · b7a479'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 172.99.189.142
   type: ss
+- name: '[JP] 07-passionsu-su | D mob[ ] · b7fcd4'
+  port: 443
+  server: fan.571589.xyz
+  tls: true
+  type: http
 - name: '[US] 07-passionsu-su | US-193.151.160.18-0210 · b845ae'
   server: 193.151.160.18
   port: 19999
@@ -3114,25 +3454,28 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[DE] 07-passionsu-su | DE-151.242.31.117-0242 · b8d19d'
-  server: 151.242.31.117
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
+- cipher: aes-256-gcm
+  name: '[DE] 07-passionsu-su | [ermaozi] ss-DE-1626... #7 · b8d19d'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 151.242.31.117
+  type: ss
 - name: '[US] 07-passionsu-su | US-185.122.130.18-5809 · b9302e'
   server: 185.122.130.18
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[US] 07-passionsu-su | D hos[ ] · ba989f'
-  port: 9002
-  server: 138.199.35.198
+- alterId: '0'
+  cipher: auto
+  name: '[US] 07-passionsu-su | [ermaozi] 美国 | USA 12 · b9493e'
+  port: 1270
+  server: 66.163.114.246
+  servername: xmfhlpy.com
   skip-cert-verify: true
-  sni: 138.199.35.198
   tls: true
-  type: http
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - cipher: 2022-blake3-chacha20-poly1305
   name: '[DE] 07-passionsu-su | D mob[ ] · bb0c2a'
   password: x1WCLDGbNF+B51OKTuk3f3QXMUrMp3egH/0RIhX95Po=
@@ -3145,26 +3488,36 @@ proxies:
   port: 443
   server: 3.69.231.117
   type: ss
-- name: '[BR] 07-passionsu-su | [ermaozi] 巴西 | BRA 16 · bcd152'
-  server: 151.244.213.26
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
+- alterId: '0'
   cipher: auto
-  tls: true
-  skip-cert-verify: true
+  name: '[UA] 07-passionsu-su | [ermaozi] 乌克兰 | MEX 3 · bbed27'
+  port: 11371
+  server: 178.93.231.6
   servername: xmfhlpy.com
-  udp: true
-- name: '[SG] 07-passionsu-su | [ermaozi] SG_speednode_0134 · bce432'
-  port: 443
-  server: 154.26.138.253
   skip-cert-verify: true
   tls: true
-  type: http
+  type: vmess
   udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: '0'
+  cipher: auto
+  name: '[BR] 07-passionsu-su | [ermaozi] 巴西 | BRA 6 · bcd152'
+  port: 1270
+  server: 151.244.213.26
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: '[SG] 07-passionsu-su | [zhuhaiuk] SG - zhuhai.uk · bce432'
+  type: http
+  server: 154.26.138.253
+  port: 443
+  tls: true
+  skip-cert-verify: true
 - cipher: aes-256-gcm
-  name: '[SG] 07-passionsu-su | [ermaozi] ss- #24 · bd1cf4'
+  name: '[SG] 07-passionsu-su | [ermaozi] ss-SG-1626... · bd1cf4'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 158.173.142.9
@@ -3182,52 +3535,25 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[TR] 07-passionsu-su | [ermaozi] 土耳其 | TUR 2 · be0618'
-  server: 164.5.225.111
-  port: 443
-  type: vless
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
+- name: '[RO] 07-passionsu-su | D hos[ ] · be5ac2'
+  port: 9002
+  server: 193.176.84.19
+  skip-cert-verify: true
   tls: true
-  packet-encoding: xudp
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
-    short-id: 35743ad235e9b7aa
-  servername: 6eceedt.tr2.safetunn.shop
-  client-fingerprint: firefox
-  network: tcp
-  udp: true
+  type: http
 - name: '[CA] 07-passionsu-su | CA-137.184.174.93-6088 · bef7a0'
   server: 137.184.174.93
   port: 8080
   type: ss
   cipher: rc4-md5
   password: 14fFPrbezE3HDZzsMOr6
-- alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  encryption: none
-  name: '[EE] 07-passionsu-su | 爱沙尼亚 | EST #1 · bfa025'
-  network: xhttp
-  port: 8443
-  server: 132.243.65.220
-  servername: ee3.relayhub.icu
-  tls: true
-  type: vless
-  udp: true
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  xhttp-opts:
-    mode: packet-up
-    path: /connect
-  xudp: true
 - cipher: aes-256-gcm
-  name: '[US] 07-passionsu-su | [ermaozi] ss-US-1626... #4 · c05e23'
+  name: '[US] 07-passionsu-su | ss-US-1626... #4 · c05e23'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 158.173.4.9
   type: ss
-- name: '[PL] 07-passionsu-su | [ermaozi] 波兰 | KOR · c0607c'
+- name: '[PL] 07-passionsu-su | [ermaozi] 波兰 | POL · c0607c'
   server: 5852aax.pl7.fernpath.top
   port: 443
   type: vless
@@ -3244,23 +3570,12 @@ proxies:
     host: 5852aax.pl7.fernpath.top
     mode: auto
   udp: true
-- name: '[LV] 07-passionsu-su | [ermaozi] 拉脱维亚 | LVA 2 · c0a541'
-  server: 144.31.174.188
-  port: 17443
-  type: vless
-  uuid: cbc642b4-1b87-4eab-aa3b-79ac296483ff
-  tls: true
-  reality-opts:
-    public-key: kDEc42JBZxig3BrLD3V1ofs3oJZk15-ANWN-rM0JW10
-    short-id: f28145401b4f633a
-  servername: www.samsung.com
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: www.samsung.com
-    mode: auto
-  udp: true
+- name: '[JP] 07-passionsu-su | [roosterkid] [ ] ss-JP (3) · c0a356'
+  type: ss
+  server: 8.216.15.55
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
 - client-fingerprint: firefox
   flow: xtls-rprx-vision
   name: '[DE] 07-passionsu-su | A res[ ] · c0d98e'
@@ -3274,12 +3589,13 @@ proxies:
   type: vless
   uuid: 67289a8d-0af5-40cb-84ba-8574bf65650e
   x-toolall-mihomo: true
-- cipher: aes-256-gcm
-  name: '[JP] 07-passionsu-su | [ermaozi] ss-JP-1625... #6 · c26783'
-  password: '123456'
-  port: 5555
-  server: 8.216.9.154
-  type: ss
+- name: '[DE] 07-passionsu-su | A res[ ] · c1faeb'
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  port: 20003
+  server: sclass-c2.catcat321.com
+  sni: hk.catxstar.com
+  tls: true
+  type: trojan
 - name: '[VN] 07-passionsu-su | [ermaozi] vless-VN-1... · c296b3'
   port: 2086
   server: 150.95.109.109
@@ -3292,13 +3608,40 @@ proxies:
   type: ss
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
-- name: '[DE] 07-passionsu-su | [ermaozi] 德国_speednode_0009 · c37fa1'
+- alterId: '0'
+  cipher: auto
+  name: '[NO] 07-passionsu-su | [ermaozi] 挪威 | NOR · c3594b'
+  port: 1270
+  server: 84.75.165.26
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: '[US] 07-passionsu-su | D hos[ ] · c38bf2'
+  password: ''
   port: 9002
-  server: 158.173.154.2
+  server: 138.199.35.201
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
+  username: ''
+  x-toolall-mihomo: true
+- name: '[US] 07-passionsu-su | [ermaozi] ProxyPool | 美国 | USA · c3b4d4'
+  server: 216.106.176.109
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
+  network: tcp
 - name: '[NL] 07-passionsu-su | [ermaozi] · c3ba6f'
   password: 04920673-035c-410d-94e4-5b1469d3fb6f
   port: 42848
@@ -3313,6 +3656,15 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[DE] 07-passionsu-su | [AutoMerge] DE_11 · c3d2be'
+  password: None
+  port: 443
+  server: 149.36.50.1
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  x-toolall-mihomo: true
 - cipher: aes-256-gcm
   name: '[CH] 07-passionsu-su | [ermaozi] ss-CH-1626... #3 · c3e326'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -3325,18 +3677,15 @@ proxies:
   type: ss
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
-- name: '[US] 07-passionsu-su | [ermaozi] 美国 | USA 2 · c52bcf'
-  server: hs.tkgcloud.cn
-  port: 55590
-  type: vmess
-  uuid: 0ce793cc-4078-4518-960a-892130488fd0
-  alterId: '0'
-  cipher: auto
-  tls: false
-  alpn:
-  - ''
+- name: '[CZ] 07-passionsu-su | C hos[ ] · c556c1'
+  password: None
+  port: 9443
+  server: 152.233.16.174
   skip-cert-verify: true
+  tls: true
+  type: http
   udp: true
+  x-toolall-mihomo: true
 - name: '[MX] 07-passionsu-su | MX-151.242.20.9-0188 · c583b5'
   server: 151.242.20.9
   port: 19999
@@ -3355,6 +3704,14 @@ proxies:
   server: 202.155.99.119
   type: socks5
   username: gebHTLF6
+- name: '[US] 07-passionsu-su | [ermaozi] US_speednode_0203 · c77957'
+  password: None
+  port: 9002
+  server: 138.199.35.217
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
 - name: '[SG] 07-passionsu-su | [ermaozi] SG_speednode_0131 · c7e602'
   port: 443
   server: 194.233.73.140
@@ -3381,39 +3738,57 @@ proxies:
   tls: true
   type: http
 - cipher: aes-256-gcm
-  name: '[CA] 07-passionsu-su | [ermaozi] ss-CA-1625... #2 · c84256'
+  name: '[CA] 07-passionsu-su | [ermaozi] ss-CA-1625... #3 · c84256'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 178.93.212.117
   type: ss
-- name: '[US] 07-passionsu-su | D hos[ ] · c862b6'
-  port: 9002
-  server: 138.199.35.217
+- alterId: '0'
+  cipher: auto
+  name: '[SG] 07-passionsu-su | [ermaozi] 新加坡 · c85e6a'
+  port: 11371
+  server: 91.124.168.6
+  servername: xmfhlpy.com
   skip-cert-verify: true
-  sni: 138.199.35.217
-  sub_tag: R002-260618
   tls: true
-  type: http
+  type: vmess
   udp: true
-  x-toolall-mihomo: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - name: '[NL] 07-passionsu-su | NL-82.38.31.214-0301 · c962a1'
   server: 82.38.31.214
   port: 8080
   type: ss
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
+- name: '[NL] 07-passionsu-su | [ermaozi] · c98afc'
+  password: 04920673-035c-410d-94e4-5b1469d3fb6f
+  port: 42848
+  server: 91.211.27.231
+  tls: false
+  type: hysteria2
+- alterId: '0'
+  cipher: auto
+  name: '[SG] 07-passionsu-su | [ermaozi] 新加坡 | SGP 4 · c992d9'
+  port: 1270
+  server: 91.124.168.17
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - name: '[US] 07-passionsu-su | US-40.27.216.63-0176 · c9aa9c'
   server: 40.27.216.63
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- cipher: aes-256-gcm
-  name: '[BR] 07-passionsu-su | [ermaozi] 巴西 | BRA #1 · c9b5a7'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
+- name: '[BR] 07-passionsu-su | [ermaozi] ProxyPool | 巴西 | BRA 7 · c9b5a7'
   server: 151.244.213.27
+  port: 19999
   type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: '[US] 07-passionsu-su | US-38.68.134.29-0252 · c9c4e4'
   server: 38.68.134.29
@@ -3421,7 +3796,7 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[RO] 07-passionsu-su | [ermaozi] RO_speednode_0113 · c9db6e'
+- name: '[RO] 07-passionsu-su | [ermaozi] RO_speednode_0084 · c9db6e'
   port: 9002
   server: 193.176.84.38
   skip-cert-verify: true
@@ -3434,6 +3809,16 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[US] 07-passionsu-su | [ermaozi] ProxyPool | 美国 | USA 8 · ca4a34'
+  server: 216.106.176.109
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
 - cipher: aes-256-gcm
   name: '[IL] 07-passionsu-su | [ermaozi] ss-IL-1625... · ca75e3'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -3452,26 +3837,43 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[US] 07-passionsu-su | [ermaozi] US_speednode_0233 · cce99f'
-  password: None
-  port: 9002
-  server: 138.199.35.214
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
 - name: '[CA] 07-passionsu-su | CA-178.93.212.108-0154 · cd1e68'
   server: 178.93.212.108
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[DE] 07-passionsu-su | [ermaozi] 德国 | DEU 13 · cd92a1'
+  server: 8.209.110.41
+  port: 443
+  type: ss
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+- alterId: '0'
+  cipher: auto
+  name: '[DE] 07-passionsu-su | [ermaozi] 德国 | DEU 7 · cded0f'
+  port: 1270
+  server: 185.176.204.17
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - cipher: aes-256-gcm
   name: '[NZ] 07-passionsu-su | [ermaozi] ss-NZ-1626... · ce3e8c'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 151.241.36.9
   type: ss
+- name: '[DE] 07-passionsu-su | [zhuhaiuk] DE - zhuhai.uk 02 · ce8bee'
+  type: http
+  server: 158.173.154.2
+  port: 9002
+  tls: true
+  sni: 158.173.154.2
+  skip-cert-verify: true
 - name: '[US] 07-passionsu-su | US-40.27.216.54-0184 · cecc34'
   server: 40.27.216.54
   port: 19999
@@ -3485,11 +3887,33 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - cipher: aes-256-gcm
-  name: '[ES] 07-passionsu-su | [ermaozi] ss-ES-1626... #1 · d009db'
+  name: '[ES] 07-passionsu-su | [ermaozi] ss-ES-1626... #2 · d009db'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 93.177.115.63
   type: ss
+- name: '[GR] 07-passionsu-su | C hos[ ] · d00c4c'
+  password: ''
+  port: 443
+  server: 149.22.85.65
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: ''
+  x-toolall-mihomo: true
+- cipher: aes-256-gcm
+  name: '[JP] 07-passionsu-su | [ermaozi] ss-JP-1625... #9 · d02898'
+  password: '123456'
+  port: 5555
+  server: 8.216.15.30
+  type: ss
+- name: '[JP] 07-passionsu-su | [roosterkid] [ ] ss-JP · d03221'
+  type: ss
+  server: 47.91.18.202
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
 - name: '[DE] 07-passionsu-su | [ermaozi] DE_speednode_0008 · d08fcc'
   port: 443
   server: 176.94.74.21
@@ -3509,18 +3933,17 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- alterId: '0'
-  cipher: auto
-  name: '[DE] 07-passionsu-su | C hos[ ] · d17c34'
-  port: 1270
-  server: 64.204.147.161
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
+- name: '[IT] 07-passionsu-su | [ermaozi] 意大利 | ITA · d24bd3'
+  server: 202.50.253.69
+  port: 11371
   type: vmess
-  udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  x-toolall-mihomo: true
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
 - name: '[US] 07-passionsu-su | US-207.210.125.36-0185 · d2753c'
   server: 207.210.125.36
   port: 19999
@@ -3533,6 +3956,19 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- alterId: '0'
+  cipher: auto
+  name: '[DE] 07-passionsu-su | [AutoMerge] 德国 | DEU #5 · d2cc09'
+  network: tcp
+  port: 1270
+  server: 64.204.147.251
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
 - cipher: aes-256-gcm
   name: '[PT] 07-passionsu-su | [ermaozi] ss-PT-1625... · d304c0'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -3564,20 +4000,6 @@ proxies:
   port: 19999
   server: 151.244.213.9
   type: ss
-- name: '[TR] 07-passionsu-su | [ermaozi] 土耳其 | TUR · d51c6f'
-  server: 6eceedt.tr2.safetunn.shop
-  port: 443
-  type: vless
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
-    short-id: 35743ad235e9b7aa
-  servername: 6eceedt.tr2.safetunn.shop
-  client-fingerprint: firefox
-  network: tcp
-  udp: true
 - client-fingerprint: chrome
   name: '[US] 07-passionsu-su | D hos[ ] · d55646'
   network: tcp
@@ -3591,28 +4013,12 @@ proxies:
   type: vless
   uuid: 3f66a75b-bea0-4ff7-9f3e-292186dea758
   x-toolall-mihomo: true
-- client-fingerprint: chrome
-  name: '[US] 07-passionsu-su | C hos[ ] · d565ed'
-  network: ws
+- cipher: 2022-blake3-chacha20-poly1305
+  name: '[DE] 07-passionsu-su | D mob[ ] · d5b9af'
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
   port: 443
-  server: 172.64.150.17
-  servername: xx.jimobenpao.com
-  tls: true
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts:
-    headers:
-      Host: xx.jimobenpao.com
-    path: /
-  x-toolall-mihomo: true
-- name: '[RO] 07-passionsu-su | [ermaozi] RO_speednode_0119 · d5f4d7'
-  password: None
-  port: 9002
-  server: 193.176.84.40
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
+  server: 8.211.19.121
+  type: ss
 - cipher: aes-256-gcm
   name: '[GB] 07-passionsu-su | [ermaozi] ss-GB-1616... #1 · d6310f'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -3626,12 +4032,32 @@ proxies:
   tls: true
   type: http
   udp: true
+- name: '[RO] 07-passionsu-su | [ermaozi] RO_speednode_0108 · d7b122'
+  password: None
+  port: 9002
+  server: 193.176.84.17
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- cipher: aes-256-gcm
+  name: '[JP] 07-passionsu-su | [ermaozi] ss-JP-1625... #4 · d812f1'
+  password: '123456'
+  port: 5555
+  server: 8.216.14.14
+  type: ss
 - cipher: chacha20-ietf-poly1305
   name: '[ZA] 07-passionsu-su | [ermaozi] ss-ZA-1336... · d82274'
   password: aduB9HGxQHjA2SBMRjkHX6
   port: 443
   server: 102.37.156.224
   type: ss
+- name: '[ID] 07-passionsu-su | [zhuhaiuk] ID - zhuhai.uk · dac8c5'
+  type: http
+  server: 103.86.117.202
+  port: 443
+  tls: true
+  skip-cert-verify: true
 - name: '[RO] 07-passionsu-su | [ermaozi] RO_speednode_0102 · db7e02'
   password: None
   port: 9002
@@ -3646,6 +4072,13 @@ proxies:
   port: 19999
   server: 82.153.233.9
   type: ss
+- name: '[RO] 07-passionsu-su | [ermaozi] RO_speednode_0122 · dc7a3b'
+  port: 9002
+  server: 193.176.84.23
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
 - cipher: aes-256-gcm
   name: '[JP] 07-passionsu-su | [ermaozi] ss-JP-1625... #5 · dc878c'
   password: '123456'
@@ -3659,7 +4092,7 @@ proxies:
   server: 31.77.143.194
   type: ss
 - cipher: aes-256-gcm
-  name: '[FI] 07-passionsu-su | [ermaozi] ss-FI-1621... · de2b0d'
+  name: '[FI] 07-passionsu-su | [ermaozi] ss- #2 · de2b0d'
   password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
   port: 40647
   server: 213.176.92.148
@@ -3673,6 +4106,16 @@ proxies:
   type: http
   udp: true
   x-toolall-mihomo: true
+- alterId: '0'
+  cipher: auto
+  name: '[US] 07-passionsu-su | [ermaozi] 美国 | USA 8 · dec58f'
+  port: 11371
+  server: 38.91.100.216
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - name: '[MX] 07-passionsu-su | MX-151.242.20.36-0168 · df8076'
   server: 151.242.20.36
   port: 19999
@@ -3685,7 +4128,7 @@ proxies:
   type: ss
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
-- name: '[BR] 07-passionsu-su | [ermaozi] 巴西 | BRA 4 · e07fa5'
+- name: '[BR] 07-passionsu-su | [ermaozi] ProxyPool | 巴西 | BRA 4 · e07fa5'
   server: 151.244.213.35
   port: 1270
   type: vmess
@@ -3696,12 +4139,14 @@ proxies:
   skip-cert-verify: true
   servername: xmfhlpy.com
   udp: true
-- cipher: aes-256-gcm
-  name: '[JP] 07-passionsu-su | [ermaozi] ss-JP-1625... #8 · e23f6b'
-  password: '123456'
-  port: 5555
-  server: 8.216.9.42
-  type: ss
+- name: '[BE] 07-passionsu-su | [AutoMerge] BE_1 · e0f784'
+  port: 443
+  server: 146.70.123.98
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  x-toolall-mihomo: true
 - name: '[NL] 07-passionsu-su | NL-82.38.31.205-0257 · e27922'
   server: 82.38.31.205
   port: 8080
@@ -3721,28 +4166,48 @@ proxies:
   tls: true
   type: http
   username: freeuser1
+- client-fingerprint: firefox
+  grpc-opts:
+    grpc-service-name: 7b9452553f64
+  name: '[DE] 07-passionsu-su | C hos[ ] · e57d3f'
+  network: grpc
+  packet-encoding: xudp
+  port: 443
+  reality-opts:
+    public-key: l9xUk5kMSafuW-cA6mn1lGqS4cgIL58RP-zv90C3j1s
+    short-id: 54a479e84023e8c0
+  server: c2a3fcg.de27.hopnode.icu
+  servername: c2a3fcg.de27.hopnode.icu
+  tls: true
+  type: vless
+  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
+  x-toolall-mihomo: true
 - name: '[US] 07-passionsu-su | US-185.122.130.9-0173 · e61a77'
   server: 185.122.130.9
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[UA] 07-passionsu-su | UA-178.93.231.9-0152 · e75414'
-  server: 178.93.231.9
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[RO] 07-passionsu-su | D hos[ ] · e7c55e'
-  password: ''
-  port: 9002
-  server: 193.176.84.16
-  skip-cert-verify: true
+- client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  name: '[NL] 07-passionsu-su | D hos[ ] · e6803a'
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: z37XIezsPyfMgmdXyFd9qT4C4maDAs1OcRt-wfyrXVo
+    short-id: 9c2378562188c3cb
+  server: 212.46.33.89
+  servername: slowkd.sadiepinki.com
   tls: true
-  type: http
-  udp: true
-  username: ''
+  type: vless
+  uuid: 7914b0c4-dbef-437c-8034-13f45ea204ea
   x-toolall-mihomo: true
+- cipher: aes-256-gcm
+  name: '[UA] 07-passionsu-su | [ermaozi] ss-UA-1626... · e75414'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.231.9
+  type: ss
 - name: '[SG] 07-passionsu-su | [ermaozi] SG_speednode_0146 · e7dc59'
   port: 443
   server: 154.26.138.233
@@ -3750,41 +4215,16 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[US] 07-passionsu-su | D hos[ ] · e8250c'
-  port: 9002
-  server: 138.199.35.218
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-  x-toolall-mihomo: true
-- alterId: '0'
-  cipher: auto
-  name: '[BR] 07-passionsu-su | [ermaozi] 巴西 | BRA 10 · e835d0'
-  port: 11371
+- name: '[BR] 07-passionsu-su | [ermaozi] 巴西 | BRA 3 · e835d0'
   server: 151.244.213.6
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
+  port: 11371
   type: vmess
-  udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: '[EE] 07-passionsu-su | [ermaozi] 爱沙尼亚 | EST 3 · e8999a'
-  server: 132.243.65.36
-  port: 8443
-  type: vless
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  alterId: '0'
+  cipher: auto
   tls: true
-  alpn:
-  - h2
-  - http/1.1
-  servername: ee1.relayhub.icu
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /connect
-    mode: packet-up
+  skip-cert-verify: true
+  servername: xmfhlpy.com
   udp: true
 - cipher: aes-256-gcm
   name: '[CH] 07-passionsu-su | [ermaozi] ss-CH-1625... #2 · e9f6eb'
@@ -3798,14 +4238,30 @@ proxies:
   type: ss
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
+- alterId: '0'
+  cipher: auto
+  name: '[US] 07-passionsu-su | [ermaozi] 美国 | USA 14 · ea5ce7'
+  port: 1270
+  server: 188.208.49.8
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: '[SG] 07-passionsu-su | [ermaozi] 新加坡 | SGP 2 · eade86'
+  server: 91.124.168.15
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
 - cipher: aes-256-gcm
-  name: '[JP] 07-passionsu-su | [ermaozi] ss-JP-1625... #4 · eb07ce'
-  password: '123456'
-  port: 5555
-  server: 8.216.18.167
-  type: ss
-- cipher: aes-256-gcm
-  name: '[NL] 07-passionsu-su | [ermaozi] ss-NL-1626... · eb3237'
+  name: '[NL] 07-passionsu-su | [ermaozi] 荷兰 | BEL #1 · eb3237'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 217.217.212.54
@@ -3828,14 +4284,6 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[RO] 07-passionsu-su | [ermaozi] RO_speednode_0100 · ec3121'
-  password: None
-  port: 9002
-  server: 193.176.84.30
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
 - name: '[DE] 07-passionsu-su | DE-151.242.31.36-0279 · ec55f6'
   server: 151.242.31.36
   port: 19999
@@ -3859,22 +4307,14 @@ proxies:
   port: 19999
   server: 95.134.118.18
   type: ss
-- name: '[TH] 07-passionsu-su | [zhuhaiuk] TH - zhuhai.uk · edc3d5'
-  type: socks5
-  server: 87.84.49.206
-  port: 62000
-  username: ks878449260d
-  password: YlRoWvE0dL_cUqS94wPeKnA4
-- name: '[RO] 07-passionsu-su | [ermaozi] RO_speednode_0106 · edcc5f'
-  password: None
-  port: 9002
-  server: 193.176.84.19
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
+- cipher: 2022-blake3-chacha20-poly1305
+  name: '[DE] 07-passionsu-su | D mob[ ] · ed95f2'
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  port: 443
+  server: 47.254.141.39
+  type: ss
 - cipher: aes-256-gcm
-  name: '[MX] 07-passionsu-su | [ermaozi] ss-MX-1626... · ee1089'
+  name: '[MX] 07-passionsu-su | [ermaozi] ss-MX-1626... #1 · ee1089'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 151.242.20.27
@@ -3892,7 +4332,7 @@ proxies:
   type: socks5
   username: route164JIa2CBPxfy
 - cipher: aes-256-gcm
-  name: '[CH] 07-passionsu-su | [ermaozi] ss-CH-1625... #5 · ef819d'
+  name: '[CH] 07-passionsu-su | [ermaozi] ss-CH-1625... #6 · ef819d'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 186.190.215.207
@@ -3909,16 +4349,26 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[US] 07-passionsu-su | D hos[ ] · f041da'
-  password: ''
-  port: 9002
-  server: 138.199.35.197
-  skip-cert-verify: true
+- name: '[NL] 07-passionsu-su | [ermaozi] 荷兰 | DEU 8 · f05521'
+  server: foriran.captain-na.com
+  port: 49448
+  type: vless
+  uuid: 0aee6f21-b9cc-47e4-a447-c83d0976d57c
   tls: true
-  type: http
+  reality-opts:
+    public-key: NfFW9fJiDRgE8y9wzlkW1YiSu8zc-cG6h04o6UBdUkY
+    short-id: 896ca4
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
+  network: http
+  http-opts:
+    method: GET
+    path:
+    - /
+    headers:
+      Host:
+      - www.cloudflare.com
   udp: true
-  username: ''
-  x-toolall-mihomo: true
 - name: '[RO] 07-passionsu-su | [ermaozi] RO_speednode_0098 · f09086'
   port: 9002
   server: 193.176.84.31
@@ -3926,6 +4376,12 @@ proxies:
   tls: true
   type: http
   udp: true
+- cipher: aes-256-gcm
+  name: '[FR] 07-passionsu-su | [ermaozi] ss-FR-1625... #1 · f0e320'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 38.109.228.144
+  type: ss
 - name: '[US] 07-passionsu-su | [ermaozi] US_speednode_0190 · f105ad'
   password: None
   port: 9002
@@ -3953,32 +4409,31 @@ proxies:
   port: 19999
   server: 186.190.215.171
   type: ss
-- name: '[BR] 07-passionsu-su | [ermaozi] 巴西 | BRA 2 · f1b0c3'
-  server: 151.244.213.52
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: random
-  network: tcp
-  udp: true
-- name: '[RO] 07-passionsu-su | D hos[ ] · f1b228'
+- name: '[RO] 07-passionsu-su | [ermaozi] RO_speednode_0091 · f1b228'
   port: 9002
   server: 193.176.84.34
   skip-cert-verify: true
   tls: true
   type: http
-- name: '[VN] 07-passionsu-su | D hos · f22f68'
+  udp: true
+- name: '[DE] 07-passionsu-su | [ermaozi] DE_4 · f1ce95'
+  port: 9443
+  server: 135.136.0.98
+  skip-cert-verify: true
+  tls: true
+  type: http
+- name: '[VN] 07-passionsu-su | [AutoMerge] VN_1 · f22f68'
   password: jHsK2gqs
   port: 62000
   server: 103.184.113.190
   type: socks5
   username: qT46DZLv
+- name: '[BG] 07-passionsu-su | [AutoMerge] BG_1 · f45c59'
+  port: 443
+  server: 185.216.32.226
+  skip-cert-verify: true
+  tls: true
+  type: http
 - name: '[SG] 07-passionsu-su | [ermaozi] SG_speednode_0129 · f47675'
   port: 443
   server: 185.250.38.135
@@ -3993,24 +4448,14 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[US] 07-passionsu-su | US_speednode_0191 · f5776d'
-  port: 443
-  server: 23.133.176.14
-  skip-cert-verify: true
-  sni: 23.133.176.14
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-  x-toolall-mihomo: true
 - cipher: aes-256-gcm
-  name: '[CH] 07-passionsu-su | [ermaozi] ss-CH-1625... #6 · f59058'
+  name: '[CH] 07-passionsu-su | [ermaozi] ss-CH-1625... #7 · f59058'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 79.127.184.75
   type: ss
 - cipher: aes-256-gcm
-  name: '[FR] 07-passionsu-su | [ermaozi] ss-FR-1615... #2 · f59a1e'
+  name: '[FR] 07-passionsu-su | [ermaozi] ss-FR-1615... #3 · f59a1e'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 167.17.64.175
@@ -4021,25 +4466,8 @@ proxies:
   server: 151.246.108.69
   type: socks5
   username: h87527jJ
-- name: '[SE] 07-passionsu-su | [ermaozi] ProxyPool | 瑞典 | DEU 9 · f5feb9'
-  server: r8.pythonmakemigreat.wiki
-  port: 443
-  type: vless
-  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
-  tls: true
-  reality-opts:
-    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
-  servername: cdn.study.golangwikito.cfd
-  client-fingerprint: ios
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: cdn.study.golangwikito.cfd
-    mode: packet-up
-    x-padding-bytes: 100-500
-  udp: true
 - cipher: aes-256-gcm
-  name: '[IL] 07-passionsu-su | [ermaozi] ss- #17 · f612ae'
+  name: '[IL] 07-passionsu-su | [ermaozi] ss-IL-1626... · f612ae'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 79.176.255.18
@@ -4070,21 +4498,20 @@ proxies:
   port: 8080
   server: 82.38.31.181
   type: ss
-- alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  name: '[SG] 07-passionsu-su | [ermaozi] vless-SG-1... #4 · f7ee2c'
-  network: ws
+- name: '[SG] 07-passionsu-su | C hos[ ] · f7a1f9'
   port: 443
-  server: 104.18.37.154
-  servername: xx.jimobenpao.com
+  server: 154.26.139.14
+  skip-cert-verify: true
+  sni: 154.26.139.14
   tls: true
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts:
-    headers:
-      Host: xx.jimobenpao.com
-    path: /
+  type: http
+- name: '[RO] 07-passionsu-su | D hos[ ] · f7ef8b'
+  port: 9002
+  server: 193.176.84.37
+  skip-cert-verify: true
+  sni: www.bing.com
+  tls: true
+  type: http
 - name: '[CA] 07-passionsu-su | [ermaozi] CA_speednode_0001 · f831eb'
   port: 443
   server: 142.44.210.129
@@ -4110,30 +4537,12 @@ proxies:
   server: 168.222.8.66
   type: socks5
   username: JPjarpW3
-- name: '[US] 07-passionsu-su | [ermaozi] US_speednode_0211 · f98af7'
-  port: 9002
-  server: 138.199.35.200
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
 - cipher: chacha20-ietf-poly1305
   name: '[NL] 07-passionsu-su | [ermaozi] ss-NL-1389... · f9de2a'
   password: CJmTCCx7Ltud
   port: 443
   server: 108.181.122.170
   type: ss
-- name: '[BR] 07-passionsu-su | [ermaozi] ProxyPool | 巴西 | BRA 10 · fa0ebe'
-  server: 151.244.213.62
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
 - name: '[US] 07-passionsu-su | US-158.173.6.209-0147 · fa489f'
   server: 158.173.6.209
   port: 19999
@@ -4146,7 +4555,7 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[AE] 07-passionsu-su | vless-AE-1... #1 · fb1ab4'
+- name: '[AE] 07-passionsu-su | [ermaozi] vless-AE-1... #1 · fb1ab4'
   network: ws
   port: 22573
   server: 84.235.244.108
@@ -4158,19 +4567,20 @@ proxies:
     headers:
       Host: uae.unixzone.us
     path: /
-- name: '[NL] 07-passionsu-su | D hos[ ] · fb86a0'
+- name: '[NL] 07-passionsu-su | [ermaozi] NL_speednode_0050 · fb86a0'
   port: 9002
   server: 84.17.47.125
   skip-cert-verify: true
   tls: true
   type: http
+  udp: true
 - name: '[IT] 07-passionsu-su | IT-202.50.253.54-5936 · fc07e9'
   server: 202.50.253.54
   port: 2999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[KR] 07-passionsu-su | [ermaozi] KR_1 · fc3cc7'
+- name: '[KR] 07-passionsu-su | KR_1 · fc3cc7'
   port: 1080
   server: 183.106.215.208
   type: socks5
@@ -4193,52 +4603,60 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- client-fingerprint: qq
-  flow: xtls-rprx-vision
-  name: '[AE] 07-passionsu-su | U ukn[ ] · fcbc2d'
-  network: tcp
-  port: 2053
-  reality-opts:
-    public-key: e-PWE_TTSNjorZpA48yifjGLdzNnlo04IVDOzVHKNnQ
-    short-id: be6f7f3b9e3a816c
-  server: 178.20.46.61
-  servername: spbu.ru
-  tls: true
-  type: vless
-  uuid: ec25f1e3-9a28-4222-ab0e-1f2d8ac8d426
-  x-toolall-mihomo: true
 - name: '[US] 07-passionsu-su | US-185.155.103.9-0202 · fd7c19'
   server: 185.155.103.9
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[US] 07-passionsu-su | [ermaozi] US_speednode_0252 · fdbda7'
+  password: None
+  port: 9002
+  server: 138.199.35.218
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
 - cipher: chacha20-ietf-poly1305
-  name: '[GB] 07-passionsu-su | [ermaozi] ss-GB-1625... #5 · fdc64d'
+  name: '[GB] 07-passionsu-su | [ermaozi] ss-GB-1625... #6 · fdc64d'
   password: n87cM0Lv7Y3T
   port: 443
   server: 66.163.117.245
   type: ss
+- name: '[TH] 07-passionsu-su | [ermaozi] 泰国_speednode_0028 · fe0af1'
+  password: -D3s0GRfhYcd9Z4vaBy04ina
+  port: 62000
+  server: 87.83.236.186
+  tls: false
+  type: socks5
+  udp: true
+  username: ks8783236c597
 - name: '[TH] 07-passionsu-su | D hos · fe0cc2'
   password: VAwyJQX0iKMJiyCw5UVK9wGH
   port: 42000
   server: 103.14.164.202
   type: socks5
   username: route164JIa2CBPxfy
+- name: '[NL] 07-passionsu-su | [ermaozi] NL_speednode_0053 · feb535'
+  port: 9002
+  server: 84.17.47.148
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
 - cipher: chacha20-ietf-poly1305
   name: '[NL] 07-passionsu-su | [ermaozi] ss-NL-1452... #5 · ff3317'
   password: k1dBOmOB4oqi7Ump37a1bQ
   port: 8080
   server: 82.38.31.213
   type: ss
-- name: '[DE] 07-passionsu-su | D hos[ ] · ff4732'
+- name: '[DE] 07-passionsu-su | [ermaozi] 德国_speednode_0013 · ff4732'
   port: 9002
   server: 158.173.154.5
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
-  x-toolall-mihomo: true
 - name: '[US] 07-passionsu-su | US-76.9.109.36-0149 · fffb31'
   server: 76.9.109.36
   port: 19999
