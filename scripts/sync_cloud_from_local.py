@@ -333,14 +333,9 @@ def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
             with urllib.request.urlopen(purge_req, timeout=20) as pr:
                 _ = pr.read()
             log("purged jsDelivr CDN cache")
-        for host in ("testingcf.jsdelivr.net", "cdn.jsdelivr.net"):
-            try:
-                purge_url2 = f"https://purge.jsdelivr.net/gh/jjh126uxx-dot/vpngate-jp-kr-home@main/cloud-aggregate.yaml?provider={host.split('.')[0]}"
-                urllib.request.urlopen(urllib.request.Request(purge_url2, headers={"User-Agent": "FlClash-Cloud-Sync"}), timeout=10).read()
-            except Exception:
-                pass
         except Exception as exc:
             log("jsDelivr purge non-fatal: " + str(exc))
+
         push_snapshots_branch(branch_snaps)
         result["snapshots_pushed"] = True
         trigger_cloud_action()
