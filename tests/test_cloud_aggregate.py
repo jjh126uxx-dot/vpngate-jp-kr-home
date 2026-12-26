@@ -136,11 +136,19 @@ class CloudAggregateTests(unittest.TestCase):
 
                 self.assertEqual(g["tolerance"], 0)
 
+                self.assertGreater(g["timeout"], 0)
+
+                self.assertLessEqual(g["timeout"], 3000)
+
                 self.assertFalse(g.get("fixed"))
 
             elif g["type"] == "select":
 
                 self.assertEqual(g.get("interval", 0), 0)
+
+                self.assertGreater(g["timeout"], 0)
+
+                self.assertLessEqual(g["timeout"], 3000)
 
 
 
@@ -172,7 +180,11 @@ class CloudAggregateTests(unittest.TestCase):
 
                 seen.add(item["name"])
 
-            self.assertNotIn("health-check", pdef)
+            hc = pdef.get("health-check")
+            if hc is not None:
+                self.assertFalse(hc.get("enable", True))
+                self.assertEqual(int(hc.get("interval") or 0), 0)
+                self.assertLessEqual(int(hc.get("timeout") or 0), 3000)
 
 
 

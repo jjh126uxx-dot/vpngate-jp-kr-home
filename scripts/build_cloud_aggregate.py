@@ -59,7 +59,7 @@ TOP_AUTO_PER_COUNTRY_CAP = 10
 _CONFIRMED_DEAD_NAMES: set[str] = set()
 # Prevent background dial failures from kicking off simultaneous thousand-node health sweeps.
 MAX_FAILED_TIMES = 100
-PROBE_TIMEOUT_MS = 5000
+PROBE_TIMEOUT_MS = 2500
 
 # Placeholder endpoints used by subscription templates purely to display traffic/quota/website banners.
 PLACEHOLDER_SERVERS = {
@@ -261,6 +261,8 @@ def select_group(name: str, proxies: list[str]) -> dict:
         "proxies": list(proxies),
 
         "interval": 0,
+
+        "timeout": PROBE_TIMEOUT_MS,
 
         "lazy": True,
 
@@ -586,8 +588,16 @@ def build_cloud_groups(
 
             "payload": [by_name_obj[n] for n in dedup],
 
-            # Omit `health-check`: enable=False, interval_secs=0, url=None -> provider check period is None.
-
+            # enable=False -> interval_secs=0 -> period() is None -> NO background timer ever spawns.
+            # url+timeout attach a check budget to TEST_URL so FlClash UI delay.test (caller 8000ms)
+            # is capped at PROBE_TIMEOUT_MS per node (Concord DelayTarget::Named/Member uses check.timeout()).
+            "health-check": {
+                "enable": False,
+                "url": TEST_URL,
+                "interval": 0,
+                "timeout": PROBE_TIMEOUT_MS,
+                "lazy": True,
+            },
         }
 
 
@@ -803,7 +813,12 @@ def validate_cloud_layout(doc: dict) -> dict:
 
         assert isinstance(pdef, dict) and pdef.get("type") == "inline", f"provider {pname} must be inline"
 
-        assert "health-check" not in pdef, f"provider {pname} must not enable health-check (zero background storm)"
+        hc = pdef.get("health-check")
+        if hc is not None:
+            assert isinstance(hc, dict) and hc.get("enable") is False, f"provider {pname} health-check must have enable: false"
+            assert int(hc.get("interval") or 0) == 0, f"provider {pname} health-check interval must be 0"
+            assert hc.get("url") == TEST_URL, f"provider {pname} health-check url must be TEST_URL"
+            assert 0 < int(hc.get("timeout") or 0) <= PROBE_TIMEOUT_MS, f"provider {pname} health-check timeout must be 1..{PROBE_TIMEOUT_MS}"
 
         payload = pdef.get("payload") or []
 
@@ -841,11 +856,15 @@ def validate_cloud_layout(doc: dict) -> dict:
 
             assert int(g.get("interval", 0)) >= 86400, f"url-test {g['name']} interval must be >= 86400"
 
+            assert 0 < int(g.get("timeout", 0)) <= PROBE_TIMEOUT_MS, f"url-test {g['name']} timeout must be 1..{PROBE_TIMEOUT_MS}"
+
             assert g.get("max-failed-times", 0) >= 50, f"url-test {g['name']} missing max-failed-times guard"
 
         elif g.get("type") == "select":
 
             assert not g.get("interval"), f"select {g['name']} must keep interval 0 (no background check loop)"
+
+            assert 0 < int(g.get("timeout", 0)) <= PROBE_TIMEOUT_MS, f"select {g['name']} timeout must be 1..{PROBE_TIMEOUT_MS}"
 
 
 
