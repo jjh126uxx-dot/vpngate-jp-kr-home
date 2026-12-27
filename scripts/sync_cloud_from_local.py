@@ -28,6 +28,8 @@ import sys
 import tempfile
 import time
 import urllib.request
+import base64
+import hashlib
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -250,6 +252,60 @@ def local_mihomo_precheck(yaml_text: str) -> None:
     finally:
         shutil.rmtree(tmp_dir, ignore_errors=True)
 
+
+def push_atomic_release(yaml_text: str, audit_rows: dict[str, dict], info: dict) -> str:
+    """Publish YAML and its exact exit evidence in one atomic Git commit.
+
+    A pair of Contents API updates would create an intermediate revision whose
+    YAML and audit cache disagree. Build one Git tree instead, and use a
+    non-forced ref update so a concurrent CI release is never overwritten.
+    """
+    token = github_token()
+    evidence_text = json.dumps(audit_rows, ensure_ascii=False, separators=(",", ":"))
+    payloads = {
+        "cloud-aggregate.yaml": yaml_text.encode("utf-8"),
+        "exit-audit-cache.json": evidence_text.encode("utf-8"),
+    }
+    api_base = f"/repos/{REPO_OWNER}/{REPO_NAME}"
+    blobs: dict[str, str] = {}
+    for path, data in payloads.items():
+        status, response = gh_api("POST", f"{api_base}/git/blobs", {
+            "content": base64.b64encode(data).decode("ascii"),
+            "encoding": "base64",
+        }, token=token)
+        if status not in (200, 201) or not isinstance(response, dict) or not response.get("sha"):
+            raise RuntimeError(f"failed to create release blob for {path}: HTTP {status}")
+        blobs[path] = response["sha"]
+    last_error = ""
+    for attempt in range(5):
+        try:
+            _status, ref = gh_api("GET", f"{api_base}/git/ref/heads/main", token=token)
+            parent_sha = ref["object"]["sha"]
+            _status, parent = gh_api("GET", f"{api_base}/git/commits/{parent_sha}", token=token)
+            _status, tree = gh_api("POST", f"{api_base}/git/trees", {
+                "base_tree": parent["tree"]["sha"],
+                "tree": [
+                    {"path": path, "mode": "100644", "type": "blob", "sha": sha}
+                    for path, sha in sorted(blobs.items())
+                ],
+            }, token=token)
+            _status, commit = gh_api("POST", f"{api_base}/git/commits", {
+                "message": f"chore: sync cloud aggregate and paired exit evidence ({info['total_inline_nodes']} nodes)",
+                "tree": tree["sha"],
+                "parents": [parent_sha],
+                "committer": {"name": "jjh126uxx-dot", "email": "41898282+github-actions[bot]@users.noreply.github.com"},
+            }, token=token)
+            gh_api("PATCH", f"{api_base}/git/refs/heads/main", {
+                "sha": commit["sha"], "force": False,
+            }, token=token)
+            return commit["sha"]
+        except Exception as exc:
+            last_error = str(exc)
+            if attempt == 4:
+                break
+            time.sleep(2 + attempt * 2)
+    raise RuntimeError(f"atomic cloud release failed without overwriting concurrent main: {last_error}")
+
 def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
     started = time.time()
     source_docs, branch_snaps = read_local_source_snapshots()
@@ -304,7 +360,8 @@ def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
                 assert not re.search(r"[?&](?:token|api_key|access_token)=", v, re.I), "token-like query param in node"
 
     local_mihomo_precheck(yaml_text)
-    digest = __import__("hashlib").sha256(yaml_text.encode("utf-8")).hexdigest()
+    evidence_text = json.dumps(audit_rows, ensure_ascii=False, separators=(",", ":"))
+    digest = hashlib.sha256(yaml_text.encode("utf-8") + b"\0" + evidence_text.encode("utf-8")).hexdigest()
     prev_state = {}
     if STATE_FILE.exists():
         try:
@@ -331,50 +388,25 @@ def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
         log(f"content unchanged since last push ({info['total_inline_nodes']} nodes); skipping commit push")
         return result
 
-    # Put cloud-aggregate.yaml on main via git commit in a temporary worktree (does not touch working tree)
-    worktree_dir = Path(tempfile.mkdtemp(prefix="cloud-wt-", dir=r"I:\flclash-tmp" if Path(r"I:\flclash-tmp").exists() else None))
+    # One atomic commit for both files; no worktree or local checkout mutation.
+    result["commit_sha"] = push_atomic_release(yaml_text, audit_rows, info)
+    result["pushed"] = True
+    log(f"pushed cloud-aggregate.yaml and paired exit evidence atomically: commit={result['commit_sha'][:10]}")
+
+    # Purge jsDelivr CDN cache immediately so CDN links serve the new commit right away
     try:
-        # Remove temp worktree path from git tracking logic by using a clean clone-free approach: GitHub Contents API!
-        # Contents API is clean, atomic, requires no local git branch switching or rebase races.
-        import base64
-        path_repo = "cloud-aggregate.yaml"
-        api_url = f"/repos/{REPO_OWNER}/{REPO_NAME}/contents/{path_repo}"
-        existing_sha = None
-        try:
-            st, existing = gh_api("GET", api_url)
-            if st == 200 and isinstance(existing, dict):
-                existing_sha = existing.get("sha")
-        except Exception:
-            existing_sha = None
-        body = {
-            "message": f"chore: sync cloud aggregate from local subscriptions ({info['total_inline_nodes']} nodes)",
-            "content": base64.b64encode(yaml_text.encode("utf-8")).decode("ascii"),
-            "branch": "main",
-            "committer": {"name": "jjh126uxx-dot", "email": "41898282+github-actions[bot]@users.noreply.github.com"},
-        }
-        if existing_sha:
-            body["sha"] = existing_sha
-        st, resp = gh_api("PUT", api_url, body)
-        result["pushed"] = st in (200, 201)
-        result["commit_sha"] = (resp or {}).get("commit", {}).get("sha", "")
-        log(f"pushed {path_repo} via GitHub API: status={st} commit={result['commit_sha'][:10]}")
+        purge_url = 'https://purge.jsdelivr.net/gh/jjh126uxx-dot/vpngate-jp-kr-home@main/cloud-aggregate.yaml'
+        purge_req = urllib.request.Request(purge_url, headers={"User-Agent": "FlClash-Cloud-Sync"})
+        with urllib.request.urlopen(purge_req, timeout=20) as pr:
+            _ = pr.read()
+        log("purged jsDelivr CDN cache")
+    except Exception as exc:
+        log("jsDelivr purge non-fatal: " + str(exc))
 
-        # Purge jsDelivr CDN cache immediately so CDN links serve the new commit right away
-        try:
-            purge_url = 'https://purge.jsdelivr.net/gh/jjh126uxx-dot/vpngate-jp-kr-home@main/cloud-aggregate.yaml'
-            purge_req = urllib.request.Request(purge_url, headers={"User-Agent": "FlClash-Cloud-Sync"})
-            with urllib.request.urlopen(purge_req, timeout=20) as pr:
-                _ = pr.read()
-            log("purged jsDelivr CDN cache")
-        except Exception as exc:
-            log("jsDelivr purge non-fatal: " + str(exc))
-
-        push_snapshots_branch(branch_snaps)
-        result["snapshots_pushed"] = True
-        trigger_cloud_action()
-        STATE_FILE.write_text(json.dumps({"sha256": digest, "pushed": True, "synced_at_utc": datetime.now(timezone.utc).isoformat(), "info": info}, ensure_ascii=False, indent=2), encoding="utf-8")
-    finally:
-        shutil.rmtree(worktree_dir, ignore_errors=True)
+    push_snapshots_branch(branch_snaps)
+    result["snapshots_pushed"] = True
+    trigger_cloud_action()
+    STATE_FILE.write_text(json.dumps({"sha256": digest, "pushed": True, "synced_at_utc": datetime.now(timezone.utc).isoformat(), "info": info}, ensure_ascii=False, indent=2), encoding="utf-8")
     return result
 
 
