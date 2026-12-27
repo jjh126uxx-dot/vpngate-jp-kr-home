@@ -194,7 +194,7 @@ class AtomicCloudReleaseTests(unittest.TestCase):
         source = {"key": "11-f0rc3run", "label": "cached", "url": "https://unused.invalid/source"}
         cached = {"proxies": [{"name": "kept", "type": "ss", "server": "192.0.2.1", "port": 443,
                                "cipher": "aes-128-gcm", "password": "secret"}]}
-        with tempfile.TemporaryDirectory(dir=r"I:\flclash-tmp") as tmp, \
+        with tempfile.TemporaryDirectory() as tmp, \
                 patch.object(sync, "DATA", Path(tmp) / "com.follow" / "clash"), \
                 patch.object(sync, "REPO", Path(tmp)), patch.object(sync.bca.build, "load_source", return_value=({}, {"fetch": "failed"})):
             data = Path(tmp) / "com.follow" / "clash"
