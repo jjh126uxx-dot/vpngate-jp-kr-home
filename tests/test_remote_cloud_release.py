@@ -127,6 +127,25 @@ class RemoteCloudReleaseTests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             nnl.audit_cloud_yaml(document, [])
 
+    def test_next_build_reads_previous_remote_nodes(self):
+        import tempfile
+        from unittest.mock import patch
+
+        full = sample_release()
+        shell, payloads = remote.remote_provider_documents(full)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "cloud-aggregate.yaml"
+            path.write_text(yaml.safe_dump(shell, allow_unicode=True), encoding="utf-8")
+            previous_path = Path(bca.__file__).resolve().parent.parent / "cloud-aggregate.yaml"
+            with patch.object(remote, "load_remote_provider_documents", return_value=payloads), \
+                    patch.object(Path, "exists", autospec=True) as exists, \
+                    patch.object(Path, "read_text", autospec=True, return_value=path.read_text(encoding="utf-8")):
+                exists.side_effect = lambda path_obj: path_obj == previous_path
+                restored = bca.root_live_nodes()
+        self.assertEqual(restored, {
+            node["name"]: bca.clean_base_node(node) for node in full["proxies"]
+        })
+
 
 if __name__ == "__main__":
     unittest.main()

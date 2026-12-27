@@ -736,7 +736,17 @@ def root_live_nodes() -> dict[str, dict]:
         return {}
     try:
         doc = yaml.load(path.read_text(encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
-        return {str(n.get("name")): clean_base_node(n) for n in doc.get("proxies") or [] if isinstance(n, dict) and n.get("name")}
+        previous_nodes = list(doc.get("proxies") or [])
+        if not previous_nodes and (doc.get("proxy-providers") or {}):
+            from remote_cloud_release import load_remote_provider_documents
+
+            payloads = load_remote_provider_documents(path, doc)
+            previous_nodes = [
+                node
+                for provider in payloads.values()
+                for node in provider.get("proxies") or []
+            ]
+        return {str(n.get("name")): clean_base_node(n) for n in previous_nodes if isinstance(n, dict) and n.get("name")}
     except Exception:
         return {}
 def build_from_documents(
