@@ -1378,19 +1378,6 @@ proxies:
   type: http
   udp: true
   username: 'null'
-- client-fingerprint: chrome
-  name: '[NL] 30-yy1588133 | U ukn[ ] · 3557c6'
-  network: tcp
-  port: 443
-  reality-opts:
-    public-key: U7ImjCYEBT1tWOuNwz06qezlLVXsXDkcwVUKfIwV6BM
-    short-id: 3c32e1d148f1b29c
-  server: 212.2.39.52
-  servername: 8d3887t.nl25.h1clayd.shop
-  tls: true
-  type: vless
-  uuid: 2d6b68d0-8376-4338-8225-db1c8226a6eb
-  x-toolall-mihomo: true
 - client-fingerprint: safari
   name: '[NL] 30-yy1588133 | C hos[ ] · 357e17'
   network: tcp
@@ -2525,21 +2512,6 @@ proxies:
   server: 38.86.135.39
   type: ss
   udp: true
-- client-fingerprint: chrome
-  grpc-opts:
-    grpc-service-name: 929bd1552ca3
-  name: '[NL] 30-yy1588133 | D hos[ ] · 629e16'
-  network: grpc
-  port: 443
-  reality-opts:
-    public-key: i0A81XRStMnrZuE2frvHBdcH8r8fDlOdQdWnr8qNAHQ
-    short-id: fc8e5fe34703dbb7
-  server: 164.5.225.144
-  servername: a5f590g.nl9.hopnode.icu
-  tls: true
-  type: vless
-  uuid: 1921f41b-3860-4a73-93c1-2d89e7b44b0b
-  x-toolall-mihomo: true
 - cipher: aes-256-gcm
   name: '[SE] 30-yy1588133 | ss-SE-1626... #2 · 62ac47'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -2879,6 +2851,24 @@ proxies:
   type: http
   udp: true
   x-toolall-mihomo: true
+- alpn:
+  - h2
+  client-fingerprint: firefox
+  encryption: none
+  name: '[FI] 30-yy1588133 | FI_1 · 730889'
+  network: xhttp
+  port: 443
+  server: api.ferrin.uk
+  servername: bc28780a.ferrin.uk
+  tls: true
+  type: vless
+  udp: true
+  uuid: bc28780a-98a3-409f-9343-70bf2260f31e
+  xhttp-opts:
+    host: bc28780a.ferrin.uk
+    mode: stream-one
+    path: /fi
+  xudp: true
 - name: '[US] 30-yy1588133 | US-40.27.216.72-0310 · 739832'
   server: 40.27.216.72
   port: 19999
@@ -3390,6 +3380,12 @@ proxies:
   server: 221.133.22.195
   type: socks5
   username: KUs4xRXd
+- name: '[FR] 30-yy1588133 | FR - zhuhai.uk · 8ccddf'
+  type: http
+  server: 141.94.16.4
+  port: 443
+  tls: true
+  skip-cert-verify: true
 - client-fingerprint: chrome
   name: '[US] 30-yy1588133 | A res[ ] · 8d1dbf'
   network: tcp
@@ -4414,15 +4410,6 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[TW] 30-yy1588133 | A res[ ] · b83ed2'
-  password: 0324fbc29561
-  port: 443
-  server: a54ge.df6h451rh.xin
-  skip-cert-verify: true
-  sni: docs.microsoft.com
-  type: anytls
-  udp: true
-  x-toolall-mihomo: true
 - name: '[US] 30-yy1588133 | US-193.151.160.18-0211 · b845ae'
   server: 193.151.160.18
   port: 19999
@@ -4474,12 +4461,6 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- cipher: 2022-blake3-chacha20-poly1305
-  name: '[DE] 30-yy1588133 | D mob[ ] · bb236f'
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  port: 443
-  server: 3.69.231.117
-  type: ss
 - name: '[TH] 30-yy1588133 | TH - zhuhai.uk · bb6aa3'
   type: socks5
   server: 45.201.36.125
@@ -5783,12 +5764,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- cipher: chacha20-ietf-poly1305
-  name: '[NL] 30-yy1588133 | ss- #6 · f9de2a'
-  password: CJmTCCx7Ltud
-  port: 443
-  server: 108.181.122.170
-  type: ss
 - name: '[RO] 30-yy1588133 | D hos[ ] · fa05a8'
   password: 'null'
   port: 9002
