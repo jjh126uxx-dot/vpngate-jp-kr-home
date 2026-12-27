@@ -105,7 +105,7 @@ def read_local_source_snapshots() -> tuple[list[tuple[dict, dict, str]], dict[st
     """Return (source_docs, snapshots_for_branch). Reads FlClash DB read-only."""
     import sqlite3
 
-    db_uri = f"file:{(DATA / 'database.sqlite').as_posix()}?mode=ro"
+    db_uri = (DATA / "database.sqlite").resolve().as_uri() + "?mode=ro"
     conn = sqlite3.connect(db_uri, uri=True, timeout=5)
     try:
         rows = conn.execute(
@@ -149,6 +149,10 @@ def read_local_source_snapshots() -> tuple[list[tuple[dict, dict, str]], dict[st
                 "last_update_epoch": int(lud or 0),
                 "updated_at_utc": datetime.now(timezone.utc).isoformat(),
             }
+            build.atomic_write(cache_dir / f"{key}.yaml", yaml.safe_dump(
+                {"proxies": branch_snaps[key]["doc"]["proxies"]},
+                allow_unicode=True, sort_keys=False, width=10_000,
+            ))
         else:
             # Local snapshot empty/missing: pull upstream directly into OUR build cache (never touches FlClash DB).
             fresh_doc, st = bca.build.load_source(s, cache_dir, None)
@@ -160,11 +164,51 @@ def read_local_source_snapshots() -> tuple[list[tuple[dict, dict, str]], dict[st
                 # Fall back to local repo cache if still empty
                 cf = cache_dir / f"{key}.yaml"
                 if cf.exists():
-                    cand = yaml.load(cf.read_text(encoding="utf-8"), Loader=loader) or {}
+                    try:
+                        cand = bca.build.parse_document(cf.read_bytes())
+                    except Exception:
+                        cand = {}
                     if cand.get("proxies"):
                         source_docs.append((s, cand, "repo-cache-fallback"))
+                if not any(src["key"] == key for src, _doc, _tag in source_docs):
+                    fallbacks_file = REPO / "fallbacks-flclash.json"
+                    fallbacks = json.loads(fallbacks_file.read_text(encoding="utf-8")) if fallbacks_file.exists() else {}
+                    if fallbacks.get(key):
+                        source_docs.append((s, {"proxies": fallbacks[key]}, "embedded-node-fallback"))
+
+        # Preserve a last-known-good node-only snapshot even when the current
+        # FlClash file and its upstream are both temporarily empty. The next
+        # run still retries the original URL; this is not a freeze or a new
+        # subscription mechanism.
+        if key not in branch_snaps:
+            fallback_doc = next((doc for src, doc, _tag in source_docs if src["key"] == key), None)
+            if fallback_doc is not None:
+                branch_snaps[key] = {
+                    "doc": {"proxies": [bca.clean_base_node(n) for n in fallback_doc.get("proxies") or []
+                                        if isinstance(n, dict) and not bca.is_info_entry(n)]},
+                    "last_update_epoch": int(lud or 0),
+                    "updated_at_utc": datetime.now(timezone.utc).isoformat(),
+                }
 
     return source_docs, branch_snaps
+
+
+def require_complete_sources(source_docs: list[tuple[dict, dict, str]]) -> None:
+    """Fail closed instead of silently removing a source after one bad fetch."""
+    expected = {s["key"] for s in json.loads((REPO / "sources.json").read_text(encoding="utf-8"))}
+    expected.add("01-source")
+    actual = [source["key"] for source, _doc, _tag in source_docs]
+    if len(actual) != len(expected) or set(actual) != expected:
+        raise AssertionError("refusing to publish an incomplete aggregate: " + json.dumps({
+            "expected_sources": len(expected), "actual_sources": len(actual),
+            "missing": sorted(expected - set(actual)),
+            "duplicates": sorted(key for key in set(actual) if actual.count(key) > 1),
+        }, ensure_ascii=False))
+    empty = [source["key"] for source, doc, _tag in source_docs if not any(
+        isinstance(raw, dict) and not bca.is_info_entry(raw) for raw in doc.get("proxies") or []
+    )]
+    if empty:
+        raise AssertionError("refusing to publish sources without real nodes: " + json.dumps(empty))
 
 
 def push_snapshots_branch(branch_snaps: dict[str, dict]) -> None:
@@ -174,21 +218,14 @@ def push_snapshots_branch(branch_snaps: dict[str, dict]) -> None:
         # Use GitHub Git Data API to create tree/commit/ref directly on local-snapshots branch (no local git branch switch needed!)
         tok = github_token()
         api_base = f"https://api.github.com/repos/{REPO_OWNER}/{REPO_NAME}"
-        # Check if ref exists
-        import http.client
-        try:
-            st, ref_data = gh_api("GET", f"/repos/{REPO_OWNER}/{REPO_NAME}/git/ref/heads/local-snapshots", token=tok)
-            parent_sha = ref_data["object"]["sha"] if st == 200 and isinstance(ref_data, dict) else None
-        except Exception:
-            parent_sha = None
-
         tree_items = []
         meta_out = {}
         for key, info in sorted(branch_snaps.items()):
-            # Sanitize node fields: only pure node config, strip subscription-style URLs / tokens if present in remarks
+            # Only the inline node document is stored. Source URLs and their
+            # tokens never enter this dictionary; connection passwords (even
+            # 32 hex characters or URL-shaped strings) must remain unchanged.
             text = yaml.safe_dump(info["doc"], allow_unicode=True, sort_keys=False, width=10_000)
-            text = re.sub(r"\b[a-f0-9]{32}\b", "", text)
-            text = re.sub(r"https?://[^\s\"']+", "", text) if "http" in text[:40] and text.count("\n") == 0 else text
+            bca.build.parse_document(text.encode("utf-8"))
             import base64
             tree_items.append({
                 "path": f"snapshots/{key}.yaml",
@@ -208,17 +245,37 @@ def push_snapshots_branch(branch_snaps: dict[str, dict]) -> None:
             "content": meta_text,
             "encoding": "utf-8",
         })
-        st, tree_resp = gh_api("POST", f"/repos/{REPO_OWNER}/{REPO_NAME}/git/trees", {"tree": tree_items}, token=tok)
-        tree_sha = tree_resp["sha"]
-        body = {"message": "chore: update local subscription node snapshots (nodes only)", "tree": tree_sha}
-        if parent_sha:
-            body["parents"] = [parent_sha]
-        st, commit_resp = gh_api("POST", f"/repos/{REPO_OWNER}/{REPO_NAME}/git/commits", body, token=tok)
-        commit_sha = commit_resp["sha"]
-        if parent_sha:
-            gh_api("PATCH", f"/repos/{REPO_OWNER}/{REPO_NAME}/git/refs/heads/local-snapshots", {"sha": commit_sha, "force": True}, token=tok)
-        else:
-            gh_api("POST", f"/repos/{REPO_OWNER}/{REPO_NAME}/git/refs", {"ref": "refs/heads/local-snapshots", "sha": commit_sha}, token=tok)
+        last_error = ""
+        for attempt in range(5):
+            try:
+                parent_sha = None
+                base_tree = None
+                try:
+                    st, ref_data = gh_api("GET", f"/repos/{REPO_OWNER}/{REPO_NAME}/git/ref/heads/local-snapshots", token=tok)
+                    parent_sha = ref_data["object"]["sha"]
+                    _status, parent = gh_api("GET", f"/repos/{REPO_OWNER}/{REPO_NAME}/git/commits/{parent_sha}", token=tok)
+                    base_tree = parent["tree"]["sha"]
+                except Exception:
+                    pass
+                tree_body = {"tree": tree_items}
+                if base_tree:
+                    tree_body["base_tree"] = base_tree
+                st, tree_resp = gh_api("POST", f"/repos/{REPO_OWNER}/{REPO_NAME}/git/trees", tree_body, token=tok)
+                body = {"message": "chore: update local subscription node snapshots (nodes only)", "tree": tree_resp["sha"]}
+                if parent_sha:
+                    body["parents"] = [parent_sha]
+                st, commit_resp = gh_api("POST", f"/repos/{REPO_OWNER}/{REPO_NAME}/git/commits", body, token=tok)
+                commit_sha = commit_resp["sha"]
+                if parent_sha:
+                    gh_api("PATCH", f"/repos/{REPO_OWNER}/{REPO_NAME}/git/refs/heads/local-snapshots", {"sha": commit_sha, "force": False}, token=tok)
+                else:
+                    gh_api("POST", f"/repos/{REPO_OWNER}/{REPO_NAME}/git/refs", {"ref": "refs/heads/local-snapshots", "sha": commit_sha}, token=tok)
+                break
+            except Exception as exc:
+                last_error = str(exc)
+                if attempt == 4:
+                    raise RuntimeError("snapshot update failed without force-pushing: " + last_error) from exc
+                time.sleep(2 + attempt * 2)
         log(f"pushed {len(branch_snaps)} local snapshots (nodes only) to branch local-snapshots")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -254,8 +311,15 @@ def local_mihomo_precheck(yaml_text: str) -> None:
         shutil.rmtree(tmp_dir, ignore_errors=True)
 
 
-def push_atomic_release(yaml_text: str, audit_rows: dict[str, dict], info: dict) -> str:
-    """Publish YAML and its exact exit evidence in one atomic Git commit.
+def push_atomic_release(
+    yaml_text: str,
+    audit_rows: dict[str, dict],
+    info: dict,
+    manifest: dict,
+    node_loss_report: dict,
+    auto_pool_report: dict,
+) -> str:
+    """Publish YAML, its exact exit evidence and its no-loss proof atomically.
 
     A pair of Contents API updates would create an intermediate revision whose
     YAML and audit cache disagree. Build one Git tree instead, and use a
@@ -266,6 +330,15 @@ def push_atomic_release(yaml_text: str, audit_rows: dict[str, dict], info: dict)
     payloads = {
         "cloud-aggregate.yaml": yaml_text.encode("utf-8"),
         "exit-audit-cache.json": evidence_text.encode("utf-8"),
+        "output/build-input-manifest.json": (
+            json.dumps(manifest, ensure_ascii=False) + "\n"
+        ).encode("utf-8"),
+        "output/node-loss-audit.json": (
+            json.dumps(node_loss_report, ensure_ascii=False, indent=2) + "\n"
+        ).encode("utf-8"),
+        "output/auto-pool-evidence-audit.json": (
+            json.dumps(auto_pool_report, ensure_ascii=False, indent=2) + "\n"
+        ).encode("utf-8"),
     }
     api_base = f"/repos/{REPO_OWNER}/{REPO_NAME}"
     blobs: dict[str, str] = {}
@@ -345,6 +418,7 @@ def public_cache_status() -> dict[str, dict[str, Any]]:
 def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
     started = time.time()
     source_docs, branch_snaps = read_local_source_snapshots()
+    require_complete_sources(source_docs)
     audit_rows = bca.load_audit_rows()
     # Refresh uncached/stale connections in an isolated local core. This writes
     # only our audit cache, never original profiles, DB, TUN, or active core.
@@ -399,6 +473,11 @@ def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
     nn_report = nnl.audit_cloud_yaml(cfg, source_docs)
     assert nn_report["ok"], f"node loss detected in local sync before push: {nn_report['missing_details_sample']}"
     log(f"node-loss audit PASS: cloud={nn_report['cloud_inline_nodes']} expected_sum={nn_report['expected_distinct_named_nodes_sum']} across {nn_report['sources_count']} sources")
+    manifest, manifest_docs = bca.build_input_manifest(source_docs)
+    manifest_report = nnl.audit_cloud_yaml(cfg, manifest_docs)
+    assert manifest_report["ok"] and manifest_report["sources_count"] == 46, (
+        "release manifest does not match the built nodes"
+    )
     yaml_text = yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False, width=10_000)
     # Hard guard: private token/URL must never appear in output
     for bad in (("spin" + "plus"),):
@@ -439,7 +518,9 @@ def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
         return result
 
     # One atomic commit for both files; no worktree or local checkout mutation.
-    result["commit_sha"] = push_atomic_release(yaml_text, audit_rows, info)
+    result["commit_sha"] = push_atomic_release(
+        yaml_text, audit_rows, info, manifest, manifest_report, auto_report,
+    )
     result["pushed"] = True
     log(f"pushed cloud-aggregate.yaml and paired exit evidence atomically: commit={result['commit_sha'][:10]}")
 

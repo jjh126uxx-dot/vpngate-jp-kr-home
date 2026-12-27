@@ -67,7 +67,7 @@ def audit_cloud_yaml(cloud_doc: dict, source_docs: list[tuple[dict, dict, str]])
         expected_sigs: Counter = Counter()
         raw_valid = 0
         excluded_banner = 0
-        seen_names: set[str] = set()
+        seen_connections: set[tuple[str, str]] = set()
         for r in raw_nodes:
             if isinstance(r, dict) and "_manifest_fp" in r:
                 expected_sigs[r["_manifest_fp"]] += 1
@@ -80,11 +80,13 @@ def audit_cloud_yaml(cloud_doc: dict, source_docs: list[tuple[dict, dict, str]])
                 continue
             raw_valid += 1
             clean_name = build.clean_name(r.get("name"))
-            if clean_name in seen_names:
-                # Ingest deduplicates identical names inside one source; still record once.
+            fingerprint = conn_sig(r)
+            pair = (clean_name, fingerprint)
+            if pair in seen_connections:
+                # Only exact same-name + same-connection duplicates collapse.
                 continue
-            seen_names.add(clean_name)
-            expected_sigs[conn_sig(r)] += 1
+            seen_connections.add(pair)
+            expected_sigs[fingerprint] += 1
 
         # Match expected instances for THIS source against cloud nodes belonging to this source
         # (identified by ` <source_key> | ` inside the bracketed/unbracketed prefix).
@@ -103,7 +105,7 @@ def audit_cloud_yaml(cloud_doc: dict, source_docs: list[tuple[dict, dict, str]])
                 missing_cnt += diff
                 if len(missing_details) < 30:
                     missing_details.append({"source": skey, "sig_short": sig[:160], "missing_instances": diff})
-        total_expected_instances += len(expected_sigs)
+        total_expected_instances += sum(expected_sigs.values())
         per_source_report.append({
             "key": skey,
             "raw_entries": len(raw_nodes),
@@ -195,7 +197,7 @@ def main() -> int:
         for srow in manifest["sources"]:
             pseudo_nodes = []
             for idx, fp in enumerate(srow["fingerprints"]):
-                d = {"_manifest_fp": fp, "name": f"manifest-item-{idx}"}
+                d = {"_manifest_fp": fp, "name": f"manifest-item-{idx}-{fp}"}
                 pseudo_nodes.append(d)
             source_docs.append(({"key": srow["key"], "label": srow["key"]}, {"proxies": pseudo_nodes}, srow.get("fetch_kind", "manifest")))
         # For manifest fingerprints, clean_base_node is idempotent on already-cleaned dicts, and `name` is stripped by conn_sig.

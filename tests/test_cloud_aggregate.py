@@ -69,7 +69,26 @@ class CloudAggregateTests(unittest.TestCase):
         self.assertEqual(h["protocol"], "udp")
         self.assertIsInstance(h["up"], str)
         v = bca.clean_base_node({"name": "v", "type": "vless", "server": "1.2.3.4", "port": 443, "uuid": "u", "tls": True, "reality-opts": {"public-key": "k"}})
-        self.assertEqual(v.get("client-fingerprint"), "chrome")
+        self.assertIsNone(v.get("client-fingerprint"))
+        self.assertTrue(v["tls"])
+        self.assertNotIn("reality-opts", v)
+        self.assertNotIn("flow", v)
+        good = bca.clean_base_node({"name": "v", "type": "vless", "server": "1.2.3.4", "port": 443, "uuid": "u", "tls": True, "reality-opts": {"public-key": "A" * 43}})
+        self.assertEqual(good["reality-opts"]["public-key"], "A" * 43)
+        padded = bca.clean_base_node({"name": "v", "type": "vless", "server": "1.2.3.4", "port": 443, "uuid": "u", "tls": True, "reality-opts": {"public-key": "A" * 43 + "="}})
+        self.assertEqual(padded["reality-opts"]["public-key"], "A" * 43 + "=")
+
+    def test_same_name_different_connections_are_not_lost(self):
+        def node(name, port):
+            return {"name": name, "type": "ss", "server": "203.0.113.10", "port": port, "cipher": "aes-256-gcm", "password": "p"}
+        docs = [({"key": "s", "label": "s"}, {"proxies": [node("same", 1), node("same", 2), node("same", 2)]}, "test")]
+        cfg = bca.build_from_documents(docs, {})
+        self.assertEqual(len(cfg["proxies"]), 2)
+        self.assertEqual({x["port"] for x in cfg["proxies"]}, {1, 2})
+        manifest, manifest_docs = bca.build_input_manifest(docs)
+        self.assertEqual(len(manifest["sources"][0]["fingerprints"]), 2)
+        import verify_no_node_loss as nnl
+        self.assertTrue(nnl.audit_cloud_yaml(cfg, manifest_docs)["ok"])
     def test_real_nodes_with_telegram_or_airport_words_never_dropped(self):
         real_with_ad = {
             "name": "🇺🇸139909 | ⚡️Telegram = t.me/S... | 1365ms",

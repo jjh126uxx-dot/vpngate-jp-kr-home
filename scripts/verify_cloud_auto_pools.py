@@ -31,15 +31,18 @@ def audit_auto_pools(
 ) -> dict[str, Any]:
     countries = {country_label(cc, False): cc for cc in BY_CODE}
     countries.update({country_label(cc, True): cc for cc in BY_CODE})
+    residential_countries = {country_label(cc, True): cc for cc in BY_CODE}
     providers = doc.get("proxy-providers") or {}
     groups: list[dict[str, Any]] = []
     errors: list[dict[str, Any]] = []
     members_checked = 0
     for group in doc.get("proxy-groups") or []:
         name = str(group.get("name") or "")
-        expected = "GLOBAL" if name == "🚀 自动选择" else countries.get(
-            name.removesuffix(" · 自动选择"), ""
+        base_name = name.removesuffix(" · 自动选择")
+        expected = "GLOBAL" if name == "🚀 自动选择" else (
+            "RESIDENTIAL" if name == "🏠 住宅 · 自动选择" else countries.get(base_name, "")
         )
+        is_residential_group = base_name in residential_countries or expected == "RESIDENTIAL"
         if not expected or group.get("type") != "url-test":
             continue
         pattern = re.compile(group["filter"]) if group.get("filter") else None
@@ -64,11 +67,16 @@ def audit_auto_pools(
                         "exit_ip": exit_ip, "actual": actual,
                         "reason": "unverified_or_dynamic",
                     })
-                elif expected != "GLOBAL" and actual != expected:
+                elif expected not in {"GLOBAL", "RESIDENTIAL"} and actual != expected:
                     errors.append({
                         "group": name, "node": node.get("name"), "key": key,
                         "exit_ip": exit_ip, "actual": actual,
                         "expected": expected, "reason": "wrong_country",
+                    })
+                elif expected == "GLOBAL" and str(node.get("name") or "").startswith("🏠 "):
+                    errors.append({
+                        "group": name, "node": node.get("name"), "key": key,
+                        "reason": "residential_in_global_auto_pool",
                     })
         groups.append({"group": name, "expected": expected, "count": count})
     return {

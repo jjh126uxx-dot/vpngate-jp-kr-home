@@ -24,6 +24,7 @@ Design requirements (user's explicit contract):
 """
 from __future__ import annotations
 import argparse
+import base64
 import copy
 import ipaddress
 import json
@@ -158,10 +159,26 @@ def clean_base_node(raw: dict) -> dict:
     t = str(n.get("type", "")).lower()
     if t in ("vless", "vmess", "trojan") and isinstance(n.get("reality-opts"), dict):
         ro = n["reality-opts"]
-        if ro.get("public-key") and not n.get("client-fingerprint"):
+        public_key = str(ro.get("public-key") or "").strip()
+        if public_key and not n.get("client-fingerprint"):
             n["client-fingerprint"] = "chrome"
         # reality requires TLS enabled
-        if ro.get("public-key"):
+        if public_key:
+            n["tls"] = True
+        # A malformed upstream REALITY public key makes Mihomo reject the whole
+        # document. Keep that entry visible as plain TLS; a fresh real-exit audit
+        # must still pass before it can enter any automatic pool.
+        try:
+            decoded_key = base64.b64decode(
+                public_key + "=" * (-len(public_key) % 4), altchars=b"-_", validate=True,
+            )
+            valid_public_key = len(decoded_key) == 32 and re.fullmatch(r"[A-Za-z0-9_-]{43}=?", public_key) is not None
+        except (ValueError, TypeError):
+            valid_public_key = False
+        if not valid_public_key:
+            n.pop("reality-opts", None)
+            n.pop("client-fingerprint", None)
+            n.pop("flow", None)
             n["tls"] = True
     # Guard against broken upstream entries that would make Mihomo refuse the whole YAML (never drops any node).
     if t == "hysteria2":
@@ -334,7 +351,8 @@ def ingest_source_nodes(
     Every valid non-info node is included at least once (deduplicated only if exact
     name+connection duplicate within the same source).
     """
-    valid_raw: dict[str, dict] = {}
+    valid_raw: dict[str, list[tuple[str, int, dict]]] = defaultdict(list)
+    connection_counts: dict[tuple[str, str], int] = defaultdict(int)
     for raw in raw_nodes:
         if not isinstance(raw, dict) or is_info_entry(raw):
             continue
@@ -342,9 +360,13 @@ def ingest_source_nodes(
             continue
         n = clean_base_node(raw)
         orig = build.clean_name(n.get("name"))
-        # Deduplicate exact identical connection entries inside same source by original name
-        if orig not in valid_raw:
-            valid_raw[orig] = n
+        # Same-name entries collapse only when their connection fields also match.
+        fingerprint = json.dumps(n, ensure_ascii=False, sort_keys=True, default=str)
+        pair = (orig, fingerprint)
+        if pair in connection_counts:
+            continue
+        connection_counts[pair] = len(connection_counts) + 1
+        valid_raw[orig].append((fingerprint, connection_counts[pair], n))
     # Map original name -> new name first (so dialer-proxy references resolve).
     # Key of final node uses the clean connection fields WITHOUT name/dialer-proxy so it stays stable.
     name_map: dict[str, str] = {}
@@ -354,35 +376,38 @@ def ingest_source_nodes(
     from geo_classify import clean_tail_label
     # Pre-compute country for every node (pass 1)
     prepared: list[tuple[str, dict, str, bool, str]] = []
-    for orig in sorted(valid_raw):
-        n = valid_raw[orig]
-        kh = build.node_key(n)
-        arow = audit_rows.get(kh)
-        cc = resolve_country(n, arow, geo, server_country_cache)
-        # Never let a newer/single-source label override the stricter automatic
-        # country. This also corrects stale runtime rows after a merged audit.
-        auto_cc = verified_auto_country(arow)
-        if cc and auto_cc and cc != auto_cc:
-            cc = auto_cc
-        is_res = res_source or build.is_residential_labelled(orig) or build.is_residential_labelled(n.get("name", ""))
-        loopback = is_loopback_server(n.get("server"))
-        target_cc = cc if (cc in BY_CODE and not loopback) else ""
-        label_cc = target_cc or (country_from_name(orig) or "ZZ")
-        if target_cc:
-            base_disp = classified_node_name(label_cc, source_key, orig, kh, is_res)
-        else:
-            clean_t = clean_tail_label(orig, label_cc)
-            prefix = "🏠 " if is_res else "🌐 "
-            base_disp = f"{prefix}{source_key} | {clean_t} · {(kh or '')[:6]}"
-        unique = base_disp
-        idx = 2
-        while unique in used_names:
-            unique = f"{base_disp} ({idx})"
-            idx += 1
-        used_names.add(unique)
-        name_map[orig] = unique
-        meta_by_name[unique] = (is_res, target_cc, loopback)
-        prepared.append((orig, n, unique, is_res, target_cc))
+    for orig, entries in sorted(valid_raw.items(), key=lambda item: item[1][0][1]):
+        for occurrence, (_fingerprint, _order, n) in enumerate(entries, start=1):
+            kh = build.node_key(n)
+            arow = audit_rows.get(kh)
+            cc = resolve_country(n, arow, geo, server_country_cache)
+            # Never let a newer/single-source label override the stricter automatic
+            # country. This also corrects stale runtime rows after a merged audit.
+            auto_cc = verified_auto_country(arow)
+            if cc and auto_cc and cc != auto_cc:
+                cc = auto_cc
+            is_res = res_source or build.is_residential_labelled(orig) or build.is_residential_labelled(n.get("name", ""))
+            loopback = is_loopback_server(n.get("server"))
+            target_cc = cc if (cc in BY_CODE and not loopback) else ""
+            label_cc = target_cc or (country_from_name(orig) or "ZZ")
+            if target_cc:
+                display_orig = orig if occurrence == 1 else f"{orig} · duplicate-{occurrence}"
+                base_disp = classified_node_name(label_cc, source_key, display_orig, kh, is_res)
+            else:
+                clean_t = clean_tail_label(orig, label_cc)
+                if occurrence > 1:
+                    clean_t = f"{clean_t} · duplicate-{occurrence}"
+                prefix = "🏠 " if is_res else "🌐 "
+                base_disp = f"{prefix}{source_key} | {clean_t} · {(kh or '')[:6]}"
+            unique = base_disp
+            idx = 2
+            while unique in used_names:
+                unique = f"{base_disp} ({idx})"
+                idx += 1
+            used_names.add(unique)
+            name_map.setdefault(orig, unique)
+            meta_by_name[unique] = (is_res, target_cc, loopback)
+            prepared.append((orig, n, unique, is_res, target_cc))
     for orig, n, unique, is_res, target_cc in prepared:
         nn = dict(n)
         nn["name"] = unique
@@ -825,6 +850,43 @@ def build_from_documents(
         ],
     }
     return cfg
+
+
+def build_input_manifest(
+    source_docs: list[tuple[dict, dict, str]],
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Bind normalized source identities to this build, including distinct
+    connection entries that happen to share a display name. No source URL is
+    included in the manifest.
+    """
+    import verify_no_node_loss as nnl
+
+    manifest_sources = []
+    report_docs = []
+    for source, doc, fetch_kind in source_docs:
+        fingerprints = []
+        seen: set[tuple[str, str]] = set()
+        for raw in doc.get("proxies") or []:
+            if is_info_entry(raw):
+                continue
+            name = build.clean_name(raw.get("name"))
+            fingerprint = nnl.conn_sig(raw)
+            pair = (name, fingerprint)
+            if pair in seen:
+                continue
+            seen.add(pair)
+            fingerprints.append(fingerprint)
+        manifest_sources.append({
+            "key": source["key"], "fetch_kind": fetch_kind,
+            "fingerprints": sorted(fingerprints),
+        })
+        report_docs.append((source, {
+            "proxies": [
+                {"_manifest_fp": fingerprint, "name": f"manifest-item-{idx}-{fingerprint}"}
+                for idx, fingerprint in enumerate(fingerprints)
+            ],
+        }, fetch_kind))
+    return {"sources": manifest_sources}, report_docs
 def load_audit_rows() -> dict[str, dict]:
     """Merge repo audit cache and local FlClash runtime audit caches."""
     root = Path(__file__).resolve().parent.parent
@@ -927,12 +989,26 @@ def main() -> None:
                 priv_added = True
         except Exception:
             pass
+    private_cache = cache_dir / f"{priv_key}.yaml"
+    if not priv_added and private_cache.exists():
+        try:
+            cand = yaml.load(private_cache.read_text(encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
+            nodes = [x for x in (cand.get("proxies") or []) if isinstance(x, dict) and not is_info_entry(x)]
+            if nodes:
+                ps = {"key": priv_key, "label": "私有源", "residential": False, "url": ""}
+                source_docs.append((ps, cand, "local-cache-private"))
+                stats_sources.append({"key": priv_key, "fetch": "local-cache-private", "nodes": len(cand.get("proxies") or []), "ok": True})
+                priv_added = True
+        except Exception:
+            pass
     if not priv_added and priv_url.startswith(("http://", "https://")) and not args.use_cache_only:
         ps = {"key": priv_key, "label": "私有源", "url": priv_url, "interval_seconds": 86400}
-        doc, st = build.load_source(ps, None, None)  # no disk cache with URL in filename path needed (key is safe)
+        # Cache inline nodes under the opaque key; never persist the source URL.
+        doc, st = build.load_source(ps, None, None)
         cnt = len(doc.get("proxies") or []) if doc else 0
         stats_sources.append({"key": priv_key, "fetch": st.get("fetch"), "nodes": cnt, "ok": st.get("ok")})
         if doc.get("proxies"):
+            build.atomic_write(private_cache, yaml.safe_dump({"proxies": doc["proxies"]}, allow_unicode=True, sort_keys=False, width=10_000))
             source_docs.append((ps, doc, str(st.get("fetch", ""))))
             priv_added = True
     if args.audit_mihomo:
@@ -943,22 +1019,37 @@ def main() -> None:
             return
     cfg = build_from_documents(source_docs, audit_rows)
     info = validate_cloud_layout(cfg)
-    build.atomic_write(root / args.output, yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False, width=10_000))
+    expected_keys = {source["key"] for source in sources} | {priv_key}
+    actual_keys = [source["key"] for source, _doc, _tag in source_docs]
+    if len(actual_keys) != len(expected_keys) or set(actual_keys) != expected_keys:
+        raise SystemExit(
+            "refusing cloud release: incomplete source set; "
+            + json.dumps({
+                "expected": len(expected_keys), "actual": len(actual_keys),
+                "missing": sorted(expected_keys - set(actual_keys)),
+            }, ensure_ascii=False)
+        )
     import verify_no_node_loss as nnl
-    manifest_sources = []
-    for s, doc, fetch_kind in source_docs:
-        fps = []
-        seen_names: set[str] = set()
-        for r in doc.get("proxies") or []:
-            if is_info_entry(r):
-                continue
-            cn = build.clean_name(r.get("name"))
-            if cn in seen_names:
-                continue
-            seen_names.add(cn)
-            fps.append(nnl.conn_sig(r))
-        manifest_sources.append({"key": s["key"], "fetch_kind": fetch_kind, "fingerprints": sorted(fps)})
+    from verify_cloud_auto_pools import audit_auto_pools
+
+    manifest, manifest_docs = build_input_manifest(source_docs)
+    no_loss = nnl.audit_cloud_yaml(cfg, manifest_docs)
+    if not no_loss["ok"] or no_loss["expected_distinct_named_nodes_sum"] < 100 or any(
+        row["expected_distinct_named_nodes"] == 0 for row in no_loss["per_source"]
+    ):
+        raise SystemExit("refusing cloud release: source node audit failed or is vacuous")
+    auto_report = audit_auto_pools(cfg, audit_rows)
+    if not auto_report["passed"]:
+        raise SystemExit("refusing cloud release: automatic-pool evidence audit failed: " + json.dumps({
+            "groups_checked": auto_report["groups_checked"],
+            "members_checked": auto_report["members_checked"],
+            "errors": auto_report["errors"][:20],
+        }, ensure_ascii=False))
+    build.atomic_write(root / args.output, yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False, width=10_000))
+    manifest_sources = manifest["sources"]
     build.atomic_write(root / "output" / "build-input-manifest.json", json.dumps({"sources": manifest_sources}, ensure_ascii=False) + "\n")
+    build.atomic_write(root / "output" / "node-loss-audit.json", json.dumps(no_loss, ensure_ascii=False, indent=2) + "\n")
+    build.atomic_write(root / "output" / "auto-pool-evidence-audit.json", json.dumps(auto_report, ensure_ascii=False, indent=2) + "\n")
     stats = {"validation": info, "input_manifest": "output/build-input-manifest.json", "sources": stats_sources, "generated_at_utc": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat()}
     build.atomic_write(root / args.stats_output, json.dumps(stats, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps(stats, ensure_ascii=False))

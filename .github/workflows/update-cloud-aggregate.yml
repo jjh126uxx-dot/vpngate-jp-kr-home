@@ -32,18 +32,10 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      - name: Checkout local subscription snapshots (nodes only, no URLs) if branch exists
-        if: ${{ github.event_name == 'repository_dispatch' || inputs.use_local_snapshots }}
-        continue-on-error: true
+      - name: Checkout last-known-good node snapshots (nodes only, no URLs)
         run: |
           mkdir -p /tmp/local-snaps
-          git fetch origin local-snapshots || true
-          if git rev-parse --verify origin/local-snapshots >/dev/null 2>&1; then
-            git archive origin/local-snapshots snapshots | tar -x -C /tmp/local-snaps
-            echo "LOCAL_SNAPSHOTS_FOUND=true" >> "$GITHUB_ENV"
-          else
-            echo "LOCAL_SNAPSHOTS_FOUND=false" >> "$GITHUB_ENV"
-          fi
+          git archive origin/local-snapshots snapshots | tar -x -C /tmp/local-snaps
 
       - uses: actions/setup-python@v5
         with:
@@ -82,10 +74,9 @@ jobs:
           gzip -dc .cache/mihomo/mihomo.gz > .cache/mihomo/mihomo
           chmod +x .cache/mihomo/mihomo
 
-      - name: Seed local snapshots into build cache (prefer fresh local snapshots for non-expired sources)
-        if: env.LOCAL_SNAPSHOTS_FOUND == 'true'
+      - name: Seed last-known-good snapshots before refreshing every original source
         run: |
-          python scripts/seed_local_snapshots.py --snapshots-dir /tmp/local-snaps/snapshots --cache-dir .cache/flclash-sources --max-age-hours 20
+          cp /tmp/local-snaps/snapshots/*.yaml .cache/flclash-sources/
 
       - name: Build self-contained cloud aggregate
         env:
@@ -140,7 +131,12 @@ jobs:
           fi
           # Rebase onto latest main FIRST, then ALWAYS push committed commit (never break on clean tree).
           for attempt in 1 2 3 4 5; do
-            git pull --rebase --strategy-option=theirs origin main || git rebase --abort || true
+          # Never combine YAML and evidence from different generations.
+          if ! git pull --rebase origin main; then
+            git rebase --abort || true
+            echo "Concurrent release conflict requires a fresh audited build" >&2
+            exit 1
+          fi
             if git push origin HEAD:main; then
               echo pushed-cloud-aggregate
               break

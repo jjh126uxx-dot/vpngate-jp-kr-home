@@ -37,6 +37,8 @@ class AtomicCloudReleaseTests(unittest.TestCase):
             self.assertEqual(body["base_tree"], "base-tree")
             self.assertEqual({x["path"] for x in body["tree"]}, {
                 "cloud-aggregate.yaml", "exit-audit-cache.json",
+                "output/build-input-manifest.json", "output/node-loss-audit.json",
+                "output/auto-pool-evidence-audit.json",
             })
             return 201, {"sha": "release-tree"}
         if method == "POST" and path.endswith("/git/commits"):
@@ -49,11 +51,12 @@ class AtomicCloudReleaseTests(unittest.TestCase):
 
     def test_yaml_and_evidence_share_one_non_forced_commit(self):
         with patch.object(sync, "github_token", return_value="test-token"), patch.object(sync, "gh_api", side_effect=self.api):
-            commit = sync.push_atomic_release(self.yaml, self.rows, {"total_inline_nodes": 1})
+            commit = sync.push_atomic_release(self.yaml, self.rows, {"total_inline_nodes": 1}, {"sources": []}, {"ok": True}, {"passed": True})
         self.assertEqual(commit, "release1")
         self.assertEqual(self.force_values, [False])
         self.assertEqual(self.blobs["blob0"], self.yaml.encode())
         self.assertEqual(json.loads(self.blobs["blob1"]), self.rows)
+        self.assertIn("output/build-input-manifest.json", json.dumps(self.calls))
         commit_calls = [x for x in self.calls if x[0] == "POST" and x[1].endswith("/git/commits")]
         self.assertEqual(len(commit_calls), 1)
 
@@ -70,7 +73,7 @@ class AtomicCloudReleaseTests(unittest.TestCase):
             return original(method, path, body, token)
 
         with patch.object(sync, "github_token", return_value="test-token"), patch.object(sync, "gh_api", side_effect=flaky), patch.object(sync.time, "sleep"):
-            commit = sync.push_atomic_release(self.yaml, self.rows, {"total_inline_nodes": 1})
+            commit = sync.push_atomic_release(self.yaml, self.rows, {"total_inline_nodes": 1}, {"sources": []}, {"ok": True}, {"passed": True})
         self.assertEqual(commit, "release2")
         self.assertEqual(self.force_values, [False, False])
 
@@ -136,6 +139,82 @@ class AtomicCloudReleaseTests(unittest.TestCase):
         self.assertFalse(report["passed"])
         self.assertGreaterEqual(len(report["errors"]), 14)
 
+    def test_node_snapshot_preserves_passwords_without_source_urls(self):
+        secret = "a" * 32
+        snapshots = {"01-source": {"last_update_epoch": 1, "updated_at_utc": "test", "doc": {"proxies": [{
+            "name": "kept", "type": "ss", "server": "192.0.2.1", "port": 443,
+            "cipher": "aes-128-gcm", "password": secret,
+        }]}}}
+        calls = []
+
+        def api(method, path, body=None, token=None):
+            calls.append((method, path, body))
+            if method == "GET" and "/git/ref/" in path:
+                raise RuntimeError("new snapshot branch")
+            if method == "POST" and path.endswith("/git/trees"):
+                return 201, {"sha": "tree"}
+            if method == "POST" and path.endswith("/git/commits"):
+                return 201, {"sha": "commit"}
+            if method == "POST" and path.endswith("/git/refs"):
+                return 201, {"ref": "refs/heads/local-snapshots"}
+            raise AssertionError((method, path))
+
+        with patch.object(sync, "github_token", return_value="test-token"), patch.object(sync, "gh_api", side_effect=api):
+            sync.push_snapshots_branch(snapshots)
+        tree = next(body for method, path, body in calls if method == "POST" and path.endswith("/git/trees"))
+        text = tree["tree"][0]["content"]
+        self.assertIn(secret, text)
+        import yaml
+        self.assertEqual(yaml.safe_load(text)["proxies"][0]["password"], secret)
+        self.assertNotIn("subscription", text)
+
+    def test_residential_automatic_pool_is_also_verified(self):
+        node = {"name": "🏠 [SG] home", "type": "ss", "server": "example.com",
+                "port": 443, "cipher": "aes-128-gcm", "password": "secret"}
+        key = sync.bca.build.node_key(sync.bca.clean_base_node(node))
+        row = {"alive": True, "country": "US", "exit_ip": "192.0.2.10",
+               "checked_at": 10_000, "observations": {
+                   "a": {"alive": True, "country": "US", "exit_ip": "192.0.2.10"},
+                   "b": {"alive": True, "country": "US", "exit_ip": "192.0.2.10"},
+               }, "stability_history": [
+                   {"country": "US", "exit_ip": "192.0.2.10", "checked_at": 9_000},
+                   {"country": "US", "exit_ip": "192.0.2.10", "checked_at": 10_000},
+               ]}
+        doc = {"proxy-groups": [{"name": "🏠 新加坡 · 自动选择", "type": "url-test", "use": ["pool"]}],
+               "proxy-providers": {"pool": {"payload": [node]}}}
+        report = audit_auto_pools(doc, {key: row}, now=10_000)
+        self.assertFalse(report["passed"])
+        self.assertEqual(report["errors"][0]["reason"], "wrong_country")
+        global_doc = {"proxy-groups": [{"name": "🚀 自动选择", "type": "url-test", "use": ["pool"]}],
+                      "proxy-providers": doc["proxy-providers"]}
+        self.assertFalse(audit_auto_pools(global_doc, {key: row}, now=10_000)["passed"])
+
+    def test_temporary_empty_source_uses_last_good_snapshot(self):
+        import tempfile
+        source = {"key": "11-f0rc3run", "label": "cached", "url": "https://unused.invalid/source"}
+        cached = {"proxies": [{"name": "kept", "type": "ss", "server": "192.0.2.1", "port": 443,
+                               "cipher": "aes-128-gcm", "password": "secret"}]}
+        with tempfile.TemporaryDirectory(dir=r"I:\flclash-tmp") as tmp, \
+                patch.object(sync, "DATA", Path(tmp) / "com.follow" / "clash"), \
+                patch.object(sync, "REPO", Path(tmp)), patch.object(sync.bca.build, "load_source", return_value=({}, {"fetch": "failed"})):
+            data = Path(tmp) / "com.follow" / "clash"
+            (data / "profiles").mkdir(parents=True)
+            import sqlite3
+            connection = sqlite3.connect(data / "database.sqlite")
+            connection.execute("CREATE TABLE profiles (id TEXT, label TEXT, url TEXT, last_update_date INTEGER, type TEXT, auto_update INTEGER, auto_update_duration_millis INTEGER)")
+            connection.execute("INSERT INTO profiles VALUES (?,?,?,?,?,?,?)", ("p", "cached", source["url"], 1, "url", 1, 86400000))
+            connection.commit()
+            connection.close()
+            (Path(tmp) / "sources.json").write_text(json.dumps([source]), encoding="utf-8")
+            cache = Path(tmp) / ".cache" / "flclash-sources"
+            cache.mkdir(parents=True)
+            import yaml
+            (cache / "11-f0rc3run.yaml").write_text(yaml.safe_dump(cached), encoding="utf-8")
+            docs, _snapshots = sync.read_local_source_snapshots()
+        self.assertEqual([tag for _source, _doc, tag in docs], ["repo-cache-fallback"])
+        self.assertEqual(docs[0][1]["proxies"][0]["name"], "kept")
+
 
 if __name__ == "__main__":
     unittest.main()
+
