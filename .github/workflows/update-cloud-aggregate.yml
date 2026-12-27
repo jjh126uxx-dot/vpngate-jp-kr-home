@@ -59,6 +59,7 @@ jobs:
             .cache/flclash-sources
             .cache/cloud-geo-cache.json
             .cache/flclash-geo.json
+            exit-audit-cache.json
           key: cloud-aggregate-cache-${{ github.run_id }}
           restore-keys: |
             cloud-aggregate-cache-
@@ -93,7 +94,10 @@ jobs:
         run: |
           python scripts/build_cloud_aggregate.py \
             --output cloud-aggregate.yaml \
-            --stats-output output/cloud-aggregate-stats.json
+            --stats-output output/cloud-aggregate-stats.json \
+            --audit-mihomo .cache/mihomo/mihomo \
+            --audit-budget 3000 \
+            --audit-workers 64
 
       - name: Verify cloud aggregate with Mihomo
         run: |

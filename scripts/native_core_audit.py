@@ -45,6 +45,8 @@ from typing import Any, Callable
 
 import yaml
 
+from exit_consensus import CONSENSUS_URLS, evidence_row, observation
+
 KEY_FIELDS = (
     "server", "port", "type", "uuid", "password", "cipher", "tls", "sni", "servername",
     "network", "path", "host", "ws-opts", "grpc-opts", "alpn", "client-fingerprint",
@@ -644,6 +646,7 @@ class NativeExitAuditor:
         interface_name: str | None = None,
         bind_ip: str | None = None,
         logger: Callable[[str], None] | None = None,
+        consensus: bool = False,
     ) -> None:
         self.core_bin = str(core_bin or DEFAULT_CORE_BIN)
         self.cache_file = Path(cache_file) if cache_file else None
@@ -658,6 +661,7 @@ class NativeExitAuditor:
         self.interface_name = interface_name
         self.bind_ip = bind_ip
         self.log = logger or (lambda msg: print(f"[audit] {msg}", flush=True))
+        self.consensus = bool(consensus)
         self._cache_lock = threading.Lock()
 
         self.cache: dict[str, dict[str, Any]] = {}
@@ -697,6 +701,11 @@ class NativeExitAuditor:
             return False
         age = now - float(row.get("checked_at", 0))
         if row.get("alive") and row.get("country"):
+            if self.consensus:
+                observations = row.get("observations") or {}
+                valid = sum(1 for o in observations.values() if o.get("alive") and o.get("country") and o.get("exit_ip"))
+                if valid < 2:
+                    return False
             return age < self.cache_ttl
         return age < self.negative_ttl
 
@@ -784,7 +793,9 @@ class NativeExitAuditor:
         lock = threading.Lock()
         with concurrent.futures.ThreadPoolExecutor(max_workers=self.cores) as pool:
             futs = [
-                pool.submit(self._probe_chunk, sub, hosts, [DEFAULT_PASS1_URL], self.timeout, f"p1-{i}")
+                pool.submit(self._probe_chunk, sub, hosts,
+                            list(CONSENSUS_URLS) if self.consensus else [DEFAULT_PASS1_URL],
+                            self.timeout, f"p1-{i}")
                 for i, sub in enumerate(chunks)
             ]
             for fut in concurrent.futures.as_completed(futs):
@@ -804,7 +815,7 @@ class NativeExitAuditor:
         measured_now = time.time()
         for key, node in todo:
             row = pass1_out.get(key)
-            if row and row.get("alive") and row.get("country"):
+            if row and (row.get("observations") or (row.get("alive") and row.get("country"))):
                 entry = {
                     "country": row["country"],
                     "exit_ip": row.get("exit_ip"),
@@ -813,6 +824,8 @@ class NativeExitAuditor:
                     "checked_at": measured_now,
                     "probe": "flclash-core",
                 }
+                if row.get("observations"):
+                    entry = row
                 with self._cache_lock:
                     self.cache[key] = entry
                 results[key] = entry
@@ -957,11 +970,18 @@ class NativeExitAuditor:
 
             def probe_idx(i: int) -> tuple[str, dict[str, Any]]:
                 last: dict[str, Any] = {"alive": False}
+                observed: dict[str, dict[str, Any]] = {}
+                checked_at = time.time()
                 for url in urls:
                     r = self._http_probe_via_port(ports[i], url, timeout_s)
+                    if self.consensus:
+                        observed[url] = observation(url, r, checked_at)
+                        continue
                     if r.get("alive") and r.get("country"):
                         return sub[i][0], r
                     last = r
+                if self.consensus:
+                    return sub[i][0], evidence_row(observed, checked_at, "flclash-core")
                 return sub[i][0], last
 
             out_list: list[tuple[str, dict[str, Any]]] = []

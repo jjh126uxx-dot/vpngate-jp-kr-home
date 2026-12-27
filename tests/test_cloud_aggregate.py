@@ -1,10 +1,24 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-
 import unittest
-
 import build_cloud_aggregate as bca
+from exit_consensus import evidence_row
 
+NOW = __import__("time").time()
+
+def dual_row(cc, ip="198.51.100.1", rtt=100, age=0):
+    observations = {}
+    for url in ("http://ip-api.com/json/", "https://api.ip.sb/geoip"):
+        observations[url] = {"alive": True, "country": cc, "exit_ip": ip,
+                             "rtt_ms": rtt, "checked_at": NOW - age}
+    return evidence_row(observations, NOW - age, "test")
+
+def disputed_row(a="SG", b="MY", ip="198.51.100.1", age=0):
+    observations = {}
+    for url, cc in zip(("http://ip-api.com/json/", "https://api.ip.sb/geoip"), (a, b)):
+        observations[url] = {"alive": True, "country": cc, "exit_ip": ip,
+                             "rtt_ms": 10, "checked_at": NOW - age}
+    return evidence_row(observations, NOW - age, "test")
 
 class CloudAggregateTests(unittest.TestCase):
     def test_no_node_loss_and_group_rules(self):
@@ -20,7 +34,9 @@ class CloudAggregateTests(unittest.TestCase):
             ({"key": "srcA", "label": "普通源A"}, {"proxies": nodes_a}, "test"),
             ({"key": "resB", "label": "住宅源B", "residential": True}, {"proxies": nodes_b}, "test"),
         ]
-        cfg = bca.build_from_documents(srcs, {})
+        import build_flclash_aggregate as base
+        rows = {base.node_key(bca.clean_base_node(nodes_b[0])): dual_row("TW", rtt=20)}
+        cfg = bca.build_from_documents(srcs, rows)
         info = bca.validate_cloud_layout(cfg)
         self.assertEqual(info["total_inline_nodes"], 4)
         self.assertEqual(info["residential_countries"], 1)
@@ -35,14 +51,12 @@ class CloudAggregateTests(unittest.TestCase):
         self.assertEqual(res_tw_vis["proxies"][0], "🏠 台灣 · 自动选择")
         for g in cfg["proxy-groups"]:
             self.assertNotIn("其他地区", g["name"])
-
     def test_hysteria_and_reality_normalization(self):
         h = bca.clean_base_node({"name": "h", "type": "hysteria", "server": "1.2.3.4", "port": 20022, "protocol": "none", "up": 20, "down": 30, "auth_str": "abc"})
         self.assertEqual(h["protocol"], "udp")
         self.assertIsInstance(h["up"], str)
         v = bca.clean_base_node({"name": "v", "type": "vless", "server": "1.2.3.4", "port": 443, "uuid": "u", "tls": True, "reality-opts": {"public-key": "k"}})
         self.assertEqual(v.get("client-fingerprint"), "chrome")
-
     def test_real_nodes_with_telegram_or_airport_words_never_dropped(self):
         real_with_ad = {
             "name": "🇺🇸139909 | ⚡️Telegram = t.me/S... | 1365ms",
@@ -67,7 +81,6 @@ class CloudAggregateTests(unittest.TestCase):
             {},
         )
         self.assertEqual(cfg["validation"] if "validation" in cfg else bca.validate_cloud_layout(cfg)["total_inline_nodes"], 1)
-
     def test_residential_isolation_loopback_handling_and_anti_storm_guards(self):
         ordinary_jp = {"name": "🇯🇵 普通东京", "type": "ss", "server": "203.0.113.50", "port": 8388, "cipher": "aes-256-gcm", "password": "p"}
         res_jp = {"name": "🇯🇵 日本家宽01 住宅专线", "type": "ss", "server": "203.0.113.51", "port": 8388, "cipher": "aes-256-gcm", "password": "p2"}
@@ -91,164 +104,86 @@ class CloudAggregateTests(unittest.TestCase):
         self.assertTrue(groups["🇯🇵 日本 · 自动选择"]["lazy"] is True)
         self.assertTrue(groups["🚀 自动选择"]["lazy"] is True)
         self.assertGreaterEqual(cfg.get("memory-limit", 0), 1_000_000_000)
-
-
-
     def test_zero_storm_url_test_and_flat_auto_pools(self):
-
         # Build enough ordinary nodes across JP/HK/US so pools exist
-
         nodes = []
-
         for i in range(30):
-
             nodes.append({"name": f"🇯🇵 日本节点{i:02d}", "type": "ss", "server": f"203.0.113.{i+1}", "port": 8388, "cipher": "aes-256-gcm", "password": "p"})
-
             nodes.append({"name": f"🇭🇰 香港节点{i:02d}", "type": "ss", "server": f"198.51.100.{i+1}", "port": 8388, "cipher": "aes-256-gcm", "password": "p"})
-
-        cfg = bca.build_from_documents([({"key": "srcX", "label": "普通"}, {"proxies": nodes}, "t")], {})
-
+        import build_flclash_aggregate as base
+        rows = {base.node_key(bca.clean_base_node(n)): dual_row("JP" if "日本" in n["name"] else "HK", rtt=100+i)
+                for i, n in enumerate(nodes)}
+        cfg = bca.build_from_documents([({"key": "srcX", "label": "普通"}, {"proxies": nodes}, "t")], rows)
         info = bca.validate_cloud_layout(cfg)
-
         self.assertEqual(info["total_inline_nodes"], 60)
-
         groups = {g["name"]: g for g in cfg["proxy-groups"]}
-
         providers = cfg["proxy-providers"]
-
         group_names = set(groups)
-
-
-
         # 1. All url-test groups: no url override, no proxies list, use inline providers, interval >= 86400, tolerance 0
-
         for g in cfg["proxy-groups"]:
-
+            self.assertNotEqual(g.get("empty-fallback"), "COMPATIBLE")
             if g["type"] == "url-test":
-
                 self.assertNotIn("url", g, g["name"])
-
                 self.assertNotIn("proxies", g, g["name"])
-
                 self.assertTrue(g.get("use"))
-
                 self.assertGreaterEqual(g["interval"], 86400)
-
                 self.assertEqual(g["tolerance"], 0)
-
                 self.assertGreater(g["timeout"], 0)
-
                 self.assertLessEqual(g["timeout"], 3000)
-
                 self.assertFalse(g.get("fixed"))
-
             elif g["type"] == "select":
-
                 self.assertEqual(g.get("interval", 0), 0)
-
                 self.assertGreater(g["timeout"], 0)
-
                 self.assertLessEqual(g["timeout"], 3000)
-
-
-
         # 2. TOP_AUTO pool contains ONLY concrete node names (never any group names / 自动选择)
-
         top_members = []
-
         for pname in groups["🚀 自动选择"]["use"]:
-
             top_members.extend(item["name"] for item in providers[pname]["payload"])
-
         self.assertTrue(top_members)
-
         self.assertTrue(all(m not in group_names for m in top_members))
-
         self.assertTrue(all(" · 自动选择" not in m for m in top_members))
-
-
-
         # 3. Disjoint provider ownership
-
         seen = set()
-
         for pdef in providers.values():
-
             for item in pdef["payload"]:
-
                 self.assertNotIn(item["name"], seen)
-
                 seen.add(item["name"])
-
             hc = pdef.get("health-check")
             if hc is not None:
                 self.assertFalse(hc.get("enable", True))
                 self.assertEqual(int(hc.get("interval") or 0), 0)
                 self.assertLessEqual(int(hc.get("timeout") or 0), 3000)
-
-
-
         # 4. Every ordinary node with a country appears in its country visible selector (0 loss)
-
         all_vis = []
-
         for gname, g in groups.items():
-
             if g["type"] == "select" and not gname.startswith(("🧭", "🏠", "🚀")) and gname != "🌍 全部节点":
-
                 self.assertTrue(gname.endswith("自动选择") is False)
-
                 all_vis.extend(g["proxies"][1:])
-
         self.assertEqual(len(all_vis), 60)
-
         self.assertEqual(set(all_vis), {n["name"] for n in cfg["proxies"]})
-
-
-
     def test_country_auto_and_selector_membership_match(self):
-
         nodes = [
-
             {"name": "🇯🇵 日本A", "type": "ss", "server": "203.0.113.101", "port": 8388, "cipher": "aes-256-gcm", "password": "p"},
-
             {"name": "🇯🇵 日本B", "type": "ss", "server": "203.0.113.102", "port": 8388, "cipher": "aes-256-gcm", "password": "p"},
-
             {"name": "🇯🇵 家宽C", "type": "ss", "server": "203.0.113.103", "port": 8388, "cipher": "aes-256-gcm", "password": "p"},
-
         ]
-
-        cfg = bca.build_from_documents([({"key": "s", "label": "普通"}, {"proxies": nodes}, "t")], {})
-
+        import build_flclash_aggregate as base
+        rows = {base.node_key(bca.clean_base_node(n)): dual_row("JP", rtt=100+i) for i, n in enumerate(nodes)}
+        cfg = bca.build_from_documents([({"key": "s", "label": "普通"}, {"proxies": nodes}, "t")], rows)
         bca.validate_cloud_layout(cfg)
-
         groups = {g["name"]: g for g in cfg["proxy-groups"]}
-
         providers = cfg["proxy-providers"]
-
         jp_vis = groups["🇯🇵 日本"]["proxies"]
-
         # Compute what JP auto url-test will yield (use order then filter)
-
         jp_auto = groups["🇯🇵 日本 · 自动选择"]
-
         expected_auto = []
-
         for pname in jp_auto["use"]:
-
             for item in providers[pname]["payload"]:
-
                 import re as _re
-
                 if _re.search(jp_auto.get("filter", ""), item["name"]) and item["name"] not in expected_auto:
-
                     expected_auto.append(item["name"])
-
         self.assertEqual(jp_vis[1:], expected_auto)
-
         self.assertTrue(all(m.startswith("[JP] ") for m in jp_vis[1:]))
-
-
     def test_broken_upstream_fields_never_break_mihomo_whole_file(self):
         hy_bad = bca.clean_base_node({"name": "hy", "type": "hysteria2", "server": "1.2.3.4", "port": 443, "password": "p", "obfs": "salamander"})
         self.assertNotIn("obfs", hy_bad)
@@ -263,7 +198,6 @@ class CloudAggregateTests(unittest.TestCase):
         vm_n = bca.clean_base_node({"name": "vm", "type": "vmess", "server": "1.2.3.4", "port": 443, "uuid": "04812b68-47ad-48ee-b96d-ab9127679634"})
         self.assertEqual(vm_n["cipher"], "auto")
         self.assertEqual(vm_n["alterId"], "0")
-
     def test_null_fields_stripped_from_provider_payloads_for_mihomo(self):
         raw = {'name': 'null-test', 'type': 'vmess', 'server': '1.2.3.4', 'port': 443, 'uuid': '04812b68-47ad-48ee-b96d-ab9127679634', 'cipher': 'auto', 'alterId': 0, 'network': 'ws', 'ws-opts': {'path': '/ws', 'headers': {'Host': None, 'X-Keep': 'yes'}}, 'auth': None, 'sni': None}
         cleaned = bca.clean_base_node(raw)
@@ -281,6 +215,137 @@ class CloudAggregateTests(unittest.TestCase):
         for pdef in cfg["proxy-providers"].values():
             for item in pdef["payload"]:
                 assert_no_none(item)
+    def test_fresh_real_exit_country_beats_geoip_and_relabels_node(self):
+        from unittest.mock import patch
+        import build_flclash_aggregate as base
+        raw = {"name": "新加坡 relay", "type": "ss", "server": "203.0.113.7", "port": 8388, "cipher": "aes-256-gcm", "password": "p"}
+        key = base.node_key(bca.clean_base_node(raw))
+        rows = {key: {"alive": True, "exit_ip": "198.51.100.9", "country": "MY", "checked_at": __import__("time").time(), "rtt_ms": 20}}
+        with patch.object(bca.GeoClassifier, "prepare", lambda self, hosts: None), patch.object(bca.GeoClassifier, "lookup_ip", lambda self, ip: "SG"):
+            cfg = bca.build_from_documents([({"key": "s", "label": "S"}, {"proxies": [raw]}, "test")], rows)
+        self.assertEqual(len(cfg["proxies"]), 1)
+        self.assertTrue(cfg["proxies"][0]["name"].startswith("[MY] "))
+        groups = {g["name"]: g for g in cfg["proxy-groups"]}
+        self.assertNotIn("🇸🇬 新加坡", groups)
+        self.assertEqual(groups["🇲🇾 马来西亚"]["proxies"][0], "🇲🇾 马来西亚 · 自动选择")
+    def test_residential_exit_country_is_also_corrected(self):
+        from unittest.mock import patch
+        import build_flclash_aggregate as base
+        raw = {"name": "🏠 [SG] 住宅测试", "type": "ss", "server": "203.0.113.8", "port": 8388, "cipher": "aes-256-gcm", "password": "p"}
+        key = base.node_key(bca.clean_base_node(raw))
+        rows = {key: {"alive": True, "exit_ip": "198.51.100.8", "country": "MY", "checked_at": __import__("time").time(), "rtt_ms": 30}}
+        with patch.object(bca.GeoClassifier, "prepare", lambda self, hosts: None), patch.object(bca.GeoClassifier, "lookup_ip", lambda self, ip: "SG"):
+            cfg = bca.build_from_documents([({"key": "r", "label": "R", "residential": True}, {"proxies": [raw]}, "test")], rows)
+        self.assertTrue(cfg["proxies"][0]["name"].startswith("🏠 [MY] "))
+        groups = {g["name"]: g for g in cfg["proxy-groups"]}
+        self.assertNotIn("🏠 新加坡", groups)
+        self.assertTrue(any(n["name"].startswith("🏠 [MY] ") for p in cfg["proxy-providers"].values() for n in p["payload"]))
+    def test_auto_pool_excludes_unverified_and_country_mismatch_but_manual_keeps_all(self):
+        from unittest.mock import patch
+        import build_flclash_aggregate as base
+        now = __import__("time").time()
+        raw = [
+            {"name": "新加坡 A", "type": "ss", "server": "203.0.113.11", "port": 8388, "cipher": "aes-256-gcm", "password": "a"},
+            {"name": "新加坡 B", "type": "ss", "server": "203.0.113.12", "port": 8388, "cipher": "aes-256-gcm", "password": "b"},
+            {"name": "新加坡 C", "type": "ss", "server": "203.0.113.13", "port": 8388, "cipher": "aes-256-gcm", "password": "c"},
+        ]
+        rows = {}
+        for n, cc, rtt in zip(raw, ["MY", "SG", "SG"], [1, 300, 200]):
+            rows[base.node_key(bca.clean_base_node(n))] = dual_row(cc, rtt=rtt)
+        with patch.object(bca.GeoClassifier, "prepare", lambda self, hosts: None), patch.object(bca.GeoClassifier, "lookup_ip", lambda self, ip: "SG"):
+            cfg = bca.build_from_documents([({"key": "s", "label": "S"}, {"proxies": raw}, "test")], rows)
+        bca.validate_cloud_layout(cfg)
+        groups = {g["name"]: g for g in cfg["proxy-groups"]}
+        self.assertEqual(len(groups["🇸🇬 新加坡"]["proxies"]), 3)
+        self.assertEqual(len(groups["🇲🇾 马来西亚"]["proxies"]), 2)
+        auto = groups["🇸🇬 新加坡 · 自动选择"]
+        import re
+        members = [n["name"] for pn in auto["use"] for n in cfg["proxy-providers"][pn]["payload"] if re.search(auto.get("filter", ""), n["name"])]
+        self.assertEqual(len(members), 2)
+        self.assertTrue(all(n.startswith("[SG] ") for n in members))
+        self.assertIn("200", str(rows))
+        self.assertEqual(auto["tolerance"], 0)
+        self.assertFalse(auto.get("fixed"))
+    def test_old_positive_country_is_not_used_for_auto_pool(self):
+        row = dual_row("MY", age=bca.EXIT_AUDIT_TTL_SECONDS + 1)
+        self.assertEqual(bca.verified_exit_country(row), "")
+        self.assertEqual(bca.verified_auto_country(row), "")
 
+    def test_dual_source_same_country_can_auto_select_lowest_delay(self):
+        import build_flclash_aggregate as base
+        raw = [
+            {"name": f"新加坡 {i}", "type": "ss", "server": f"203.0.113.{20+i}", "port": 8388, "cipher": "aes-256-gcm", "password": "p"}
+            for i in range(3)
+        ]
+        rows = {base.node_key(bca.clean_base_node(n)): dual_row("SG", rtt=rtt)
+                for n, rtt in zip(raw, (500, 80, 200))}
+        cfg = bca.build_from_documents([({"key": "s", "label": "S"}, {"proxies": raw}, "test")], rows)
+        groups = {g["name"]: g for g in cfg["proxy-groups"]}
+        auto = groups["🇸🇬 新加坡 · 自动选择"]
+        first = cfg["proxy-providers"][auto["use"][0]]["payload"][0]["name"]
+        self.assertEqual(first, groups["🇸🇬 新加坡"]["proxies"][1])
+        self.assertEqual(first, cfg["proxies"][1]["name"])
+        self.assertEqual(bca.verified_auto_country(next(v for v in rows.values() if v["rtt_ms"] == 80)), "SG")
+
+    def test_country_disagreement_never_enters_any_auto_pool_but_node_is_kept(self):
+        import build_flclash_aggregate as base
+        from unittest.mock import patch
+        raw = [
+            {"name": "新加坡争议", "type": "ss", "server": "203.0.113.30", "port": 8388, "cipher": "aes-256-gcm", "password": "a"},
+            {"name": "新加坡确认", "type": "ss", "server": "203.0.113.31", "port": 8388, "cipher": "aes-256-gcm", "password": "b"},
+        ]
+        rows = {
+            base.node_key(bca.clean_base_node(raw[0])): disputed_row("SG", "MY"),
+            base.node_key(bca.clean_base_node(raw[1])): dual_row("SG", rtt=200),
+        }
+        with patch.object(bca.GeoClassifier, "prepare", lambda self, hosts: None), patch.object(bca.GeoClassifier, "lookup_ip", lambda self, ip: "SG"):
+            cfg = bca.build_from_documents([({"key": "s", "label": "S"}, {"proxies": raw}, "test")], rows)
+        self.assertEqual(len(cfg["proxies"]), 2)
+        groups = {g["name"]: g for g in cfg["proxy-groups"]}
+        auto_members = [n for pn in groups["🚀 自动选择"]["use"] for n in cfg["proxy-providers"][pn]["payload"]]
+        self.assertEqual(len(auto_members), 1)
+        self.assertTrue(auto_members[0]["name"].startswith("[SG] "))
+        self.assertEqual(groups["🇸🇬 新加坡"]["proxies"][1:], [auto_members[0]["name"]])
+        self.assertEqual(bca.verified_auto_country(next(iter(rows.values()))), "")
+
+    def test_residential_disagreement_is_not_auto_selected(self):
+        import build_flclash_aggregate as base
+        raw = [
+            {"name": "日本家宽争议", "type": "ss", "server": "203.0.113.40", "port": 8388, "cipher": "aes-256-gcm", "password": "a"},
+            {"name": "日本家宽确认", "type": "ss", "server": "203.0.113.41", "port": 8388, "cipher": "aes-256-gcm", "password": "b"},
+        ]
+        rows = {
+            base.node_key(bca.clean_base_node(raw[0])): disputed_row("JP", "US"),
+            base.node_key(bca.clean_base_node(raw[1])): dual_row("JP", rtt=90),
+        }
+        cfg = bca.build_from_documents([({"key": "r", "label": "R", "residential": True}, {"proxies": raw}, "test")], rows)
+        providers = cfg["proxy-providers"]
+        pool = providers["pool_res_auto"]["payload"]
+        self.assertEqual(len(pool), 1)
+        self.assertTrue(pool[0]["name"].startswith("🏠 [JP] "))
+        self.assertEqual(len(cfg["proxies"]), 2)
+
+    def test_residential_country_without_verified_members_fails_closed(self):
+        raw = {"name": "台湾家宽未确认", "type": "ss", "server": "203.0.113.49", "port": 8388, "cipher": "aes-256-gcm", "password": "p"}
+        cfg = bca.build_from_documents([({"key": "r", "label": "R", "residential": True}, {"proxies": [raw]}, "test")], {})
+        groups = {g["name"]: g for g in cfg["proxy-groups"]}
+        auto = groups["🏠 台灣 · 自动选择"]
+        self.assertEqual(auto["type"], "select")
+        self.assertEqual(auto["proxies"], ["REJECT"])
+        self.assertEqual(len(groups["🏠 台灣"]["proxies"]), 2)
+
+    def test_latest_disagreement_replaces_old_success_without_merging_probes(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        key = "connection-key"
+        with TemporaryDirectory() as td:
+            cache = Path(td) / "audit.json"
+            old = dual_row("SG", age=100)
+            new = disputed_row("SG", "MY", age=0)
+            bca.merge_audit_cache(cache, {key: old}, {key: new})
+            import json
+            saved = json.loads(cache.read_text(encoding="utf-8"))
+            self.assertEqual(saved[key]["country_status"], "disagreement")
+            self.assertEqual(bca.verified_auto_country(saved[key]), "")
 if __name__ == "__main__":
     unittest.main()

@@ -254,6 +254,27 @@ def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
     started = time.time()
     source_docs, branch_snaps = read_local_source_snapshots()
     audit_rows = bca.load_audit_rows()
+    # Refresh uncached/stale connections in an isolated local core. This writes
+    # only our audit cache, never original profiles, DB, TUN, or active core.
+    if os.environ.get("SKIP_LOCAL_EXIT_AUDIT") != "1":
+        unique: dict[str, dict] = {}
+        for _source, doc, _tag in source_docs:
+            for raw in doc.get("proxies") or []:
+                if not isinstance(raw, dict) or bca.is_info_entry(raw):
+                    continue
+                node = bca.clean_base_node(raw)
+                unique.setdefault(bca.build.node_key(node), node)
+        ordered = sorted(unique.items(), key=lambda kv: bca.audit_candidate_sort_key(kv, audit_rows))
+        runtime = REPO.parent / "local-runtime"
+        sys.path.insert(0, str(runtime))
+        import pool_engine as pe
+        refreshed = pe._run_native_audit(
+            ordered, pe.PUBLIC_AUDIT_CACHE, pe.PUBLIC_DNS_CACHE,
+            budget=int(os.environ.get("LOCAL_EXIT_AUDIT_BUDGET", "3000")),
+            consensus=True,
+        )
+        bca.merge_audit_cache(REPO / "exit-audit-cache.json", audit_rows, refreshed)
+        audit_rows = bca.load_audit_rows()
     cfg = bca.build_from_documents(source_docs, audit_rows, geo_cache_dir=REPO / ".cache")
     info = bca.validate_cloud_layout(cfg)
     # Hard gate: verify NO real node from any of the source snapshots is missing in cloud yaml.

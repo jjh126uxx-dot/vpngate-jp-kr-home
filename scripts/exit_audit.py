@@ -30,6 +30,8 @@ from typing import Any, Callable
 
 import yaml
 
+from exit_consensus import evidence_row, observation
+
 CACHE_TTL_SECONDS = 72 * 3600
 NEGATIVE_TTL_SECONDS = 12 * 3600
 # Upstream Mihomo does not implement OpenVPN outbounds (FlClash's fork does).
@@ -225,6 +227,7 @@ class ExitAuditor:
         cache_ttl: float = CACHE_TTL_SECONDS,
         negative_ttl: float = NEGATIVE_TTL_SECONDS,
         echo_url: str = "http://ip-api.com/json/",
+        echo_urls: list[str] | tuple[str, ...] | None = None,
         logger: Callable[[str], None] | None = None,
         **kwargs: Any,
     ) -> None:
@@ -238,6 +241,7 @@ class ExitAuditor:
         self.cache_ttl = float(cache_ttl)
         self.negative_ttl = float(negative_ttl)
         self.echo_url = echo_url
+        self.echo_urls = list(echo_urls or (echo_url,))
         self.log = logger or (lambda msg: print(f"[audit] {msg}", flush=True))
         self._lock = threading.Lock()
 
@@ -266,6 +270,11 @@ class ExitAuditor:
             return False
         age = now - float(row.get("checked_at", 0))
         if row.get("alive") and row.get("country"):
+            if len(self.echo_urls) >= 2:
+                observations = row.get("observations") or {}
+                valid = sum(1 for o in observations.values() if o.get("alive") and o.get("country") and o.get("exit_ip"))
+                if valid < 2:
+                    return False
             return age < self.cache_ttl
         return age < self.negative_ttl
 
@@ -417,15 +426,11 @@ class ExitAuditor:
             echo_url = self.echo_url
 
             def _worker(i: int) -> tuple[str, dict[str, Any]]:
-                r = self._fetch_via_port(ports[i], echo_url, self.timeout)
-                return batch[i][0], {
-                    "country": r.get("country") or "",
-                    "exit_ip": r.get("exit_ip"),
-                    "rtt_ms": r.get("rtt_ms"),
-                    "alive": bool(r.get("alive")),
-                    "checked_at": checked_at,
-                    "probe": "mihomo-http-listener",
-                }
+                observed = {}
+                for url in self.echo_urls:
+                    r = self._fetch_via_port(ports[i], url, self.timeout)
+                    observed[url] = observation(url, r, checked_at)
+                return batch[i][0], evidence_row(observed, checked_at, "mihomo-http-listener")
 
             with concurrent.futures.ThreadPoolExecutor(max_workers=self.workers) as pool:
                 return dict(pool.map(_worker, range(len(batch))))
