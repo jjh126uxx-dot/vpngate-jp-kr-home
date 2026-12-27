@@ -306,6 +306,41 @@ def push_atomic_release(yaml_text: str, audit_rows: dict[str, dict], info: dict)
             time.sleep(2 + attempt * 2)
     raise RuntimeError(f"atomic cloud release failed without overwriting concurrent main: {last_error}")
 
+
+def public_cache_status() -> dict[str, dict[str, Any]]:
+    """Observe all three fixed public URLs after a release.
+
+    A successful purge request does not prove jsDelivr's testing-only
+    Cloudflare hostname invalidated its independent cached copy. Persist the
+    bytes and caching headers instead of claiming that all three are current.
+    This is a bounded best-effort observation, not a second publishing step.
+    """
+    urls = {
+        "raw": CLOUD_URL,
+        "cdn": f"https://cdn.jsdelivr.net/gh/{REPO_OWNER}/{REPO_NAME}@main/cloud-aggregate.yaml",
+        "testingcf": f"https://testingcf.jsdelivr.net/gh/{REPO_OWNER}/{REPO_NAME}@main/cloud-aggregate.yaml",
+    }
+    observed: dict[str, dict[str, Any]] = {}
+    for name, url in urls.items():
+        try:
+            request = urllib.request.Request(url, headers={"User-Agent": "FlClash-Cloud-Sync"})
+            with urllib.request.urlopen(request, timeout=60) as response:
+                payload = response.read()
+                headers = response.headers
+            observed[name] = {
+                "url": url,
+                "reachable": True,
+                "bytes": len(payload),
+                "sha256": hashlib.sha256(payload).hexdigest(),
+                "age": headers.get("Age"),
+                "cf_cache_status": headers.get("cf-cache-status"),
+                "cache_status_known_only": True,
+            }
+        except Exception as exc:
+            observed[name] = {"url": url, "reachable": False, "error": str(exc)[:300]}
+    return observed
+
+
 def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
     started = time.time()
     source_docs, branch_snaps = read_local_source_snapshots()
@@ -399,9 +434,12 @@ def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
         purge_req = urllib.request.Request(purge_url, headers={"User-Agent": "FlClash-Cloud-Sync"})
         with urllib.request.urlopen(purge_req, timeout=20) as pr:
             _ = pr.read()
-        log("purged jsDelivr CDN cache")
+        log("jsDelivr purge accepted; testingcf still requires byte-level cache observation")
     except Exception as exc:
         log("jsDelivr purge non-fatal: " + str(exc))
+
+    result["public_cache_status"] = public_cache_status()
+    log("public cache observation: " + json.dumps(result["public_cache_status"], ensure_ascii=False))
 
     push_snapshots_branch(branch_snaps)
     result["snapshots_pushed"] = True

@@ -1,6 +1,7 @@
 import base64
 import json
 import unittest
+from unittest.mock import MagicMock
 from unittest.mock import patch
 
 import sync_cloud_from_local as sync
@@ -68,6 +69,20 @@ class AtomicCloudReleaseTests(unittest.TestCase):
             commit = sync.push_atomic_release(self.yaml, self.rows, {"total_inline_nodes": 1})
         self.assertEqual(commit, "release2")
         self.assertEqual(self.force_values, [False, False])
+
+    def test_testingcf_is_observed_not_assumed_purged(self):
+        response = MagicMock()
+        response.read.return_value = b"cached-yaml"
+        response.headers = {"Age": "17805", "cf-cache-status": "HIT"}
+        context = MagicMock()
+        context.__enter__.return_value = response
+        context.__exit__.return_value = False
+        with patch.object(sync.urllib.request, "urlopen", return_value=context):
+            status = sync.public_cache_status()
+        self.assertEqual(set(status), {"raw", "cdn", "testingcf"})
+        self.assertEqual(status["testingcf"]["age"], "17805")
+        self.assertTrue(status["testingcf"]["cache_status_known_only"])
+        self.assertNotIn("purged", status["testingcf"])
 
 
 if __name__ == "__main__":
