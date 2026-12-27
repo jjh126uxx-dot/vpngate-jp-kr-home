@@ -20,6 +20,17 @@ proxy-providers:
       interval: 0
       timeout: 2500
       lazy: true
+  pool_auto_CN:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_CN.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
   pool_CN:
     type: http
     url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_CN.yaml
@@ -1865,6 +1876,7 @@ proxy-groups:
   lazy: true
   use:
   - pool_top
+  - pool_auto_CN
   - pool_CN
   - pool_TW
   - pool_auto_HK
@@ -2043,12 +2055,17 @@ proxy-groups:
   empty-fallback: REJECT
   hidden: true
 - name: 🇨🇳 中国 · 自动选择
-  type: select
-  proxies:
-  - REJECT
-  interval: 0
+  type: url-test
+  use:
+  - pool_auto_CN
+  interval: 86400
   timeout: 2500
+  tolerance: 0
+  max-failed-times: 100
   lazy: true
+  empty-fallback: REJECT
+  filter: '^\[CN\]\ '
+  hidden: true
 - name: 🇨🇳 中国
   type: select
   proxies:
@@ -2057,6 +2074,7 @@ proxy-groups:
   timeout: 2500
   lazy: true
   use:
+  - pool_auto_CN
   - pool_top
   - pool_CN
   - pool_all_rest

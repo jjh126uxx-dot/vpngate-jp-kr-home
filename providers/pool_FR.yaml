@@ -2640,6 +2640,22 @@ proxies:
   client-fingerprint: random
   network: tcp
   cipher: auto
+- encryption: none
+  network: ws
+  packet-encoding: xudp
+  port: 80
+  server: OV-France1.09vpn.com
+  skip-cert-verify: false
+  tls: false
+  type: vless
+  udp: true
+  uuid: 25f86cb1-2140-4085-abcb-c3a0ea7a4be0
+  ws-opts:
+    headers:
+      Host: OV-France1.09vpn.com
+    path: /vless/
+  name: '[FR] 17-anaer | 法国 346 · eae90b'
+  cipher: auto
 - name: '[FR] 32-0xradikal | FR | 4E40FD · 5d0426'
   server: 38.109.228.180
   port: 1270
@@ -3722,22 +3738,6 @@ proxies:
   type: hysteria
   up: 20Mbps
   protocol: udp
-- encryption: none
-  network: ws
-  packet-encoding: xudp
-  port: 80
-  server: OV-France1.09vpn.com
-  skip-cert-verify: false
-  tls: false
-  type: vless
-  udp: true
-  uuid: 25f86cb1-2140-4085-abcb-c3a0ea7a4be0
-  ws-opts:
-    headers:
-      Host: OV-France1.09vpn.com
-    path: /vless/
-  name: '[FR] 17-anaer | 法国 346 · eae90b'
-  cipher: auto
 - name: '[FR] 32-0xradikal | FR | A39B2C · d023e1'
   server: 38.109.228.142
   port: 52014
