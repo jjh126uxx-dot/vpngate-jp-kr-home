@@ -319,6 +319,15 @@ class CloudAggregateTests(unittest.TestCase):
         changed = advance_stability(first, second)
         self.assertEqual(bca.verified_auto_country(changed), "")
 
+    def test_first_round_pending_precedes_old_pending_on_second_pass(self):
+        just_measured = single_round("SG", age=0)
+        old_pending = evidence_row(just_measured["observations"], NOW - 300, "test")
+        old_pending.pop("stability_history", None)
+        items = [("old", {"name": "SG old"}), ("new", {"name": "SG new"})]
+        rows = {"old": old_pending, "new": just_measured}
+        ordered = sorted(items, key=lambda kv: bca.audit_candidate_sort_key(kv, rows))
+        self.assertEqual([x[0] for x in ordered], ["new", "old"])
+
     def test_out_of_order_old_success_cannot_resurrect_revoked_route(self):
         latest = single_round("MY", ip="104.28.237.52")
         old = single_round("US", ip="104.28.201.158", age=300)

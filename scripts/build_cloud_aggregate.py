@@ -88,7 +88,11 @@ def audit_candidate_sort_key(pair: tuple[str, dict], rows: dict[str, dict]) -> t
     pending = bool(consensus_country(row, ttl=AUTO_AUDIT_TTL_SECONDS)) and (not named or named == actual)
     dynamic = dynamic_exit_ip(str(row.get("exit_ip") or ""))
     mismatch = bool(named and actual and named != actual)
-    return (0 if trusted else 4 if dynamic else 1 if pending else 2 if mismatch or key not in rows else 3, checked, key)
+    has_first_round = bool(row.get("stability_history")) and not row.get("history_stripped_for_auto")
+    # The second pass must revisit the nodes just measured by the first pass.
+    # Otherwise thousands of older pending cache rows can consume the whole
+    # budget before any new first-round candidate gets its stability recheck.
+    return (0 if trusted else 1 if has_first_round else 5 if dynamic else 2 if pending else 3 if mismatch or key not in rows else 4, checked, key)
 def merge_audit_cache(cache_file: Path, rows: dict[str, dict], results: dict[str, dict]) -> None:
     merged = dict(rows)
     # Replace the whole evidence record. A fresh negative/disagreement must
