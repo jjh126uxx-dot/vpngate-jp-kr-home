@@ -1,40 +1,4 @@
 proxies:
-- name: '[KR] 32-0xradikal | KR | D688D6 · e6e5bb'
-  server: 203.227.191.97
-  port: 443
-  type: vless
-  uuid: a816c16c-e49c-4504-b57c-8b984ba79c65
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: www.apple.com
-  reality-opts:
-    public-key: Q_N-kqitydYrE6X3Z4luYHH2YFpE1aIK8sd9hcOP03w
-    short-id: 48a23b8e56c6a285
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
-- name: '[KR] 32-0xradikal | KR | 509C35 · e8bc62'
-  server: 141.164.34.105
-  port: 8443
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: adfstat.yandex.ru
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: random
-  network: tcp
-  cipher: auto
-- name: '[KR] 25-shuaidaoya | KR²_1 | GPT | X | History · b41035'
-  port: 1090
-  server: 121.169.46.116
-  tls: false
-  type: socks5
-  username: T2clM0QlM0Q6
 - name: '[KR] 18-jiedianshouce | node-091 · e7591d'
   server: 89.19.49.175
   port: 443
@@ -65,6 +29,27 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[KR] 11-f0rc3run | KR · Seoul · Shadowsocks · | 312 · d8073a'
+  type: ss
+  server: 158.247.233.85
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[KR] 31-ghafas | 10 · d8073a'
+  type: ss
+  server: 158.247.233.85
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[KR] 32-0xradikal | KR | F92BBA · d8073a'
+  server: 158.247.233.85
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 - name: '[KR] 07-passionsu-su | D hos · fc3cc7'
   port: 1080
   server: 183.106.215.208
@@ -85,12 +70,6 @@ proxies:
   port: 1080
   server: 183.106.215.208
   type: socks5
-  udp: true
-- name: '[KR] 37-xifan001 | 机房 P78 | KR - zhuhai.uk · dbd8e0'
-  type: socks5
-  server: 121.169.46.116
-  port: 1090
-  username: VDJjbE0wUWxNMFE2Og==
   udp: true
 - name: '[KR] 31-ghafas | 韩国 · 132036'
   type: ss
@@ -121,6 +100,19 @@ proxies:
   sni: 43.200.1.210
   skip-cert-verify: true
   udp: true
+- name: '[KR] 11-f0rc3run | KR · Seoul · Vmess · | 268 · e83431'
+  type: vmess
+  server: 217.142.138.61
+  port: 80
+  uuid: ac1b933d-afff-4487-93ef-f57130a55dff
+  alterId: '0'
+  cipher: auto
+  udp: true
+  network: http
+  http-opts:
+    method: GET
+    path:
+    - /
 - name: '[KR] 12-nostalume | HYSTERIA2 · au1rxx-clash · af8319'
   type: hysteria2
   server: 132.226.226.189

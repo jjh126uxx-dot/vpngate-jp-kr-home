@@ -99,13 +99,6 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: aduB9HGxQHjA2SBMRjkHX6
   udp: true
-- name: '[ZA] 11-f0rc3run | ZA · Johannesburg · Shadowsocks · | 842 · ae32df'
-  type: ss
-  server: 217.217.207.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - cipher: aes-256-gcm
   name: '[ZA] 07-passionsu-su | [ermaozi] ZA_1 · c5553e'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -141,6 +134,13 @@ proxies:
   server: 217.217.207.18
   type: ss
   udp: true
+- name: '[ZA] 11-f0rc3run | ZA · Johannesburg · Shadowsocks · | 842 · ae32df'
+  type: ss
+  server: 217.217.207.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 - name: '[ZA] 32-0xradikal | ZA | 490361 · 94429e'
   server: 217.217.207.7
   port: 52014
@@ -156,16 +156,6 @@ proxies:
   client-fingerprint: firefox
   network: tcp
   cipher: auto
-- name: '[ZA] 11-f0rc3run | ZA · Johannesburg · Vmess · | 850 · 908741'
-  type: vmess
-  server: 217.217.207.15
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
 - name: '[ZA] 32-0xradikal | ZA | 6478D4 · 3b5c1c'
   server: 102.209.116.7
   port: 52014
@@ -181,27 +171,6 @@ proxies:
   client-fingerprint: random
   network: tcp
   cipher: auto
-- alterId: '0'
-  cipher: auto
-  network: tcp
-  port: 1270
-  server: 217.217.207.8
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  name: '[ZA] 17-anaer | 南非 003 · 143a63'
-- name: '[ZA] 32-0xradikal | ZA | 282160 · b28593'
-  server: 217.217.207.15
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
 - name: '[ZA] 32-0xradikal | ZA | EBA772 · 6298cb'
   server: 217.217.207.16
   port: 52014
@@ -227,9 +196,19 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[ZA] 32-0xradikal | ZA | 664A3B · 29d400'
-  server: 217.217.207.6
-  port: 11371
+- alterId: '0'
+  cipher: auto
+  network: tcp
+  port: 1270
+  server: 217.217.207.8
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  name: '[ZA] 17-anaer | 南非 003 · 143a63'
+- name: '[ZA] 32-0xradikal | ZA | 南非69D2 · 97ef1b'
+  server: 217.217.207.17
+  port: 1270
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
@@ -238,9 +217,19 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[ZA] 32-0xradikal | ZA | 南非69D2 · 97ef1b'
-  server: 217.217.207.17
-  port: 1270
+- name: '[ZA] 11-f0rc3run | ZA · Johannesburg · Vmess · | 850 · 908741'
+  type: vmess
+  server: 217.217.207.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[ZA] 32-0xradikal | ZA | 664A3B · 29d400'
+  server: 217.217.207.6
+  port: 11371
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
@@ -282,3 +271,14 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[ZA] 32-0xradikal | ZA | 282160 · b28593'
+  server: 217.217.207.15
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp

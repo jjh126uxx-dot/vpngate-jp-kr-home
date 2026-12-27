@@ -2548,7 +2548,6 @@ proxy-groups:
 - name: 🇳🇿 新西兰 · 自动选择
   type: url-test
   use:
-  - pool_top
   - pool_auto_NZ
   interval: 86400
   timeout: 2500
@@ -2566,14 +2565,15 @@ proxy-groups:
   timeout: 2500
   lazy: true
   use:
-  - pool_top
   - pool_auto_NZ
+  - pool_top
   - pool_NZ
   - pool_all_rest
   filter: '^\[NZ\]\ '
 - name: 🇬🇧 英国 · 自动选择
   type: url-test
   use:
+  - pool_top
   - pool_auto_GB
   interval: 86400
   timeout: 2500
@@ -2591,8 +2591,8 @@ proxy-groups:
   timeout: 2500
   lazy: true
   use:
-  - pool_auto_GB
   - pool_top
+  - pool_auto_GB
   - pool_GB
   - pool_all_rest
   filter: '^\[GB\]\ '
