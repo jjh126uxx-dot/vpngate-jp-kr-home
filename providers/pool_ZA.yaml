@@ -14,13 +14,32 @@ proxies:
   client-fingerprint: firefox
   network: tcp
   cipher: auto
-- name: '[ZA] 24-share-daily | ZA-HTTP-02 · 108073'
-  type: http
-  server: 197.242.155.133
-  port: 443
+- name: '[ZA] 32-0xradikal | ZA | D80655 · 56f205'
+  server: 217.217.207.8
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
   udp: true
   tls: true
-  skip-cert-verify: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[ZA] 32-0xradikal | ZA | D16A62 · c0bc20'
+  server: 129.232.175.90
+  port: 8443
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[ZA] 11-f0rc3run | ZA · Johannesburg · Shadowsocks · | 843 · 14f1e3'
   type: ss
   server: 102.133.165.160
@@ -64,6 +83,13 @@ proxies:
       Host: 4fc128ce-4845-11f0-a948-6a75f667b472.ShomaParvazRoYadetonNist-BypassIsHere.lat
     path: /4fc128ce-4845-11f0-a948-6a75f667b472?ed=2365
   name: '[ZA] 17-anaer | 南非 001 · 249134'
+- name: '[ZA] 24-share-daily | ZA-HTTP-02 · 108073'
+  type: http
+  server: 197.242.155.133
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
 - alpn:
   - h2
   name: '[ZA] 25-shuaidaoya | ZA²_1 | 0% | GPT⁺ | 南非-南非 | 南非 | D+ | X · 18d4bf'

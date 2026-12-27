@@ -33,28 +33,10 @@ proxies:
   type: ss
   cipher: rc4-md5
   password: 14fFPrbezE3HDZzsMOr6
-- name: '[CA] 21-auuuu4 | CAP-01 static · e0e0cc'
-  type: hysteria2
-  server: 66.70.179.198
-  port: 8447
-  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: KCxd7iT2uwrrWvLM
 - name: '[CA] 21-auuuu4 | CAP-01 static #2 · e0b5ad'
   type: hysteria2
   server: 66.70.179.198
   port: 8445
-  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: KCxd7iT2uwrrWvLM
-- name: '[CA] 21-auuuu4 | CAP-01 static #5 · 005aec'
-  type: hysteria2
-  server: 66.70.179.198
-  port: 8444
   password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
   sni: vpn.local
   skip-cert-verify: true
@@ -197,6 +179,35 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[CA] 38-billow001 | CA | C156FB · 97bcd3'
+  type: vmess
+  server: 178.93.212.51
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- name: '[CA] 21-auuuu4 | CAP-01 static · e0e0cc'
+  type: hysteria2
+  server: 66.70.179.198
+  port: 8447
+  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: KCxd7iT2uwrrWvLM
+- name: '[CA] 38-billow001 | CA | 加拿大5145 · e2a2a3'
+  type: vmess
+  server: 178.93.212.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
 - name: '[CA] 38-billow001 | CA | 7B3D71 · 014fde'
   type: vmess
   server: 178.93.212.15
@@ -355,22 +366,6 @@ proxies:
   port: 19999
   server: 178.93.212.153
   type: ss
-- name: '[CA] 31-ghafas | 13 · e222f0'
-  type: vmess
-  server: 134.195.196.211
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: '0'
-  cipher: auto
-  tls: false
-- name: '[CA] 31-ghafas | 14 · 429deb'
-  type: vmess
-  server: 23.162.200.198
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: '0'
-  cipher: auto
-  tls: false
 - name: '[CA] 32-0xradikal | CA | 1C036B · 14a0e7'
   server: 178.93.212.153
   port: 19999
@@ -391,15 +386,17 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[CA] 12-nostalume | VMESS · au1rxx-v2ray · 1b729e'
+- name: '[CA] 32-0xradikal | CA | F6B9F9 · 6bf4a9'
+  server: 178.93.212.150
+  port: 11371
   type: vmess
-  server: 134.195.196.211
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
   network: tcp
-  servername: '@proxyvpn11'
 - name: '[CA] 05-looomix | CA-SS-474 · 89c14a'
   type: ss
   server: 178.93.212.225
@@ -443,3 +440,10 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
+- name: '[CA] 32-0xradikal | CA | B6E061 · 89c14a'
+  server: 178.93.212.225
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true

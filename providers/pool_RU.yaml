@@ -30,6 +30,22 @@ proxies:
       Host: cdn.playremote.stream
     path: /session-ws
   cipher: auto
+- alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  name: '[RU] 30-yy1588133 | U ukn[ ] · 1b9ecd'
+  network: ws
+  port: 443
+  server: cdn.playremote.stream
+  servername: cdn.playremote.stream
+  tls: true
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
+  ws-opts:
+    headers:
+      Host: cdn.playremote.stream
+    path: /session-ws
+  cipher: auto
 - name: '[RU] 10-komeiji6 | 俄罗斯 | 非代理·广播 | 02 · 78f1bd'
   type: vless
   server: 168.113.187.116
@@ -548,22 +564,6 @@ proxies:
   port: 41697
   server: 31.77.143.194
   type: ss
-- alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  name: '[RU] 30-yy1588133 | U ukn[ ] · 1b9ecd'
-  network: ws
-  port: 443
-  server: cdn.playremote.stream
-  servername: cdn.playremote.stream
-  tls: true
-  type: vless
-  uuid: 00000000-0000-0001-0000-000000000000
-  ws-opts:
-    headers:
-      Host: cdn.playremote.stream
-    path: /session-ws
-  cipher: auto
 - client-fingerprint: qq
   flow: xtls-rprx-vision
   name: '[RU] 30-yy1588133 | U ukn[ ] · 91220e'
@@ -834,22 +834,6 @@ proxies:
     path: /session-ws
     headers:
       Host: cdn.playremote.stream
-  cipher: auto
-- type: vless
-  name: '[RU] 36-yugezhang27 | 俄罗斯_youtube@资源分享师_145 · 9da78a'
-  server: lists.soloramtin.cyou
-  port: 443
-  uuid: 67eb6b17-7797-4ded-bf52-423c4c5f6cbd
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: www.foxsports.com
-  sni: www.foxsports.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: G7bpUPFSW28-oE6ff8qZac1_apU6PiJ-GHmi7tAPDSY
-    short-id: 91af08b1ce1f
   cipher: auto
 - type: vless
   name: '[RU] 36-yugezhang27 | 俄罗斯_youtube@资源分享师_177 · 7173c4'

@@ -1,4 +1,34 @@
 proxies:
+- name: '[IE] 32-0xradikal | IE | 786855 · e052b5'
+  server: 151.245.149.7
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[IE] 32-0xradikal | IE | 68B0D5 · fcc678'
+  server: 149.33.28.231
+  port: 443
+  type: vless
+  uuid: c2b8afb8-4421-4dd6-acc4-4000d6a9378d
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.ubuntu.com
+  reality-opts:
+    public-key: eySQ9gQm-PivYVMlgvYkU46HSN4wBIGlbaEjh9RI9TU
+    short-id: 6a6680c01e3f601a
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[IE] 14-peasoft | vless-IE-1... · 7444de'
   port: 443
   server: aws32-6220.ir-learn.com
@@ -175,6 +205,20 @@ proxies:
   cipher: 2022-blake3-chacha20-poly1305
   password: I93wFuJExzHqGU4ITlMnP2hBDGdPKfbySEzIc8bW2qY=
   udp: true
+- name: '[IE] 31-ghafas | 爱尔兰 · 1f383d'
+  type: vless
+  server: aws14-9484.ir-learn.com
+  port: 443
+  uuid: 50a6b5fc-c9f5-47f3-a419-d5f130afc5d9
+  network: ws
+  tls: true
+  ws-opts:
+    path: /Cpanel/Api/Logs/key=y9vfh21uzkfvkfxtlfcss1mluazir9oayifp75107obquqkjrtf9zgz3m4h97dji
+  servername: aws14-9484.ir-learn.com
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  cipher: auto
 - name: '[IE] 31-ghafas | 爱尔兰 · 24d1df'
   type: ss
   server: 34.240.116.173
@@ -289,4 +333,19 @@ proxies:
     path: /Cpanel/Api/Logs/key=pk3lsvv98szjmzteqek4smpkdb6eghc3t74daurnxvxymmwud6aktlnsaictobai
     headers:
       Host: aws50-3e74.ir-learn.com
+  cipher: auto
+- name: '[IE] 32-0xradikal | IE | FC7A8C · b3e11e'
+  server: 3.248.159.87
+  port: 443
+  type: vless
+  uuid: 50a6b5fc-c9f5-47f3-a419-d5f130afc5d9
+  udp: true
+  tls: true
+  servername: aws14-9484.ir-learn.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /Cpanel/Api/Logs/key=y9vfh21uzkfvkfxtlfcss1mluazir9oayifp75107obquqkjrtf9zgz3m4h97dji
+    headers:
+      Host: aws14-9484.ir-learn.com
   cipher: auto

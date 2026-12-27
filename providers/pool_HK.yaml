@@ -1,18 +1,94 @@
 proxies:
-- name: '[HK] 39-lanzm | 94 · 81b816'
-  server: 38.207.142.92
-  port: 3443
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: woHsND8gRnonokyrw9G0NjfOvmd5IWpsEZZWKfHY2jM
+- name: '[HK] 19-hulibuld | HK | vless · d0fe24'
+  server: 181.215.18.22
+  port: 443
   udp: true
-- name: '[HK] 37-xifan001 | 机房 P42 | HK - zhuhai.uk · 08c9aa'
-  type: socks5
-  server: 47.242.19.215
-  port: 8899
-  username: admin
-  password: admin
+  type: vless
+  uuid: b0f584cf-d5a1-41db-92a5-aa5b22b24bed
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.ubuntu.com
+  reality-opts:
+    public-key: nN-dapb9wZH7U5qxQ4PyJUnftMJO1KQK6pUqA_1feHE
+    short-id: fac2b6838ebd77f9
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[HK] 31-ghafas | 香港 · 4e019f'
+  type: vmess
+  server: 151.247.44.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+- name: '[HK] 32-0xradikal | HK | 128F6A · f3633b'
+  server: 187.54.52.254
+  port: 15670
+  type: vless
+  uuid: 601cb3b6-a056-40cb-a8fe-90832111fca2
   udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.lovelive-anime.jp
+  reality-opts:
+    public-key: V-qxCxy3KTQMAPQiZm638mbZXVpxVw1VOCUDcvLdY3Q
+    short-id: d405e0cb146f67f2
+  client-fingerprint: firefox
+  network: tcp
+  cipher: auto
+- name: '[HK] 07-passionsu-su | D hos[ ] · 6bfc7e'
+  port: 443
+  server: fan.240104.xyz
+  tls: true
+  type: http
+- name: '[HK] 34-mhmdxahmd | HK香港 · 6bfc7e'
+  type: http
+  server: fan.240104.xyz
+  port: 443
+  tls: true
+- name: '[HK] 12-nostalume | VMESS · ts-sf-v2ray · dd4ee2'
+  type: vmess
+  server: 156.245.232.239
+  port: 35043
+  uuid: b15e481d-17e4-41a8-84c2-23d4f0514d9a
+  alterId: '0'
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /
+- type: vless
+  name: '[HK] 36-yugezhang27 | 香港_youtube@资源分享师_157 · eb2e19'
+  server: 85.155.149.171
+  port: 443
+  uuid: 9285b55d-ad50-4908-a1ad-9be28427c462
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.ubuntu.com
+  sni: www.ubuntu.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: TA40HnnTC91oXccGREVMJzWD_eOUbD2ZNeCowk6oOh0
+    short-id: 131762b75bb6de0e
+  cipher: auto
+- type: vless
+  name: '[HK] 36-yugezhang27 | 香港_youtube@资源分享师_95 · eb2e19'
+  server: 85.155.149.171
+  port: 443
+  uuid: 9285b55d-ad50-4908-a1ad-9be28427c462
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.ubuntu.com
+  sni: www.ubuntu.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: TA40HnnTC91oXccGREVMJzWD_eOUbD2ZNeCowk6oOh0
+    short-id: 131762b75bb6de0e
+  cipher: auto
 - name: '[HK] 32-0xradikal | HK | 791AA7 · ef98c0'
   server: 8.217.1.203
   port: 8443
@@ -28,6 +104,17 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[HK] 31-ghafas | 香港 · bd90d7'
+  type: vmess
+  server: 38.55.96.246
+  port: 2082
+  uuid: e8d0f1ad-1b9c-4d92-a334-449dc4c38ff8
+  alterId: '0'
+  cipher: auto
+  tls: false
+  network: ws
+  ws-opts:
+    path: /vmess
 - name: '[HK] 07-passionsu-su | [ermaozi] 香港 | HKG 2 · 58f9bb'
   server: 103.238.227.211
   port: 21004
@@ -1269,17 +1356,6 @@ proxies:
     short-id: c6c33208
   flow: xtls-rprx-vision
   cipher: auto
-- name: '[HK] 31-ghafas | 香港 · bd90d7'
-  type: vmess
-  server: 38.55.96.246
-  port: 2082
-  uuid: e8d0f1ad-1b9c-4d92-a334-449dc4c38ff8
-  alterId: '0'
-  cipher: auto
-  tls: false
-  network: ws
-  ws-opts:
-    path: /vmess
 - name: '[HK] 31-ghafas | 香港 · cfd630'
   type: vless
   server: 103.238.227.211
