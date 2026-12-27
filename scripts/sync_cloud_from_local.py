@@ -519,13 +519,13 @@ def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
     # Audit the exact shell and provider bytes; no transport rewrite can erase
     # a source, a manually selectable node, or an automatic-pool guarantee.
     provider_files = serialize_remote_providers(remote_payloads)
-    alias_files = legacy_entry_aliases(yaml_text, provider_files)
     remote_audit_cfg = shell_with_provider_payloads(shell, remote_payloads)
     remote_loss = nnl.audit_cloud_yaml(remote_audit_cfg, manifest_docs)
     assert remote_loss["ok"] and remote_loss["sources_count"] == 46
     remote_auto = audit_auto_pools(remote_audit_cfg, audit_rows)
     assert remote_auto["passed"]
     yaml_text = yaml.safe_dump(shell, allow_unicode=True, sort_keys=False, width=10_000)
+    alias_files = legacy_entry_aliases(yaml_text, provider_files)
     info = {**info, **transport_info}
     manifest_report = remote_loss
     auto_report = remote_auto

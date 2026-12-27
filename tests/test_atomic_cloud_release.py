@@ -12,6 +12,14 @@ from verify_cloud_auto_pools import audit_auto_pools
 
 
 class AtomicCloudReleaseTests(unittest.TestCase):
+    def test_alias_generation_follows_yaml_serialization(self):
+        source = Path(sync.__file__).read_text(encoding="utf-8")
+        function = source[source.index("def sync_cloud("):source.index('if __name__ == "__main__":')]
+        self.assertLess(function.index("yaml_text = yaml.safe_dump"),
+                        function.index("alias_files = legacy_entry_aliases"))
+        self.assertLess(function.index("alias_files = legacy_entry_aliases"),
+                        function.index("local_mihomo_precheck(yaml_text)"))
+
     def test_ci_does_not_overwrite_local_audited_release_by_default(self):
         workflow = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "update-cloud-aggregate.yml").read_text(encoding="utf-8")
         self.assertIn("publish_verified_rebuild", workflow)
