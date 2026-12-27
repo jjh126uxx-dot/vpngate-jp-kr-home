@@ -50,6 +50,29 @@ from remote_cloud_release import (  # noqa: E402
     validate_remote_release,
 )
 
+
+def legacy_entry_aliases(yaml_text: str, provider_files: dict[str, bytes]) -> dict[str, bytes]:
+    """Publish the same repaired full aggregate at both old entry paths.
+
+    Their former independent builder retained another classification and pool
+    layout. Byte-identical aliases keep old shared URLs working without that
+    second implementation. The small VPN Gate-only subscription stays separate.
+    """
+    raw = yaml_text.encode("utf-8")
+    parsed = yaml.load(raw, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
+    assert parsed.get("proxies") == []
+    assert (parsed.get("proxy-providers") or {}), "aliases require complete remote pools"
+    assert (parsed.get("rules") or [])[-1] == "MATCH,🧭 节点总控"
+    groups = {group.get("name"): group for group in parsed.get("proxy-groups") or []}
+    assert "🇸🇬 新加坡" in groups and "🏠 住宅" in groups
+    assert all(group.get("type") != "url-test" or not group.get("fixed")
+               for group in groups.values())
+    assert len(provider_files) == len(parsed["proxy-providers"])
+    return {
+        "flclash-aggregate.yaml": raw,
+        "output/flclash-aggregate.yaml": raw,
+    }
+
 DATA = Path(os.environ.get("APPDATA", str(Path.home() / "AppData/Roaming"))) / "com.follow" / "clash"
 REPO_OWNER = "jjh126uxx-dot"
 REPO_NAME = "vpngate-jp-kr-home"
@@ -352,6 +375,7 @@ def push_atomic_release(
     }
     assert provider_files, "remote release requires actual fetched-node provider files"
     payloads.update(provider_files)
+    payloads.update(legacy_entry_aliases(yaml_text, provider_files))
     api_base = f"/repos/{REPO_OWNER}/{REPO_NAME}"
     blobs: dict[str, str] = {}
     for path, data in payloads.items():
@@ -495,6 +519,7 @@ def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
     # Audit the exact shell and provider bytes; no transport rewrite can erase
     # a source, a manually selectable node, or an automatic-pool guarantee.
     provider_files = serialize_remote_providers(remote_payloads)
+    alias_files = legacy_entry_aliases(yaml_text, provider_files)
     remote_audit_cfg = shell_with_provider_payloads(shell, remote_payloads)
     remote_loss = nnl.audit_cloud_yaml(remote_audit_cfg, manifest_docs)
     assert remote_loss["ok"] and remote_loss["sources_count"] == 46
@@ -547,6 +572,20 @@ def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
         return result
 
     if not force_push and prev_state.get("sha256") == digest and prev_state.get("pushed"):
+        # A code-only repair can add compatibility entries without rebuilding
+        # or dropping any of the current nodes.
+        if not all(path in prev_state.get("published_paths", [])
+                   for path in alias_files):
+            log("compatibility entry files missing from previous release; publishing them without a rebuild")
+            result["commit_sha"] = push_atomic_release(
+                yaml_text, audit_rows, info, manifest, manifest_report, auto_report,
+                provider_files=provider_files,
+            )
+            result["pushed"] = True
+            prev_state.update({"sha256": digest, "pushed": True,
+                               "published_paths": ["cloud-aggregate.yaml", *provider_files, *alias_files]})
+            STATE_FILE.write_text(json.dumps(prev_state, ensure_ascii=False, indent=2), encoding="utf-8")
+            return result
         log(f"content unchanged since last push ({info['total_inline_nodes']} nodes); skipping commit push")
         return result
 
@@ -566,7 +605,9 @@ def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
     push_snapshots_branch(branch_snaps)
     result["snapshots_pushed"] = True
     trigger_cloud_action()
-    STATE_FILE.write_text(json.dumps({"sha256": digest, "pushed": True, "synced_at_utc": datetime.now(timezone.utc).isoformat(), "info": info}, ensure_ascii=False, indent=2), encoding="utf-8")
+    STATE_FILE.write_text(json.dumps({"sha256": digest, "pushed": True,
+                                      "published_paths": ["cloud-aggregate.yaml", *provider_files, *alias_files],
+                                      "synced_at_utc": datetime.now(timezone.utc).isoformat(), "info": info}, ensure_ascii=False, indent=2), encoding="utf-8")
     return result
 
 

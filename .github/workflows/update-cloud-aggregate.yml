@@ -116,12 +116,29 @@ jobs:
             cloud-aggregate.yaml exit-audit-cache.json \
             --json-out output/auto-pool-evidence-audit.json
 
+      - name: Keep old full-aggregate entry paths on this same audited release
+        run: |
+          python - <<'PY'
+          import sys
+          from pathlib import Path
+          import yaml
+          sys.path.insert(0, "scripts")
+          from sync_cloud_from_local import legacy_entry_aliases
+          raw = Path("cloud-aggregate.yaml").read_text(encoding="utf-8")
+          doc = yaml.safe_load(raw)
+          files = {f"providers/{name}.yaml": Path(f"providers/{name}.yaml").read_bytes()
+                   for name in doc.get("proxy-providers") or {}}
+          for path, content in legacy_entry_aliases(raw, files).items():
+              Path(path).write_bytes(content)
+          PY
+
       - name: Commit and push cloud-aggregate.yaml to main
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add cloud-aggregate.yaml output/cloud-aggregate-stats.json output/node-loss-audit.json output/auto-pool-evidence-audit.json output/build-input-manifest.json exit-audit-cache.json || true
           git add -A providers
+          git add flclash-aggregate.yaml output/flclash-aggregate.yaml
           git add -f .cache/cloud-geo-cache.json || true
           if [ -n "${PRIVATE_SOURCE_URL}" ]; then
             if git diff --cached | grep -F "${PRIVATE_SOURCE_URL}" >/dev/null 2>&1; then

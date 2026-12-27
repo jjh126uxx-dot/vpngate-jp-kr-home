@@ -1,102 +1,39 @@
-name: update-flclash-aggregate
+name: verify-legacy-full-aggregate-entries
 
+# These two old URLs are byte-identical aliases of cloud-aggregate.yaml.
+# The canonical local audited publisher refreshes all three paths atomically.
+# Never resurrect the old independent classifier or push another pool layout.
 on:
   schedule:
-    - cron: "23 */6 * * *"
+    - cron: "53 */6 * * *"
   workflow_dispatch:
-  push:
-    paths:
-      - "sources.json"
-      - "fallbacks-flclash.json"
-      - "scripts/build_flclash_aggregate.py"
-      - "scripts/geo_classify.py"
-      - "scripts/exit_audit.py"
-      - "scripts/native_core_audit.py"
-      - "scripts/validate_flclash_aggregate.py"
-      - "tests/test_country_classification.py"
-      - "requirements-flclash.txt"
-      - "countries.json"
-      - ".github/workflows/update-flclash-aggregate.yml"
 
 permissions:
-  contents: write
-
-concurrency:
-  group: flclash-aggregate
-  cancel-in-progress: false
+  contents: read
 
 jobs:
-  build:
+  verify-aliases:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Restore last-known-good source cache
-        uses: actions/cache@v4
-        with:
-          path: |
-            .cache/flclash-sources
-            .cache/flclash-geo.json
-          key: flclash-sources-${{ github.run_id }}
-          restore-keys: |
-            flclash-sources-
-      - name: Install build dependencies
-        run: python -m pip install --disable-pip-version-check -r requirements-flclash.txt
-      - name: Refresh GeoIP country database
-        run: curl --fail --location --retry 3 --output GeoLite2-Country.mmdb https://raw.githubusercontent.com/P3TERX/GeoLite.mmdb/download/GeoLite2-Country.mmdb
-      - name: Test country and residential classification
-        run: python -m unittest discover -s tests -v
-        env:
-          PYTHONPATH: scripts
-      - name: Install Linux Mihomo for configuration verification
+      - name: Verify every old full-aggregate URL serves the canonical release
         run: |
-          mkdir -p .cache/mihomo
-          curl --fail --location --retry 3 --output .cache/mihomo/mihomo.gz https://github.com/MetaCubeX/mihomo/releases/download/v1.19.35/mihomo-linux-amd64-v1.19.35.gz
-          gzip -dc .cache/mihomo/mihomo.gz > .cache/mihomo/mihomo
-          chmod +x .cache/mihomo/mihomo
-      - name: Build dynamic and flattened subscriptions
-        env:
-          AUDIT_BUDGET: "3000"
-        run: |
-          python scripts/build_flclash_aggregate.py \
-            --sources sources.json \
-            --fallbacks fallbacks-flclash.json \
-            --dynamic-output flclash-aggregate.yaml \
-            --static-output output/flclash-aggregate.yaml \
-            --status-output output/flclash-aggregate-status.json \
-            --cache-dir .cache/flclash-sources \
-            --exit-audit-cache exit-audit-cache.json \
-            --audit-mihomo .cache/mihomo/mihomo \
-            --audit-budget "$AUDIT_BUDGET" \
-            --audit-workers 64 \
-            --require-verified \
-            --min-nodes 200
-      - name: Validate country groups and provider refresh intervals
-        run: python scripts/validate_flclash_aggregate.py flclash-aggregate.yaml output/flclash-aggregate.yaml
-      - name: Verify both configurations with Mihomo
-        run: |
-          .cache/mihomo/mihomo -t -d .cache/mihomo -f "$PWD/flclash-aggregate.yaml"
-          .cache/mihomo/mihomo -t -d .cache/mihomo -f "$PWD/output/flclash-aggregate.yaml"
-      - name: Commit generated snapshot
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add flclash-aggregate.yaml output classified-providers exit-audit-cache.json countries.json sources.json fallbacks-flclash.json scripts/build_flclash_aggregate.py scripts/geo_classify.py scripts/exit_audit.py scripts/native_core_audit.py scripts/validate_flclash_aggregate.py tests/test_country_classification.py requirements-flclash.txt
-          if git diff --cached --quiet; then
-            echo "no change"
-          else
-            git commit -m "chore: refresh FlClash aggregation"
-            # The hourly VPN Gate workflow writes to the same branch.
-            for attempt in 1 2 3 4 5; do
-              # During rebase, "theirs" is this run's freshly built snapshot.
-              # Resolve generated-file conflicts without dropping VPN Gate changes.
-              git pull --rebase --strategy-option=theirs origin main
-              if git push origin HEAD:main; then
-                exit 0
-              fi
-              sleep $((attempt * 3))
-            done
-            exit 1
-          fi
+          python - <<'PY'
+          import sys
+          from pathlib import Path
+          import yaml
+          sys.path.insert(0, "scripts")
+          from sync_cloud_from_local import legacy_entry_aliases
+          raw = Path("cloud-aggregate.yaml").read_text(encoding="utf-8")
+          doc = yaml.safe_load(raw)
+          names = set(doc.get("proxy-providers") or {})
+          files = {f"providers/{name}.yaml": Path(f"providers/{name}.yaml").read_bytes()
+                   for name in names}
+          aliases = legacy_entry_aliases(raw, files)
+          for path, expected in aliases.items():
+              assert Path(path).read_bytes() == expected, path
+          print(f"verified {len(aliases)} aliases, {len(names)} complete remote pools")
+          PY

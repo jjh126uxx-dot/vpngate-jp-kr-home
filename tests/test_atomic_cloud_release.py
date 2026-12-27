@@ -19,8 +19,25 @@ class AtomicCloudReleaseTests(unittest.TestCase):
         self.assertLess(workflow.index('!= "true"'), workflow.index("git push origin HEAD:main"))
         self.assertNotIn("https://purge.jsdelivr.net/", workflow)
 
+    def test_legacy_workflow_cannot_publish_a_second_pool_layout(self):
+        workflow = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "update-flclash-aggregate.yml").read_text(encoding="utf-8")
+        self.assertNotIn("build_flclash_aggregate.py", workflow)
+        self.assertNotIn("git push", workflow)
+        self.assertIn("legacy_entry_aliases", workflow)
+
+    def test_legacy_entry_aliases_preserve_the_audited_transport_exactly(self):
+        shell = "proxies: []\nproxy-providers:\n  pool_top:\n    type: http\nproxy-groups:\n- name: 🏠 住宅\n- name: 🇸🇬 新加坡\n- name: 自动\n  type: url-test\n  fixed: ''\nrules:\n- MATCH,🧭 节点总控\n"
+        providers = {"providers/pool_top.yaml": b"proxies: []\n"}
+        aliases = sync.legacy_entry_aliases(shell, providers)
+        self.assertEqual(set(aliases), {"flclash-aggregate.yaml", "output/flclash-aggregate.yaml"})
+        self.assertTrue(all(raw == shell.encode() for raw in aliases.values()))
+        with self.assertRaises(AssertionError):
+            sync.legacy_entry_aliases(shell.replace("MATCH,🧭 节点总控", "MATCH,DIRECT"), providers)
+        with self.assertRaises(AssertionError):
+            sync.legacy_entry_aliases(shell.replace("fixed: ''", "fixed: bad-node"), providers)
+
     def setUp(self):
-        self.yaml = "proxies: []\n"
+        self.yaml = "proxies: []\nproxy-providers:\n  pool_top:\n    type: http\nproxy-groups:\n- name: 🏠 住宅\n- name: 🇸🇬 新加坡\nrules:\n- MATCH,🧭 节点总控\n"
         self.rows = {"node": {"country": "SG", "stability_history": [{}, {}]}}
         self.blobs = {}
         self.calls = []
@@ -47,6 +64,7 @@ class AtomicCloudReleaseTests(unittest.TestCase):
                 "output/build-input-manifest.json", "output/node-loss-audit.json",
                 "output/auto-pool-evidence-audit.json", "output/cloud-aggregate-stats.json",
                 "providers/pool_top.yaml",
+                "flclash-aggregate.yaml", "output/flclash-aggregate.yaml",
             })
             return 201, {"sha": "release-tree"}
         if method == "POST" and path.endswith("/git/commits"):
@@ -58,17 +76,21 @@ class AtomicCloudReleaseTests(unittest.TestCase):
         raise AssertionError((method, path))
 
     def test_yaml_and_evidence_share_one_non_forced_commit(self):
+        shell = self.yaml
         with patch.object(sync, "github_token", return_value="test-token"), patch.object(sync, "gh_api", side_effect=self.api):
-            commit = sync.push_atomic_release(self.yaml, self.rows, {"total_inline_nodes": 1}, {"sources": []}, {"ok": True}, {"passed": True}, provider_files={"providers/pool_top.yaml": b"proxies: []\n"})
+            commit = sync.push_atomic_release(shell, self.rows, {"total_inline_nodes": 1}, {"sources": []}, {"ok": True}, {"passed": True}, provider_files={"providers/pool_top.yaml": b"proxies: []\n"})
         self.assertEqual(commit, "release1")
         self.assertEqual(self.force_values, [False])
-        self.assertEqual(self.blobs["blob0"], self.yaml.encode())
+        self.assertEqual(self.blobs["blob0"], shell.encode())
         self.assertEqual(json.loads(self.blobs["blob2"]), self.rows)
         self.assertIn("output/build-input-manifest.json", json.dumps(self.calls))
+        self.assertEqual(self.blobs["blob7"], shell.encode())
+        self.assertEqual(self.blobs["blob8"], shell.encode())
         commit_calls = [x for x in self.calls if x[0] == "POST" and x[1].endswith("/git/commits")]
         self.assertEqual(len(commit_calls), 1)
 
     def test_concurrent_ref_update_retries_without_force(self):
+        shell = self.yaml
         attempts = [0]
         original = self.api
 
@@ -81,7 +103,7 @@ class AtomicCloudReleaseTests(unittest.TestCase):
             return original(method, path, body, token)
 
         with patch.object(sync, "github_token", return_value="test-token"), patch.object(sync, "gh_api", side_effect=flaky), patch.object(sync.time, "sleep"):
-            commit = sync.push_atomic_release(self.yaml, self.rows, {"total_inline_nodes": 1}, {"sources": []}, {"ok": True}, {"passed": True}, provider_files={"providers/pool_top.yaml": b"proxies: []\n"})
+            commit = sync.push_atomic_release(shell, self.rows, {"total_inline_nodes": 1}, {"sources": []}, {"ok": True}, {"passed": True}, provider_files={"providers/pool_top.yaml": b"proxies: []\n"})
         self.assertEqual(commit, "release2")
         self.assertEqual(self.force_values, [False, False])
 
