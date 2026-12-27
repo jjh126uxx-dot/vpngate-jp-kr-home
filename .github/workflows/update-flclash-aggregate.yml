@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install validation dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements-flclash.txt
       - name: Verify every old full-aggregate URL serves the canonical release
         run: |
           python - <<'PY'
