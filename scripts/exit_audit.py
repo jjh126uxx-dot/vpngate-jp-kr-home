@@ -30,7 +30,7 @@ from typing import Any, Callable
 
 import yaml
 
-from exit_consensus import evidence_row, observation
+from exit_consensus import consensus_country, evidence_row, observation
 
 CACHE_TTL_SECONDS = 72 * 3600
 NEGATIVE_TTL_SECONDS = 12 * 3600
@@ -271,10 +271,9 @@ class ExitAuditor:
         age = now - float(row.get("checked_at", 0))
         if row.get("alive") and row.get("country"):
             if len(self.echo_urls) >= 2:
-                observations = row.get("observations") or {}
-                valid = sum(1 for o in observations.values() if o.get("alive") and o.get("country") and o.get("exit_ip"))
-                if valid < 2:
-                    return False
+                # Disagreement and one-source success are not fresh proof for
+                # automatic routing; re-evaluate them on the next cloud pass.
+                return bool(consensus_country(row, now=now, ttl=self.cache_ttl))
             return age < self.cache_ttl
         return age < self.negative_ttl
 

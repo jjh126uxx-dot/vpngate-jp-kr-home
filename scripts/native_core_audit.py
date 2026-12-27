@@ -45,7 +45,7 @@ from typing import Any, Callable
 
 import yaml
 
-from exit_consensus import CONSENSUS_URLS, evidence_row, observation
+from exit_consensus import CONSENSUS_URLS, consensus_country, evidence_row, observation
 
 KEY_FIELDS = (
     "server", "port", "type", "uuid", "password", "cipher", "tls", "sni", "servername",
@@ -702,10 +702,7 @@ class NativeExitAuditor:
         age = now - float(row.get("checked_at", 0))
         if row.get("alive") and row.get("country"):
             if self.consensus:
-                observations = row.get("observations") or {}
-                valid = sum(1 for o in observations.values() if o.get("alive") and o.get("country") and o.get("exit_ip"))
-                if valid < 2:
-                    return False
+                return bool(consensus_country(row, now=now, ttl=self.cache_ttl))
             return age < self.cache_ttl
         return age < self.negative_ttl
 

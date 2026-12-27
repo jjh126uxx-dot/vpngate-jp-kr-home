@@ -347,5 +347,17 @@ class CloudAggregateTests(unittest.TestCase):
             saved = json.loads(cache.read_text(encoding="utf-8"))
             self.assertEqual(saved[key]["country_status"], "disagreement")
             self.assertEqual(bca.verified_auto_country(saved[key]), "")
+
+    def test_dual_auditor_rechecks_disputed_and_single_source_rows(self):
+        from exit_audit import ExitAuditor
+        auditor = object.__new__(ExitAuditor)
+        auditor.cache_ttl = bca.AUTO_AUDIT_TTL_SECONDS
+        auditor.negative_ttl = 3600
+        auditor.echo_urls = list(__import__("exit_consensus").CONSENSUS_URLS)
+        self.assertFalse(auditor._cache_fresh(disputed_row("SG", "MY"), NOW))
+        self.assertTrue(auditor._cache_fresh(dual_row("SG"), NOW))
+        single = dual_row("SG")
+        single["observations"].pop("https://api.ip.sb/geoip")
+        self.assertFalse(auditor._cache_fresh(single, NOW))
 if __name__ == "__main__":
     unittest.main()
