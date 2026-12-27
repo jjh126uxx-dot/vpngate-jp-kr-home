@@ -13,7 +13,7 @@ What this script does (and never does):
 - Pushes the shell, complete node pools, and same-generation audit evidence to `main` (so `https://raw.githubusercontent.com/.../main/cloud-aggregate.yaml`
   updates within seconds, and FlClash's native URL updater pulls it on schedule).
 - Pushes node-only snapshots (NO URLs!) to branch `local-snapshots` and dispatches `repository_dispatch`
-  so GitHub Actions can also pull fresh upstream sources in the cloud and rebuild later.
+  so GitHub Actions can independently refresh and validate them without replacing the local audited release.
 
 Authentication: uses `git credential fill` for github.com (never hardcodes tokens).
 """
@@ -558,16 +558,8 @@ def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
     result["pushed"] = True
     log(f"pushed cloud-aggregate.yaml and paired exit evidence atomically: commit={result['commit_sha'][:10]}")
 
-    # Purge jsDelivr CDN cache immediately so CDN links serve the new commit right away
-    try:
-        purge_url = 'https://purge.jsdelivr.net/gh/jjh126uxx-dot/vpngate-jp-kr-home@main/cloud-aggregate.yaml'
-        purge_req = urllib.request.Request(purge_url, headers={"User-Agent": "FlClash-Cloud-Sync"})
-        with urllib.request.urlopen(purge_req, timeout=20) as pr:
-            _ = pr.read()
-        log("jsDelivr purge accepted; testingcf still requires byte-level cache observation")
-    except Exception as exc:
-        log("jsDelivr purge non-fatal: " + str(exc))
-
+    # Do not repeatedly call the unreliable/throttled branch purge endpoint.
+    # The URLs are unchanged; acceptance is based on their actual bytes.
     result["public_cache_status"] = public_cache_status()
     log("public cache observation: " + json.dumps(result["public_cache_status"], ensure_ascii=False))
 

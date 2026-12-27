@@ -12,6 +12,13 @@ from verify_cloud_auto_pools import audit_auto_pools
 
 
 class AtomicCloudReleaseTests(unittest.TestCase):
+    def test_ci_does_not_overwrite_local_audited_release_by_default(self):
+        workflow = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "update-cloud-aggregate.yml").read_text(encoding="utf-8")
+        self.assertIn("publish_verified_rebuild", workflow)
+        self.assertIn('if [ "${{ github.event.inputs.publish_verified_rebuild }}" != "true" ]', workflow)
+        self.assertLess(workflow.index('!= "true"'), workflow.index("git push origin HEAD:main"))
+        self.assertNotIn("https://purge.jsdelivr.net/", workflow)
+
     def setUp(self):
         self.yaml = "proxies: []\n"
         self.rows = {"node": {"country": "SG", "stability_history": [{}, {}]}}

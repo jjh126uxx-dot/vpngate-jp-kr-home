@@ -11,6 +11,10 @@ on:
         description: "Use latest local subscription snapshots from branch local-snapshots if present"
         type: boolean
         default: true
+      publish_verified_rebuild:
+        description: "Publish an independently rebuilt generation instead of validation-only"
+        type: boolean
+        default: false
   repository_dispatch:
     types: [sync-local-subscriptions]
 
@@ -130,14 +134,21 @@ jobs:
           else
             git commit -m "chore: refresh cloud self-contained aggregate"
           fi
-          # Rebase onto latest main FIRST, then ALWAYS push committed commit (never break on clean tree).
-          for attempt in 1 2 3 4 5; do
-          # Never combine YAML and evidence from different generations.
-          if ! git pull --rebase origin main; then
-            git rebase --abort || true
-            echo "Concurrent release conflict requires a fresh audited build" >&2
-            exit 1
+          # The local watcher has already probed exits from the user's actual
+          # network and published an atomic, audited release.  An independent
+          # GitHub-side country audit uses another vantage point and must not
+          # overwrite that known-good generation by default.
+          if [ "${{ github.event.inputs.publish_verified_rebuild }}" != "true" ]; then
+            echo "Validation-only refresh passed; local audited release remains canonical"
+            exit 0
           fi
+          echo "Explicit verified rebuild requested; publishing after non-forced rebase"
+          for attempt in 1 2 3 4 5; do
+            if ! git pull --rebase origin main; then
+              git rebase --abort || true
+              echo "Concurrent release conflict requires a fresh audited build" >&2
+              exit 1
+            fi
             if git push origin HEAD:main; then
               echo pushed-cloud-aggregate
               break
@@ -147,7 +158,7 @@ jobs:
           done
           git fetch origin main
           git merge-base --is-ancestor HEAD origin/main && echo verified-on-remote-main
-          # Purge jsDelivr CDN cache so mainland / CDN clients immediately get the latest nodes
-          curl -fsS --max-time 12 "https://purge.jsdelivr.net/gh/jjh126uxx-dot/vpngate-jp-kr-home@main/cloud-aggregate.yaml" || echo "purge non-fatal failed"
+          # jsDelivr documents branch purge as unreliable. Do not claim an API
+          # response fixed either CDN; the strict watcher checks actual bytes.
         env:
           PRIVATE_SOURCE_URL: ${{ secrets.PRIVATE_SOURCE_URL }}
