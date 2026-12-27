@@ -149,7 +149,7 @@ def read_local_source_snapshots() -> tuple[list[tuple[dict, dict, str]], dict[st
                 "last_update_epoch": int(lud or 0),
                 "updated_at_utc": datetime.now(timezone.utc).isoformat(),
             }
-            build.atomic_write(cache_dir / f"{key}.yaml", yaml.safe_dump(
+            bca.build.atomic_write(cache_dir / f"{key}.yaml", yaml.safe_dump(
                 {"proxies": branch_snaps[key]["doc"]["proxies"]},
                 allow_unicode=True, sort_keys=False, width=10_000,
             ))
