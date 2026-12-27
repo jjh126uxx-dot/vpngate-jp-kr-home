@@ -1,0 +1,583 @@
+proxies:
+- port: 1080
+  server: 183.106.215.208
+  type: socks5
+  name: '[KR] 17-anaer | KR - zhuhai.uk 02 · fc3cc7'
+- name: '[KR] 20-kooker | KR_1 · fc3cc7'
+  port: 1080
+  server: 183.106.215.208
+  type: socks5
+- name: '[KR] 30-yy1588133 | D hos · fc3cc7'
+  port: 1080
+  server: 183.106.215.208
+  type: socks5
+- name: '[KR] 37-xifan001 | 机房 P78 | KR_32/ /R002-260618 · fc3cc7'
+  port: 1080
+  server: 183.106.215.208
+  type: socks5
+  udp: true
+- name: '[KR] 39-lanzm | 1642 · ba7036'
+  server: 49.254.204.133
+  port: 1774
+  type: ss
+  cipher: aes-256-cfb
+  password: 1234!@#$
+  udp: true
+- name: '[KR] 32-0xradikal | KR | D688D6 · e6e5bb'
+  server: 203.227.191.97
+  port: 443
+  type: vless
+  uuid: a816c16c-e49c-4504-b57c-8b984ba79c65
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.apple.com
+  reality-opts:
+    public-key: Q_N-kqitydYrE6X3Z4luYHH2YFpE1aIK8sd9hcOP03w
+    short-id: 48a23b8e56c6a285
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[KR] 07-passionsu-su | [ermaozi] 韩国 | KOR 2 · 34d907'
+  server: 43.200.1.210
+  port: 443
+  type: trojan
+  password: 31591f6d-a620-4d78-80c1-a2c1625f8192
+  sni: 43.200.1.210
+  skip-cert-verify: true
+  udp: true
+- name: '[KR] 10-komeiji6 | 韩国 | 未知 | 01 · 34d907'
+  server: 43.200.1.210
+  port: 443
+  type: trojan
+  password: 31591f6d-a620-4d78-80c1-a2c1625f8192
+  sni: 43.200.1.210
+  skip-cert-verify: true
+  udp: true
+- name: '[KR] 11-f0rc3run | KR · Seoul · Vmess · | 268 · e83431'
+  type: vmess
+  server: 217.142.138.61
+  port: 80
+  uuid: ac1b933d-afff-4487-93ef-f57130a55dff
+  alterId: '0'
+  cipher: auto
+  udp: true
+  network: http
+  http-opts:
+    method: GET
+    path:
+    - /
+- cipher: chacha20-ietf-poly1305
+  name: '[KR] 14-peasoft | ss- #15 · 712da3'
+  password: '12242'
+  port: 10099
+  server: 115.161.136.145
+  type: ss
+- cipher: chacha20-ietf-poly1305
+  name: '[KR] 14-peasoft | 韩国 | KOR #1 · e5d8d2'
+  password: 7e68e32f-8015-4f37-9082-70e8b0b58043
+  port: 8443
+  server: 13.209.12.182
+  type: ss
+  udp: true
+- client-fingerprint: random
+  name: '[KR] 14-peasoft | 韩国 · ab530a'
+  password: 47f74d8a-31f4-40fa-bea1-7a4643fd77ca
+  port: 36779
+  server: 177.2.20.245
+  skip-cert-verify: true
+  sni: www.lamer.com
+  type: anytls
+  udp: true
+- name: '[KR] 15-ripaojiedian | 韩国 · ab530a'
+  server: 177.2.20.245
+  port: 36779
+  type: anytls
+  password: 47f74d8a-31f4-40fa-bea1-7a4643fd77ca
+  client-fingerprint: random
+  udp: true
+  sni: www.lamer.com
+  skip-cert-verify: true
+- name: '[KR] 16-ermaozi | 韩国 | KOR · e5d8d2'
+  server: 13.209.12.182
+  port: 8443
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: 7e68e32f-8015-4f37-9082-70e8b0b58043
+  udp: true
+- client-fingerprint: random
+  name: '[KR] 16-ermaozi | 韩国 · ab530a'
+  password: 47f74d8a-31f4-40fa-bea1-7a4643fd77ca
+  port: 36779
+  server: 177.2.20.245
+  skip-cert-verify: true
+  sni: www.lamer.com
+  type: anytls
+  udp: true
+- cipher: chacha20-ietf-poly1305
+  password: '12242'
+  port: 10099
+  server: 115.161.136.145
+  type: ss
+  name: '[KR] 17-anaer | ss- #2 · 712da3'
+- client-fingerprint: chrome
+  ech-opts:
+    _dns: https://dns.alidns.com/dns-query
+    enable: true
+    query-server-name: cloudflare-ech.com
+  encryption: none
+  network: ws
+  packet-encoding: xudp
+  port: 443
+  server: 141.164.42.2
+  servername: t1s1.rittbo.kdns.fr
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: eeb6823c-b926-4ea2-866a-5542edd26e59
+  ws-opts:
+    headers:
+      Host: t1s1.rittbo.kdns.fr
+    path: /
+  name: '[KR] 17-anaer | 韩国 001 · 48aa4d'
+  cipher: auto
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision-udp443
+  network: tcp
+  packet-encoding: xudp
+  port: 443
+  server: ako.pagate.top
+  servername: ako.pagate.top
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: e6d8d743-a9bc-48c9-be99-8f3cc94d16e1
+  xudp: true
+  name: '[KR] 17-anaer | 韩国 002 · c82a08'
+  cipher: auto
+- network: ws
+  password: eeb6823c-b926-4ea2-866a-5542edd26e59
+  port: 443
+  server: 158.247.211.170
+  skip-cert-verify: true
+  sni: hhcm.hhxaf.cc.cd
+  type: trojan
+  udp: true
+  ws-opts:
+    headers:
+      Host: hhcm.hhxaf.cc.cd
+    path: /
+  name: '[KR] 17-anaer | 韩国 003 · 5ba8e8'
+- client-fingerprint: chrome
+  network: ws
+  password: eeb6823c-b926-4ea2-866a-5542edd26e59
+  port: 443
+  server: 64.110.70.64
+  sni: tjsp.hhxaf.cc.cd
+  type: trojan
+  ws-opts:
+    headers:
+      Host: tjsp.hhxaf.cc.cd
+    path: /
+  name: '[KR] 17-anaer | 韩国 003 · 8d6e8c'
+- network: ws
+  password: eeb6823c-b926-4ea2-866a-5542edd26e59
+  port: 443
+  server: 141.164.51.88
+  skip-cert-verify: true
+  sni: hhcm.hhxaf.cc.cd
+  type: trojan
+  udp: true
+  ws-opts:
+    headers:
+      Host: hhcm.hhxaf.cc.cd
+    path: /
+  name: '[KR] 17-anaer | 韩国 004 · cedca0'
+- client-fingerprint: chrome
+  network: ws
+  password: eeb6823c-b926-4ea2-866a-5542edd26e59
+  port: 443
+  server: 118.218.10.159
+  sni: tjsp.hhxaf.cc.cd
+  type: trojan
+  ws-opts:
+    headers:
+      Host: tjsp.hhxaf.cc.cd
+    path: /
+  name: '[KR] 17-anaer | 韩国 005 · 5978ed'
+- client-fingerprint: chrome
+  network: ws
+  password: eeb6823c-b926-4ea2-866a-5542edd26e59
+  port: 443
+  server: 132.226.23.185
+  sni: hhcm.hhxaf.cc.cd
+  type: trojan
+  ws-opts:
+    headers:
+      Host: hhcm.hhxaf.cc.cd
+    path: /
+  name: '[KR] 17-anaer | 韩国 006 · 0ba436'
+- client-fingerprint: chrome
+  network: ws
+  password: eeb6823c-b926-4ea2-866a-5542edd26e59
+  port: 443
+  server: 193.123.233.175
+  sni: hhcm.hhxaf.cc.cd
+  type: trojan
+  ws-opts:
+    headers:
+      Host: hhcm.hhxaf.cc.cd
+    path: /
+  name: '[KR] 17-anaer | 韩国 006 · f44c02'
+- client-fingerprint: chrome
+  network: ws
+  password: eeb6823c-b926-4ea2-866a-5542edd26e59
+  port: 443
+  server: 193.123.232.91
+  skip-cert-verify: false
+  sni: hhcm.hhxaf.cc.cd
+  type: trojan
+  ws-opts:
+    headers:
+      Host: hhcm.hhxaf.cc.cd
+    path: /
+  name: '[KR] 17-anaer | 韩国 007 · 14b4f9'
+- client-fingerprint: chrome
+  network: ws
+  password: eeb6823c-b926-4ea2-866a-5542edd26e59
+  port: 443
+  server: 3.35.238.2
+  sni: hhcm.hhxaf.cc.cd
+  type: trojan
+  ws-opts:
+    headers:
+      Host: hhcm.hhxaf.cc.cd
+    path: /
+  name: '[KR] 17-anaer | 韩国 008 · 306fba'
+- alterId: '0'
+  cipher: auto
+  network: tcp
+  port: 80
+  server: 217.142.138.61
+  skip-cert-verify: true
+  type: vmess
+  uuid: ac1b933d-afff-4487-93ef-f57130a55dff
+  name: '[KR] 17-anaer | 韩国 008 · 3657ec'
+- client-fingerprint: chrome
+  network: ws
+  password: eeb6823c-b926-4ea2-866a-5542edd26e59
+  port: 443
+  server: 103.133.240.115
+  sni: hhcm.hhxaf.cc.cd
+  type: trojan
+  ws-opts:
+    headers:
+      Host: hhcm.hhxaf.cc.cd
+    path: /
+  name: '[KR] 17-anaer | 韩国 009 · b0da28'
+- client-fingerprint: chrome
+  network: ws
+  password: eeb6823c-b926-4ea2-866a-5542edd26e59
+  port: 443
+  server: 158.247.199.106
+  sni: hhcm.hhxaf.cc.cd
+  type: trojan
+  ws-opts:
+    headers:
+      Host: hhcm.hhxaf.cc.cd
+    path: /
+  name: '[KR] 17-anaer | 韩国 010 · b2090d'
+- client-fingerprint: chrome
+  network: ws
+  password: eeb6823c-b926-4ea2-866a-5542edd26e59
+  port: 8443
+  server: 132.145.91.181
+  sni: tjsp.hhxaf.cc.cd
+  type: trojan
+  ws-opts:
+    headers:
+      Host: tjsp.hhxaf.cc.cd
+    path: /
+  name: '[KR] 17-anaer | 韩国 011 · e33dbe'
+- client-fingerprint: chrome
+  network: ws
+  password: eeb6823c-b926-4ea2-866a-5542edd26e59
+  port: 443
+  server: 140.238.17.157
+  sni: tjsp.hhxaf.cc.cd
+  type: trojan
+  ws-opts:
+    headers:
+      Host: tjsp.hhxaf.cc.cd
+    path: /
+  name: '[KR] 17-anaer | 韩国 012 · 02c09b'
+- client-fingerprint: chrome
+  network: ws
+  password: eeb6823c-b926-4ea2-866a-5542edd26e59
+  port: 443
+  server: 54.180.151.15
+  sni: hhcm.hhxaf.cc.cd
+  type: trojan
+  ws-opts:
+    headers:
+      Host: hhcm.hhxaf.cc.cd
+    path: /
+  name: '[KR] 17-anaer | 韩国 013 · b65ab2'
+- client-fingerprint: chrome
+  network: ws
+  password: eeb6823c-b926-4ea2-866a-5542edd26e59
+  port: 443
+  server: 211.49.57.178
+  sni: tjsp.hhxaf.cc.cd
+  type: trojan
+  ws-opts:
+    headers:
+      Host: tjsp.hhxaf.cc.cd
+    path: /
+  name: '[KR] 17-anaer | 韩国 014 · b3b9a9'
+- client-fingerprint: chrome
+  network: ws
+  password: eeb6823c-b926-4ea2-866a-5542edd26e59
+  port: 443
+  server: 211.49.57.175
+  sni: hhcm.hhxaf.cc.cd
+  type: trojan
+  ws-opts:
+    headers:
+      Host: hhcm.hhxaf.cc.cd
+    path: /
+  name: '[KR] 17-anaer | 韩国 015 · f24249'
+- alterId: '0'
+  cipher: auto
+  network: ws
+  port: 80
+  server: 132.145.80.230
+  type: vmess
+  udp: true
+  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
+  ws-opts:
+    headers:
+      Host: kr02.a0a.xyz
+    path: /cctv13.m3u8
+  name: '[KR] 17-anaer | 韩国 016 · fe0c7d'
+- alterId: '0'
+  cipher: auto
+  network: ws
+  port: 80
+  server: 92.223.61.25
+  skip-cert-verify: true
+  type: vmess
+  uuid: 22aa72b1-605b-4807-8a81-fb414cbb409c
+  ws-opts:
+    headers:
+      Host: mizban888.servecounterstrike.com
+    path: /
+  name: '[KR] 17-anaer | 韩国 017 · 6212ca'
+- alterId: '1'
+  cipher: auto
+  network: ws
+  port: 8888
+  server: 54.180.96.67
+  skip-cert-verify: true
+  type: vmess
+  uuid: ae7486f9-d7b7-4f26-97a0-dc5b093dfa89
+  ws-opts:
+    headers:
+      Host: 54.180.96.67
+    path: /
+  name: '[KR] 17-anaer | 韩国 018 · 152fbb'
+- alterId: '0'
+  cipher: auto
+  network: ws
+  port: 443
+  server: fullaccesstokoreannetsubnode1.azurewebsites.net
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 274f11c6-f69b-40b9-8966-f39e06e97be7
+  ws-opts:
+    headers:
+      Host: fullaccesstokoreannetsubnode1.azurewebsites.net
+    path: /ws
+  name: '[KR] 17-anaer | 韩国 019 · 44a3d2'
+- network: ws
+  port: 443
+  server: 138.2.117.188
+  tls: false
+  type: vless
+  udp: true
+  uuid: 313ea226-1bca-4f7b-b4a2-fbf0bbe470b3
+  ws-opts:
+    headers:
+      Host: 138.2.117.188
+    path: /
+  name: '[KR] 17-anaer | 韩国 | KOR #2 · 7c0f0e'
+  cipher: auto
+- cipher: chacha20-ietf-poly1305
+  password: 7e68e32f-8015-4f37-9082-70e8b0b58043
+  port: 8443
+  server: 3.35.55.153
+  type: ss
+  udp: true
+  name: '[KR] 17-anaer | 韩国 | KOR #3 · d24123'
+- client-fingerprint: random
+  password: 47f74d8a-31f4-40fa-bea1-7a4643fd77ca
+  port: 36779
+  server: 177.2.20.245
+  skip-cert-verify: true
+  sni: www.lamer.com
+  type: anytls
+  udp: true
+  name: '[KR] 17-anaer | 韩国 · ab530a'
+- name: '[KR] 21-auuuu4 | e2-KR · 78bed9'
+  type: http
+  server: global.rotgb.trustsource.live
+  port: 10000
+  username: USER610617-zone-custom-region-KR
+  password: d919ef
+  udp: false
+  tls: false
+  skip-cert-verify: true
+- cipher: aes-256-cfb
+  name: '[KR] 27-oversizexl | KR_1 · 0d8425'
+  password: 7eadc6dbe2ae
+  port: 65443
+  server: 121.46.230.138
+  type: ss
+- client-fingerprint: chrome
+  grpc-opts:
+    grpc-mode: gun
+    grpc-service-name: update
+  name: '[KR] 27-oversizexl | KR_2 · 7ec0bb'
+  network: grpc
+  port: 10050
+  reality-opts:
+    public-key: wOu-BMrXvk9KX23JZrlpUlF4SMjDcejm0vNECdhy5xE
+    short-id: 686c0ef0
+  server: kr5-r.link-t7.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 31904E3E-F57B-41D1-BDB2-CB6D3A496232
+  servername: s0.awsstatic.com
+  cipher: auto
+- cipher: chacha20-ietf-poly1305
+  name: '[KR] 30-yy1588133 | ss- #15 · 712da3'
+  password: '12242'
+  port: 10099
+  server: 115.161.136.145
+  type: ss
+- cipher: chacha20-ietf-poly1305
+  name: '[KR] 30-yy1588133 | 韩国 | KOR #1 · e5d8d2'
+  password: 7e68e32f-8015-4f37-9082-70e8b0b58043
+  port: 8443
+  server: 13.209.12.182
+  type: ss
+  udp: true
+- client-fingerprint: random
+  name: '[KR] 30-yy1588133 | 韩国 · ab530a'
+  password: 47f74d8a-31f4-40fa-bea1-7a4643fd77ca
+  port: 36779
+  server: 177.2.20.245
+  skip-cert-verify: true
+  sni: www.lamer.com
+  type: anytls
+  udp: true
+- name: '[KR] 31-ghafas | 11 · 294d66'
+  type: hysteria2
+  server: 3.36.93.74
+  port: 443
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  skip-cert-verify: true
+- name: '[KR] 31-ghafas | 12 · 606098'
+  type: hysteria2
+  server: 3.36.96.245
+  port: 443
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  skip-cert-verify: true
+- name: '[KR] 31-ghafas | 14 · 2eece0'
+  type: hysteria2
+  server: vpn-kr-003.fastervpn.world
+  port: 443
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  skip-cert-verify: true
+- name: '[KR] 31-ghafas | 15 · 15e7ba'
+  type: hysteria2
+  server: vpn-kr-002.fastervpn.world
+  port: 443
+  password: H7mP2xY9kJ4nQ9wR5tF6vB3z
+  skip-cert-verify: true
+- name: '[KR] 31-ghafas | 16 · 5d82dc'
+  type: hysteria2
+  server: 152-69-231-175.liao.kdns.fr
+  port: 50160
+  password: 1beb216e3f60aea9555dae60d219a5ca
+  sni: 127.0.0.1
+- name: '[KR] 31-ghafas | 17 · 03f1a4'
+  type: hysteria2
+  server: 132.226.226.189
+  port: 50160
+  password: 1671a252e2a97dc2bda4e515475931da
+  sni: www.bing.com,kr
+- name: '[KR] 31-ghafas | 18 · e34516'
+  type: hysteria2
+  server: 152.69.231.175
+  port: 50160
+  password: 1beb216e3f60aea9555dae60d219a5ca
+  sni: 'off'
+- name: '[KR] 31-ghafas | 韩国 · ab6cb5'
+  type: trojan
+  server: 43.200.1.210
+  port: 443
+  password: 31591f6d-a620-4d78-80c1-a2c1625f8192
+  sni: 43.200.1.210
+  udp: true
+- name: '[KR] 32-0xradikal | KR | C1BBF7 · d65cc7'
+  server: 132.145.80.230
+  port: 80
+  type: vmess
+  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: false
+  network: ws
+  ws-opts:
+    path: /cctv13.m3u8
+- type: trojan
+  name: '[KR] 36-yugezhang27 | 韩国_youtube@资源分享师_149 · 547729'
+  server: 43.200.1.210
+  port: 443
+  password: 31591f6d-a620-4d78-80c1-a2c1625f8192
+  udp: true
+  tls: true
+  servername: 43.200.1.210
+  sni: 43.200.1.210
+  skip-cert-verify: false
+- type: vless
+  name: '[KR] 36-yugezhang27 | 韩国_youtube@资源分享师_199 · b41951'
+  server: 107.149.126.23
+  port: 443
+  uuid: cd5bb976-aef8-4bf5-8561-53c5fb7ab6c5
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.17173.com
+  sni: www.17173.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: e1beBiMjrdapDLRqDbOpKDFxJNMc6PsK4jCTNlfIOwU
+    short-id: bd4d01addd9e9d51
+  cipher: auto
+- name: '[KR] 37-xifan001 | 个人 P8 | 韩国 / KOR · 1850a9'
+  server: f01.fzvip1.com
+  port: 27190
+  type: trojan
+  password: bd596c57-76fe-4da7-8832-4fa46c67d02d
+  sni: www.biliimg.com
+  skip-cert-verify: true
+  udp: true
