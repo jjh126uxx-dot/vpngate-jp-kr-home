@@ -1230,9 +1230,9 @@ proxy-providers:
       interval: 0
       timeout: 2500
       lazy: true
-  pool_auto_CW:
+  pool_CW:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_CW.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_CW.yaml
     interval: 3600
     proxy: DIRECT
     health-check:
@@ -1310,6 +1310,17 @@ proxy-providers:
   pool_auto_PE:
     type: http
     url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_PE.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_auto_EC:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_EC.yaml
     interval: 3600
     proxy: DIRECT
     health-check:
@@ -1585,6 +1596,17 @@ proxy-providers:
   pool_auto_CM:
     type: http
     url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_CM.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_CM:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_CM.yaml
     interval: 3600
     proxy: DIRECT
     health-check:
@@ -1986,7 +2008,7 @@ proxy-groups:
   - pool_BZ
   - pool_CR
   - pool_DO
-  - pool_auto_CW
+  - pool_CW
   - pool_GL
   - pool_auto_BR
   - pool_BR
@@ -1994,6 +2016,7 @@ proxy-groups:
   - pool_AR
   - pool_CL
   - pool_auto_PE
+  - pool_auto_EC
   - pool_EC
   - pool_auto_CO
   - pool_auto_AE
@@ -2019,6 +2042,7 @@ proxy-groups:
   - pool_GH
   - pool_SS
   - pool_auto_CM
+  - pool_CM
   - pool_SC
   - pool_res_auto
   - pool_res
@@ -2357,7 +2381,6 @@ proxy-groups:
 - name: 🇮🇳 印度 · 自动选择
   type: url-test
   use:
-  - pool_top
   - pool_auto_IN
   interval: 86400
   timeout: 2500
@@ -2375,8 +2398,8 @@ proxy-groups:
   timeout: 2500
   lazy: true
   use:
-  - pool_top
   - pool_auto_IN
+  - pool_top
   - pool_IN
   - pool_all_rest
   filter: '^\[IN\]\ '
@@ -2548,6 +2571,7 @@ proxy-groups:
 - name: 🇳🇿 新西兰 · 自动选择
   type: url-test
   use:
+  - pool_top
   - pool_auto_NZ
   interval: 86400
   timeout: 2500
@@ -2565,15 +2589,14 @@ proxy-groups:
   timeout: 2500
   lazy: true
   use:
-  - pool_auto_NZ
   - pool_top
+  - pool_auto_NZ
   - pool_NZ
   - pool_all_rest
   filter: '^\[NZ\]\ '
 - name: 🇬🇧 英国 · 自动选择
   type: url-test
   use:
-  - pool_top
   - pool_auto_GB
   interval: 86400
   timeout: 2500
@@ -2591,8 +2614,8 @@ proxy-groups:
   timeout: 2500
   lazy: true
   use:
-  - pool_top
   - pool_auto_GB
+  - pool_top
   - pool_GB
   - pool_all_rest
   filter: '^\[GB\]\ '
@@ -2650,6 +2673,7 @@ proxy-groups:
 - name: 🇩🇪 德国 · 自动选择
   type: url-test
   use:
+  - pool_top
   - pool_auto_DE
   interval: 86400
   timeout: 2500
@@ -2667,8 +2691,8 @@ proxy-groups:
   timeout: 2500
   lazy: true
   use:
-  - pool_auto_DE
   - pool_top
+  - pool_auto_DE
   - pool_DE
   - pool_all_rest
   filter: '^\[DE\]\ '
@@ -3590,17 +3614,12 @@ proxy-groups:
   - pool_all_rest
   filter: '^\[DO\]\ '
 - name: 🇨🇼 库拉索 · 自动选择
-  type: url-test
-  use:
-  - pool_auto_CW
-  interval: 86400
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
   timeout: 2500
-  tolerance: 0
-  max-failed-times: 100
   lazy: true
-  empty-fallback: REJECT
-  filter: '^\[CW\]\ '
-  hidden: true
 - name: 🇨🇼 库拉索
   type: select
   proxies:
@@ -3609,8 +3628,8 @@ proxy-groups:
   timeout: 2500
   lazy: true
   use:
-  - pool_auto_CW
   - pool_top
+  - pool_CW
   - pool_all_rest
   filter: '^\[CW\]\ '
 - name: 🇬🇱 格陵兰 · 自动选择
@@ -3726,12 +3745,17 @@ proxy-groups:
   - pool_all_rest
   filter: '^\[PE\]\ '
 - name: 🇪🇨 厄瓜多尔 · 自动选择
-  type: select
-  proxies:
-  - REJECT
-  interval: 0
+  type: url-test
+  use:
+  - pool_auto_EC
+  interval: 86400
   timeout: 2500
+  tolerance: 0
+  max-failed-times: 100
   lazy: true
+  empty-fallback: REJECT
+  filter: '^\[EC\]\ '
+  hidden: true
 - name: 🇪🇨 厄瓜多尔
   type: select
   proxies:
@@ -3740,6 +3764,7 @@ proxy-groups:
   timeout: 2500
   lazy: true
   use:
+  - pool_auto_EC
   - pool_top
   - pool_EC
   - pool_all_rest
@@ -4140,6 +4165,7 @@ proxy-groups:
   use:
   - pool_auto_CM
   - pool_top
+  - pool_CM
   - pool_all_rest
   filter: '^\[CM\]\ '
 - name: 🇸🇨 塞舌尔 · 自动选择

@@ -116,6 +116,26 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- alterId: '0'
+  cipher: auto
+  network: tcp
+  port: 11371
+  server: 107.149.35.15
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  name: '[FI] 17-anaer | 芬兰 846 · af45e6'
+- name: '[FI] 38-billow001 | 芬兰 419 · af45e6'
+  type: vmess
+  network: tcp
+  server: 107.149.35.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: '0'
+  cipher: auto
 - name: '[FI] 26-awesome-vpn | Finland/Helsinki [芬兰:barry-far/V2ray-confi · 6e26c3'
   type: vless
   server: 77.83.247.149
@@ -130,17 +150,6 @@ proxies:
     short-id: 1b430b2d
   client-fingerprint: chrome
   cipher: auto
-- name: '[FI] 32-0xradikal | FI | F9芬兰10 · ab4353'
-  server: 107.149.35.17
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
 - alterId: '0'
   cipher: auto
   network: tcp
@@ -151,34 +160,9 @@ proxies:
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   name: '[FI] 17-anaer | 芬兰 791 · ebf864'
-- name: '[FI] 32-0xradikal | FI | 23887A · 1c1711'
-  server: 107.149.35.7
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
-- name: '[FI] 11-f0rc3run | FI · Helsinki · Vmess · | 762 · d9df9b'
-  type: vmess
-  server: 107.149.35.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: '[FI] 32-0xradikal | FI | 9D8DEE · 82b9e3'
-  server: 107.149.35.6
-  port: 11371
+- name: '[FI] 32-0xradikal | FI | F9芬兰10 · ab4353'
+  server: 107.149.35.17
+  port: 1270
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
@@ -207,6 +191,21 @@ proxies:
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   name: '[FI] 17-anaer | 芬兰 847 · 1160c0'
+- name: '[FI] 32-0xradikal | FI | 23887A · 1c1711'
+  server: 107.149.35.7
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[FI] 38-billow001 | 芬兰 396 · 1160c0'
   type: vmess
   network: tcp
@@ -217,26 +216,42 @@ proxies:
   tls: true
   alterId: '0'
   cipher: auto
-- alterId: '0'
+- name: '[FI] 32-0xradikal | FI | 4355B9 · 53029f'
+  server: 177.3.214.49
+  port: 443
+  type: vless
+  uuid: eb61cd28-3131-412d-9948-68c79f178815
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: idjb.pashalloh.org
+  reality-opts:
+    public-key: 2LwLDscq3fVaACeFETnFOhK7sg8vt0LMOVWy17mw6VY
+    short-id: da4d87fa
+  client-fingerprint: chrome
+  network: tcp
   cipher: auto
-  network: tcp
-  port: 11371
-  server: 107.149.35.15
-  skip-cert-verify: true
-  tls: true
+- name: '[FI] 11-f0rc3run | FI · Helsinki · Vmess · | 762 · d9df9b'
   type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  name: '[FI] 17-anaer | 芬兰 846 · af45e6'
-- name: '[FI] 38-billow001 | 芬兰 419 · af45e6'
-  type: vmess
-  network: tcp
-  server: 107.149.35.15
+  server: 107.149.35.6
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
   alterId: '0'
   cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[FI] 32-0xradikal | FI | 9D8DEE · 82b9e3'
+  server: 107.149.35.6
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
 - name: '[FI] 32-0xradikal | FI | 168AAF · f37973'
   server: 31.76.30.253
   port: 8010
@@ -267,18 +282,18 @@ proxies:
     host: fi1.relaysurf.icu
     mode: packet-up
   cipher: auto
-- name: '[FI] 32-0xradikal | FI | 4355B9 · 53029f'
-  server: 177.3.214.49
+- name: '[FI] 32-0xradikal | FI | 1DD7B6 · 612b9e'
+  server: 65.109.219.49
   port: 443
   type: vless
-  uuid: eb61cd28-3131-412d-9948-68c79f178815
+  uuid: fc27b8cf-e2d4-4e72-a6bb-b87c73476257
   udp: true
   tls: true
   flow: xtls-rprx-vision
-  servername: idjb.pashalloh.org
+  servername: www.ubuntu.com
   reality-opts:
-    public-key: 2LwLDscq3fVaACeFETnFOhK7sg8vt0LMOVWy17mw6VY
-    short-id: da4d87fa
+    public-key: 5jZHFhjZlqvsukF_WDvL5JRukrPOyqQb144NbPJdjV4
+    short-id: e0a9a29791b649a4
   client-fingerprint: chrome
   network: tcp
   cipher: auto
@@ -319,46 +334,6 @@ proxies:
     x-padding-bytes: 100-500
   name: '[FI] 28-hoooou | 芬兰03 | 机房 | 纯净度99.6% · 6be741'
   cipher: auto
-- name: '[FI] 32-0xradikal | FI | 1DD7B6 · 612b9e'
-  server: 65.109.219.49
-  port: 443
-  type: vless
-  uuid: fc27b8cf-e2d4-4e72-a6bb-b87c73476257
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: www.ubuntu.com
-  reality-opts:
-    public-key: 5jZHFhjZlqvsukF_WDvL5JRukrPOyqQb144NbPJdjV4
-    short-id: e0a9a29791b649a4
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
-- name: '[FI] 21-auuuu4 | CAP-01 static #4 · ec8ee0'
-  type: vless
-  server: 95.216.27.15
-  port: 2054
-  uuid: 8ba0939a-dbbd-4820-9d0e-acf91aae7203
-  network: tcp
-  tls: true
-  servername: www.google.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: Tkkg6_NdththGNMt1e0fPoXL7Fp4N2EvZQST4yarBCM
-    short-id: abc0f18b2c98bc7e
-  skip-cert-verify: false
-  cipher: auto
-- name: '[FI] 32-0xradikal | FI | B917芬兰 · b3485d'
-  server: 107.149.35.15
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
 - name: '[FI] 13-snakem982 | 芬兰 | DEU 8 · 6ce82b'
   server: 45.88.182.244
   port: 8443
@@ -414,4 +389,29 @@ proxies:
     host: stream.study.golangwikito.cfd
     mode: packet-up
     x-padding-bytes: 100-500
+  cipher: auto
+- name: '[FI] 32-0xradikal | FI | B917芬兰 · b3485d'
+  server: 107.149.35.15
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[FI] 21-auuuu4 | CAP-01 static #4 · ec8ee0'
+  type: vless
+  server: 95.216.27.15
+  port: 2054
+  uuid: 8ba0939a-dbbd-4820-9d0e-acf91aae7203
+  network: tcp
+  tls: true
+  servername: www.google.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: Tkkg6_NdththGNMt1e0fPoXL7Fp4N2EvZQST4yarBCM
+    short-id: abc0f18b2c98bc7e
+  skip-cert-verify: false
   cipher: auto
