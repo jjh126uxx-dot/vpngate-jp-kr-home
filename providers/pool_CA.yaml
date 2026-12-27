@@ -506,6 +506,24 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
+- name: '[CA] 12-nostalume | VMESS · au1rxx-clash · a81cb3'
+  type: vmess
+  server: 134.195.196.211
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  udp: true
+- alterId: '0'
+  cipher: auto
+  network: tcp
+  port: 18000
+  server: 134.195.196.211
+  type: vmess
+  udp: true
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  name: '[CA] 17-anaer | 加拿大 289 · a81cb3'
 - type: vmess
   name: '[CA] 23-sunmiao4458 | CA加拿大 · 54e866'
   server: 178.93.212.8
@@ -528,6 +546,15 @@ proxies:
   tls: true
   servername: ''
   skip-cert-verify: true
+- name: '[CA] 38-billow001 | 加拿大 283 · a81cb3'
+  type: vmess
+  network: tcp
+  server: 134.195.196.211
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  udp: true
+  alterId: '0'
+  cipher: auto
 - name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 092 · 61a38d'
   type: vmess
   server: 23.162.200.198
@@ -991,33 +1018,6 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: PmCqK98WqhSC
   udp: true
-- name: '[CA] 12-nostalume | VMESS · au1rxx-clash · a81cb3'
-  type: vmess
-  server: 134.195.196.211
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  udp: true
-- alterId: '0'
-  cipher: auto
-  network: tcp
-  port: 18000
-  server: 134.195.196.211
-  type: vmess
-  udp: true
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  name: '[CA] 17-anaer | 加拿大 289 · a81cb3'
-- name: '[CA] 38-billow001 | 加拿大 283 · a81cb3'
-  type: vmess
-  network: tcp
-  server: 134.195.196.211
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  udp: true
-  alterId: '0'
-  cipher: auto
 - name: '[CA] 05-looomix | CA-SS-469 · 4aa427'
   type: ss
   server: 178.93.212.180
@@ -3605,6 +3605,22 @@ proxies:
   ws-opts:
     path: /Cpanel/Api/Logs/key=r8324wmvfdr2r5jzl5sd0dhxwu19h6dlpdw3xztiay6crnxjsblm2wo6bhhryulu
   servername: aws48-a255.ir-learn.com
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[CA] 31-ghafas | 加拿大 · fc2f6b'
+  type: vless
+  server: 188.114.97.6
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+  servername: site.check-looks.space
   alpn:
   - http/1.1
   client-fingerprint: chrome

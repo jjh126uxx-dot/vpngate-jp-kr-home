@@ -1,10 +1,4 @@
 proxies:
-- name: '[US] 31-ghafas | 363 · 54f747'
-  type: hysteria2
-  server: 23.80.89.75
-  port: 2443
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  sni: la7.freeguard.org
 - cipher: aes-256-gcm
   name: '[US] 06-au1rxx | shadowsocks · b5d402'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -3656,12 +3650,6 @@ proxies:
   type: vmess
   udp: true
   uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-- name: '[US] 31-ghafas | 365 · 4f0155'
-  type: hysteria2
-  server: 23.106.44.13
-  port: 2443
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  sni: sj5.freeguard.org
 - name: '[US] 32-0xradikal | US | 68751B · 408b40'
   server: 45.43.206.116
   port: 1270
@@ -9227,6 +9215,12 @@ proxies:
   type: http
   username: 'null'
   name: '[US] 17-anaer | US - zhuhai.uk 09 · 634fb2'
+- name: '[US] 31-ghafas | 365 · 4f0155'
+  type: hysteria2
+  server: 23.106.44.13
+  port: 2443
+  password: b652305a-0c63-4527-8cb3-0ea582076124
+  sni: sj5.freeguard.org
 - name: '[US] 32-0xradikal | US | 54332F · 583b57'
   server: 178.83.96.15
   port: 11371
@@ -16830,6 +16824,14 @@ proxies:
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   name: '[US] 17-anaer | 美国 835 · 95a1fc'
+- name: '[US] 31-ghafas | 88 · dbbc11'
+  type: vmess
+  server: 67.220.95.3
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  tls: false
 - name: '[US] 32-0xradikal | US | 42美国00 · a92f85'
   server: 216.106.182.225
   port: 1270
@@ -19867,6 +19869,15 @@ proxies:
   cipher: aes-256-gcm
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[US] 31-ghafas | 75 · ea6ee0'
+  type: vmess
+  server: 38.91.107.49
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  tls: false
+  servername: guanwang.awsno.com
 - name: '[US] 32-0xradikal | US | 1698E0 · fc1a24'
   server: 172.252.128.17
   port: 1270
@@ -23912,6 +23923,19 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
+- name: '[US] 31-ghafas | 89 · e48cec'
+  type: vmess
+  server: 129.146.77.248
+  port: 39495
+  uuid: f836c736-87fc-4fde-aabc-00857ecdff3e
+  alterId: '0'
+  cipher: auto
+  tls: false
+  network: ws
+  ws-opts:
+    path: /cctv13.m3u8
+    headers:
+      Host: 129.146.77.248
 - name: '[US] 38-billow001 | US | EF07F8 · 59e01f'
   type: vmess
   server: 76.9.109.17
@@ -25393,20 +25417,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[US] 31-ghafas | 美国 · 2ece39'
-  type: vless
-  server: 173.245.49.24
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  ws-opts:
-    path: '%2F'
-    headers:
-      Host: xx.jimobenpao.com
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  cipher: auto
 - name: '[US] 31-ghafas | 104 · 73b3ea'
   type: vmess
   server: 38.64.138.135
@@ -28111,15 +28121,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[US] 31-ghafas | 75 · ea6ee0'
-  type: vmess
-  server: 38.91.107.49
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: '0'
-  cipher: auto
-  tls: false
-  servername: guanwang.awsno.com
 - name: '[US] 32-0xradikal | US | B14B38 · f2963f'
   server: 173.232.182.7
   port: 52014
@@ -32825,6 +32826,27 @@ proxies:
   udp: true
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   cipher: auto
+- name: '[US] 07-passionsu-su | [AutoMerge] US_31 | R002-260618 · 28b5f2'
+  port: 443
+  server: 149.22.88.65
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: '[US] 08-passionsu-su-2 | [AutoMerge] US_31 | R002-260618 · 28b5f2'
+  port: 443
+  server: 149.22.88.65
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: '[US] 30-yy1588133 | D hos[ ] · 28b5f2'
+  port: 443
+  server: 149.22.88.65
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
 - alterId: '0'
   cipher: auto
   name: '[US] 06-au1rxx | vmess · 613d0e'
@@ -38730,6 +38752,22 @@ proxies:
   udp: true
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   cipher: auto
+- type: vmess
+  name: '[US] 10-komeiji6 | 美国 | 非代理·原生 | 03 · 1a6480'
+  server: 188.114.99.137
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  cipher: auto
+  alterId: '0'
+  tls: true
+  servername: guanwang.awsno.com
+  sni: guanwang.awsno.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
 - name: '[US] 24-share-daily | US-HTTP-122 · dbbb0c'
   type: http
   server: 162.244.227.36
@@ -40386,6 +40424,21 @@ proxies:
     headers:
       Host: barbered-mattocks.video-streams.org
   cipher: auto
+- alterId: '0'
+  cipher: auto
+  client-fingerprint: firefox
+  name: '[US] 30-yy1588133 | U ukn · 46ed83'
+  network: ws
+  port: 443
+  server: 172.67.190.164
+  servername: guanwang.awsno.com
+  tls: true
+  type: vmess
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  ws-opts:
+    headers:
+      Host: guanwang.awsno.com
+    path: /hls/cctv5phd.m3u8
 - name: '[US] 39-lanzm | US | 47E914 · a6dadf'
   server: 15.204.97.216
   port: 23576
@@ -40781,22 +40834,6 @@ proxies:
   udp: true
   uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
   cipher: auto
-- type: vmess
-  name: '[US] 10-komeiji6 | 美国 | 非代理·原生 | 03 · 1a6480'
-  server: 188.114.99.137
-  port: 443
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  cipher: auto
-  alterId: '0'
-  tls: true
-  servername: guanwang.awsno.com
-  sni: guanwang.awsno.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /hls/cctv5phd.m3u8
-    headers:
-      Host: guanwang.awsno.com
 - name: '[US] 32-0xradikal | US | 5F8E3C · ccac74'
   server: 79.110.54.6
   port: 8443
@@ -41520,21 +41557,6 @@ proxies:
   cipher: auto
 - alterId: '0'
   cipher: auto
-  client-fingerprint: firefox
-  name: '[US] 30-yy1588133 | U ukn · 46ed83'
-  network: ws
-  port: 443
-  server: 172.67.190.164
-  servername: guanwang.awsno.com
-  tls: true
-  type: vmess
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  ws-opts:
-    headers:
-      Host: guanwang.awsno.com
-    path: /hls/cctv5phd.m3u8
-- alterId: '0'
-  cipher: auto
   network: ws
   port: 8443
   server: 104.21.57.84
@@ -42188,6 +42210,17 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- name: '[US] 31-ghafas | 98 · 5ea0c0'
+  type: vmess
+  server: 186.241.112.32
+  port: 13012
+  uuid: badf3dad-9700-43d5-bc9f-83be7d9371e0
+  alterId: '0'
+  cipher: auto
+  tls: false
+  network: ws
+  ws-opts:
+    path: /test
 - name: '[US] 32-0xradikal | US | 656059 · 8bda85'
   server: 68.67.199.90
   port: 19999
@@ -42195,6 +42228,18 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- name: '[US] 32-0xradikal | US | F1B713 · 5ea0c0'
+  server: 186.241.112.32
+  port: 13012
+  type: vmess
+  uuid: badf3dad-9700-43d5-bc9f-83be7d9371e0
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: false
+  network: ws
+  ws-opts:
+    path: /test
 - name: '[US] 32-0xradikal | US | F2E12B · e84ecc'
   server: 38.128.66.160
   port: 19999
@@ -42914,14 +42959,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[US] 31-ghafas | 88 · dbbc11'
-  type: vmess
-  server: 67.220.95.3
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: '0'
-  cipher: auto
-  tls: false
 - name: '[US] 32-0xradikal | 美国 | 46E8美国 · a3389e'
   server: 67.219.151.14
   port: 19999
@@ -43209,6 +43246,12 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- name: '[US] 31-ghafas | 363 · 54f747'
+  type: hysteria2
+  server: 23.80.89.75
+  port: 2443
+  password: b652305a-0c63-4527-8cb3-0ea582076124
+  sni: la7.freeguard.org
 - name: '[US] 12-nostalume | SOCKS5 · clashmeta · b6e469'
   type: socks5
   server: 216.132.114.27
@@ -43225,15 +43268,6 @@ proxies:
   type: socks5
   udp: true
   username: JzufiJ62
-- alterId: '0'
-  cipher: auto
-  network: tcp
-  port: 48111
-  server: 129.146.143.80
-  tls: false
-  type: vmess
-  uuid: d4603cc2-e0ee-4651-83f5-1db5b7168177
-  name: '[US] 17-anaer | 美国 272 · dadb98'
 - name: '[US] 03-nodesradar | United States 15 · 36f178'
   type: ss
   server: 23.154.136.22
@@ -43463,19 +43497,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[US] 31-ghafas | 89 · e48cec'
-  type: vmess
-  server: 129.146.77.248
-  port: 39495
-  uuid: f836c736-87fc-4fde-aabc-00857ecdff3e
-  alterId: '0'
-  cipher: auto
-  tls: false
-  network: ws
-  ws-opts:
-    path: /cctv13.m3u8
-    headers:
-      Host: 129.146.77.248
 - alterId: '0'
   cipher: auto
   network: ws
@@ -44244,19 +44265,33 @@ proxies:
   server: 45.61.188.134
   skip-cert-verify: true
   type: socks5
-- name: '[US] 07-passionsu-su | [AutoMerge] US_31 | R002-260618 · 28b5f2'
-  port: 443
-  server: 149.22.88.65
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
 - name: '[US] 07-passionsu-su | [AutoMerge] US_36 · 49f4f9'
   password: test123
   port: 1080
   server: 104.168.249.36
   type: socks5
   username: test123
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: unsafe
+  encryption: mlkem768x25519plus.native.0rtt.LwKhz4TCnv9sz8Rwkf8MP7dn9SQVb7MYNIWF9QcCsAc
+  name: '[US] 07-passionsu-su | [ermaozi] US_2 · caa954'
+  network: xhttp
+  port: 443
+  server: 188.114.98.0
+  servername: usir.vgs.net.tr
+  tls: true
+  type: vless
+  udp: true
+  uuid: b9e92e24-c983-4e6d-9b9f-f36fc8d29ee7
+  xhttp-opts:
+    host: usir.vgs.net.tr
+    mode: auto
+    path: /requestdatasources
+    x-padding-bytes: 100-1000
+  xudp: true
+  cipher: auto
 - name: '[US] 07-passionsu-su | [ermaozi] US_39 · b515c5'
   port: 443
   server: 149.34.248.65
@@ -44345,19 +44380,33 @@ proxies:
   server: 45.61.188.134
   skip-cert-verify: true
   type: socks5
-- name: '[US] 08-passionsu-su-2 | [AutoMerge] US_31 | R002-260618 · 28b5f2'
-  port: 443
-  server: 149.22.88.65
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
 - name: '[US] 08-passionsu-su-2 | [AutoMerge] US_36 · 49f4f9'
   password: test123
   port: 1080
   server: 104.168.249.36
   type: socks5
   username: test123
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: unsafe
+  encryption: mlkem768x25519plus.native.0rtt.LwKhz4TCnv9sz8Rwkf8MP7dn9SQVb7MYNIWF9QcCsAc
+  name: '[US] 08-passionsu-su-2 | [ermaozi] US_2 · caa954'
+  network: xhttp
+  port: 443
+  server: 188.114.98.0
+  servername: usir.vgs.net.tr
+  tls: true
+  type: vless
+  udp: true
+  uuid: b9e92e24-c983-4e6d-9b9f-f36fc8d29ee7
+  xhttp-opts:
+    host: usir.vgs.net.tr
+    mode: auto
+    path: /requestdatasources
+    x-padding-bytes: 100-1000
+  xudp: true
+  cipher: auto
 - name: '[US] 08-passionsu-su-2 | [ermaozi] US_39 · b515c5'
   port: 443
   server: 149.34.248.65
@@ -44487,6 +44536,28 @@ proxies:
     path: /
     headers:
       Host: 146.235.213.231
+  cipher: auto
+- name: '[US] 12-nostalume | VLESS · shaoyouvip · caa954'
+  type: vless
+  server: 188.114.98.0
+  port: 443
+  uuid: b9e92e24-c983-4e6d-9b9f-f36fc8d29ee7
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: unsafe
+  encryption: mlkem768x25519plus.native.0rtt.LwKhz4TCnv9sz8Rwkf8MP7dn9SQVb7MYNIWF9QcCsAc
+  network: xhttp
+  tls: true
+  udp: true
+  xhttp-opts:
+    host: usir.vgs.net.tr
+    mode: auto
+    path: /requestdatasources
+    x-padding-bytes: 100-1000
+  xudp: true
+  packet-encoding: xudp
+  servername: usir.vgs.net.tr
   cipher: auto
 - name: '[US] 12-nostalume | VLESS · wzmwayne · cc37be'
   type: vless
@@ -44834,6 +44905,27 @@ proxies:
   sni: vk.com
   tls: false
   type: hysteria2
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: unsafe
+  encryption: mlkem768x25519plus.native.0rtt.LwKhz4TCnv9sz8Rwkf8MP7dn9SQVb7MYNIWF9QcCsAc
+  name: '[US] 16-ermaozi | US_2 · caa954'
+  network: xhttp
+  port: 443
+  server: 188.114.98.0
+  servername: usir.vgs.net.tr
+  tls: true
+  type: vless
+  udp: true
+  uuid: b9e92e24-c983-4e6d-9b9f-f36fc8d29ee7
+  xhttp-opts:
+    host: usir.vgs.net.tr
+    mode: auto
+    path: /requestdatasources
+    x-padding-bytes: 100-1000
+  xudp: true
+  cipher: auto
 - name: '[US] 16-ermaozi | US_37 · e43d2f'
   port: 9443
   server: 38.95.111.226
@@ -52653,6 +52745,15 @@ proxies:
     path: /proxyip=sjc.o00o.ooo
   name: '[US] 17-anaer | 美国 271 · 7e8791'
   cipher: auto
+- alterId: '0'
+  cipher: auto
+  network: tcp
+  port: 48111
+  server: 129.146.143.80
+  tls: false
+  type: vmess
+  uuid: d4603cc2-e0ee-4651-83f5-1db5b7168177
+  name: '[US] 17-anaer | 美国 272 · dadb98'
 - client-fingerprint: chrome
   encryption: none
   network: ws
@@ -61991,6 +62092,20 @@ proxies:
   skip-cert-verify: true
   type: socks5
   username: ''
+- name: '[US] 26-awesome-vpn | United States/Chicago [美国:barry-far/V2ray · e0aeef'
+  type: vless
+  server: 195.211.98.43
+  port: 443
+  uuid: 1b4b11d5-4c2d-4533-9a55-636757cdee94
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: xPnpkXu5qfwIArlHKvJsqKJnGdGbJK1tT2GzWMyLohA
+    short-id: 9c56fddf237e8eaf
+  client-fingerprint: chrome
+  cipher: auto
 - name: '[US] 26-awesome-vpn | United States/Chicago [美国] · db6b8d'
   type: vless
   server: 67.220.73.204
@@ -62644,13 +62759,6 @@ proxies:
   type: vless
   uuid: 0c537c79-8bf2-450b-a713-6cbe938df91c
   cipher: auto
-- name: '[US] 30-yy1588133 | D hos[ ] · 28b5f2'
-  port: 443
-  server: 149.22.88.65
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
 - name: '[US] 30-yy1588133 | D hos[ ] · 34095c'
   password: ''
   port: 9443
@@ -62733,6 +62841,27 @@ proxies:
   server: 45.61.188.134
   skip-cert-verify: true
   type: socks5
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: unsafe
+  encryption: mlkem768x25519plus.native.0rtt.LwKhz4TCnv9sz8Rwkf8MP7dn9SQVb7MYNIWF9QcCsAc
+  name: '[US] 30-yy1588133 | US_2 · caa954'
+  network: xhttp
+  port: 443
+  server: 188.114.98.0
+  servername: usir.vgs.net.tr
+  tls: true
+  type: vless
+  udp: true
+  uuid: b9e92e24-c983-4e6d-9b9f-f36fc8d29ee7
+  xhttp-opts:
+    host: usir.vgs.net.tr
+    mode: auto
+    path: /requestdatasources
+    x-padding-bytes: 100-1000
+  xudp: true
+  cipher: auto
 - alpn:
   - http/1.1
   client-fingerprint: chrome
@@ -64775,17 +64904,6 @@ proxies:
     headers:
       Host: enjoyed-send-mins-than.trycloudflare.com
   servername: enjoyed-send-mins-than.trycloudflare.com
-- name: '[US] 31-ghafas | 98 · 5ea0c0'
-  type: vmess
-  server: 186.241.112.32
-  port: 13012
-  uuid: badf3dad-9700-43d5-bc9f-83be7d9371e0
-  alterId: '0'
-  cipher: auto
-  tls: false
-  network: ws
-  ws-opts:
-    path: /test
 - name: '[US] 31-ghafas | 美国 · 40af6c'
   type: vless
   server: 104.17.148.22
@@ -65194,18 +65312,6 @@ proxies:
     headers:
       Host: aws52-f20e.ir-learn.com
   cipher: auto
-- name: '[US] 32-0xradikal | US | F1B713 · 5ea0c0'
-  server: 186.241.112.32
-  port: 13012
-  type: vmess
-  uuid: badf3dad-9700-43d5-bc9f-83be7d9371e0
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: false
-  network: ws
-  ws-opts:
-    path: /test
 - name: '[US] 32-0xradikal | US | FF0E21 · d99a36'
   server: 96.44.178.67
   port: 52281

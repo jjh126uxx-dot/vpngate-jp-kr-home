@@ -1,17 +1,4 @@
 proxies:
-- name: '[SE] 29-hdyou | vless-SE-1... · 4e9a78'
-  type: vless
-  server: 138.124.86.230
-  port: 48115
-  uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
-  udp: true
-  tls: true
-  servername: 138-124-86-230.sslip.io
-  skip-cert-verify: true
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 138-124-86-230-sslip-io
-  cipher: auto
 - cipher: aes-256-gcm
   name: '[SE] 16-ermaozi | ss-SE-1625... · 2efe59'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -57,6 +44,18 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- name: '[SE] 31-ghafas | 瑞典 · 4de499'
+  type: vless
+  server: 138.124.86.230
+  port: 48115
+  uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
+  network: grpc
+  tls: true
+  grpc-opts:
+    grpc-service-name: 138-124-86-230-sslip-io
+  servername: 138-124-86-230.sslip.io
+  client-fingerprint: chrome
+  cipher: auto
 - name: '[SE] 03-nodesradar | Sweden 03 · d24499'
   type: ss
   server: 45.159.13.18
@@ -85,17 +84,18 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[SE] 31-ghafas | 瑞典 · 4de499'
+- name: '[SE] 29-hdyou | vless-SE-1... · 4e9a78'
   type: vless
   server: 138.124.86.230
   port: 48115
   uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
-  network: grpc
+  udp: true
   tls: true
+  servername: 138-124-86-230.sslip.io
+  skip-cert-verify: true
+  network: grpc
   grpc-opts:
     grpc-service-name: 138-124-86-230-sslip-io
-  servername: 138-124-86-230.sslip.io
-  client-fingerprint: chrome
   cipher: auto
 - name: '[SE] 04-haiwanai | 瑞典 06 · b723bf'
   type: vless
@@ -1351,6 +1351,18 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
+- name: '[SE] 32-0xradikal | SE | DF9ED2 · 059d8c'
+  server: 138.124.86.230
+  port: 48115
+  type: vless
+  uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
+  udp: true
+  tls: true
+  servername: 138-124-86-230.sslip.io
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 138-124-86-230-sslip-io
+  cipher: auto
 - name: '[SE] 32-0xradikal | SE | A58B0C · fc6521'
   server: 138.199.55.236
   port: 8443
