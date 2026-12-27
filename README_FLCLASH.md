@@ -10,9 +10,9 @@
 - 备用加速（jsDelivr Cloudflare 线路）：`https://testingcf.jsdelivr.net/gh/jjh126uxx-dot/vpngate-jp-kr-home@main/cloud-aggregate.yaml`
 - GitHub RAW 直连：`https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/cloud-aggregate.yaml`
 
-以下两个为早期版本，保留兼容，不建议作为日常分享链接：
-- 旧版在线 provider 聚合（不内嵌私有源节点）：`https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/flclash-aggregate.yaml`
-- 扁平快照：`https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/output/flclash-aggregate.yaml`
+以下两个为早期分发的完整聚合入口，保留兼容；现在与主入口逐字相同，同一次原子发布：
+- 完整聚合旧入口：`https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/flclash-aggregate.yaml`
+- 完整聚合旧 output 入口：`https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/output/flclash-aggregate.yaml`
 
 ## 分组
 
@@ -34,11 +34,11 @@
 ## 更新流程
 
 - 本机原订阅的自动更新开关和 24 小时周期保持不变
-- 每个原始源和每个公开分类源都有独立 HTTP provider，周期均为 86400 秒
-- 原始 HTTP provider 继续直接请求原订阅链接，更新逻辑没有改成仓库静态文件
-- GitHub Actions 每 6 小时重新抓取公开源、识别国家并更新 `classified-providers/`
-- 原有 VPN Gate 每小时任务继续运行，原订阅逻辑不改
-- 私有自用源只在本机生成分类 provider，不写入公开仓库；本机定时任务负责刷新和合并
+- 本机只读检查原始订阅，原地址、自动更新开关和 24 小时周期不变
+- 后台统一构建全部大聚合入口及 `providers/*.yaml`，同一次原子提交发布
+- GitHub Actions 定时重新抓取公开源、运行测试、核心预检、零漏和国家证据审计；默认只验证，不覆盖本机已实测的云端成品
+- 原有 VPN Gate 每小时任务继续运行；轻量 `vpngate-jp-kr.yaml` 独立更新，不与完整聚合混用
+- 私有自用源只发布节点内容，不公开它的订阅 URL；断线时使用最近成功节点快照
 - `output/flclash-aggregate-status.json` 记录每个源的抓取方式、节点数和失败原因
 - 失败保护要求最终快照至少有 200 个节点，低于阈值时不替换旧输出
 - 发布前运行分类回归测试，并用 Mihomo `-t` 验证动态和扁平配置
