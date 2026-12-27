@@ -30,7 +30,7 @@ from typing import Any, Callable
 
 import yaml
 
-from exit_consensus import consensus_country, evidence_row, observation
+from exit_consensus import advance_stability, evidence_row, observation, stable_consensus_country
 
 CACHE_TTL_SECONDS = 72 * 3600
 NEGATIVE_TTL_SECONDS = 12 * 3600
@@ -273,7 +273,9 @@ class ExitAuditor:
             if len(self.echo_urls) >= 2:
                 # Disagreement and one-source success are not fresh proof for
                 # automatic routing; re-evaluate them on the next cloud pass.
-                return bool(consensus_country(row, now=now, ttl=self.cache_ttl))
+                # Pending/single-round results are measured again. Stable
+                # routes are still re-evaluated when their normal TTL expires.
+                return bool(stable_consensus_country(row, now=now, ttl=self.cache_ttl))
             return age < self.cache_ttl
         return age < self.negative_ttl
 
@@ -331,7 +333,8 @@ class ExitAuditor:
                 self.log(f"batch {start} failed (infra, not cached): {e}")
                 continue
             with self._lock:
-                self.cache.update(batch_res)
+                for key, row in batch_res.items():
+                    self.cache[key] = advance_stability(self.cache.get(key), row)
             self.save_cache()
             results.update({k: self.cache[k] for k in batch_res if k in self.cache})
             ok_cnt = sum(1 for r in batch_res.values() if r.get("alive"))
@@ -354,8 +357,8 @@ class ExitAuditor:
                         continue
                     for k, row in r2.items():
                         if row.get("alive"):
-                            self.cache[k] = row
-                            results[k] = row
+                            self.cache[k] = advance_stability(self.cache.get(k), row)
+                            results[k] = self.cache[k]
             self.echo_url = saved_echo
             self.save_cache()
 

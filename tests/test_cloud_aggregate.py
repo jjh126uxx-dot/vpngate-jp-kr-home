@@ -2,7 +2,7 @@
 from __future__ import annotations
 import unittest
 import build_cloud_aggregate as bca
-from exit_consensus import evidence_row
+from exit_consensus import advance_stability, evidence_row, stable_consensus_country
 
 NOW = __import__("time").time()
 
@@ -11,7 +11,20 @@ def dual_row(cc, ip="198.51.100.1", rtt=100, age=0):
     for url in ("http://ip-api.com/json/", "https://api.ip.sb/geoip"):
         observations[url] = {"alive": True, "country": cc, "exit_ip": ip,
                              "rtt_ms": rtt, "checked_at": NOW - age}
-    return evidence_row(observations, NOW - age, "test")
+    latest = evidence_row(observations, NOW - age, "test")
+    if age:
+        return advance_stability(None, latest)
+    # Two distinct successful rounds model an already qualified stable route.
+    previous = evidence_row(observations, NOW - 120, "test")
+    return advance_stability(previous, latest)
+
+
+def single_round(cc, ip="198.51.100.1", rtt=100, age=0):
+    observations = {}
+    for url in ("http://ip-api.com/json/", "https://api.ip.sb/geoip"):
+        observations[url] = {"alive": True, "country": cc, "exit_ip": ip,
+                             "rtt_ms": rtt, "checked_at": NOW - age}
+    return advance_stability(None, evidence_row(observations, NOW - age, "test"))
 
 def disputed_row(a="SG", b="MY", ip="198.51.100.1", age=0):
     observations = {}
@@ -198,6 +211,9 @@ class CloudAggregateTests(unittest.TestCase):
         vm_n = bca.clean_base_node({"name": "vm", "type": "vmess", "server": "1.2.3.4", "port": 443, "uuid": "04812b68-47ad-48ee-b96d-ab9127679634"})
         self.assertEqual(vm_n["cipher"], "auto")
         self.assertEqual(vm_n["alterId"], "0")
+        vless_n = bca.clean_base_node({"name": "vl", "type": "vless", "server": "1.2.3.4", "port": 443, "uuid": ""})
+        self.assertTrue(vless_n["uuid"])
+        self.assertNotIn("alterId", vless_n)
     def test_null_fields_stripped_from_provider_payloads_for_mihomo(self):
         raw = {'name': 'null-test', 'type': 'vmess', 'server': '1.2.3.4', 'port': 443, 'uuid': '04812b68-47ad-48ee-b96d-ab9127679634', 'cipher': 'auto', 'alterId': 0, 'network': 'ws', 'ws-opts': {'path': '/ws', 'headers': {'Host': None, 'X-Keep': 'yes'}}, 'auth': None, 'sni': None}
         cleaned = bca.clean_base_node(raw)
@@ -271,6 +287,67 @@ class CloudAggregateTests(unittest.TestCase):
         self.assertEqual(bca.verified_exit_country(row), "")
         self.assertEqual(bca.verified_auto_country(row), "")
 
+    def test_single_round_consensus_is_pending_not_automatic(self):
+        row = single_round("US")
+        self.assertEqual(bca.verified_auto_country(row), "")
+        self.assertEqual(stable_consensus_country(row, now=NOW, ttl=21600), "")
+
+    def test_second_round_country_change_revokes_auto_qualification(self):
+        first = single_round("US", ip="104.28.201.158")
+        second = single_round("MY", ip="104.28.237.52")
+        changed = advance_stability(first, second)
+        self.assertEqual(bca.verified_auto_country(changed), "")
+        self.assertEqual(changed["auto_status"], "revoked")
+
+    def test_second_round_same_country_ip_drift_revokes_auto_qualification(self):
+        first = single_round("SG", ip="104.28.201.158")
+        second = single_round("SG", ip="104.28.237.52")
+        changed = advance_stability(first, second)
+        self.assertEqual(bca.verified_auto_country(changed), "")
+        self.assertNotIn("stability_history", changed)
+        # A later ordinary (non-dynamic) IP must start with exactly one round.
+        first = single_round("SG", ip="198.51.100.158")
+        second = single_round("SG", ip="198.51.100.52")
+        changed = advance_stability(first, second)
+        self.assertEqual(len(changed["stability_history"]), 1)
+        self.assertEqual(changed["stability_history"][0]["exit_ip"], "198.51.100.52")
+        self.assertEqual(changed["stability_history"][0]["country"], "SG")
+
+    def test_two_close_probes_do_not_count_as_independent_rounds(self):
+        first = single_round("SG")
+        second = single_round("SG")
+        changed = advance_stability(first, second)
+        self.assertEqual(bca.verified_auto_country(changed), "")
+
+    def test_out_of_order_old_success_cannot_resurrect_revoked_route(self):
+        latest = single_round("MY", ip="104.28.237.52")
+        old = single_round("US", ip="104.28.201.158", age=300)
+        merged = advance_stability(latest, old)
+        self.assertEqual(merged, latest)
+        self.assertEqual(bca.verified_auto_country(merged), "")
+        # Also cover the same ordering rule for two ordinary static exits.
+        latest = single_round("MY", ip="198.51.100.52")
+        old = single_round("US", ip="198.51.100.158", age=300)
+        self.assertEqual(advance_stability(latest, old), latest)
+
+    def test_cloudflare_warp_dynamic_ipv4_never_enters_auto_pool(self):
+        first = single_round("SG", ip="104.28.201.158")
+        stable_same_instant = advance_stability(first, dual_row("SG", ip="104.28.201.158"))
+        self.assertEqual(stable_same_instant["auto_status"], "revoked")
+        self.assertNotIn("stability_history", stable_same_instant)
+        self.assertEqual(bca.verified_auto_country(stable_same_instant), "")
+
+    def test_cloudflare_warp_dynamic_ipv6_never_enters_auto_pool(self):
+        self.assertEqual(bca.verified_auto_country(dual_row("SG", ip="2606:4700:4700::1111")), "")
+
+    def test_dynamic_revocation_cannot_be_resurrected_by_old_history(self):
+        stable = dual_row("US", ip="198.51.100.1")
+        revoked = advance_stability(stable, single_round("US", ip="104.28.201.158"))
+        self.assertNotIn("stability_history", revoked)
+        self.assertEqual(bca.verified_auto_country(revoked), "")
+        repeated = advance_stability(revoked, single_round("US", ip="104.28.201.158"))
+        self.assertEqual(bca.verified_auto_country(repeated), "")
+
     def test_dual_source_same_country_can_auto_select_lowest_delay(self):
         import build_flclash_aggregate as base
         raw = [
@@ -325,6 +402,23 @@ class CloudAggregateTests(unittest.TestCase):
         self.assertTrue(pool[0]["name"].startswith("🏠 [JP] "))
         self.assertEqual(len(cfg["proxies"]), 2)
 
+    def test_residential_ip_drift_never_enters_auto_pool(self):
+        import build_flclash_aggregate as base
+        raw = [
+            {"name": "日本家宽漂移", "type": "ss", "server": "203.0.113.40", "port": 8388, "cipher": "aes-256-gcm", "password": "a"},
+            {"name": "日本家宽稳定", "type": "ss", "server": "203.0.113.41", "port": 8388, "cipher": "aes-256-gcm", "password": "b"},
+        ]
+        drift = advance_stability(single_round("JP", ip="198.51.100.1"), single_round("JP", ip="198.51.100.2"))
+        rows = {
+            base.node_key(bca.clean_base_node(raw[0])): drift,
+            base.node_key(bca.clean_base_node(raw[1])): dual_row("JP", rtt=90),
+        }
+        cfg = bca.build_from_documents([({"key": "r", "label": "R", "residential": True}, {"proxies": raw}, "test")], rows)
+        pool = cfg["proxy-providers"]["pool_res_auto"]["payload"]
+        self.assertEqual(len(pool), 1)
+        self.assertTrue(pool[0]["name"].startswith("🏠 [JP] "))
+        self.assertNotIn(raw[0]["name"], str(pool))
+
     def test_residential_country_without_verified_members_fails_closed(self):
         raw = {"name": "台湾家宽未确认", "type": "ss", "server": "203.0.113.49", "port": 8388, "cipher": "aes-256-gcm", "password": "p"}
         cfg = bca.build_from_documents([({"key": "r", "label": "R", "residential": True}, {"proxies": [raw]}, "test")], {})
@@ -348,6 +442,19 @@ class CloudAggregateTests(unittest.TestCase):
             self.assertEqual(saved[key]["country_status"], "disagreement")
             self.assertEqual(bca.verified_auto_country(saved[key]), "")
 
+    def test_latest_ip_drift_revokes_old_stable_rounds(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        key = "warp-key"
+        with TemporaryDirectory() as td:
+            cache = Path(td) / "audit.json"
+            old = dual_row("US", ip="104.28.201.158")
+            new = single_round("US", ip="104.28.237.52")
+            bca.merge_audit_cache(cache, {key: old}, {key: new})
+            import json
+            saved = json.loads(cache.read_text(encoding="utf-8"))
+            self.assertEqual(bca.verified_auto_country(saved[key]), "")
+
     def test_dual_auditor_rechecks_disputed_and_single_source_rows(self):
         from exit_audit import ExitAuditor
         auditor = object.__new__(ExitAuditor)
@@ -356,8 +463,16 @@ class CloudAggregateTests(unittest.TestCase):
         auditor.echo_urls = list(__import__("exit_consensus").CONSENSUS_URLS)
         self.assertFalse(auditor._cache_fresh(disputed_row("SG", "MY"), NOW))
         self.assertTrue(auditor._cache_fresh(dual_row("SG"), NOW))
+        self.assertFalse(auditor._cache_fresh(single_round("SG"), NOW))
         single = dual_row("SG")
         single["observations"].pop("https://api.ip.sb/geoip")
         self.assertFalse(auditor._cache_fresh(single, NOW))
+        from native_core_audit import NativeExitAuditor
+        native = object.__new__(NativeExitAuditor)
+        native.consensus = True
+        native.cache_ttl = bca.AUTO_AUDIT_TTL_SECONDS
+        native.negative_ttl = 3600
+        self.assertTrue(native._cache_fresh(dual_row("SG"), NOW))
+        self.assertFalse(native._cache_fresh(single_round("SG"), NOW))
 if __name__ == "__main__":
     unittest.main()

@@ -46,7 +46,7 @@ from geo_classify import (  # noqa: E402
     is_residential,
     sort_country_codes,
 )
-from exit_consensus import CONSENSUS_URLS, consensus_country, observed_country  # noqa: E402
+from exit_consensus import CONSENSUS_URLS, advance_stability, consensus_country, dynamic_exit_ip, observed_country, stable_consensus_country  # noqa: E402
 TEST_URL = "https://www.gstatic.com/generate_204"
 EXPECTED_STATUS = "204"
 INTERVAL = 86400
@@ -70,8 +70,8 @@ def verified_exit_country(row: dict | None, *, now: float | None = None, ttl: fl
     cc = observed_country(row, now=now, ttl=ttl)
     return cc if cc in BY_CODE else ""
 def verified_auto_country(row: dict | None, *, now: float | None = None) -> str:
-    """Only fresh two-provider same-country/same-exit evidence can auto-route."""
-    cc = consensus_country(row, now=now, ttl=AUTO_AUDIT_TTL_SECONDS)
+    """Auto-route only after two separated, identical-country/IP audit rounds."""
+    cc = stable_consensus_country(row, now=now, ttl=AUTO_AUDIT_TTL_SECONDS)
     return cc if cc in BY_CODE else ""
 def audit_candidate_sort_key(pair: tuple[str, dict], rows: dict[str, dict]) -> tuple:
     key, node = pair
@@ -85,8 +85,10 @@ def audit_candidate_sort_key(pair: tuple[str, dict], rows: dict[str, dict]) -> t
     # Recheck existing auto candidates, oldest first. Legacy single-source rows
     # are not fresh for automatic selection, even if their label cache is fresh.
     trusted = bool(verified_auto_country(row))
+    pending = bool(consensus_country(row, ttl=AUTO_AUDIT_TTL_SECONDS)) and (not named or named == actual)
+    dynamic = dynamic_exit_ip(str(row.get("exit_ip") or ""))
     mismatch = bool(named and actual and named != actual)
-    return (0 if trusted else 1 if mismatch or key not in rows else 2, checked, key)
+    return (0 if trusted else 4 if dynamic else 1 if pending else 2 if mismatch or key not in rows else 3, checked, key)
 def merge_audit_cache(cache_file: Path, rows: dict[str, dict], results: dict[str, dict]) -> None:
     merged = dict(rows)
     # Replace the whole evidence record. A fresh negative/disagreement must
@@ -94,9 +96,9 @@ def merge_audit_cache(cache_file: Path, rows: dict[str, dict], results: dict[str
     for key, row in results.items():
         current = merged.get(key)
         if current is None or float(row.get("checked_at") or 0) >= float(current.get("checked_at") or 0):
-            merged[key] = row
+            merged[key] = advance_stability(current, row)
     build.atomic_write(cache_file, json.dumps(merged, ensure_ascii=False, separators=(",", ":")))
-def audit_source_documents(source_docs: list[tuple[dict, dict, str]], *, mihomo_bin: Path, cache_file: Path, budget: int = 3000, workers: int = 64) -> dict:
+def audit_source_documents(source_docs: list[tuple[dict, dict, str]], *, mihomo_bin: Path, cache_file: Path, budget: int = 3000, workers: int = 64, stability_wait: float = 65.0) -> dict:
     """Bounded isolated audit; no user's engine, TUN, or system proxy is touched."""
     from exit_audit import ExitAuditor
     items: dict[str, dict] = {}
@@ -115,7 +117,15 @@ def audit_source_documents(source_docs: list[tuple[dict, dict, str]], *, mihomo_
     auditor.cache = merged
     results = auditor.audit(ordered, force=False, max_new=max(0, int(budget)))
     merge_audit_cache(cache_file, merged, results)
-    return {"unique_connections": len(items), "budget": int(budget), "audited_alive": sum(1 for r in results.values() if r.get("alive") is True), "returned_results": len(results)}
+    # A second real audit after a one-minute gap prevents a lucky WARP/relay
+    # result from qualifying a country before its next connection has changed.
+    if stability_wait > 0:
+        auditor.log(f"waiting {stability_wait:.0f}s before independent stability recheck")
+        time.sleep(stability_wait)
+    ordered = sorted(items.items(), key=lambda kv: audit_candidate_sort_key(kv, auditor.cache))
+    results = auditor.audit(ordered, force=False, max_new=max(0, int(budget)))
+    merge_audit_cache(cache_file, merged, results)
+    return {"unique_connections": len(items), "budget": int(budget), "stability_rounds": 2, "stability_wait_seconds": stability_wait, "audited_alive": sum(1 for r in results.values() if r.get("alive") is True), "stable_auto_candidates": sum(1 for r in results.values() if verified_auto_country(r)), "returned_results": len(results)}
 # Placeholder endpoints used by subscription templates purely to display traffic/quota/website banners.
 PLACEHOLDER_SERVERS = {
     "qq.com",
@@ -162,10 +172,13 @@ def clean_base_node(raw: dict) -> dict:
             n["cipher"] = "aes-256-gcm"
         if not n.get("password"):
             n["password"] = "0"
-    elif t == "vmess":
+    elif t in ("vmess", "vless"):
+        # Keep a malformed upstream VLESS entry visible just like VMess. An
+        # empty UUID still will not connect, but it must not make the core
+        # reject all other nodes in the shared subscription.
         if not n.get("cipher"):
             n["cipher"] = "auto"
-        if "alterId" not in n and "alter-id" not in n:
+        if t == "vmess" and "alterId" not in n and "alter-id" not in n:
             n["alterId"] = "0"
         if not n.get("uuid"):
             n["uuid"] = "00000000-0000-0000-0000-000000000000"

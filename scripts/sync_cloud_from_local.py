@@ -273,6 +273,18 @@ def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
             budget=int(os.environ.get("LOCAL_EXIT_AUDIT_BUDGET", "3000")),
             consensus=True,
         )
+        # A separated second pass upgrades only unchanged country/IP routes.
+        # Dynamic or changed exits stay visible manually but cannot auto-route.
+        wait_seconds = max(60, int(os.environ.get("LOCAL_STABILITY_WAIT_SECONDS", "65")))
+        log(f"stability round 2 waits {wait_seconds}s; primary FlClash/TUN/system proxy remain untouched")
+        time.sleep(wait_seconds)
+        audit_rows = bca.load_audit_rows()
+        ordered = sorted(unique.items(), key=lambda kv: bca.audit_candidate_sort_key(kv, audit_rows))
+        refreshed = pe._run_native_audit(
+            ordered, pe.PUBLIC_AUDIT_CACHE, pe.PUBLIC_DNS_CACHE,
+            budget=int(os.environ.get("LOCAL_EXIT_AUDIT_BUDGET", "3000")),
+            consensus=True,
+        )
         bca.merge_audit_cache(REPO / "exit-audit-cache.json", audit_rows, refreshed)
         audit_rows = bca.load_audit_rows()
     cfg = bca.build_from_documents(source_docs, audit_rows, geo_cache_dir=REPO / ".cache")

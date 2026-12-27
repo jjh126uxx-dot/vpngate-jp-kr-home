@@ -45,7 +45,7 @@ from typing import Any, Callable
 
 import yaml
 
-from exit_consensus import CONSENSUS_URLS, consensus_country, evidence_row, observation
+from exit_consensus import CONSENSUS_URLS, advance_stability, evidence_row, observation, stable_consensus_country
 
 KEY_FIELDS = (
     "server", "port", "type", "uuid", "password", "cipher", "tls", "sni", "servername",
@@ -702,7 +702,7 @@ class NativeExitAuditor:
         age = now - float(row.get("checked_at", 0))
         if row.get("alive") and row.get("country"):
             if self.consensus:
-                return bool(consensus_country(row, now=now, ttl=self.cache_ttl))
+                return bool(stable_consensus_country(row, now=now, ttl=self.cache_ttl))
             return age < self.cache_ttl
         return age < self.negative_ttl
 
@@ -824,8 +824,8 @@ class NativeExitAuditor:
                 if row.get("observations"):
                     entry = row
                 with self._cache_lock:
-                    self.cache[key] = entry
-                results[key] = entry
+                    self.cache[key] = advance_stability(self.cache.get(key), entry)
+                results[key] = self.cache[key]
             elif row is None or row.get("_infra"):
                 continue
             else:
@@ -860,8 +860,8 @@ class NativeExitAuditor:
                         "checked_at": now2,
                         "probe": "flclash-core",
                     }
-                    self.cache[key] = entry
-                    results[key] = entry
+                    self.cache[key] = advance_stability(self.cache.get(key), entry)
+                    results[key] = self.cache[key]
                     revived += 1
                 elif row is not None and not row.get("_infra"):
                     entry = {
