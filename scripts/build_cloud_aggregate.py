@@ -933,6 +933,53 @@ def load_audit_rows() -> dict[str, dict]:
             except Exception:
                 pass
     return rows
+
+
+def load_private_source_document(
+    *,
+    local_dir: Path | None,
+    cache_file: Path,
+    private_url: str,
+    private_key: str = "01-source",
+    use_cache_only: bool = False,
+) -> tuple[dict, dict, str, dict] | None:
+    """Resolve the private source without ever publishing its subscription URL.
+
+    Fresh local snapshots win. A last-known-good node-only cache is preferred
+    over a network retry (notably on GitHub, which cannot reach the private
+    endpoint); the original URL is still tried when no cached nodes exist.
+    """
+    for path, fetch_kind in (
+        ((local_dir / f"{private_key}.yaml") if local_dir is not None else None, "local-snapshot-private"),
+        (cache_file, "local-cache-private"),
+    ):
+        if path is None or not path.exists():
+            continue
+        try:
+            document = yaml.load(path.read_text(encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
+            nodes = [node for node in (document.get("proxies") or [])
+                     if isinstance(node, dict) and not is_info_entry(node)]
+            if nodes:
+                source = {"key": private_key, "label": "私有源", "residential": False, "url": ""}
+                return source, document, fetch_kind, {
+                    "key": private_key, "fetch": fetch_kind,
+                    "nodes": len(document.get("proxies") or []), "ok": True,
+                }
+        except Exception:
+            pass
+    if private_url.startswith(("http://", "https://")) and not use_cache_only:
+        source = {"key": private_key, "label": "私有源", "url": private_url, "interval_seconds": 86400}
+        document, status = build.load_source(source, None, None)
+        count = len(document.get("proxies") or []) if document else 0
+        stats = {"key": private_key, "fetch": status.get("fetch"), "nodes": count, "ok": status.get("ok")}
+        if document.get("proxies"):
+            build.atomic_write(cache_file, yaml.safe_dump(
+                {"proxies": document["proxies"]}, allow_unicode=True, sort_keys=False, width=10_000,
+            ))
+            return source, document, str(status.get("fetch", "")), stats
+    return None
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", default="cloud-aggregate.yaml")
@@ -987,40 +1034,16 @@ def main() -> None:
     priv_url = os.environ.get("PRIVATE_SOURCE_URL", "").strip()
     priv_key = os.environ.get("PRIVATE_SOURCE_KEY", "01-source").strip() or "01-source"
     priv_added = False
-    # Local private snapshot first when available
-    if local_dir is not None and (local_dir / f"{priv_key}.yaml").exists():
-        try:
-            cand = yaml.load((local_dir / f"{priv_key}.yaml").read_text(encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
-            nodes = [x for x in (cand.get("proxies") or []) if isinstance(x, dict) and not is_info_entry(x)]
-            if nodes:
-                ps = {"key": priv_key, "label": "私有源", "residential": False, "url": ""}
-                source_docs.append((ps, cand, "local-snapshot-private"))
-                stats_sources.append({"key": priv_key, "fetch": "local-snapshot-private", "nodes": len(cand.get("proxies") or []), "ok": True})
-                priv_added = True
-        except Exception:
-            pass
     private_cache = cache_dir / f"{priv_key}.yaml"
-    if not priv_added and private_cache.exists():
-        try:
-            cand = yaml.load(private_cache.read_text(encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
-            nodes = [x for x in (cand.get("proxies") or []) if isinstance(x, dict) and not is_info_entry(x)]
-            if nodes:
-                ps = {"key": priv_key, "label": "私有源", "residential": False, "url": ""}
-                source_docs.append((ps, cand, "local-cache-private"))
-                stats_sources.append({"key": priv_key, "fetch": "local-cache-private", "nodes": len(cand.get("proxies") or []), "ok": True})
-                priv_added = True
-        except Exception:
-            pass
-    if not priv_added and priv_url.startswith(("http://", "https://")) and not args.use_cache_only:
-        ps = {"key": priv_key, "label": "私有源", "url": priv_url, "interval_seconds": 86400}
-        # Cache inline nodes under the opaque key; never persist the source URL.
-        doc, st = build.load_source(ps, None, None)
-        cnt = len(doc.get("proxies") or []) if doc else 0
-        stats_sources.append({"key": priv_key, "fetch": st.get("fetch"), "nodes": cnt, "ok": st.get("ok")})
-        if doc.get("proxies"):
-            build.atomic_write(private_cache, yaml.safe_dump({"proxies": doc["proxies"]}, allow_unicode=True, sort_keys=False, width=10_000))
-            source_docs.append((ps, doc, str(st.get("fetch", ""))))
-            priv_added = True
+    private_result = load_private_source_document(
+        local_dir=local_dir, cache_file=private_cache, private_url=priv_url,
+        private_key=priv_key, use_cache_only=args.use_cache_only,
+    )
+    if private_result is not None:
+        ps, doc, fetch_kind, stats = private_result
+        source_docs.append((ps, doc, fetch_kind))
+        stats_sources.append(stats)
+        priv_added = True
     if args.audit_mihomo:
         audit_info = audit_source_documents(source_docs, mihomo_bin=Path(args.audit_mihomo), cache_file=root / args.audit_cache, budget=args.audit_budget, workers=args.audit_workers)
         print(json.dumps({"exit_audit": audit_info}, ensure_ascii=False), flush=True)

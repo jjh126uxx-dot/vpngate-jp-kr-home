@@ -34,6 +34,56 @@ def disputed_row(a="SG", b="MY", ip="198.51.100.1", age=0):
     return evidence_row(observations, NOW - age, "test")
 
 class CloudAggregateTests(unittest.TestCase):
+    def test_unreachable_private_source_uses_node_only_last_good_cache(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        import yaml
+
+        cached = {"proxies": [{
+            "name": "🇭🇰 private kept", "type": "ss", "server": "192.0.2.10",
+            "port": 443, "cipher": "aes-128-gcm", "password": "secret",
+        }]}
+        with tempfile.TemporaryDirectory() as td:
+            cache_file = Path(td) / "01-source.yaml"
+            cache_file.write_text(yaml.safe_dump(cached), encoding="utf-8")
+            with patch.object(bca.build, "load_source", side_effect=AssertionError("must not discard cache for a network retry")):
+                result = bca.load_private_source_document(
+                    local_dir=Path(td) / "missing-snapshots",
+                    cache_file=cache_file,
+                    private_url="https://private.invalid/subscription?token=not-published",
+                )
+        self.assertIsNotNone(result)
+        source, document, fetch_kind, stats = result
+        self.assertEqual(source["key"], "01-source")
+        self.assertEqual(source["url"], "")
+        self.assertNotIn("private.invalid", str(source))
+        self.assertEqual(document, cached)
+        self.assertEqual(fetch_kind, "local-cache-private")
+        self.assertEqual(stats["nodes"], 1)
+
+    def test_private_source_still_uses_original_url_when_no_cached_nodes_exist(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+
+        document = {"proxies": [{
+            "name": "fresh", "type": "ss", "server": "192.0.2.11",
+            "port": 443, "cipher": "aes-128-gcm", "password": "secret",
+        }]}
+        with tempfile.TemporaryDirectory() as td, patch.object(
+            bca.build, "load_source", return_value=(document, {"fetch": "primary", "ok": True})
+        ) as load:
+            result = bca.load_private_source_document(
+                local_dir=None, cache_file=Path(td) / "01-source.yaml",
+                private_url="https://private.invalid/original",
+            )
+        self.assertIsNotNone(result)
+        source, _document, fetch_kind, _stats = result
+        self.assertEqual(source["url"], "https://private.invalid/original")
+        self.assertEqual(fetch_kind, "primary")
+        self.assertEqual(load.call_args.args[1], None)
+
     def test_no_node_loss_and_group_rules(self):
         nodes_a = [
             {"name": "🇯🇵 日本节点01 | 1.5MB/s", "type": "ss", "server": "203.0.113.10", "port": 8388, "cipher": "aes-256-gcm", "password": "p1"},
