@@ -46,6 +46,21 @@ proxies:
       Host: cdn.playremote.stream
     path: /session-ws
   cipher: auto
+- name: '[RU] 32-0xradikal | 俄罗斯 | D01626 · ab6a60'
+  server: cdn.playremote.stream
+  port: 443
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
+  udp: true
+  tls: true
+  servername: cdn.playremote.stream
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /session-ws
+    headers:
+      Host: cdn.playremote.stream
+  cipher: auto
 - name: '[RU] 10-komeiji6 | 俄罗斯 | 非代理·广播 | 02 · 78f1bd'
   type: vless
   server: 168.113.187.116
@@ -834,6 +849,22 @@ proxies:
     path: /session-ws
     headers:
       Host: cdn.playremote.stream
+  cipher: auto
+- type: vless
+  name: '[RU] 36-yugezhang27 | 俄罗斯_youtube@资源分享师_145 · 9da78a'
+  server: lists.soloramtin.cyou
+  port: 443
+  uuid: 67eb6b17-7797-4ded-bf52-423c4c5f6cbd
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.foxsports.com
+  sni: www.foxsports.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: G7bpUPFSW28-oE6ff8qZac1_apU6PiJ-GHmi7tAPDSY
+    short-id: 91af08b1ce1f
   cipher: auto
 - type: vless
   name: '[RU] 36-yugezhang27 | 俄罗斯_youtube@资源分享师_177 · 7173c4'

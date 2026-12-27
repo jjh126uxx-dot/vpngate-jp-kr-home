@@ -65,6 +65,17 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
+- name: '[RO] 32-0xradikal | RO | 27BAA5 · c911ab'
+  server: 172.111.130.15
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
 - name: '[RO] 38-billow001 | RO | 罗马尼亚7F5B · ef0d8d'
   type: vmess
   server: 172.111.130.15
@@ -165,6 +176,22 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
   network: tcp
+  cipher: auto
+- type: vless
+  name: '[RO] 36-yugezhang27 | 罗马尼亚_youtube@资源分享师_118 · 87315a'
+  server: 85.90.196.146
+  port: 443
+  uuid: e9c74198-8649-48c3-af41-6b9463d2f8c9
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.ubuntu.com
+  sni: www.ubuntu.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: x2ZB8fQ2tcPnrJGKwEeoLDsaiMdqXoVkvetGuSyjngI
+    short-id: 01312a10bde874ca
   cipher: auto
 - name: '[RO] 14-peasoft | RO_speednode_0082 · 4c1f52'
   port: 9002
@@ -313,6 +340,57 @@ proxies:
   tls: true
   type: http
   udp: true
+- name: '[RO] 14-peasoft | RO_speednode_0073 · 1975c5'
+  port: 9002
+  server: 193.176.84.16
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: '[RO] 16-ermaozi | RO_speednode_0073 · 1975c5'
+  port: 9002
+  server: 193.176.84.16
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- port: 9002
+  server: 193.176.84.16
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: '[RO] 17-anaer | RO_speednode_0073 · 1975c5'
+- name: '[RO] 24-share-daily | RO-HTTP-58 · 1975c5'
+  type: http
+  server: 193.176.84.16
+  port: 9002
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- port: 9002
+  server: 193.176.84.24
+  skip-cert-verify: true
+  sni: www.bing.com
+  tls: true
+  type: http
+  name: '[RO] 02-lemonnova | 罗马尼亚 1- 26d5d5 · 13035e'
+- name: '[RO] 24-share-daily | RO-HTTP-122 · 13035e'
+  type: http
+  server: 193.176.84.24
+  port: 9002
+  udp: true
+  tls: true
+  sni: www.bing.com
+  skip-cert-verify: true
+- name: '[RO] 37-xifan001 | 机房 P78 | RO_34/ · 13035e'
+  port: 9002
+  server: 193.176.84.24
+  skip-cert-verify: true
+  sni: www.bing.com
+  tls: true
+  type: http
+  udp: true
 - password: 'null'
   port: 9002
   server: 193.176.84.35
@@ -437,73 +515,3 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[RO] 24-share-daily | RO-HTTP-47 · 693515'
-  type: http
-  server: 193.176.84.38
-  port: 9002
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  username: 'null'
-  password: 'null'
-- name: '[RO] 24-share-daily | RO-HTTP-80 · 4da6d1'
-  type: http
-  server: 193.176.84.25
-  port: 9002
-  udp: true
-  tls: true
-  skip-cert-verify: true
-- name: '[RO] 27-oversizexl | RO_3 · 4da6d1'
-  port: 9002
-  server: 193.176.84.25
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-- name: '[RO] 30-yy1588133 | D hos[ ] · 4da6d1'
-  port: 9002
-  server: 193.176.84.25
-  skip-cert-verify: true
-  tls: true
-  type: http
-- name: '[RO] 30-yy1588133 | RO_speednode_0084 · 693515'
-  password: 'null'
-  port: 9002
-  server: 193.176.84.38
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  username: 'null'
-- name: '[RO] 14-peasoft | RO_speednode_0118 · 22b54c'
-  password: None
-  port: 9002
-  server: 193.176.84.39
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-- name: '[RO] 16-ermaozi | RO_speednode_0118 · 22b54c'
-  password: None
-  port: 9002
-  server: 193.176.84.39
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-- password: None
-  port: 9002
-  server: 193.176.84.39
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  name: '[RO] 17-anaer | RO_speednode_0118 · 22b54c'
-- name: '[RO] 24-share-daily | RO-HTTP-125 · 22b54c'
-  type: http
-  server: 193.176.84.39
-  port: 9002
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  password: None
