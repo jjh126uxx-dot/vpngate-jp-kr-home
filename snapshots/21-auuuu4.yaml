@@ -1,4 +1,11 @@
 proxies:
+- name: '[US] FV-01 static'
+  type: ss
+  server: 67.220.73.247
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: DGjtV63aPW3E
+  udp: true
 - name: '[US] CAP-01 static'
   type: hysteria2
   server: 74.208.55.79
@@ -8,15 +15,6 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: JGdHdB3KKnCG9sTv
-- name: '[CA] CAP-01 static'
-  type: hysteria2
-  server: 66.70.179.198
-  port: 8445
-  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: KCxd7iT2uwrrWvLM
 - name: '[US] CAP-01 static #2'
   type: hysteria2
   server: 74.208.55.79
@@ -26,28 +24,12 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: JGdHdB3KKnCG9sTv
-- name: '[CA] CAP-01 static #2'
-  type: hysteria2
-  server: 66.70.179.198
-  port: 8447
-  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: KCxd7iT2uwrrWvLM
-- name: '[US] FV-01 static'
+- name: '[US] FV-01 static #2'
   type: ss
   server: 108.181.133.138
   port: 443
   cipher: chacha20-ietf-poly1305
   password: H12pAAJYL
-  udp: true
-- name: '[US] FV-01 static #2'
-  type: ss
-  server: 38.99.82.34
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: TyWIy6paiFUX
   udp: true
 - name: '[US] FV-01 static #3'
   type: ss
@@ -56,7 +38,59 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: 6yzcGxLalx0T
   udp: true
+- name: '[CA] CAP-01 static'
+  type: hysteria2
+  server: 66.70.179.198
+  port: 8447
+  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: KCxd7iT2uwrrWvLM
+- name: '[CA] CAP-01 static #2'
+  type: hysteria2
+  server: 66.70.179.198
+  port: 8445
+  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: KCxd7iT2uwrrWvLM
 - name: '[CA] CAP-01 static #3'
+  type: hysteria2
+  server: 66.70.179.198
+  port: 8446
+  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: KCxd7iT2uwrrWvLM
+- name: '[CA] FV-01 static'
+  type: ss
+  server: 134.195.198.163
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: PmCqK98WqhSC
+  udp: true
+- name: '[GB] CAP-01 static'
+  type: hysteria2
+  server: 46.250.250.149
+  port: 8444
+  password: capadm846529de:AXjVbgSxfFQvOUkYHRdNeVur
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: DIund6xQMgpvoja1
+- name: '[GB] CAP-01 static #2'
+  type: hysteria2
+  server: 51.89.194.151
+  port: 8446
+  password: capadm402393c2:uk15uClm0Ae650GD90o5vUPU
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: z7p1VKRZWIVDbzXl
+- name: '[CA] CAP-01 static #4'
   type: vless
   server: 66.70.179.198
   port: 2053
@@ -69,25 +103,49 @@ proxies:
     public-key: M4KMy1H25lBtgDaONRFg-p9bdDieF8a_8EruTljF5yU
     short-id: d9706edfd06bbdd1
   skip-cert-verify: false
+  cipher: auto
 - name: '[DE] CAP-01 static'
   type: hysteria2
   server: 89.163.239.238
-  port: 8447
+  port: 8444
   password: capadm541bb988:fWmRfOcUWJW7wS1SGhbAI1wv
   sni: vpn.local
   skip-cert-verify: true
   obfs: salamander
   obfs-password: 3EVwb0oCVHdstdqF
-- name: '[NL] CAP-01 static'
+- name: '[GB] CAP-01 static #3'
   type: hysteria2
-  server: 51.15.16.68
-  port: 8444
-  password: capadmae6e0190:iZy3zLesAUKUNuQIN984xVCB
+  server: 51.89.194.151
+  port: 8447
+  password: capadm402393c2:uk15uClm0Ae650GD90o5vUPU
   sni: vpn.local
   skip-cert-verify: true
   obfs: salamander
-  obfs-password: KdWwvcyQ63AKjTiH
-- name: '[CA] CAP-01 static #4'
+  obfs-password: z7p1VKRZWIVDbzXl
+- name: '[US] CAP-01 static #3'
+  type: vless
+  server: 74.208.55.79
+  port: 2053
+  uuid: 53f00f18-e12b-467e-823f-f003cc7b11eb
+  network: tcp
+  tls: true
+  servername: www.apple.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: uJFFIQoLQDAx8qUhwptf0Z1ZyO6qukNTo9b1asj1Wk0
+    short-id: 792f4a18f25a3fdb
+  skip-cert-verify: false
+  cipher: auto
+- name: '[FR] CAP-01 static'
+  type: hysteria2
+  server: 51.77.217.70
+  port: 8447
+  password: capadma26f24cf:3ZtQ1zDfeljXsFWQUWI0y5Bi
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: f60kKHxrdcf8Ic4W
+- name: '[CA] CAP-01 static #5'
   type: hysteria2
   server: 66.70.179.198
   port: 8444
@@ -105,52 +163,39 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: 3EVwb0oCVHdstdqF
-- name: '[NL] CAP-01 static #2'
-  type: hysteria2
-  server: 51.15.16.68
-  port: 8445
-  password: capadmae6e0190:iZy3zLesAUKUNuQIN984xVCB
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: KdWwvcyQ63AKjTiH
-- name: '[GB] CAP-01 static'
+- name: '[GB] CAP-01 static #4'
   type: hysteria2
   server: 51.89.194.151
-  port: 8446
+  port: 8444
   password: capadm402393c2:uk15uClm0Ae650GD90o5vUPU
   sni: vpn.local
   skip-cert-verify: true
   obfs: salamander
   obfs-password: z7p1VKRZWIVDbzXl
-- name: '[FR] CAP-01 static'
+- name: '[GB] CAP-01 static #5'
   type: hysteria2
-  server: 51.77.217.70
+  server: 46.250.240.80
   port: 8444
-  password: capadma26f24cf:3ZtQ1zDfeljXsFWQUWI0y5Bi
+  password: capadm107b6b31:Zn0pr6LTGkBgiCUlMBDYsZig
   sni: vpn.local
   skip-cert-verify: true
   obfs: salamander
-  obfs-password: f60kKHxrdcf8Ic4W
-- name: '[US] CAP-01 static #3'
-  type: vless
-  server: 74.208.55.79
-  port: 2053
-  uuid: 53f00f18-e12b-467e-823f-f003cc7b11eb
-  network: tcp
-  tls: true
-  servername: www.apple.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: uJFFIQoLQDAx8qUhwptf0Z1ZyO6qukNTo9b1asj1Wk0
-    short-id: 792f4a18f25a3fdb
-  skip-cert-verify: false
-- name: '[DE] FV-01 static'
+  obfs-password: 85ec8yqtBiHTqcaf
+- name: '[FI] CAP-01 static'
+  type: hysteria2
+  server: 95.216.27.15
+  port: 8447
+  password: capadm258b1ab7:8RdoQaU08L9NVHgURjbzIxER
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: DWDmNNRqwYLowEfP
+- name: '[US] FV-01 static #4'
   type: ss
-  server: 136.176.66.193
+  server: 38.99.82.34
   port: 443
   cipher: chacha20-ietf-poly1305
-  password: 
+  password: TyWIy6paiFUX
   udp: true
 - name: '[KR] CAP-01 static'
   type: hysteria2
@@ -161,24 +206,22 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: Hpp7fuZbpiaWTVGR
-- name: '[NL] CAP-01 static #3'
+- name: '[CH] CAP-01 static'
   type: hysteria2
-  server: 51.15.16.68
-  port: 8446
-  password: capadmae6e0190:iZy3zLesAUKUNuQIN984xVCB
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: KdWwvcyQ63AKjTiH
-- name: '[PL] CAP-01 static'
-  type: hysteria2
-  server: 54.37.136.194
+  server: 208.69.78.217
   port: 8444
-  password: capadm9020594b:KKjbJuwtaAZDudnd2ubYKXxL
+  password: capadm39eba6a5:saSUTUy1ElDk17BmgHQPBcsS
   sni: vpn.local
   skip-cert-verify: true
   obfs: salamander
-  obfs-password: U3F5Qzo6mJIVSYwK
+  obfs-password: ZV0GzCPrZAODCoa3
+- name: '[DE] FV-01 static'
+  type: ss
+  server: 136.176.66.193
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: 
+  udp: true
 - name: '[FR] CAP-01 static #2'
   type: hysteria2
   server: 51.77.217.70
@@ -188,49 +231,6 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: f60kKHxrdcf8Ic4W
-- name: '[DE] CAP-01 static #3'
-  type: hysteria2
-  server: 89.163.239.238
-  port: 8444
-  password: capadm541bb988:fWmRfOcUWJW7wS1SGhbAI1wv
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: 3EVwb0oCVHdstdqF
-- name: '[US] FV-01 static #4'
-  type: ss
-  server: 67.220.73.247
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: DGjtV63aPW3E
-  udp: true
-- name: '[ES] CAP-01 static'
-  type: hysteria2
-  server: 212.227.235.66
-  port: 8444
-  password: capadm912be8e6:oOFamDlufuLeHFOMNHg5qoj1
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: DPFFQi18XEIWDuvG
-- name: '[SG] CAP-01 static'
-  type: hysteria2
-  server: 194.233.67.103
-  port: 8444
-  password: capadmd27d7a0b:5V4hDPmYRTlFqIV7OMYKOQdW
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: 6eW6aRU8GPFtN9RP
-- name: '[FI] CAP-01 static'
-  type: hysteria2
-  server: 95.216.27.15
-  port: 8444
-  password: capadm258b1ab7:8RdoQaU08L9NVHgURjbzIxER
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: DWDmNNRqwYLowEfP
 - name: '[IT] CAP-01 static'
   type: hysteria2
   server: 57.131.38.163
@@ -240,29 +240,25 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: XeOkp8byYwmJn2rw
-- name: '[GB] CAP-01 static #2'
+- name: '[SG] CAP-01 static'
   type: hysteria2
-  server: 51.89.194.151
-  port: 8445
-  password: capadm402393c2:uk15uClm0Ae650GD90o5vUPU
+  server: 194.233.67.103
+  port: 8444
+  password: capadmd27d7a0b:5V4hDPmYRTlFqIV7OMYKOQdW
   sni: vpn.local
   skip-cert-verify: true
   obfs: salamander
-  obfs-password: z7p1VKRZWIVDbzXl
-- name: '[CH] CAP-01 static'
-  type: vless
-  server: 208.69.78.217
-  port: 2053
-  uuid: 0437ec79-69b4-4369-b3be-54760d1c5f9f
-  network: tcp
-  tls: true
-  servername: www.apple.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: Axg7f-wXfe0YQq6KnaJtVEdDzuJo5IMbFA_vIPi-XTU
-    short-id: e5bf7369f94cab43
-  skip-cert-verify: false
-- name: '[GB] CAP-01 static #3'
+  obfs-password: 6eW6aRU8GPFtN9RP
+- name: '[ES] CAP-01 static'
+  type: hysteria2
+  server: 212.227.235.66
+  port: 8446
+  password: capadm912be8e6:oOFamDlufuLeHFOMNHg5qoj1
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: DPFFQi18XEIWDuvG
+- name: '[GB] CAP-01 static #6'
   type: vless
   server: 46.250.250.149
   port: 2053
@@ -275,56 +271,26 @@ proxies:
     public-key: zitRNbwTR9MOToLwIhWjBsSfPD1h4ZJqOXLaLq_anGE
     short-id: 1ae3e2a180b2e0f8
   skip-cert-verify: false
+  cipher: auto
+- name: '[GB] CAP-01 static #7'
+  type: hysteria2
+  server: 51.89.194.151
+  port: 8445
+  password: capadm402393c2:uk15uClm0Ae650GD90o5vUPU
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: z7p1VKRZWIVDbzXl
+- name: '[GB] CAP-01 static #8'
+  type: hysteria2
+  server: 46.250.240.80
+  port: 8446
+  password: capadm107b6b31:Zn0pr6LTGkBgiCUlMBDYsZig
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: 85ec8yqtBiHTqcaf
 - name: '[FR] CAP-01 static #3'
-  type: hysteria2
-  server: 51.77.217.70
-  port: 8447
-  password: capadma26f24cf:3ZtQ1zDfeljXsFWQUWI0y5Bi
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: f60kKHxrdcf8Ic4W
-- name: '[DE] CAP-01 static #4'
-  type: hysteria2
-  server: 89.163.239.238
-  port: 8445
-  password: capadm541bb988:fWmRfOcUWJW7wS1SGhbAI1wv
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: 3EVwb0oCVHdstdqF
-- name: '[NL] CAP-01 static #4'
-  type: hysteria2
-  server: 51.15.16.68
-  port: 8447
-  password: capadmae6e0190:iZy3zLesAUKUNuQIN984xVCB
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: KdWwvcyQ63AKjTiH
-- name: '[IN] CAP-01 static'
-  type: hysteria2
-  server: 194.61.31.126
-  port: 8445
-  password: capadmf1d2526a:kLv257VD0xaNnv8Zni55g7dC
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: 4Aq0dfygV4UbmCmN
-- name: '[IT] CAP-01 static #2'
-  type: vless
-  server: 57.131.38.163
-  port: 2053
-  uuid: e057cedf-fefb-4e86-bfc4-2f1173d6fd22
-  network: tcp
-  tls: true
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: r0dikfj3S7_pyyxCvciNVDIlCHhM3JUgWbqCOOeAIVI
-    short-id: 26add55edd7d1e11
-  skip-cert-verify: false
-- name: '[FR] CAP-01 static #4'
   type: vless
   server: 51.77.217.70
   port: 2053
@@ -337,52 +303,90 @@ proxies:
     public-key: ekzDelSQeyL_mkDLybS2AbFV4Iw5zA632HfEmAUnSHA
     short-id: a20cbc598110b179
   skip-cert-verify: false
-- name: '[ES] CAP-01 static #2'
+  cipher: auto
+- name: '[FI] CAP-01 static #2'
+  type: hysteria2
+  server: 95.216.27.15
+  port: 8444
+  password: capadm258b1ab7:8RdoQaU08L9NVHgURjbzIxER
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: DWDmNNRqwYLowEfP
+- name: '[DE] CAP-01 static #3'
   type: vless
-  server: 212.227.235.66
+  server: 89.163.239.238
   port: 2053
-  uuid: 62c6ee0b-ede2-4a7b-a104-c7edfeab7c4a
+  uuid: bc1fb17e-f3df-47e5-b640-c8d2227d41c2
   network: tcp
   tls: true
   servername: www.apple.com
   client-fingerprint: chrome
   reality-opts:
-    public-key: vXr6yPHRK6IKYGTf5sKTBAbdQg3OJWeDFemYUFYXlTU
-    short-id: 385366c80310403d
+    public-key: vZmTxEoOhD-VAACucx2KmzWaKlYyXdkkUUv0RzlDsgo
+    short-id: 2fa414c6dd1189db
   skip-cert-verify: false
-- name: '[ES] CAP-01 static #3'
+  cipher: auto
+- name: '[ES] CAP-01 static #2'
   type: hysteria2
   server: 212.227.235.66
-  port: 8447
+  port: 8444
   password: capadm912be8e6:oOFamDlufuLeHFOMNHg5qoj1
   sni: vpn.local
   skip-cert-verify: true
   obfs: salamander
   obfs-password: DPFFQi18XEIWDuvG
-- name: '[CH] CAP-01 static #2'
+- name: '[FR] CAP-01 static #4'
   type: hysteria2
-  server: 208.69.78.217
+  server: 51.77.217.70
   port: 8444
-  password: capadm39eba6a5:saSUTUy1ElDk17BmgHQPBcsS
+  password: capadma26f24cf:3ZtQ1zDfeljXsFWQUWI0y5Bi
   sni: vpn.local
   skip-cert-verify: true
   obfs: salamander
-  obfs-password: ZV0GzCPrZAODCoa3
-- name: '[NL] FV-01 static'
-  type: ss
-  server: 108.181.122.170
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: CJmTCCx7Ltud
-  udp: true
-- name: '[ES] FV-01 static'
-  type: ss
-  server: 108.181.121.178
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: WSyL4XTwNsdv
-  udp: true
-- name: '[IN] CAP-01 static #2'
+  obfs-password: f60kKHxrdcf8Ic4W
+- name: '[PL] CAP-01 static'
+  type: hysteria2
+  server: 54.37.136.194
+  port: 8444
+  password: capadm9020594b:KKjbJuwtaAZDudnd2ubYKXxL
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: U3F5Qzo6mJIVSYwK
+- name: '[FI] CAP-01 static #3'
+  type: hysteria2
+  server: 95.216.27.15
+  port: 8445
+  password: capadm258b1ab7:8RdoQaU08L9NVHgURjbzIxER
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: DWDmNNRqwYLowEfP
+- name: '[CH] CAP-01 static #2'
+  type: vless
+  server: 208.69.78.217
+  port: 2053
+  uuid: 0437ec79-69b4-4369-b3be-54760d1c5f9f
+  network: tcp
+  tls: true
+  servername: www.apple.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: Axg7f-wXfe0YQq6KnaJtVEdDzuJo5IMbFA_vIPi-XTU
+    short-id: e5bf7369f94cab43
+  skip-cert-verify: false
+  cipher: auto
+- name: '[DE] CAP-01 static #4'
+  type: hysteria2
+  server: 89.163.239.238
+  port: 8447
+  password: capadm541bb988:fWmRfOcUWJW7wS1SGhbAI1wv
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: 3EVwb0oCVHdstdqF
+- name: '[IN] CAP-01 static'
   type: hysteria2
   server: 194.61.31.126
   port: 8446
@@ -391,72 +395,20 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: 4Aq0dfygV4UbmCmN
-- name: '[FR] FV-01 static'
-  type: ss
-  server: 23.162.152.245
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: ySGkGhr2sKHV
-  udp: true
-- name: '[NL] FV-01 static #2'
-  type: ss
-  server: 108.181.124.226
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: 6daLqV3AjUb3
-  udp: true
-- name: '[GB] CAP-01 static #4'
-  type: hysteria2
-  server: 46.250.250.149
-  port: 8444
-  password: capadm846529de:AXjVbgSxfFQvOUkYHRdNeVur
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: DIund6xQMgpvoja1
-- name: '[CA] FV-01 static'
-  type: ss
-  server: 134.195.198.163
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: PmCqK98WqhSC
-  udp: true
-- name: '[GB] CAP-01 static #5'
-  type: hysteria2
-  server: 51.89.194.151
-  port: 8447
-  password: capadm402393c2:uk15uClm0Ae650GD90o5vUPU
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: z7p1VKRZWIVDbzXl
-- name: '[CH] FV-01 static'
-  type: ss
-  server: 208.69.78.133
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: ncIkubmoDGslAA
-  udp: true
-- name: '[GB] FV-01 static'
-  type: ss
-  server: 66.163.117.245
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: n87cM0Lv7Y3T
-  udp: true
-- name: '[FI] CAP-01 static #2'
+- name: '[GB] CAP-01 static #9'
   type: vless
-  server: 95.216.27.15
-  port: 2054
-  uuid: 8ba0939a-dbbd-4820-9d0e-acf91aae7203
+  server: 51.89.194.151
+  port: 2053
+  uuid: 2cbb723b-c5d3-4edb-8952-c7c9f14390df
   network: tcp
   tls: true
-  servername: www.google.com
+  servername: www.apple.com
   client-fingerprint: chrome
   reality-opts:
-    public-key: Tkkg6_NdththGNMt1e0fPoXL7Fp4N2EvZQST4yarBCM
-    short-id: abc0f18b2c98bc7e
+    public-key: OZR8SI6JUFl7nNcJHJb9gMFs_l9so3FRoYVHGNE9MFA
+    short-id: c36042c276917a43
   skip-cert-verify: false
+  cipher: auto
 - name: '[PL] CAP-01 static #2'
   type: vless
   server: 54.37.136.194
@@ -470,7 +422,22 @@ proxies:
     public-key: pm3ipyg_kGjvoIz3_y1nm4BnrknM6JevsjKPv9kgWw8
     short-id: c11f8da39d01266b
   skip-cert-verify: false
-- name: '[GB] CAP-01 static #6'
+  cipher: auto
+- name: '[IT] CAP-01 static #2'
+  type: vless
+  server: 57.131.38.163
+  port: 2053
+  uuid: e057cedf-fefb-4e86-bfc4-2f1173d6fd22
+  network: tcp
+  tls: true
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: r0dikfj3S7_pyyxCvciNVDIlCHhM3JUgWbqCOOeAIVI
+    short-id: 26add55edd7d1e11
+  skip-cert-verify: false
+  cipher: auto
+- name: '[GB] CAP-01 static #10'
   type: vless
   server: 46.250.240.80
   port: 2053
@@ -483,23 +450,31 @@ proxies:
     public-key: nrG0dLD2wazG9wHwqCDb7sF6UNRophzBmCX3hDxuqAE
     short-id: 3611e663b53177f2
   skip-cert-verify: false
-- name: '[FI] CAP-01 static #3'
+  cipher: auto
+- name: '[ES] CAP-01 static #3'
   type: hysteria2
-  server: 95.216.27.15
+  server: 212.227.235.66
   port: 8447
-  password: capadm258b1ab7:8RdoQaU08L9NVHgURjbzIxER
+  password: capadm912be8e6:oOFamDlufuLeHFOMNHg5qoj1
   sni: vpn.local
   skip-cert-verify: true
   obfs: salamander
-  obfs-password: DWDmNNRqwYLowEfP
-- name: '[ES] FV-01 static #2'
+  obfs-password: DPFFQi18XEIWDuvG
+- name: '[CH] FV-01 static'
   type: ss
-  server: 108.181.121.170
+  server: 208.69.78.133
   port: 443
   cipher: chacha20-ietf-poly1305
-  password: qItG8SueYQcP
+  password: ncIkubmoDGslAA
   udp: true
-- name: '[IN] CAP-01 static #3'
+- name: '[FR] FV-01 static'
+  type: ss
+  server: 23.162.152.245
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: ySGkGhr2sKHV
+  udp: true
+- name: '[IN] CAP-01 static #2'
   type: hysteria2
   server: 194.61.31.126
   port: 8444
@@ -508,42 +483,153 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: 4Aq0dfygV4UbmCmN
-- name: '[FI] CAP-01 static #4'
+- name: '[DE] CAP-01 static #5'
   type: hysteria2
-  server: 95.216.27.15
+  server: 89.163.239.238
   port: 8445
-  password: capadm258b1ab7:8RdoQaU08L9NVHgURjbzIxER
+  password: capadm541bb988:fWmRfOcUWJW7wS1SGhbAI1wv
   sni: vpn.local
   skip-cert-verify: true
   obfs: salamander
-  obfs-password: DWDmNNRqwYLowEfP
-- name: '[GB] CAP-01 static #7'
+  obfs-password: 3EVwb0oCVHdstdqF
+- name: '[NL] FV-01 static'
+  type: ss
+  server: 108.181.124.226
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: 6daLqV3AjUb3
+  udp: true
+- name: '[ES] FV-01 static'
+  type: ss
+  server: 108.181.121.178
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: WSyL4XTwNsdv
+  udp: true
+- name: '[GB] FV-01 static'
+  type: ss
+  server: 66.163.117.245
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: n87cM0Lv7Y3T
+  udp: true
+- name: '[FI] CAP-01 static #4'
+  type: vless
+  server: 95.216.27.15
+  port: 2054
+  uuid: 8ba0939a-dbbd-4820-9d0e-acf91aae7203
+  network: tcp
+  tls: true
+  servername: www.google.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: Tkkg6_NdththGNMt1e0fPoXL7Fp4N2EvZQST4yarBCM
+    short-id: abc0f18b2c98bc7e
+  skip-cert-verify: false
+  cipher: auto
+- name: '[IN] CAP-01 static #3'
   type: hysteria2
-  server: 51.89.194.151
-  port: 8444
-  password: capadm402393c2:uk15uClm0Ae650GD90o5vUPU
+  server: 194.61.31.126
+  port: 8445
+  password: capadmf1d2526a:kLv257VD0xaNnv8Zni55g7dC
   sni: vpn.local
   skip-cert-verify: true
   obfs: salamander
-  obfs-password: z7p1VKRZWIVDbzXl
-- name: '[GB] CAP-01 static #8'
+  obfs-password: 4Aq0dfygV4UbmCmN
+- name: '[ES] CAP-01 static #4'
+  type: vless
+  server: 212.227.235.66
+  port: 2053
+  uuid: 62c6ee0b-ede2-4a7b-a104-c7edfeab7c4a
+  network: tcp
+  tls: true
+  servername: www.apple.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: vXr6yPHRK6IKYGTf5sKTBAbdQg3OJWeDFemYUFYXlTU
+    short-id: 385366c80310403d
+  skip-cert-verify: false
+  cipher: auto
+- name: '[NL] CAP-01 static'
   type: hysteria2
-  server: 46.250.240.80
-  port: 8444
-  password: capadm107b6b31:Zn0pr6LTGkBgiCUlMBDYsZig
+  server: 51.15.16.68
+  port: 8445
+  password: capadmae6e0190:iZy3zLesAUKUNuQIN984xVCB
   sni: vpn.local
   skip-cert-verify: true
   obfs: salamander
-  obfs-password: 85ec8yqtBiHTqcaf
-- name: '[GB] CAP-01 static #9'
+  obfs-password: KdWwvcyQ63AKjTiH
+- name: '[NL] CAP-01 static #2'
   type: hysteria2
-  server: 46.250.240.80
+  server: 51.15.16.68
   port: 8446
+  password: capadmae6e0190:iZy3zLesAUKUNuQIN984xVCB
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: KdWwvcyQ63AKjTiH
+- name: '[IN] CAP-01 static #4'
+  type: vless
+  server: 194.61.31.126
+  port: 2053
+  uuid: 4c7f8e67-6271-48ae-abd5-751103efcd33
+  network: tcp
+  tls: true
+  servername: www.apple.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 5_-ncZs7cENEH51O_uM5YeF3psaKwQLoFNXjj5HztGI
+    short-id: 83877c9bc8b1934e
+  skip-cert-verify: false
+  cipher: auto
+- name: '[NL] CAP-01 static #3'
+  type: vless
+  server: 51.15.16.68
+  port: 2053
+  uuid: 4d22e0ef-86c8-4e4f-8612-f929336d6481
+  network: tcp
+  tls: true
+  servername: www.apple.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: nyBUWOwOLHOrVSomGfHaPjt-lgbSGk-XSv89voR6T3o
+    short-id: e9272cf492b43a48
+  skip-cert-verify: false
+  cipher: auto
+- name: '[NL] CAP-01 static #4'
+  type: hysteria2
+  server: 51.15.16.68
+  port: 8444
+  password: capadmae6e0190:iZy3zLesAUKUNuQIN984xVCB
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: KdWwvcyQ63AKjTiH
+- name: '[NL] CAP-01 static #5'
+  type: hysteria2
+  server: 51.15.16.68
+  port: 8447
+  password: capadmae6e0190:iZy3zLesAUKUNuQIN984xVCB
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: KdWwvcyQ63AKjTiH
+- name: '[GB] CAP-01 static #11'
+  type: hysteria2
+  server: 46.250.240.80
+  port: 8447
   password: capadm107b6b31:Zn0pr6LTGkBgiCUlMBDYsZig
   sni: vpn.local
   skip-cert-verify: true
   obfs: salamander
   obfs-password: 85ec8yqtBiHTqcaf
+- name: '[ES] FV-01 static #2'
+  type: ss
+  server: 108.181.121.170
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: qItG8SueYQcP
+  udp: true
 - name: e1
   type: http
   server: 160.21.115.51
