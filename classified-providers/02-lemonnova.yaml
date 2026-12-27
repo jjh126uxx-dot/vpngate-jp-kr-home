@@ -1,45 +1,47 @@
 proxies:
-- password: None
-  port: 443
-  server: 82.66.235.221
-  skip-cert-verify: true
-  tls: true
-  type: http
-  username: ''
-  name: '[FR] 02-lemonnova | 法国 1- cba865 · 00384c'
-- port: 443
-  server: 141.94.16.250
-  skip-cert-verify: true
-  tls: true
-  type: http
-  name: '[FR] 02-lemonnova | 法国 1- adc915 · 02d912'
 - password: freeuser1
   port: 9251
   server: nl207.freeconnect.link
   tls: true
   type: http
   username: freeuser1
-  name: '[NL] 02-lemonnova | 荷兰 < 9521c2 · 039f43'
+  name: '[NL] 02-lemonnova | 荷兰 1- 9521c2 · 039f43'
+- port: 443
+  server: 51.15.24.45
+  skip-cert-verify: true
+  tls: true
+  type: http
+  name: '[NL] 02-lemonnova | 荷兰 1- 117e7e · 099d59'
+- cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 31.57.98.9
+  type: ss
+  udp: true
+  name: '[NG] 02-lemonnova | 尼日利亚 1- 365e68 · 0bbe0d'
 - port: 19362
   server: 51.159.225.197
   skip-cert-verify: true
   tls: true
   type: http
   name: '[NL] 02-lemonnova | 荷兰 1- 71cff6 · 1202c8'
-- port: 9002
-  server: 193.176.84.24
-  skip-cert-verify: true
-  sni: www.bing.com
+- server: r8.pythonmakemigreat.wiki
+  port: 8443
+  type: vless
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
   tls: true
-  type: http
-  name: '[RO] 02-lemonnova | 罗马尼亚 1- 26d5d5 · 13035e'
-- password: freeuser1
-  port: 9251
-  server: nl201.freeconnect.link
-  tls: true
-  type: http
-  username: freeuser1
-  name: '[NL] 02-lemonnova | 荷兰 1- f3dd62 · 27c330'
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+  servername: cdn.study.golangwikito.cfd
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: cdn.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  udp: true
+  name: '[SE] 02-lemonnova | 瑞典 1- d12654 · 243aee'
 - password: 'null'
   port: 9002
   server: 193.176.84.35
@@ -63,14 +65,6 @@ proxies:
   tls: true
   type: http
   name: '[NL] 02-lemonnova | 荷兰 1- 588d51 · 2f6c6a'
-- password: ''
-  port: 9002
-  server: 138.199.35.212
-  skip-cert-verify: true
-  tls: true
-  type: http
-  username: ''
-  name: '[US] 02-lemonnova | 美国 1- 12a108 · 33c677'
 - port: 443
   server: 51.158.243.91
   skip-cert-verify: true
@@ -79,35 +73,29 @@ proxies:
   name: '[NL] 02-lemonnova | 荷兰 1- 0b85c0 · 3a0f0e'
 - password: freeuser1
   port: 9251
-  server: nl199.freeconnect.link
+  server: fr017.freeconnect.link
   tls: true
   type: http
   username: freeuser1
-  name: '[NL] 02-lemonnova | 荷兰 < 30ba5a · 3a7328'
-- type: hysteria
-  server: 204.202.24.21
-  port: 35678
-  protocol: udp
-  up: 20 Mbps
-  down: 20 Mbps
-  auth-str: dongtaiwang.com
-  sni: www.bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: '[US] 02-lemonnova | 美国 < 5315ec · 45fbc5'
-- type: hysteria
-  server: 204.202.24.22
-  port: 35678
-  protocol: udp
-  up: 20 Mbps
-  down: 20 Mbps
-  auth-str: dongtaiwang.com
-  sni: www.bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: '[US] 02-lemonnova | 美国 < 522448 · 4edfd8'
+  name: '[FR] 02-lemonnova | 法国 1- 67b649 · 505cd6'
+- type: vless
+  server: 13.141.36.33
+  port: 443
+  udp: true
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  packet-encoding: xudp
+  tls: true
+  reality-opts:
+    public-key: jhVdP7NFUaEXGfrmOqJlMCHTvqn3fymbzPfPT6NO4i0
+    short-id: f72d4a2c7cbbacb1
+  client-fingerprint: chrome
+  servername: 80cb66x.nl13.h1clayd.click
+  network: xhttp
+  xhttp-opts:
+    path: /d610f026b146
+    host: 80cb66x.nl13.h1clayd.click
+    mode: auto
+  name: '[NL] 02-lemonnova | 荷兰 1- ac5f34 · 53619d'
 - password: 'null'
   port: 9002
   server: 138.199.35.202
@@ -117,27 +105,6 @@ proxies:
   type: http
   username: 'null'
   name: '[US] 02-lemonnova | 美国 1- 6d6f02 · 582425'
-- port: 9002
-  server: 193.176.84.17
-  skip-cert-verify: true
-  sni: www.bing.com
-  tls: true
-  type: http
-  name: '[RO] 02-lemonnova | 罗马尼亚 1- 35f7c2 · 5bc8f5'
-- port: 9002
-  server: 138.199.35.218
-  skip-cert-verify: true
-  sni: 138.199.35.218
-  tls: true
-  type: http
-  name: '[US] 02-lemonnova | 美国 1- 8c441a · 64e697'
-- port: 9002
-  server: 193.176.84.22
-  skip-cert-verify: true
-  sni: www.bing.com
-  tls: true
-  type: http
-  name: '[RO] 02-lemonnova | 罗马尼亚 1- 1174d8 · 6863b3'
 - password: freeuser1
   port: 9251
   server: nl205.freeconnect.link
@@ -152,6 +119,13 @@ proxies:
   tls: true
   skip-cert-verify: true
   name: '[SE] 02-lemonnova | 瑞典 1- eea57d · 6bf971'
+- server: 151.244.213.18
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  name: '[BR] 02-lemonnova | 巴西 1- 0f2adb · 6d4b44'
 - password: e4b72b531a2d10900519
   port: 443
   server: 82.196.9.7
@@ -202,13 +176,6 @@ proxies:
   servername: xmfhlpy.com
   udp: true
   name: '[MX] 02-lemonnova | 墨西哥 1- 7c151e · 7c5609'
-- password: freeuser1
-  port: 9251
-  server: nl202.freeconnect.link
-  tls: true
-  type: http
-  username: freeuser1
-  name: '[NL] 02-lemonnova | 荷兰 1- f1c97a · 900b15'
 - server: 193.176.84.18
   port: 9002
   type: http
@@ -222,13 +189,6 @@ proxies:
   type: http
   username: freeuser1
   name: '[NL] 02-lemonnova | 荷兰 1- e23b21 · 97c912'
-- password: freeuser1
-  port: 9251
-  server: dl1-us.freeconnect.link
-  tls: true
-  type: http
-  username: freeuser1
-  name: '[US] 02-lemonnova | 美国 1- fcb9f6 · 99e412'
 - port: 443
   server: 134.65.17.77
   skip-cert-verify: true
@@ -236,12 +196,6 @@ proxies:
   tls: true
   type: http
   name: '[BR] 02-lemonnova | 巴西 1- f28340 · a8c32e'
-- server: 84.17.47.126
-  port: 9002
-  type: http
-  tls: true
-  skip-cert-verify: true
-  name: '[NL] 02-lemonnova | 荷兰 1- a1920f · abeb78'
 - password: freeuser1
   port: 9251
   server: nl229.freeconnect.link
@@ -249,28 +203,34 @@ proxies:
   type: http
   username: freeuser1
   name: '[NL] 02-lemonnova | 荷兰 1- baf84e · acc55d'
-- password: ''
-  port: 9002
-  server: 138.199.35.203
+- type: vless
+  server: 132.243.65.220
+  port: 8443
+  udp: true
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  packet-encoding: none
+  tls: true
+  servername: ee3.relayhub.icu
+  client-fingerprint: chrome
+  alpn:
+  - h2
+  - http/1.1
+  network: xhttp
+  xhttp-opts:
+    path: /connect
+    mode: packet-up
+  name: '[EE] 02-lemonnova | 爱沙尼亚 1- 37fd93 · bfa025'
+- alterId: '0'
+  cipher: auto
+  port: 11371
+  server: 176.126.192.15
+  servername: xmfhlpy.com
   skip-cert-verify: true
   tls: true
-  type: http
-  username: ''
-  name: '[US] 02-lemonnova | 美国 1- 518e03 · bbac47'
-- server: 64.98.50.100
-  port: 443
-  type: http
-  tls: true
-  skip-cert-verify: true
-  name: '[US] 02-lemonnova | 美国 1- 43d723 · bd504a'
-- password: ''
-  port: 9002
-  server: 138.199.35.201
-  skip-cert-verify: true
-  tls: true
-  type: http
-  username: ''
-  name: '[US] 02-lemonnova | 美国 1- 92bc2e · c38bf2'
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  name: '[US] 02-lemonnova | 美国 1- c9b0bd · bfddd1'
 - password: 'null'
   port: 9002
   server: 84.17.47.124
@@ -279,53 +239,13 @@ proxies:
   type: http
   username: 'null'
   name: '[NL] 02-lemonnova | 荷兰 1- 927e73 · c648b1'
-- password: e4b72b531a2d10900519
-  port: 443
-  server: 206.189.118.214
-  sni: cebd76d6.acsnet.co
+- password: None
+  port: 9002
+  server: 193.176.84.24
+  skip-cert-verify: true
   tls: true
   type: http
-  username: testuser1
-  name: '[GB] 02-lemonnova | 英国 1- 38a6c4 · c947e6'
-- server: 103.97.88.154
-  port: 443
-  type: http
-  username: 'null'
-  password: 'null'
-  tls: true
-  skip-cert-verify: true
-  name: '[NL] 02-lemonnova | 荷兰 1- ead290 · cb30b3'
-- port: 8443
-  server: 66.42.49.247
-  skip-cert-verify: true
-  sni: 66.42.49.247
-  tls: true
-  type: http
-  name: '[SG] 02-lemonnova | 新加坡 3- df9b4b · cb4c6a'
-- server: 176.94.74.21
-  port: 443
-  type: http
-  tls: true
-  skip-cert-verify: true
-  name: '[DE] 02-lemonnova | 德国 < c962fb · d08fcc'
-- server: 3.224.225.34
-  port: 443
-  type: http
-  tls: true
-  skip-cert-verify: true
-  name: '[US] 02-lemonnova | 美国 1- 4bc1d6 · d72209'
-- type: hysteria
-  server: 204.202.24.20
-  port: 35678
-  protocol: udp
-  up: 100 Mbps
-  down: 100 Mbps
-  auth-str: dongtaiwang.com
-  sni: www.bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  name: '[US] 02-lemonnova | 美国 < fdb177 · d88a79'
+  name: '[RO] 02-lemonnova | 罗马尼亚 1- fd0c53 · d4e14d'
 - password: 'null'
   port: 9002
   server: 138.199.35.199
@@ -334,24 +254,6 @@ proxies:
   type: http
   username: 'null'
   name: '[US] 02-lemonnova | 美国 1- 0d2d7a · da63f4'
-- alterId: '0'
-  cipher: auto
-  port: 1270
-  server: 151.244.213.35
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  name: '[BR] 02-lemonnova | 巴西 1- 287093 · e07fa5'
-- port: 9002
-  server: 193.176.84.20
-  skip-cert-verify: true
-  sni: www.bing.com
-  tls: true
-  type: http
-  name: '[RO] 02-lemonnova | 罗马尼亚 1- 5e9331 · e48661'
 - password: freeuser1
   port: 9251
   server: nl209.freeconnect.link
@@ -359,6 +261,20 @@ proxies:
   type: http
   username: freeuser1
   name: '[NL] 02-lemonnova | 荷兰 1- 24fc3c · e53636'
+- type: ss
+  server: 151.244.213.36
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  name: '[BR] 02-lemonnova | 巴西 1- 6c32b9 · f04566'
+- port: 443
+  server: 23.133.176.14
+  skip-cert-verify: true
+  sni: 23.133.176.14
+  tls: true
+  type: http
+  name: '[US] 02-lemonnova | 美国 1- daa6ad · f5776d'
 - port: 9002
   server: 158.173.154.3
   skip-cert-verify: true
@@ -372,6 +288,19 @@ proxies:
   tls: true
   type: http
   name: '[RO] 02-lemonnova | 罗马尼亚 1- 7139ea · f7ef8b'
+- cipher: chacha20-ietf-poly1305
+  password: YxcLKKJQXxQYojaF
+  port: 22
+  server: 185.184.128.1
+  type: ss
+  udp: true
+  name: '[DE] 02-lemonnova | 德国 1- fe4b52 · fa91e6'
+- port: 9002
+  server: 138.199.35.213
+  skip-cert-verify: true
+  tls: true
+  type: http
+  name: '[US] 02-lemonnova | 美国 1- 30a49f · faaf4c'
 - password: freeuser1
   port: 9251
   server: ma1-gb.freeconnect.link

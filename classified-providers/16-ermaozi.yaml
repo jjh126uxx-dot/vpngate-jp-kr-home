@@ -5,12 +5,20 @@ proxies:
   port: 19999
   server: 45.133.192.254
   type: ss
-- name: '[PL] 16-ermaozi | PL_1 · 017e48'
+- name: '[VN] 16-ermaozi | 越南 | VNM · 018192'
+  server: 146.196.67.231
   port: 443
-  server: 37.120.156.18
-  skip-cert-verify: true
+  type: vless
+  uuid: 1f0815cc-b9e7-4511-ad27-c01c73fcbf91
   tls: true
-  type: http
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: xzoeT1M64Upr5hikGDMBSLOUDUYVt-GZjkMGb9_yNj0
+    short-id: 602f784758e1b5c1
+  servername: www.ubuntu.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
 - name: '[RO] 16-ermaozi | RO_speednode_0096 · 01f956'
   password: 'null'
   port: 9002
@@ -20,30 +28,12 @@ proxies:
   type: http
   udp: true
   username: 'null'
-- alterId: '0'
-  cipher: auto
-  name: '[BR] 16-ermaozi | 巴西 | BRA 9 · 02433a'
-  port: 11371
-  server: 151.244.213.33
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - cipher: aes-256-gcm
   name: '[GB] 16-ermaozi | ss-GB-1626... · 02aa2e'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 158.173.134.9
   type: ss
-- name: '[RO] 16-ermaozi | RO_speednode_0090 · 02d29d'
-  port: 9002
-  server: 193.176.84.32
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
 - name: '[RO] 16-ermaozi | RO_speednode_0072 · 03e0ad'
   password: 'null'
   port: 9002
@@ -56,28 +46,28 @@ proxies:
 - alpn:
   - h3
   auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
-  down: 55
-  name: '[FR] 16-ermaozi | 法国 | FRA · 03eb1f'
-  port: 36699
-  protocol: udp
-  server: 163.172.117.163
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 11
-  x-toolall-mihomo: true
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
   down: '20'
-  name: '[US] 16-ermaozi | US_30 · 05d9fb'
+  name: '[US] 16-ermaozi | US_7 · 05d9fb'
   port: 35678
   server: 204.202.24.22
   skip-cert-verify: true
   type: hysteria
   up: '20'
   x-toolall-mihomo: true
+- ip: 172.16.0.2/32
+  ipv6: 2606:4700:110:87d9:118e:a4cc:8d4d:f827/128
+  mtu: 1280
+  name: '[MY] 16-ermaozi | MY_1 · 062f43'
+  port: 1387
+  private-key: x54c2sqnoNG/zWZxtShcWQqc9qMbPrp0bZw1TehnbaY=
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  reserved:
+  - 0
+  - 0
+  - 0
+  server: 8.6.112.251
+  type: wireguard
+  udp: true
 - alterId: '0'
   cipher: auto
   name: '[US] 16-ermaozi | 美国4 · 06521a'
@@ -89,7 +79,7 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: '[NL] 16-ermaozi | NL_7 · 099d59'
+- name: '[NL] 16-ermaozi | NL_8 · 099d59'
   port: 443
   server: 51.15.24.45
   skip-cert-verify: true
@@ -109,23 +99,22 @@ proxies:
   tls: true
   type: http
   udp: true
+- client-fingerprint: chrome
+  name: '[DE] 16-ermaozi | 德国_speednode_0046 · 09fafc'
+  network: tcp
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  port: 20003
+  server: sclass-c2.catcat321.com
+  skip-cert-verify: false
+  sni: hk.catxstar.com
+  type: trojan
+  udp: true
 - cipher: aes-256-gcm
   name: '[CH] 16-ermaozi | ss-CH-1626... #1 · 0a53c1'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 82.153.233.63
   type: ss
-- alterId: '0'
-  cipher: auto
-  name: '[BR] 16-ermaozi | 巴西 | BRA 12 · 0b6db8'
-  port: 11371
-  server: 151.244.213.60
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - name: '[US] 16-ermaozi | US_speednode_0265 · 0b8934'
   port: 9002
   server: 138.199.35.210
@@ -133,20 +122,33 @@ proxies:
   tls: true
   type: http
   udp: true
+- cipher: aes-256-gcm
+  name: '[NG] 16-ermaozi | NG_1 · 0bbe0d'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 31.57.98.9
+  type: ss
+  udp: true
 - cipher: aes-128-gcm
   name: '[GB] 16-ermaozi | ss-GB-7957... #1 · 0c36ea'
   password: shadowsocks
   port: 443
   server: 141.98.101.179
   type: ss
-- name: '[SG] 16-ermaozi | #6 · 0d9029'
-  password: ff7af332-575f-4078-b4cc-0c6945a90fa6
-  port: 443
-  server: 66.90.116.144
-  sni: app.streamru30.net
-  tls: false
-  type: hysteria2
-- name: '[JP] 16-ermaozi | 日本 | JPN · 0e0002'
+- name: '[AT] 16-ermaozi | 奥地利 | AUT · 0c9f50'
+  server: 82.110.60.16
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
+  network: tcp
+- name: '[JP] 16-ermaozi | 日本 | JPN 2 · 0e0002'
   server: 172.81.96.32
   port: 443
   type: vless
@@ -159,27 +161,6 @@ proxies:
     short-id: 6fe1b8edbe2e29e7
   servername: www.17173.com
   client-fingerprint: chrome
-  network: tcp
-  udp: true
-- name: '[US] 16-ermaozi | #4 · 0e4fc4'
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  port: 2443
-  server: 51.81.87.73
-  sni: rs6.freeguard.org
-  tls: false
-  type: hysteria2
-- name: '[SE] 16-ermaozi | 瑞典 | SWE 3 · 0f771c'
-  server: 109.66.98.61
-  port: 443
-  type: vless
-  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
-  tls: true
-  packet-encoding: xudp
-  reality-opts:
-    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
-    short-id: 5d790b096b251cd7
-  servername: 6d0d3ct.se5.h1clayd.shop
-  client-fingerprint: firefox
   network: tcp
   udp: true
 - name: '[RO] 16-ermaozi | RO_speednode_0103 · 0f8005'
@@ -204,13 +185,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[SG] 16-ermaozi | #3 · 10ceba'
-  password: 4e6e5846-ba8a-4282-8ba4-83f7512ea07a
-  port: 37447
-  server: 31.56.184.37
-  sni: sin.wolfrzb.com
-  tls: false
-  type: hysteria2
 - name: '[US] 16-ermaozi | US_speednode_0256 · 111f6a'
   password: 'null'
   port: 9002
@@ -220,6 +194,12 @@ proxies:
   type: http
   udp: true
   username: 'null'
+- name: '[IT] 16-ermaozi | Other_1 · 115024'
+  password: JdFlrZhqHP
+  port: 1080
+  server: 69.16.157.244
+  type: socks5
+  username: ufCobhydz4Wd
 - name: '[NL] 16-ermaozi | NL_speednode_0059 · 11e3c4'
   password: 'null'
   port: 9002
@@ -232,23 +212,6 @@ proxies:
 - name: '[NL] 16-ermaozi | 荷兰_speednode_0019 · 1202c8'
   port: 19362
   server: 51.159.225.197
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-- name: '[US] 16-ermaozi | US_speednode_0254 · 121608'
-  password: 'null'
-  port: 9002
-  server: 138.199.35.198
-  skip-cert-verify: true
-  sni: 138.199.35.198
-  tls: true
-  type: http
-  udp: true
-  username: 'null'
-- name: '[RO] 16-ermaozi | RO_speednode_0101 · 121d98'
-  port: 9002
-  server: 193.176.84.36
   skip-cert-verify: true
   tls: true
   type: http
@@ -267,25 +230,24 @@ proxies:
   server: 8.216.16.102
   type: ss
 - cipher: aes-256-gcm
-  name: '[FR] 16-ermaozi | ss-FR-1615... · 12add0'
+  name: '[FR] 16-ermaozi | ss-FR-1615... #1 · 12add0'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 167.17.64.27
   type: ss
 - cipher: aes-256-gcm
-  name: '[DE] 16-ermaozi | 德国 | DEU #1 · 132b3e'
+  name: '[DE] 16-ermaozi | DE_4 · 132b3e'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 82.153.62.145
   type: ss
   udp: true
-- name: '[AU] 16-ermaozi | 澳大利亚 | AUS #1 · 138382'
+- name: '[AU] 16-ermaozi | vless-AU-1... · 138382'
   network: ws
   port: 8443
   server: 203.57.51.177
   tls: false
   type: vless
-  udp: true
   uuid: cc6d1712-d08a-4462-b468-772f3aa772d9
   ws-opts:
     headers:
@@ -310,17 +272,19 @@ proxies:
   tls: true
   type: http
   udp: true
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: '20'
-  name: '[US] 16-ermaozi | US_32 · 15b3cf'
-  port: 25674
-  server: 38.174.184.195
-  skip-cert-verify: true
-  type: hysteria
-  up: '20'
-  x-toolall-mihomo: true
+- name: '[CH] 16-ermaozi | 瑞士 | CHE · 15c89c'
+  server: 178.83.209.160
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
+  network: tcp
 - name: '[NL] 16-ermaozi | NL_speednode_0052 · 16421a'
   port: 9002
   server: 84.17.47.124
@@ -332,7 +296,7 @@ proxies:
   - h3
   auth-str: dongtaiwang.com
   down: 55 Mbps
-  name: '[FR] 16-ermaozi | FR_2 · 168ad1'
+  name: '[FR] 16-ermaozi | #2 · 168ad1'
   port: 33221
   protocol: udp
   server: 62.210.70.191
@@ -341,12 +305,24 @@ proxies:
   type: hysteria
   up: 11 Mbps
 - cipher: aes-256-gcm
-  name: '[BR] 16-ermaozi | 巴西 | BRA #3 · 16baa3'
+  name: '[BR] 16-ermaozi | 巴西 | BRA 4 · 16baa3'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 151.244.213.54
   type: ss
   udp: true
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  auth_str: dongtaiwang.com
+  down: 55
+  name: '[FR] 16-ermaozi | 法国 | FRA · 16dbbf'
+  port: 36699
+  protocol: udp
+  server: 163.172.117.163
+  skip-cert-verify: true
+  type: hysteria
+  up: 11
 - name: '[NL] 16-ermaozi | NL_speednode_0050 · 172ff4'
   password: 'null'
   port: 9002
@@ -356,12 +332,14 @@ proxies:
   type: http
   udp: true
   username: 'null'
-- name: '[MX] 16-ermaozi | MX_2 · 192009'
-  password: VvUAFi2E
-  port: 62000
-  server: 72.57.228.30
-  type: socks5
-  username: UBXich0K
+- name: '[RO] 16-ermaozi | RO_speednode_0090 · 187779'
+  port: 9002
+  server: 193.176.84.32
+  skip-cert-verify: true
+  sni: www.bing.com
+  tls: true
+  type: http
+  udp: true
 - name: '[RO] 16-ermaozi | RO_speednode_0073 · 1975c5'
   port: 9002
   server: 193.176.84.16
@@ -385,7 +363,7 @@ proxies:
   type: http
   udp: true
 - cipher: aes-256-gcm
-  name: '[DE] 16-ermaozi | DE_13 · 1b1cc1'
+  name: '[DE] 16-ermaozi | DE_3 · 1b1cc1'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 64.204.147.90
@@ -393,7 +371,7 @@ proxies:
   udp: true
 - alterId: '0'
   cipher: auto
-  name: '[BR] 16-ermaozi | 巴西 | BRA #12 · 1b8196'
+  name: '[BR] 16-ermaozi | BR_4 · 1b8196'
   network: tcp
   port: 11371
   server: 151.244.213.60
@@ -411,24 +389,14 @@ proxies:
   tls: true
   type: http
   udp: true
-- alterId: '0'
-  cipher: auto
-  name: '[US] 16-ermaozi | 美国 | USA 5 · 1d576e'
-  port: 1270
-  server: 38.86.135.39
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - cipher: aes-256-gcm
-  name: '[JP] 16-ermaozi | ss-JP-1625... #12 · 1d75ae'
+  name: '[JP] 16-ermaozi | ss-JP-1625... #11 · 1d75ae'
   password: '123456'
   port: 5555
   server: 8.216.18.170
   type: ss
 - cipher: chacha20-ietf-poly1305
-  name: '[NL] 16-ermaozi | ss-NL-1452... #3 · 1e2aad'
+  name: '[NL] 16-ermaozi | ss-NL-1452... #4 · 1e2aad'
   password: k1dBOmOB4oqi7Ump37a1bQ
   port: 8080
   server: 193.29.139.198
@@ -445,12 +413,6 @@ proxies:
   port: 19999
   server: 216.122.186.45
   type: ss
-- name: '[SG] 16-ermaozi | SG_3 · 210860'
-  password: c0a34a
-  port: 62000
-  server: 66.80.2.252
-  type: socks5
-  username: usereb7d
 - cipher: chacha20-ietf-poly1305
   name: '[NL] 16-ermaozi | ss-NL-1510... · 212181'
   password: oZIoA69Q8yhcQV8ka3Pa3A
@@ -466,40 +428,6 @@ proxies:
   type: http
   udp: true
   username: 'null'
-- name: '[NG] 16-ermaozi | 尼日利亚 | NGA · 2205fb'
-  server: hmi6964we.szf-797q4z0thq1j-node.552213.xyz
-  port: 32105
-  type: vless
-  uuid: a7c5d30b-ce9b-4e34-b5cb-66f8308790ef
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: o1D-9s7_1YruUbZCI-n-Js0ajm8tRhg7Z7OY0UOlKDg
-    short-id: c6c33208
-  servername: makona.is
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-- alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: unsafe
-  encryption: mlkem768x25519plus.native.0rtt.LwKhz4TCnv9sz8Rwkf8MP7dn9SQVb7MYNIWF9QcCsAc
-  name: '[US] 16-ermaozi | US_2 · 220d28'
-  network: xhttp
-  port: 443
-  server: 188.114.98.0
-  servername: usir.vgs.net.tr
-  tls: true
-  type: vless
-  udp: true
-  uuid: b9e92e24-c983-4e6d-9b9f-f36fc8d29ee7
-  xhttp-opts:
-    host: usir.vgs.net.tr
-    mode: auto
-    path: /requestdatasources
-    x-padding-bytes: 100-1000
-  xudp: true
 - name: '[US] 16-ermaozi | US_speednode_0189 · 22a2bf'
   password: 'null'
   port: 9002
@@ -517,18 +445,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[US] 16-ermaozi | 美国 | USA #2 · 2372df'
-  network: ws
-  port: 8443
-  server: 146.235.213.231
-  tls: false
-  type: vless
-  udp: true
-  uuid: 1a7bd342-f410-4d08-bd52-124ac97f01df
-  ws-opts:
-    headers:
-      Host: 146.235.213.231
-    path: /
 - cipher: chacha20-ietf-poly1305
   name: '[AT] 16-ermaozi | ss-AT-1614... · 243340'
   password: AdawffFMHymlasRb0VOP3HFf7sTG5sJx
@@ -565,19 +481,33 @@ proxies:
   tls: true
   type: http
   udp: true
+- alterId: '0'
+  cipher: auto
+  name: '[US] 16-ermaozi | 美国 | HKG 2 · 259514'
+  port: 1270
+  server: 157.254.25.8
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: '0'
+  cipher: auto
+  name: '[DE] 16-ermaozi | DE_16 · 26004e'
+  port: 1270
+  server: 64.204.147.161
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - cipher: aes-256-gcm
   name: '[FR] 16-ermaozi | ss-FR-1625... · 26e2e7'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 38.109.228.162
   type: ss
-- name: '[NL] 16-ermaozi | #1 · 26f0b0'
-  password: 04920673-035c-410d-94e4-5b1469d3fb6f
-  port: 42848
-  server: 91.211.27.231
-  sni: 91.211.27.231
-  tls: false
-  type: hysteria2
 - cipher: aes-256-gcm
   name: '[GB] 16-ermaozi | ss-GB-1625... · 2719a0'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -597,28 +527,11 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[NL] 16-ermaozi | 荷兰 | NLD · 284776'
-  server: 164.37.224.249
-  port: 443
-  type: vless
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  tls: true
-  reality-opts:
-    public-key: jhVdP7NFUaEXGfrmOqJlMCHTvqn3fymbzPfPT6NO4i0
-    short-id: f72d4a2c7cbbacb1
-  servername: 80cb66x.nl13.h1clayd.click
-  client-fingerprint: qq
-  network: xhttp
-  xhttp-opts:
-    path: /d610f026b146
-    host: 80cb66x.nl13.h1clayd.click
-    mode: auto
-  udp: true
 - alpn:
   - h3
   auth-str: dongtaiwang.com
   down: '20'
-  name: '[US] 16-ermaozi | US_29 · 28814b'
+  name: '[US] 16-ermaozi | US_6 · 28814b'
   password: dongtaiwang.com
   port: 35678
   server: 204.202.24.22
@@ -693,7 +606,7 @@ proxies:
 - client-fingerprint: firefox
   grpc-opts:
     grpc-service-name: 138-124-86-230-sslip-io
-  name: '[CH] 16-ermaozi | vless-CH-1... · 2ce362'
+  name: '[CH] 16-ermaozi | vless-CH-1... #1 · 2ce362'
   network: grpc
   port: 48115
   server: 138.124.86.230
@@ -707,7 +620,7 @@ proxies:
   port: 19999
   server: 158.173.18.209
   type: ss
-- name: '[US] 16-ermaozi | US_speednode_0170 · 2df495'
+- name: '[SG] 16-ermaozi | 新加坡_speednode_0170 · 2df495'
   port: 443
   server: 172.64.69.89
   skip-cert-verify: true
@@ -741,7 +654,7 @@ proxies:
 - alpn:
   - http/1.1
   client-fingerprint: chrome
-  name: '[US] 16-ermaozi | vless-US-1... #4 · 2fd966'
+  name: '[US] 16-ermaozi | vless-US-1... #5 · 2fd966'
   network: ws
   port: 443
   server: icook.hk
@@ -753,53 +666,6 @@ proxies:
     headers:
       Host: xx.jimobenpao.com
     path: /
-- cipher: aes-256-gcm
-  name: '[NL] 16-ermaozi | ss-NL-1565... · 30ebe0'
-  password: iOaIXNsQXVIxwmkY
-  port: 8388
-  server: 140.82.56.38
-  type: ss
-- alterId: '0'
-  cipher: auto
-  name: '[BR] 16-ermaozi | 巴西 | BRA #13 · 310c4c'
-  network: tcp
-  port: 1270
-  server: 151.244.213.62
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  xudp: true
-- name: '[US] 16-ermaozi | 美国 | USA 5 · 314647'
-  server: 9.247.54.226
-  port: 443
-  type: vless
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  tls: true
-  reality-opts:
-    public-key: LsaTohbE6CqCH9UbYKwIybVXG3E5Wgz_X9czqas2LAI
-    short-id: 9acff4d98e2fbcc6
-  servername: 35295cx.us8.h1clayd.click
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /1812842934d4
-    host: 35295cx.us8.h1clayd.click
-  udp: true
-- name: '[SG] 16-ermaozi | 新加坡 | SGP · 31cb73'
-  server: 217.142.185.237
-  port: 2053
-  type: vless
-  uuid: 5c03c190-b7e7-40ee-bdff-df71a1be8e29
-  tls: false
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: 217.142.185.237
-  udp: true
 - name: '[US] 16-ermaozi | US_speednode_0279 · 322e78'
   password: e4b72b531a2d10900519
   port: 443
@@ -825,6 +691,11 @@ proxies:
   tls: true
   type: http
   udp: true
+- name: '[US] 16-ermaozi | US_18 · 349a72'
+  port: 44499
+  server: 45.61.188.134
+  skip-cert-verify: true
+  type: socks5
 - name: '[US] 16-ermaozi | US_speednode_0223 · 34cb16'
   password: 'null'
   port: 9002
@@ -834,6 +705,19 @@ proxies:
   type: http
   udp: true
   username: 'null'
+- alterId: '0'
+  cipher: auto
+  name: '[DE] 16-ermaozi | DE_11 · 34d8e6'
+  network: tcp
+  port: 1270
+  server: 82.153.62.44
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
 - name: '[US] 16-ermaozi | US_speednode_0211 · 355045'
   password: 'null'
   port: 9002
@@ -843,12 +727,12 @@ proxies:
   type: http
   udp: true
   username: 'null'
-- name: '[US] 16-ermaozi | 美国 | USA 6 · 3595cf'
-  server: 185.116.173.18
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
+- cipher: aes-256-gcm
+  name: '[US] 16-ermaozi | US_2 · 3595cf'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 185.116.173.18
+  type: ss
   udp: true
 - name: '[NL] 16-ermaozi | NL_speednode_0055 · 362463'
   password: None
@@ -885,6 +769,15 @@ proxies:
   port: 8388
   server: 57.131.27.21
   type: ss
+- name: '[US] 16-ermaozi | US_speednode_0254 · 36cf94'
+  password: 'null'
+  port: 9002
+  server: 138.199.35.198
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: 'null'
 - cipher: chacha20-ietf-poly1305
   name: '[RU] 16-ermaozi | ss-RU-1490... · 36e91a'
   password: LNc9h/4NA9Q6ZHNeYHoT5X/fR9aoE9KQR1SWhVDHBog=
@@ -900,6 +793,36 @@ proxies:
   type: http
   udp: true
   username: 'null'
+- alpn:
+  - h2
+  client-fingerprint: chrome
+  encryption: none
+  name: '[GB] 16-ermaozi | GB_15 · 37add2'
+  network: xhttp
+  port: 443
+  server: 196.240.4.35
+  servername: bc28780a.ferrin.uk
+  tls: true
+  type: vless
+  udp: true
+  uuid: bc28780a-98a3-409f-9343-70bf2260f31e
+  xhttp-opts:
+    mode: auto
+    path: /
+  xudp: true
+- name: '[HK] 16-ermaozi | 香港 | HKG 3 · 383537'
+  server: 103.238.227.211
+  port: 21002
+  type: vless
+  uuid: 52d2187c-34e1-40fd-a6f5-0a74ff7d3e9a
+  tls: true
+  reality-opts:
+    public-key: EXU8eOS1kf_ROqC68NO-zbzRFGx7U5zE6WvjxRzYeTo
+    short-id: f0e6a8bb98db3efd
+  servername: www.cloudflare.com
+  client-fingerprint: random
+  network: tcp
+  udp: true
 - name: '[RO] 16-ermaozi | RO_speednode_0112 · 391327'
   port: 9002
   server: 193.176.84.40
@@ -915,31 +838,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- alterId: '0'
-  cipher: auto
-  name: '[BR] 16-ermaozi | 巴西 | BRA 11 · 39b03f'
-  port: 1270
-  server: 151.244.213.53
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: '[AT] 16-ermaozi | 奥地利 | AUT · 39dc30'
-  server: wepvw595e.szf-797q4z0thq1j-node.552213.xyz
-  port: 5105
-  type: vless
-  uuid: a7c5d30b-ce9b-4e34-b5cb-66f8308790ef
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: o1D-9s7_1YruUbZCI-n-Js0ajm8tRhg7Z7OY0UOlKDg
-    short-id: c6c33208
-  servername: makona.is
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
 - cipher: aes-256-gcm
   name: '[FR] 16-ermaozi | ss-FR-1626... · 3b4997'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -954,12 +852,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[JP] 16-ermaozi | JP_1 · 3c19fa'
-  password: ZWCdC3C1
-  port: 42000
-  server: 103.248.150.166
-  type: socks5
-  username: x0dM1dTw
 - name: '[US] 16-ermaozi | US_speednode_0234 · 3dc176'
   port: 9002
   server: 138.199.35.217
@@ -976,6 +868,20 @@ proxies:
   type: http
   udp: true
   username: 'null'
+- name: '[FR] 16-ermaozi | 法国 | JPN 4 · 3e557f'
+  server: k5s6dzbze.szf-797q4z0thq1j-node.552213.xyz
+  port: 11105
+  type: vless
+  uuid: a7c5d30b-ce9b-4e34-b5cb-66f8308790ef
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: o1D-9s7_1YruUbZCI-n-Js0ajm8tRhg7Z7OY0UOlKDg
+    short-id: c6c33208
+  servername: makona.is
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
 - name: '[US] 16-ermaozi | US_speednode_0253 · 3ec93f'
   port: 9002
   server: 138.199.35.195
@@ -992,13 +898,15 @@ proxies:
   type: http
   udp: true
   username: 'null'
-- name: '[US] 16-ermaozi | #5 · 3ffb4f'
-  password: d4ca9415f0eac7897472e1e5b86d2e96
-  port: 443
-  server: 50.7.38.243
-  sni: promo.betust.net
-  tls: false
-  type: hysteria2
+- name: '[US] 16-ermaozi | US_speednode_0215 · 401f06'
+  password: 'null'
+  port: 9002
+  server: 138.199.35.217
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: 'null'
 - name: '[DE] 16-ermaozi | 德国_speednode_0011 · 408e90'
   port: 9002
   server: 158.173.154.1
@@ -1013,7 +921,7 @@ proxies:
   server: 123.31.38.177
   type: ss
 - cipher: aes-256-gcm
-  name: '[SG] 16-ermaozi | ss- #10 · 41d95f'
+  name: '[SG] 16-ermaozi | ss-SG-1615... #1 · 41d95f'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 149.88.107.74
@@ -1045,7 +953,7 @@ proxies:
 - alpn:
   - http/1.1
   client-fingerprint: chrome
-  name: '[TW] 16-ermaozi | vless-TW-1... #3 · 428f25'
+  name: '[TW] 16-ermaozi | vless-TW-1... #4 · 428f25'
   network: ws
   port: 443
   server: 172.66.0.172
@@ -1081,7 +989,7 @@ proxies:
 - alpn:
   - http/1.1
   client-fingerprint: chrome
-  name: '[JP] 16-ermaozi | vless-JP-1... #8 · 43d10c'
+  name: '[JP] 16-ermaozi | vless-JP-1... #9 · 43d10c'
   network: ws
   port: 443
   server: 162.159.153.209
@@ -1093,35 +1001,17 @@ proxies:
     headers:
       Host: xx.jimobenpao.com
     path: /
-- name: '[PL] 16-ermaozi | 波兰 | POL · 43e4d8'
-  server: 82.41.188.145
-  port: 443
-  type: vless
-  uuid: d667b167-9fb1-46b9-a1fc-0893028bc8da
-  tls: true
-  reality-opts:
-    public-key: H4v527IkwSBPHiYJ_X4MNt6hBM4OZ1PF8WYoX_9GEQ8
-    short-id: c03a3603d7c73b68
-  servername: 5852aax.pl7.fernpath.top
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /6f05d6ead046
-    host: 5852aax.pl7.fernpath.top
-    mode: auto
-  udp: true
 - cipher: aes-256-gcm
-  name: '[BR] 16-ermaozi | 巴西 | BRA #2 · 44ec5c'
+  name: '[BR] 16-ermaozi | ss-BR-1627... · 44ec5c'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 151.244.213.45
   type: ss
-  udp: true
 - alpn:
   - h3
   auth-str: dongtaiwang.com
   down: 20 Mbps
-  name: '[US] 16-ermaozi | US_4 · 45fbc5'
+  name: '[US] 16-ermaozi | US_3 · 45fbc5'
   port: 35678
   protocol: udp
   server: 204.202.24.21
@@ -1182,16 +1072,6 @@ proxies:
   type: http
   udp: true
   username: 'null'
-- auth: kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU
-  name: '[NL] 16-ermaozi | 荷兰 | NLD · 4c0885'
-  obfs: salamander
-  obfs-password: wyoOcudctAvHXATWFq6_2dNYgOD3htWY
-  password: kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU
-  port: 47751
-  server: 172.233.38.91
-  skip-cert-verify: true
-  sni: api.push.apple.com
-  type: hysteria2
 - name: '[RO] 16-ermaozi | RO_speednode_0082 · 4c1f52'
   port: 9002
   server: 193.176.84.27
@@ -1207,7 +1087,7 @@ proxies:
   type: ss
 - alterId: '0'
   cipher: auto
-  name: '[DE] 16-ermaozi | 德国 | DEU #3 · 4c6c18'
+  name: '[DE] 16-ermaozi | DE_9 · 4c6c18'
   network: tcp
   port: 1270
   server: 64.204.147.161
@@ -1218,16 +1098,6 @@ proxies:
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   xudp: true
-- name: '[MX] 16-ermaozi | MX_1 | B007-260618 · 4d06c3'
-  password: KsPAxZGn
-  port: 42000
-  server: 94.194.166.52
-  skip-cert-verify: true
-  sub_tag: B007-260618
-  type: socks5
-  udp: true
-  username: userLRgK
-  x-toolall-mihomo: true
 - cipher: aes-256-gcm
   name: '[DE] 16-ermaozi | ss-DE-1626... · 4d49a5'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -1235,7 +1105,7 @@ proxies:
   server: 95.177.109.35
   type: ss
 - cipher: aes-256-gcm
-  name: '[ES] 16-ermaozi | ss-ES-1626... #1 · 4da514'
+  name: '[ES] 16-ermaozi | ss- #3 · 4da514'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 93.177.115.99
@@ -1246,21 +1116,6 @@ proxies:
   port: 19999
   server: 152.233.20.235
   type: ss
-- name: '[ES] 16-ermaozi | 西班牙 | ESP 3 · 4e9e61'
-  server: 154.62.226.179
-  port: 443
-  type: vless
-  uuid: f357b6d2-3b94-4f7e-9427-e17738544c7c
-  tls: true
-  packet-encoding: xudp
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: SXEvAlWSpx8VROCOaaExX_U8UIvs7yzGVgJ1yssN9lA
-    short-id: e2632df1b15fa649
-  servername: www.ubuntu.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
 - name: '[RO] 16-ermaozi | RO_speednode_0097 · 4fa450'
   password: None
   port: 9002
@@ -1269,17 +1124,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- alterId: '0'
-  cipher: auto
-  name: '[DE] 16-ermaozi | 德国 | DEU 6 · 50a4d5'
-  port: 11371
-  server: 64.204.147.69
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - cipher: chacha20-ietf-poly1305
   name: '[NL] 16-ermaozi | ss-NL-1564... · 512182'
   password: oZIoA69Q8yhcQV8ka3Pa3A
@@ -1322,52 +1166,29 @@ proxies:
     headers:
       Host: xx.jimobenpao.com
     path: /
-- encryption: none
-  name: '[DE] 16-ermaozi | DE_6 · 5323d7'
-  network: ws
+- name: '[PL] 16-ermaozi | 波兰 | POL 2 · 540dbc'
+  server: 82.41.162.158
   port: 443
-  server: 37.120.188.7
   type: vless
-  udp: true
-  uuid: 64e6830d-b8f2-47bf-9cf2-3145daa7d4ff
-  ws-opts:
-    early-data-header-name: Sec-WebSocket-Protocol
-    headers:
-      Host: 37.120.188.7
-      User-Agent: Mozilla/5.0 (Linux; Android 7.0; SM-J710F Build/NRD90M) AppleWebKit/537.36
-        (KHTML, like Gecko) Chrome/62.0.3202.84 Mobile Safari/537.36
-    max-early-data: 2560
-    path: /
-  xudp: true
-- name: '[SE] 16-ermaozi | 瑞典 | SWE · 53ebe5'
-  server: ug19c59le.szf-797q4z0thq1j-node.552213.xyz
-  port: 22105
-  type: vless
-  uuid: a7c5d30b-ce9b-4e34-b5cb-66f8308790ef
+  uuid: d667b167-9fb1-46b9-a1fc-0893028bc8da
   tls: true
-  flow: xtls-rprx-vision
   reality-opts:
-    public-key: o1D-9s7_1YruUbZCI-n-Js0ajm8tRhg7Z7OY0UOlKDg
-    short-id: c6c33208
-  servername: makona.is
-  client-fingerprint: chrome
-  network: tcp
+    public-key: H4v527IkwSBPHiYJ_X4MNt6hBM4OZ1PF8WYoX_9GEQ8
+    short-id: c03a3603d7c73b68
+  servername: 5852aax.pl7.fernpath.top
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /6f05d6ead046
+    host: 5852aax.pl7.fernpath.top
+    mode: auto
   udp: true
 - cipher: aes-256-gcm
-  name: '[JP] 16-ermaozi | ss-JP-1625... #20 · 5426a7'
+  name: '[JP] 16-ermaozi | ss-JP-1625... #21 · 5426a7'
   password: '123456'
   port: 5555
   server: 8.216.17.189
   type: ss
-- name: '[US] 16-ermaozi | US_36 | R002-260618 · 56db9a'
-  port: 9002
-  server: 138.199.35.201
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-  x-toolall-mihomo: true
 - name: '[US] 16-ermaozi | US_speednode_0219 · 5703d7'
   port: 9002
   server: 138.199.35.202
@@ -1375,42 +1196,19 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[DE] 16-ermaozi | 德国 | DEU 7 · 573d14'
-  server: 46.28.65.25
-  port: 443
-  type: vless
-  uuid: ec1195e3-3dba-455b-b289-87c54b105c73
-  tls: true
-  packet-encoding: xudp
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: pp79bTIQXSXzBRV2xisOMCq_XABcnbcJHPve3sPdHww
-    short-id: bcc73a37f53824d1
-  servername: www.ubuntu.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-- name: '[NL] 16-ermaozi | برای اتصال دائمی جوین شو Tele... · 57fd0d'
-  password: 04920673-035c-410d-94e4-5b1469d3fb6f
-  port: 42848
-  server: 91.211.27.231
-  skip-cert-verify: false
-  sni: 171.22.183.158
-  tls: false
-  type: hysteria2
-- alterId: '0'
-  cipher: auto
-  name: '[DE] 16-ermaozi | 德国 | DEU 7 · 58586b'
-  port: 1270
+- name: '[DE] 16-ermaozi | 德国 | DEU 10 · 58586b'
   server: 64.204.147.89
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
+  port: 1270
   type: vmess
-  udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
 - cipher: aes-256-gcm
-  name: '[US] 16-ermaozi | ss- #12 · 58ed14'
+  name: '[US] 16-ermaozi | ss-US-1627... #2 · 58ed14'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 216.106.176.112
@@ -1422,13 +1220,13 @@ proxies:
   server: 93.177.115.18
   type: ss
 - cipher: chacha20-ietf-poly1305
-  name: '[NL] 16-ermaozi | ss- #9 · 5a9120'
+  name: '[NL] 16-ermaozi | ss-NL-1452... #1 · 5a9120'
   password: k1dBOmOB4oqi7Ump37a1bQ
   port: 8080
   server: 82.38.31.216
   type: ss
 - cipher: aes-256-gcm
-  name: '[JP] 16-ermaozi | ss-JP-1625... #11 · 5acf80'
+  name: '[JP] 16-ermaozi | ss-JP-1625... #10 · 5acf80'
   password: '123456'
   port: 5555
   server: 8.216.6.19
@@ -1490,12 +1288,6 @@ proxies:
   type: http
   udp: true
   username: 'null'
-- name: '[US] 16-ermaozi | US_42 · 605aca'
-  port: 9443
-  server: 152.233.50.145
-  skip-cert-verify: true
-  tls: true
-  type: http
 - cipher: aes-256-gcm
   name: '[CH] 16-ermaozi | ss-CH-1625... · 607624'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -1518,12 +1310,19 @@ proxies:
   tls: true
   type: http
   udp: true
-- cipher: aes-256-gcm
-  name: '[US] 16-ermaozi | 美国 | USA #1 · 62949f'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 38.86.135.39
-  type: ss
+- name: '[IT] 16-ermaozi | 意大利 | HKG 4 · 624ca3'
+  server: d6lhay6se.szf-797q4z0thq1j-node.552213.xyz
+  port: 12105
+  type: vless
+  uuid: a7c5d30b-ce9b-4e34-b5cb-66f8308790ef
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: o1D-9s7_1YruUbZCI-n-Js0ajm8tRhg7Z7OY0UOlKDg
+    short-id: c6c33208
+  servername: makona.is
+  client-fingerprint: chrome
+  network: tcp
   udp: true
 - cipher: aes-256-gcm
   name: '[SE] 16-ermaozi | ss-SE-1626... #2 · 62ac47'
@@ -1531,11 +1330,6 @@ proxies:
   port: 19999
   server: 151.247.88.27
   type: ss
-- name: '[CM] 16-ermaozi | CM_1 · 63c6a1'
-  port: 8084
-  server: 102.244.78.61
-  skip-cert-verify: true
-  type: http
 - name: '[US] 16-ermaozi | US_speednode_0248 · 63d756'
   password: None
   port: 9002
@@ -1552,6 +1346,19 @@ proxies:
   tls: true
   type: http
   udp: true
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  name: '[CZ] 16-ermaozi | 捷克 | CZE · 64085d'
+  network: tcp
+  port: 8443
+  server: arubcheck2.footballfantasyforum.com
+  servername: arubcheck2.footballfantasyforum.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 01446051-b2fc-4f3d-a85c-7c211e6d5da9
 - name: '[US] 16-ermaozi | US_speednode_0267 · 644a10'
   password: None
   port: 9002
@@ -1561,13 +1368,13 @@ proxies:
   type: http
   udp: true
 - cipher: aes-256-gcm
-  name: '[US] 16-ermaozi | ss-US-1626... #2 · 65186c'
+  name: '[US] 16-ermaozi | ss- #5 · 65186c'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 67.220.74.31
   type: ss
 - cipher: aes-256-gcm
-  name: '[DE] 16-ermaozi | ss- #3 · 65217f'
+  name: '[DE] 16-ermaozi | ss-DE-1626... #5 · 65217f'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 82.153.62.99
@@ -1600,14 +1407,6 @@ proxies:
   type: http
   udp: true
   username: 'null'
-- name: '[EC] 16-ermaozi | EC_1 · 68106c'
-  port: 9443
-  server: 38.165.231.71
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  x-toolall-mihomo: true
 - cipher: aes-256-gcm
   name: '[IT] 16-ermaozi | ss-IT-1625... · 686d03'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -1623,6 +1422,23 @@ proxies:
   type: http
   udp: true
   username: 'null'
+- alpn:
+  - h2
+  client-fingerprint: chrome
+  encryption: none
+  name: '[GB] 16-ermaozi | GB_5 · 699d9a'
+  network: xhttp
+  port: 443
+  server: api.ferrin.uk
+  servername: bc28780a.ferrin.uk
+  tls: true
+  type: vless
+  udp: true
+  uuid: bc28780a-98a3-409f-9343-70bf2260f31e
+  xhttp-opts:
+    mode: auto
+    path: /
+  xudp: true
 - name: '[NL] 16-ermaozi | NL_speednode_0051 · 69da19'
   password: None
   port: 9002
@@ -1634,7 +1450,7 @@ proxies:
 - alpn:
   - http/1.1
   client-fingerprint: chrome
-  name: '[SG] 16-ermaozi | vless-SG-1... #2 · 69f8cd'
+  name: '[SG] 16-ermaozi | vless-SG-1... #3 · 69f8cd'
   network: ws
   port: 443
   server: 172.64.150.17
@@ -1662,7 +1478,7 @@ proxies:
   udp: true
 - alterId: '0'
   cipher: auto
-  name: '[BR] 16-ermaozi | 巴西 | BRA 10 · 6ba9e4'
+  name: '[BR] 16-ermaozi | 巴西 | BRA 3 · 6ba9e4'
   port: 11371
   server: 151.244.213.42
   servername: xmfhlpy.com
@@ -1671,6 +1487,13 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- cipher: aes-256-gcm
+  name: '[US] 16-ermaozi | US_19 · 6bee04'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 185.116.173.9
+  type: ss
+  udp: true
 - name: '[SE] 16-ermaozi | SE_speednode_0124 · 6bf971'
   port: 8443
   server: 77.221.136.60
@@ -1696,9 +1519,20 @@ proxies:
   type: http
   udp: true
   username: 'null'
+- name: '[BR] 16-ermaozi | 巴西 | BRA 2 · 6de63d'
+  server: 151.244.213.24
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
 - alterId: '0'
   cipher: auto
-  name: '[DE] 16-ermaozi | 德国 | DEU 5 · 6e1762'
+  name: '[DE] 16-ermaozi | 德国 | DEU 4 · 6e1762'
   port: 1270
   server: 64.204.147.53
   servername: xmfhlpy.com
@@ -1707,18 +1541,6 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: '[SG] 16-ermaozi | 新加坡 | SGP 2 · 6e8f8c'
-  server: 213.35.126.38
-  port: 443
-  type: vless
-  uuid: 9744a73b-359d-4524-818d-0935f015692c
-  tls: false
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: 213.35.126.38
-  udp: true
 - name: '[US] 16-ermaozi | US_speednode_0245 · 6ebb02'
   port: 9002
   server: 138.199.35.207
@@ -1739,7 +1561,7 @@ proxies:
   server: 178.93.212.36
   type: ss
 - cipher: chacha20-ietf-poly1305
-  name: '[NL] 16-ermaozi | ss-NL-1452... #1 · 715c17'
+  name: '[NL] 16-ermaozi | ss-NL-1452... #2 · 715c17'
   password: k1dBOmOB4oqi7Ump37a1bQ
   port: 8080
   server: 82.38.31.207
@@ -1773,17 +1595,17 @@ proxies:
   tls: true
   type: http
   udp: true
-- alterId: '0'
-  cipher: auto
-  name: '[MX] 16-ermaozi | 墨西哥 | MEX · 74d871'
-  port: 1270
+- name: '[MX] 16-ermaozi | 墨西哥 | MEX · 74d871'
   server: 151.242.20.26
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
+  port: 1270
   type: vmess
-  udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
 - cipher: aes-256-gcm
   name: '[NL] 16-ermaozi | ss-NL-1625... · 74dcbb'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -1796,11 +1618,6 @@ proxies:
   port: 19999
   server: 23.162.152.22
   type: ss
-- name: '[NL] 16-ermaozi | NL_6 · 760141'
-  port: 1007
-  server: 57.128.231.218
-  skip-cert-verify: true
-  type: socks5
 - name: '[US] 16-ermaozi | US_speednode_0207 · 76842b'
   password: None
   port: 9002
@@ -1834,18 +1651,17 @@ proxies:
   type: http
   udp: true
 - cipher: aes-256-gcm
-  name: '[JP] 16-ermaozi | ss- #7 · 780a73'
+  name: '[JP] 16-ermaozi | ss-JP-1625... #12 · 780a73'
   password: '123456'
   port: 5555
   server: 8.211.130.59
   type: ss
-- name: '[US] 16-ermaozi | 美国 | USA #3 · 784de6'
+- name: '[US] 16-ermaozi | vless-US-1... · 784de6'
   network: ws
   port: 443
   server: 152.67.255.223
   tls: false
   type: vless
-  udp: true
   uuid: 21c3e20d-f0e2-4d6c-b489-bc8801686fed
   ws-opts:
     headers:
@@ -1859,7 +1675,7 @@ proxies:
   type: http
   udp: true
 - cipher: aes-256-gcm
-  name: '[US] 16-ermaozi | US_3 · 7add72'
+  name: '[US] 16-ermaozi | ss-US-1627... · 7add72'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 23.108.41.72
@@ -1871,7 +1687,7 @@ proxies:
   server: 91.124.168.9
   type: ss
   udp: true
-- name: '[DE] 16-ermaozi | 德国 | DEU · 7d5098'
+- name: '[DE] 16-ermaozi | 德国 | DEU 18 · 7d5098'
   server: ab9f61x.de27.hopnode.icu
   port: 443
   type: vless
@@ -1909,7 +1725,7 @@ proxies:
   server: 141.98.101.181
   type: ss
 - client-fingerprint: firefox
-  name: '[EE] 16-ermaozi | 爱沙尼亚 | EST #2 · 7fe1d4'
+  name: '[EE] 16-ermaozi | 爱沙尼亚 | EST · 7fe1d4'
   network: xhttp
   port: 8443
   server: 132.243.65.76
@@ -1929,8 +1745,42 @@ proxies:
   tls: true
   type: http
   udp: true
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: '100'
+  name: '[US] 16-ermaozi | US_16 · 805eb2'
+  port: 35678
+  server: 204.202.24.20
+  skip-cert-verify: true
+  type: hysteria
+  up: '100'
+  x-toolall-mihomo: true
+- alterId: '0'
+  cipher: auto
+  name: '[DE] 16-ermaozi | DE_15 · 80aca0'
+  port: 1270
+  server: 64.204.147.89
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: '0'
+  cipher: auto
+  name: '[BR] 16-ermaozi | BR_3 · 8106a7'
+  network: tcp
+  port: 11371
+  server: 151.244.213.6
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
 - cipher: chacha20-ietf-poly1305
-  name: '[NL] 16-ermaozi | ss-NL-1452... #2 · 8197cd'
+  name: '[NL] 16-ermaozi | ss-NL-1452... #3 · 8197cd'
   password: k1dBOmOB4oqi7Ump37a1bQ
   port: 8080
   server: 82.38.31.203
@@ -1950,8 +1800,14 @@ proxies:
   port: 3443
   server: 38.207.142.92
   type: ss
+- name: '[US] 16-ermaozi | 美国 | USA 4 · 832eaf'
+  server: 152.233.5.163
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - cipher: aes-256-gcm
-  name: '[JP] 16-ermaozi | ss-JP-1625... #19 · 83a9ba'
+  name: '[JP] 16-ermaozi | ss-JP-1625... #20 · 83a9ba'
   password: '123456'
   port: 5555
   server: 8.209.221.90
@@ -1963,11 +1819,26 @@ proxies:
   server: 188.191.111.29
   type: ss
 - cipher: aes-256-gcm
-  name: '[US] 16-ermaozi | ss-US-1627... #2 · 83fc23'
+  name: '[US] 16-ermaozi | ss-US-1627... #1 · 83fc23'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 66.163.114.246
   type: ss
+- name: '[IN] 16-ermaozi | 印度 | IND · 840967'
+  server: 217.217.250.170
+  port: 443
+  type: vless
+  uuid: 0fcaa241-ef61-41a2-89b8-55e8e668ead8
+  tls: true
+  packet-encoding: xudp
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: wzyuVMzVnJzVqc-3JTjMNq_Rzpr4HnOTQmPofxuM_Ro
+    short-id: 79ce32eef8138ae8
+  servername: www.ubuntu.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
 - cipher: aes-256-gcm
   name: '[GB] 16-ermaozi | ss-GB-1625... #3 · 84372e'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -1984,7 +1855,7 @@ proxies:
   udp: true
   username: 'null'
 - cipher: aes-256-gcm
-  name: '[JP] 16-ermaozi | ss-JP-1625... #8 · 8667ae'
+  name: '[JP] 16-ermaozi | ss-JP-1625... #7 · 8667ae'
   password: '123456'
   port: 5555
   server: 8.216.18.189
@@ -1996,9 +1867,16 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[AT] 16-ermaozi | 奥地利 | AUT 3 · 86dabd'
-  server: 2ny35wm3e.szf-797q4z0thq1j-node.552213.xyz
-  port: 5105
+- name: '[RO] 16-ermaozi | RO_speednode_0109 · 882203'
+  port: 9002
+  server: 193.176.84.22
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: '[ES] 16-ermaozi | 西班牙 | HKG · 89a8f4'
+  server: tm73vmu1e.szf-797q4z0thq1j-node.552213.xyz
+  port: 18105
   type: vless
   uuid: a7c5d30b-ce9b-4e34-b5cb-66f8308790ef
   tls: true
@@ -2010,24 +1888,10 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
-- name: '[RO] 16-ermaozi | RO_speednode_0109 · 882203'
-  port: 9002
-  server: 193.176.84.22
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
 - name: '[RO] 16-ermaozi | RO_speednode_0105 · 89c404'
   password: None
   port: 9002
   server: 193.176.84.16
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-- name: '[US] 16-ermaozi | US_speednode_0290 · 8a54e0'
-  port: 443
-  server: 162.217.114.50
   skip-cert-verify: true
   tls: true
   type: http
@@ -2039,6 +1903,23 @@ proxies:
   tls: true
   type: http
   udp: true
+- alpn:
+  - h2
+  client-fingerprint: chrome
+  encryption: none
+  name: '[GB] 16-ermaozi | GB_4 · 8b38c6'
+  network: xhttp
+  port: 443
+  server: 196.240.7.7
+  servername: bc28780a.ferrin.uk
+  tls: true
+  type: vless
+  udp: true
+  uuid: bc28780a-98a3-409f-9343-70bf2260f31e
+  xhttp-opts:
+    mode: auto
+    path: /
+  xudp: true
 - name: '[DE] 16-ermaozi | 德国_speednode_0047 · 8b5913'
   password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
   port: 20003
@@ -2052,12 +1933,6 @@ proxies:
   port: 19999
   server: 142.202.51.22
   type: ss
-- name: '[VN] 16-ermaozi | VN_1 · 8c5e13'
-  password: 480w0Yy4
-  port: 62000
-  server: 221.133.22.195
-  type: socks5
-  username: KUs4xRXd
 - cipher: aes-256-gcm
   name: '[ES] 16-ermaozi | ss-ES-1625... · 8d99ed'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -2079,43 +1954,23 @@ proxies:
   port: 5555
   server: 8.216.9.151
   type: ss
-- name: '[NL] 16-ermaozi | 荷兰 | NLD 3 · 90fbbe'
-  server: 167.17.33.127
-  port: 49448
+- name: '[KZ] 16-ermaozi | 哈萨克斯坦 | KAZ 2 · 8e3907'
+  server: 2.27.130.64
+  port: 443
   type: vless
-  uuid: 0aee6f21-b9cc-47e4-a447-c83d0976d57c
-  tls: true
-  reality-opts:
-    public-key: NfFW9fJiDRgE8y9wzlkW1YiSu8zc-cG6h04o6UBdUkY
-    short-id: 896ca4
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
-  network: http
-  http-opts:
-    method: GET
-    path:
-    - /
-    headers:
-      Host:
-      - www.cloudflare.com
-  udp: true
-- name: '[BR] 16-ermaozi | 巴西 | BRA 5 · 911d08'
-  server: 151.244.213.61
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  uuid: 2a33b816-991a-4a10-8dd4-d570758dc484
   tls: true
   flow: xtls-rprx-vision
   reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: random
+    public-key: 2fgsbEAn-ALVpjnE4ZTPrzaZY70vVplYwldCnslInE0
+    short-id: 86b80f1e713a33ad
+  servername: kz.pink-service.ru
+  client-fingerprint: firefox
   network: tcp
   udp: true
-- name: '[IL] 16-ermaozi | 以色列 | ISR · 924cb2'
-  server: 14l4y4cde.szf-797q4z0thq1j-node.552213.xyz
-  port: 14105
+- name: '[HK] 16-ermaozi | 香港 | HKG 5 · 8f6c35'
+  server: omegsd6je.szf-797q4z0thq1j-node.552213.xyz
+  port: 1105
   type: vless
   uuid: a7c5d30b-ce9b-4e34-b5cb-66f8308790ef
   tls: true
@@ -2127,10 +1982,23 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
+- client-fingerprint: chrome
+  name: '[GB] 16-ermaozi | GB_3 · 920c49'
+  network: xhttp
+  port: 443
+  server: 196.240.4.34
+  servername: bc28780a.ferrin.uk
+  tls: true
+  type: vless
+  udp: true
+  uuid: bc28780a-98a3-409f-9343-70bf2260f31e
+  xhttp-opts:
+    mode: auto
+  xudp: true
 - alpn:
   - http/1.1
   client-fingerprint: chrome
-  name: '[SG] 16-ermaozi | vless-SG-1... #1 · 92791a'
+  name: '[SG] 16-ermaozi | vless-SG-1... #2 · 92791a'
   network: ws
   port: 443
   server: cu.877774.xyz
@@ -2149,7 +2017,7 @@ proxies:
   server: 186.190.215.25
   type: ss
 - cipher: aes-256-gcm
-  name: '[US] 16-ermaozi | ss-US-1626... #3 · 934935'
+  name: '[US] 16-ermaozi | ss-US-1626... #2 · 934935'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 38.99.82.25
@@ -2161,41 +2029,12 @@ proxies:
   tls: true
   type: http
   udp: true
-- encryption: mlkem768x25519plus.native.0rtt.dIlH-v3d-enHj-08NhFX4933gydT5aJel7JfzEnXhXM
-  http-opts:
-    headers:
-      Host:
-      - tgju.org
-    path:
-    - /api/v1/stream
-  name: '[DE] 16-ermaozi | DE_4 · 93db5a'
-  network: http
-  port: 80
-  server: vroute.noafra.ir
-  type: vless
-  udp: true
-  uuid: 333f362a-d02f-4edb-b4da-0341666c6763
-  xudp: true
 - name: '[RO] 16-ermaozi | RO_speednode_0107 · 94976b'
   port: 9002
   server: 193.176.84.18
   skip-cert-verify: true
   tls: true
   type: http
-  udp: true
-- ip: 172.16.0.2/32
-  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
-  mtu: 1280
-  name: '[US] 16-ermaozi | US_2 · 95285f'
-  port: 928
-  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
-  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
-  reserved:
-  - 0
-  - 0
-  - 0
-  server: 8.6.112.23
-  type: wireguard
   udp: true
 - cipher: aes-256-gcm
   name: '[CH] 16-ermaozi | ss-CH-1625... #4 · 95d36c'
@@ -2225,6 +2064,20 @@ proxies:
   port: 19999
   server: 23.166.88.65
   type: ss
+- name: '[PL] 16-ermaozi | 波兰 | POL · 971364'
+  server: 109.66.98.170
+  port: 443
+  type: vless
+  uuid: d667b167-9fb1-46b9-a1fc-0893028bc8da
+  tls: true
+  packet-encoding: xudp
+  reality-opts:
+    public-key: pEyJlQvRSBJYTJDa04wUUE2lxhaQ-RS-tsjKCw8Jjl8
+    short-id: 3fa7061ba75a8305
+  servername: 6bab49t.pl4.fernpath.top
+  client-fingerprint: firefox
+  network: tcp
+  udp: true
 - cipher: aes-256-gcm
   name: '[PL] 16-ermaozi | ss-PL-1625... · 97693b'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -2258,7 +2111,7 @@ proxies:
   server: 51.222.12.127
   type: ss
 - cipher: aes-256-gcm
-  name: '[DE] 16-ermaozi | ss-DE-1626... #5 · 98a648'
+  name: '[DE] 16-ermaozi | ss-DE-1626... #6 · 98a648'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 82.153.62.18
@@ -2311,53 +2164,32 @@ proxies:
   tls: true
   type: http
   udp: true
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: 55 Mbps
-  name: '[US] 16-ermaozi | US_41 · 9b63f6'
-  port: 25672
-  protocol: udp
-  server: 137.175.82.41
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 11 Mbps
-  x-toolall-mihomo: true
 - cipher: aes-256-gcm
   name: '[HK] 16-ermaozi | ss-HK-1625... · 9bdcb6'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 151.247.44.9
   type: ss
-- name: '[BR] 16-ermaozi | 巴西 · 9c206b'
-  password: 21a94b87-449a-4542-8537-af5f97599d5b
-  port: 33000
-  server: 134.65.224.86
-  sni: hy1.kipfel.dev
-  tls: false
-  type: hysteria2
+- name: '[BR] 16-ermaozi | 巴西 | BRA 5 · 9bf42d'
+  server: 151.244.213.43
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
+  network: tcp
+  udp: true
 - cipher: aes-256-gcm
   name: '[JP] 16-ermaozi | ss-JP-1625... #14 · 9e4dfa'
   password: '123456'
   port: 5555
   server: 47.74.17.125
   type: ss
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: '55'
-  name: '[US] 16-ermaozi | US_35 · 9f4e49'
-  password: dongtaiwang.com
-  port: 11008
-  server: 38.6.222.131
-  servername: bing.com
-  skip-cert-verify: true
-  sni: bing.com
-  tls: true
-  type: hysteria
-  up: '11'
-  x-toolall-mihomo: true
 - name: '[US] 16-ermaozi | US_speednode_0244 · 9f5dec'
   password: 'null'
   port: 9002
@@ -2373,16 +2205,6 @@ proxies:
   port: 6666
   server: 8.216.7.10
   type: ss
-- name: '[BA] 16-ermaozi | BA_1 | P002-260618 · a0e3e6'
-  password: None
-  port: 9443
-  server: 185.164.35.16
-  skip-cert-verify: true
-  sub_tag: P002-260618
-  tls: true
-  type: http
-  udp: true
-  x-toolall-mihomo: true
 - name: '[US] 16-ermaozi | US_speednode_0266 · a134d3'
   password: None
   port: 9002
@@ -2392,7 +2214,7 @@ proxies:
   type: http
   udp: true
 - client-fingerprint: chrome
-  name: '[US] 16-ermaozi | vless-US-1... #6 · a1fee0'
+  name: '[US] 16-ermaozi | vless-US-1... #7 · a1fee0'
   network: ws
   port: 443
   server: www.garmin.com
@@ -2406,7 +2228,7 @@ proxies:
     path: /
 - alterId: '0'
   cipher: auto
-  name: '[BR] 16-ermaozi | 巴西 | ARE · a26799'
+  name: '[BR] 16-ermaozi | 巴西 | BRA 5 · a26799'
   port: 11371
   server: 151.244.213.51
   servername: xmfhlpy.com
@@ -2416,25 +2238,11 @@ proxies:
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - cipher: aes-256-gcm
-  name: '[FR] 16-ermaozi | ss- #5 · a2a070'
+  name: '[FR] 16-ermaozi | ss-FR-1615... · a2a070'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 38.109.228.110
   type: ss
-- name: '[KR] 16-ermaozi | 韩国 | KOR 4 · a3a6b6'
-  server: u0vacgfae.szf-797q4z0thq1j-node.552213.xyz
-  port: 20105
-  type: vless
-  uuid: a7c5d30b-ce9b-4e34-b5cb-66f8308790ef
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: o1D-9s7_1YruUbZCI-n-Js0ajm8tRhg7Z7OY0UOlKDg
-    short-id: c6c33208
-  servername: makona.is
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
 - cipher: aes-256-gcm
   name: '[EE] 16-ermaozi | ss-EE-1626... · a3d216'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -2471,16 +2279,6 @@ proxies:
   port: 5555
   server: 8.211.174.60
   type: ss
-- name: '[DE] 16-ermaozi | Telegram #18 · a69f02'
-  obfs: salamander
-  obfs-password: Telegram@vpnjey
-  password: vpnjEY
-  port: 36264
-  server: 179.61.138.145
-  skip-cert-verify: true
-  sni: de2.jey.cc.cd
-  tls: false
-  type: hysteria2
 - cipher: aes-256-gcm
   name: '[AU] 16-ermaozi | ss-AU-1626... · a792ed'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -2495,7 +2293,7 @@ proxies:
   type: http
   udp: true
 - cipher: aes-256-gcm
-  name: '[JP] 16-ermaozi | ss- #8 · aaa138'
+  name: '[JP] 16-ermaozi | ss-JP-1625... #19 · aaa138'
   password: '123456'
   port: 5555
   server: 8.209.249.190
@@ -2532,66 +2330,33 @@ proxies:
   port: 19999
   server: 38.114.120.191
   type: ss
-- name: '[DE] 16-ermaozi | 德国 | DEU 9 · ad0c18'
-  server: 3.79.185.165
-  port: 443
-  type: ss
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  udp: true
 - cipher: aes-256-gcm
   name: '[US] 16-ermaozi | 美国3 · ad36d0'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 188.208.49.18
   type: ss
-- name: '[SE] 16-ermaozi | 瑞典 | SWE 2 · ad4c89'
-  server: 196.196.148.227
+- name: '[DE] 16-ermaozi | 德国 | DEU 13 · ae49a4'
+  server: 34.245.145.19
   port: 443
-  type: vless
-  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
-  tls: true
-  reality-opts:
-    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
-    short-id: 5d790b096b251cd7
-  servername: 6d0d3ct.se5.h1clayd.shop
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-- cipher: chacha20-ietf-poly1305
-  name: '[DE] 16-ermaozi | ss-DE-1618... · ada6bb'
-  password: 29ZZXVa34x7sC48w9FKQ54UKHiJJGTVgKFppBRgviLrVCAYVVyKZdD3obbpjCyk31V5b2G2d7xzqmaPBFdcheCVB9UQ4ZghF
-  port: 51628
-  server: 156.67.120.205
   type: ss
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: '20'
-  name: '[US] 16-ermaozi | US_28 · adf58e'
-  password: dongtaiwang.com
-  port: 25674
-  server: 38.174.184.195
-  servername: bing.com
-  skip-cert-verify: true
-  sni: bing.com
-  tls: true
-  type: hysteria
-  up: '20'
-  x-toolall-mihomo: true
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: 55 Mbps
-  name: '[US] 16-ermaozi | US_40 · ae84fc'
-  port: 25673
-  protocol: udp
-  server: 137.175.82.44
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 11 Mbps
-  x-toolall-mihomo: true
+  cipher: 2022-blake3-chacha20-poly1305
+  password: mSWFe+EQZHV6hoiALEeGn/8fA3LWPy/3KbOAgLZYy10=
+  udp: true
+- ip: 172.16.0.2/32
+  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
+  mtu: 1280
+  name: '[MY] 16-ermaozi | MY_2 · aee8d8'
+  port: 3854
+  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  reserved:
+  - 0
+  - 0
+  - 0
+  server: 8.6.112.134
+  type: wireguard
+  udp: true
 - cipher: aes-256-gcm
   name: '[GB] 16-ermaozi | ss-GB-1615... #1 · af5470'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -2599,7 +2364,7 @@ proxies:
   server: 38.114.120.221
   type: ss
 - cipher: aes-128-gcm
-  name: '[GB] 16-ermaozi | ss- #6 · af64f0'
+  name: '[GB] 16-ermaozi | ss-GB-8004... · af64f0'
   password: shadowsocks
   port: 443
   server: 141.98.101.178
@@ -2612,32 +2377,17 @@ proxies:
   tls: true
   type: http
   udp: true
-- alterId: '0'
-  cipher: auto
-  name: '[DE] 16-ermaozi | 德国 | DEU 8 · b08abf'
-  port: 1270
+- name: '[DE] 16-ermaozi | 德国 | DEU 17 · b08abf'
   server: 82.153.62.44
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
+  port: 1270
   type: vmess
-  udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: '55'
-  name: '[US] 16-ermaozi | US_26 · b11a57'
-  password: dongtaiwang.com
-  port: 25672
-  server: 137.175.82.43
-  servername: bing.com
-  skip-cert-verify: true
-  sni: bing.com
+  alterId: '0'
+  cipher: auto
   tls: true
-  type: hysteria
-  up: '11'
-  x-toolall-mihomo: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
 - cipher: aes-256-gcm
   name: '[GB] 16-ermaozi | ss-GB-1625... #1 · b14f63'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -2651,12 +2401,12 @@ proxies:
   server: 185.164.175.81
   type: ss
 - cipher: aes-256-gcm
-  name: '[FR] 16-ermaozi | ss-FR-1615... #3 · b2007a'
+  name: '[FR] 16-ermaozi | ss-FR-1615... #4 · b2007a'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 167.17.64.22
   type: ss
-- name: '[SE] 16-ermaozi | 瑞典 | DEU 11 · b45503'
+- name: '[SE] 16-ermaozi | 瑞典 | DEU 15 · b45503'
   server: r7.pythonmakemigreat.wiki
   port: 8443
   type: vless
@@ -2682,13 +2432,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[US] 16-ermaozi | US_39 · b515c5'
-  port: 443
-  server: 149.34.248.65
-  skip-cert-verify: true
-  sni: 149.34.248.65
-  tls: true
-  type: http
 - name: '[FR] 16-ermaozi | vless-FR-1... · b516a5'
   network: ws
   port: 80
@@ -2701,6 +2444,19 @@ proxies:
     headers:
       Host: ov-france1.09vpn.com
     path: /vless/
+- alterId: '0'
+  cipher: auto
+  name: '[DE] 16-ermaozi | DE_12 · b517af'
+  network: tcp
+  port: 1270
+  server: 64.204.147.53
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
 - name: '[RO] 16-ermaozi | RO_speednode_0076 · b651da'
   port: 9002
   server: 193.176.84.26
@@ -2714,21 +2470,21 @@ proxies:
   port: 19999
   server: 93.177.115.81
   type: ss
-- name: '[ID] 16-ermaozi | 印尼 | IDN · b690cb'
-  server: 168.110.215.172
-  port: 8443
-  type: vless
-  uuid: 00f9eb23-97a7-45c2-84f5-2e977eb61a51
-  tls: false
+- name: '[ID] 16-ermaozi | ID_1 · b690cb'
   network: ws
+  port: 8443
+  server: 168.110.215.172
+  tls: false
+  type: vless
+  udp: true
+  uuid: 00f9eb23-97a7-45c2-84f5-2e977eb61a51
   ws-opts:
-    path: /
     headers:
       Host: 168.110.215.172
-  udp: true
+    path: /
 - alterId: '0'
   cipher: auto
-  name: '[DE] 16-ermaozi | 德国 | DEU #7 · b708e4'
+  name: '[DE] 16-ermaozi | DE_10 · b708e4'
   network: tcp
   port: 1270
   server: 64.204.147.89
@@ -2746,7 +2502,7 @@ proxies:
   server: 8.216.14.94
   type: ss
 - cipher: aes-256-gcm
-  name: '[FR] 16-ermaozi | ss-FR-1615... #1 · b7a479'
+  name: '[FR] 16-ermaozi | ss-FR-1615... #2 · b7a479'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 172.99.189.142
@@ -2754,7 +2510,7 @@ proxies:
 - alpn:
   - http/1.1
   client-fingerprint: chrome
-  name: '[DE] 16-ermaozi | vless-DE-1... #7 · b88e51'
+  name: '[DE] 16-ermaozi | vless-DE-1... #8 · b88e51'
   network: ws
   port: 443
   server: www.hltv.org
@@ -2767,7 +2523,7 @@ proxies:
       Host: xx.jimobenpao.com
     path: /
 - cipher: aes-256-gcm
-  name: '[DE] 16-ermaozi | ss- #4 · b8d19d'
+  name: '[DE] 16-ermaozi | ss-DE-1626... #9 · b8d19d'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 151.242.31.117
@@ -2802,36 +2558,15 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[TR] 16-ermaozi | 土耳其 | TUR 2 · be0618'
-  server: 164.5.225.111
-  port: 443
-  type: vless
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
-    short-id: 35743ad235e9b7aa
-  servername: 6eceedt.tr2.safetunn.shop
-  client-fingerprint: firefox
-  network: tcp
-  udp: true
-- name: '[RO] 16-ermaozi | RO_speednode_0116 · be5ac2'
-  port: 9002
-  server: 193.176.84.19
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
 - alpn:
   - h2
   - http/1.1
-  client-fingerprint: chrome
-  name: '[EE] 16-ermaozi | 爱沙尼亚 | EST #1 · bfa025'
+  client-fingerprint: firefox
+  name: '[US] 16-ermaozi | 美国 | POL · bda05b'
   network: xhttp
   port: 8443
-  server: 132.243.65.220
-  servername: ee3.relayhub.icu
+  server: 31.77.56.117
+  servername: pl1.relayhub.icu
   tls: true
   type: vless
   udp: true
@@ -2839,19 +2574,53 @@ proxies:
   xhttp-opts:
     mode: packet-up
     path: /connect
+- name: '[RO] 16-ermaozi | RO_speednode_0116 · be5ac2'
+  port: 9002
+  server: 193.176.84.19
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: '[EE] 16-ermaozi | 爱沙尼亚 | EST · bfa025'
+  server: 132.243.65.220
+  port: 8443
+  type: vless
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  tls: true
+  alpn:
+  - h2
+  - http/1.1
+  servername: ee3.relayhub.icu
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /connect
+    mode: packet-up
+  udp: true
 - cipher: aes-256-gcm
-  name: '[US] 16-ermaozi | ss-US-1626... #4 · c05e23'
+  name: '[US] 16-ermaozi | US_22 · bfc50b'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 167.88.63.29
+  type: ss
+  udp: true
+- alterId: '0'
+  cipher: auto
+  name: '[US] 16-ermaozi | 美国 | GBR 3 · bfddd1'
+  port: 11371
+  server: 176.126.192.15
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- cipher: aes-256-gcm
+  name: '[US] 16-ermaozi | ss-US-1626... #3 · c05e23'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 158.173.4.9
   type: ss
-- name: '[MX] 16-ermaozi | MX_3 · c140ce'
-  password: VvUAFi2E
-  port: 62000
-  server: 72.57.228.87
-  skip-cert-verify: true
-  type: socks5
-  username: UBXich0K
 - name: '[RO] 16-ermaozi | RO_speednode_0086 · c1ba2b'
   password: 'null'
   port: 9002
@@ -2862,7 +2631,7 @@ proxies:
   udp: true
   username: 'null'
 - cipher: aes-256-gcm
-  name: '[JP] 16-ermaozi | ss-JP-1625... #7 · c26783'
+  name: '[JP] 16-ermaozi | ss-JP-1625... #6 · c26783'
   password: '123456'
   port: 5555
   server: 8.216.9.154
@@ -2886,6 +2655,23 @@ proxies:
   port: 19999
   server: 178.94.213.18
   type: ss
+- name: '[PL] 16-ermaozi | 波兰 | POL 3 · c40051'
+  server: 79.182.72.100
+  port: 443
+  type: vless
+  uuid: d667b167-9fb1-46b9-a1fc-0893028bc8da
+  tls: true
+  reality-opts:
+    public-key: H4v527IkwSBPHiYJ_X4MNt6hBM4OZ1PF8WYoX_9GEQ8
+    short-id: c03a3603d7c73b68
+  servername: 5852aax.pl7.fernpath.top
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /6f05d6ead046
+    host: 5852aax.pl7.fernpath.top
+    mode: auto
+  udp: true
 - name: '[US] 16-ermaozi | US_speednode_0257 · c46373'
   password: None
   port: 9002
@@ -2903,13 +2689,6 @@ proxies:
   type: http
   udp: true
   username: 'null'
-- cipher: aes-256-gcm
-  name: '[ZA] 16-ermaozi | ZA_1 · c5553e'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 217.217.207.18
-  type: ss
-  udp: true
 - name: '[RO] 16-ermaozi | RO_speednode_0070 · c58ae6'
   port: 9002
   server: 193.176.84.37
@@ -2918,7 +2697,7 @@ proxies:
   type: http
   udp: true
 - cipher: aes-256-gcm
-  name: '[SG] 16-ermaozi | ss- #11 · c5ca34'
+  name: '[SG] 16-ermaozi | ss-SG-1615... #2 · c5ca34'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 149.88.107.47
@@ -2941,6 +2720,12 @@ proxies:
   type: http
   udp: true
   username: 'null'
+- name: '[JP] 16-ermaozi | JP_1 · c826b2'
+  port: 443
+  server: 18.182.134.122
+  skip-cert-verify: true
+  tls: true
+  type: http
 - cipher: aes-256-gcm
   name: '[CA] 16-ermaozi | ss-CA-1625... #3 · c84256'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -2958,19 +2743,12 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: '[NL] 16-ermaozi | 荷兰 · c98afc'
-  password: 04920673-035c-410d-94e4-5b1469d3fb6f
-  port: 42848
-  server: 91.211.27.231
-  tls: false
-  type: hysteria2
 - cipher: aes-256-gcm
-  name: '[BR] 16-ermaozi | 巴西 | BRA #1 · c9b5a7'
+  name: '[BR] 16-ermaozi | ss-BR-1626... · c9b5a7'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 151.244.213.27
   type: ss
-  udp: true
 - name: '[RO] 16-ermaozi | RO_speednode_0113 · c9db6e'
   port: 9002
   server: 193.176.84.38
@@ -3002,17 +2780,17 @@ proxies:
   type: http
   udp: true
   username: 'null'
-- name: '[BR] 16-ermaozi | 巴西 | BRA 3 · cca40c'
-  server: 151.244.213.44
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
+- alterId: '0'
   cipher: auto
-  tls: true
-  skip-cert-verify: true
+  name: '[BR] 16-ermaozi | BR_1 · cca40c'
+  port: 1270
+  server: 151.244.213.44
   servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
   udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - name: '[US] 16-ermaozi | US_speednode_0233 · cce99f'
   password: None
   port: 9002
@@ -3021,47 +2799,7 @@ proxies:
   tls: true
   type: http
   udp: true
-- ip: 172.16.0.2/32
-  keepalive: '5'
-  mtu: 1280
-  name: '[US] 16-ermaozi | US_3 · cceae2'
-  persistent-keepalive: '5'
-  port: 4500
-  private-key: QB+xyMCK7DvH59ditStC1knU3bhSVJfbzpgvbSj/plI=
-  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
-  reserved:
-  - 111
-  - 85
-  - 82
-  server: 162.159.192.5
-  type: wireguard
-  udp: true
-  wnoise: quic
-  wnoisecount: '5'
-  wnoisedelay: '5'
-  wpayloadsize: 40-90
-- name: '[DE] 16-ermaozi | 德国 | DEU 4 · cd563b'
-  server: 8.211.31.20
-  port: 443
-  type: ss
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  udp: true
-- ip: 172.16.0.2/32
-  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
-  mtu: 1280
-  name: '[MY] 16-ermaozi | MY_1 · cd6ddf'
-  port: 8742
-  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
-  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
-  reserved:
-  - 0
-  - 0
-  - 0
-  server: 8.6.112.207
-  type: wireguard
-  udp: true
-- name: '[NL] 16-ermaozi | 荷兰 | NLD 4 · ce2008'
+- name: '[NL] 16-ermaozi | 荷兰 | NLD · ce2008'
   server: 195.123.217.226
   port: 443
   type: vless
@@ -3082,22 +2820,6 @@ proxies:
   port: 19999
   server: 151.241.36.9
   type: ss
-- name: '[US] 16-ermaozi | 美国 | USA · cef574'
-  server: piracy-android.video-streams.org
-  port: 443
-  type: vless
-  uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-  tls: true
-  alpn:
-  - http/1.1
-  servername: piracy-android.video-streams.org
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: piracy-android.video-streams.org
-  udp: true
 - name: '[RO] 16-ermaozi | RO_speednode_0095 · cf4ba0'
   password: None
   port: 9002
@@ -3106,14 +2828,28 @@ proxies:
   tls: true
   type: http
   udp: true
+- name: '[US] 16-ermaozi | 美国 | JPN · d005e4'
+  server: cyhwh07we.szf-797q4z0thq1j-node.552213.xyz
+  port: 3105
+  type: vless
+  uuid: a7c5d30b-ce9b-4e34-b5cb-66f8308790ef
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: o1D-9s7_1YruUbZCI-n-Js0ajm8tRhg7Z7OY0UOlKDg
+    short-id: c6c33208
+  servername: makona.is
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
 - cipher: aes-256-gcm
-  name: '[ES] 16-ermaozi | ss-ES-1626... #2 · d009db'
+  name: '[ES] 16-ermaozi | ss-ES-1626... #1 · d009db'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 93.177.115.63
   type: ss
 - cipher: aes-256-gcm
-  name: '[JP] 16-ermaozi | ss-JP-1625... #10 · d02898'
+  name: '[JP] 16-ermaozi | ss-JP-1625... #9 · d02898'
   password: '123456'
   port: 5555
   server: 8.216.15.30
@@ -3141,27 +2877,16 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[TR] 16-ermaozi | trojan-TR-... · d0d4bf'
-  password: 2c9c8720-b76c-4249-a4dc-612732d6a469
-  port: 55619
-  server: 152.175.12.244
-  skip-cert-verify: true
-  sni: www.biliimg.com
-  type: trojan
-- alterId: '0'
-  cipher: auto
-  name: '[DE] 16-ermaozi | 德国 | DEU 3 · d17c34'
-  port: 1270
-  server: 64.204.147.161
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
+- cipher: aes-256-gcm
+  name: '[US] 16-ermaozi | US_20 · d1d3aa'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 157.254.25.9
+  type: ss
   udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - alterId: '0'
   cipher: auto
-  name: '[IT] 16-ermaozi | 意大利 | ITA · d24bd3'
+  name: '[IT] 16-ermaozi | IT_1 · d24bd3'
   port: 11371
   server: 202.50.253.69
   servername: xmfhlpy.com
@@ -3170,20 +2895,6 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: '[ZA] 16-ermaozi | 南非 | ZAF · d2d1bf'
-  server: kqfpwq44e.szf-797q4z0thq1j-node.552213.xyz
-  port: 16105
-  type: vless
-  uuid: a7c5d30b-ce9b-4e34-b5cb-66f8308790ef
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: o1D-9s7_1YruUbZCI-n-Js0ajm8tRhg7Z7OY0UOlKDg
-    short-id: c6c33208
-  servername: makona.is
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
 - cipher: aes-256-gcm
   name: '[PT] 16-ermaozi | ss-PT-1625... · d304c0'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -3211,32 +2922,17 @@ proxies:
   network: tcp
   udp: true
 - cipher: aes-256-gcm
-  name: '[BR] 16-ermaozi | 巴西 | BRA #4 · d5099a'
+  name: '[BR] 16-ermaozi | ss- #1 · d5099a'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 151.244.213.9
   type: ss
-  udp: true
-- name: '[TR] 16-ermaozi | 土耳其 | TUR · d51c6f'
-  server: 6eceedt.tr2.safetunn.shop
-  port: 443
-  type: vless
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
-    short-id: 35743ad235e9b7aa
-  servername: 6eceedt.tr2.safetunn.shop
-  client-fingerprint: firefox
-  network: tcp
-  udp: true
-- name: '[DE] 16-ermaozi | 德国 | DEU 5 · d5e446'
-  server: 47.245.170.82
-  port: 443
-  type: ss
-  cipher: 2022-blake3-chacha20-poly1305
+- cipher: 2022-blake3-chacha20-poly1305
+  name: '[DE] 16-ermaozi | 德国 | DEU 7 · d5e446'
   password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  port: 443
+  server: 47.245.170.82
+  type: ss
   udp: true
 - name: '[US] 16-ermaozi | US_speednode_0240 · d5e87a'
   password: 'null'
@@ -3261,21 +2957,6 @@ proxies:
   port: 19999
   server: 198.244.202.215
   type: ss
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: '20'
-  name: '[US] 16-ermaozi | US_33 · d70c40'
-  password: dongtaiwang.com
-  port: 35678
-  server: 204.202.24.21
-  servername: www.bing.com
-  skip-cert-verify: true
-  sni: www.bing.com
-  tls: true
-  type: hysteria
-  up: '20'
-  x-toolall-mihomo: true
 - name: '[US] 16-ermaozi | US_speednode_0289 · d72209'
   port: 443
   server: 3.224.225.34
@@ -3293,7 +2974,7 @@ proxies:
   udp: true
 - alterId: '0'
   cipher: auto
-  name: '[DE] 16-ermaozi | 德国 | DEU 4 · d7f1ae'
+  name: '[DE] 16-ermaozi | 德国 | DEU 10 · d7f1ae'
   port: 1270
   server: 64.204.147.251
   servername: xmfhlpy.com
@@ -3302,21 +2983,8 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: '[HK] 16-ermaozi | 香港 | HKG 2 · d808e1'
-  server: 103.238.227.211
-  port: 21004
-  type: vless
-  uuid: 52d2187c-34e1-40fd-a6f5-0a74ff7d3e9a
-  tls: true
-  reality-opts:
-    public-key: EXU8eOS1kf_ROqC68NO-zbzRFGx7U5zE6WvjxRzYeTo
-    short-id: 2f34703f16523c80
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
 - cipher: aes-256-gcm
-  name: '[JP] 16-ermaozi | ss-JP-1625... #5 · d812f1'
+  name: '[JP] 16-ermaozi | ss-JP-1625... #4 · d812f1'
   password: '123456'
   port: 5555
   server: 8.216.14.14
@@ -3327,29 +2995,6 @@ proxies:
   port: 443
   server: 102.37.156.224
   type: ss
-- name: '[JP] 16-ermaozi | 日本 | JPN 2 · d85a40'
-  server: 107.148.1.49
-  port: 443
-  type: vless
-  uuid: 2b28fe03-b5f4-4991-b138-313eefe031dc
-  tls: true
-  packet-encoding: xudp
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: bV_aPGlygkKzS8pTeDnO5wMSKYyPPwMD-2onTzzFj2Y
-    short-id: 8cba9f8699227340
-  servername: www.17173.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-- name: '[DE] 16-ermaozi | 德国_speednode_0046 · d8f7b5'
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  port: 20003
-  server: sclass-c2.catcat321.com
-  skip-cert-verify: false
-  sni: hk.catxstar.com
-  type: trojan
-  udp: true
 - name: '[NL] 16-ermaozi | NL_speednode_0062 · d90e47'
   password: 'null'
   port: 9002
@@ -3368,21 +3013,6 @@ proxies:
   type: http
   udp: true
   username: 'null'
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: '100'
-  name: '[US] 16-ermaozi | US_31 · dbd1b3'
-  password: dongtaiwang.com
-  port: 35678
-  server: 204.202.24.20
-  servername: www.bing.com
-  skip-cert-verify: true
-  sni: www.bing.com
-  tls: true
-  type: hysteria
-  up: '100'
-  x-toolall-mihomo: true
 - cipher: aes-256-gcm
   name: '[CH] 16-ermaozi | ss-CH-1626... · dbe242'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -3403,7 +3033,7 @@ proxies:
   type: http
   udp: true
 - cipher: aes-256-gcm
-  name: '[JP] 16-ermaozi | ss-JP-1625... #6 · dc878c'
+  name: '[JP] 16-ermaozi | ss-JP-1625... #5 · dc878c'
   password: '123456'
   port: 5555
   server: 8.216.17.52
@@ -3421,29 +3051,6 @@ proxies:
   skip-cert-verify: true
   tls: true
   type: http
-  udp: true
-- name: '[FR] 16-ermaozi | 法国 | FRA · dd99e4'
-  server: 54.36.209.221
-  port: 22
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: rvwD6ST56X0IqCVxinkkz7
-  udp: true
-- name: '[EE] 16-ermaozi | 爱沙尼亚 | EST · de0bc8'
-  server: 31.77.30.169
-  port: 8443
-  type: vless
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  tls: true
-  alpn:
-  - h2
-  - http/1.1
-  servername: ee1.relayhub.icu
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /connect
-    mode: packet-up
   udp: true
 - cipher: aes-256-gcm
   name: '[FI] 16-ermaozi | ss-FI-1621... · de2b0d'
@@ -3467,17 +3074,35 @@ proxies:
   type: http
   udp: true
   username: 'null'
-- alpn:
-  - h3
-  auth-str: github.com/Alvin9999-newpac/fanqiang
-  auth_str: github.com/Alvin9999-newpac/fanqiang
-  down: 20
-  name: '[FR] 16-ermaozi | 法国 | FRA 2 · df7010'
-  port: 55668
+- name: '[US] 16-ermaozi | 美国 | USA 9 · df1cc4'
+  server: 49.51.39.148
+  port: 443
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: LCvps-199-168-136-193-bak8443
+  udp: true
+- name: '[FR] 16-ermaozi | 法国 | FRA · df7010'
   server: 195.154.44.227
-  skip-cert-verify: true
+  port: 55668
   type: hysteria
+  auth_str: github.com/Alvin9999-newpac/fanqiang
+  auth-str: github.com/Alvin9999-newpac/fanqiang
   up: 20
+  down: 20
+  skip-cert-verify: true
+  alpn:
+  - h3
+- alterId: '0'
+  cipher: auto
+  name: '[BR] 16-ermaozi | 巴西 | BRA · e07fa5'
+  port: 1270
+  server: 151.244.213.35
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - name: '[US] 16-ermaozi | US_speednode_0230 · e0d719'
   password: 'null'
   port: 9002
@@ -3488,19 +3113,11 @@ proxies:
   udp: true
   username: 'null'
 - cipher: aes-256-gcm
-  name: '[JP] 16-ermaozi | ss-JP-1625... #9 · e23f6b'
+  name: '[JP] 16-ermaozi | ss-JP-1625... #8 · e23f6b'
   password: '123456'
   port: 5555
   server: 8.216.9.42
   type: ss
-- name: '[US] 16-ermaozi | US_37 · e43d2f'
-  port: 9443
-  server: 38.95.111.226
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  x-toolall-mihomo: true
 - name: '[US] 16-ermaozi | US_speednode_0206 · e466bb'
   password: None
   port: 9002
@@ -3509,18 +3126,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[US] 16-ermaozi | US_speednode_0215 · e49484'
-  password: 'null'
-  port: 9002
-  server: 138.199.35.217
-  skip-cert-verify: true
-  sni: 138.199.35.217
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-  username: 'null'
-  x-toolall-mihomo: true
 - name: '[TH] 16-ermaozi | vless-TH-1... · e4cb28'
   network: ws
   port: 80
@@ -3563,8 +3168,22 @@ proxies:
   port: 19999
   server: 79.127.184.118
   type: ss
+- name: '[US] 16-ermaozi | 美国 | USA 6 · eaf9e4'
+  server: imaginary-warren.video-streams.org
+  port: 443
+  type: vless
+  uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+  tls: true
+  servername: imaginary-warren.video-streams.org
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: imaginary-warren.video-streams.org
+  udp: true
 - cipher: aes-256-gcm
-  name: '[JP] 16-ermaozi | ss-JP-1625... #4 · eb07ce'
+  name: '[JP] 16-ermaozi | ss- #4 · eb07ce'
   password: '123456'
   port: 5555
   server: 8.216.18.167
@@ -3590,6 +3209,19 @@ proxies:
   tls: true
   type: http
   udp: true
+- name: '[US] 16-ermaozi | 美国 | USA 2 · ed07be'
+  server: 45.43.206.88
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
+  network: tcp
 - cipher: aes-256-gcm
   name: '[LK] 16-ermaozi | ss-LK-1626... · ed746f'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -3616,32 +3248,12 @@ proxies:
   port: 19999
   server: 202.50.253.81
   type: ss
-- cipher: aes-256-gcm
-  name: '[BR] 16-ermaozi | BR_8 · f04566'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
+- name: '[BR] 16-ermaozi | 巴西 | BRA 8 · f04566'
   server: 151.244.213.36
+  port: 19999
   type: ss
-  udp: true
-- name: '[NL] 16-ermaozi | 荷兰 | NLD 2 · f05521'
-  server: foriran.captain-na.com
-  port: 49448
-  type: vless
-  uuid: 0aee6f21-b9cc-47e4-a447-c83d0976d57c
-  tls: true
-  reality-opts:
-    public-key: NfFW9fJiDRgE8y9wzlkW1YiSu8zc-cG6h04o6UBdUkY
-    short-id: 896ca4
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
-  network: http
-  http-opts:
-    method: GET
-    path:
-    - /
-    headers:
-      Host:
-      - www.cloudflare.com
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: '[RO] 16-ermaozi | RO_speednode_0098 · f09086'
   port: 9002
@@ -3664,6 +3276,20 @@ proxies:
   tls: true
   type: http
   udp: true
+- name: '[US] 16-ermaozi | 美国 | HKG 2 · f14a6d'
+  server: vs11ulere.szf-797q4z0thq1j-node.552213.xyz
+  port: 10105
+  type: vless
+  uuid: a7c5d30b-ce9b-4e34-b5cb-66f8308790ef
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: o1D-9s7_1YruUbZCI-n-Js0ajm8tRhg7Z7OY0UOlKDg
+    short-id: c6c33208
+  servername: makona.is
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
 - name: '[FR] 16-ermaozi | FR_speednode_0020 · f16d5c'
   port: 443
   server: 82.66.235.221
@@ -3684,67 +3310,41 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[DE] 16-ermaozi | 德国 | DEU 10 · f57b24'
-  server: 185.235.137.80
-  port: 443
-  type: vless
-  uuid: 06a3a1e6-5ab7-425c-8e25-15a7845dc59a
-  tls: true
-  alpn:
-  - h2
-  - http/1.1
-  flow: xtls-rprx-vision
-  servername: de9.hagrid-connected.com
-  client-fingerprint: firefox
-  network: tcp
-  udp: true
 - cipher: aes-256-gcm
-  name: '[FR] 16-ermaozi | ss-FR-1615... #2 · f59a1e'
+  name: '[FR] 16-ermaozi | ss-FR-1615... #3 · f59a1e'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 167.17.64.175
   type: ss
+- name: '[SE] 16-ermaozi | 瑞典 | DEU 7 · f5feb9'
+  server: r8.pythonmakemigreat.wiki
+  port: 443
+  type: vless
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  tls: true
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+  servername: cdn.study.golangwikito.cfd
+  client-fingerprint: ios
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: cdn.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  udp: true
 - cipher: aes-256-gcm
   name: '[IL] 16-ermaozi | ss-IL-1626... · f612ae'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 79.176.255.18
   type: ss
-- name: '[CA] 16-ermaozi | 加拿大 | CAN · f6d366'
-  server: 185.206.170.102
-  port: 443
-  type: vless
-  uuid: da0c11c7-d837-4727-a018-ee7ae38be7bd
-  tls: true
-  packet-encoding: xudp
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: dKE4kAMr8YkxL_kSwgzLKu0QGU8C8iPrfgb09zRhfg8
-    short-id: bf073f62c1c2f9d3
-  servername: www.ubuntu.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
 - name: '[DE] 16-ermaozi | 德国_speednode_0010 · f73044'
   port: 9002
   server: 158.173.154.3
   skip-cert-verify: true
   tls: true
   type: http
-  udp: true
-- name: '[US] 16-ermaozi | 美国 | USA 3 · f777f2'
-  server: 38.180.90.30
-  port: 443
-  type: vless
-  uuid: d2f54800-2f9d-47e8-b358-823db05b6fb4
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 8Z0uSEL6CB7SD8HA6wcWo5g5aFugYwaeO2E8uDA4mGU
-    short-id: 1f0edd3675488f96
-  servername: www.ubuntu.com
-  client-fingerprint: chrome
-  network: tcp
   udp: true
 - cipher: chacha20-ietf-poly1305
   name: '[NL] 16-ermaozi | ss-NL-1452... · f7875a'
@@ -3782,7 +3382,7 @@ proxies:
   udp: true
 - alterId: '0'
   cipher: auto
-  name: '[BR] 16-ermaozi | 巴西 | BRA 13 · fa0ebe'
+  name: '[BR] 16-ermaozi | 巴西 | BRA 6 · fa0ebe'
   port: 1270
   server: 151.244.213.62
   servername: xmfhlpy.com
@@ -3809,6 +3409,13 @@ proxies:
   type: http
   udp: true
   username: 'null'
+- cipher: chacha20-ietf-poly1305
+  name: '[DE] 16-ermaozi | 德国 | DEU 2 · fa91e6'
+  password: YxcLKKJQXxQYojaF
+  port: 22
+  server: 185.184.128.1
+  type: ss
+  udp: true
 - name: '[US] 16-ermaozi | US_speednode_0251 · faaf4c'
   port: 9002
   server: 138.199.35.213
@@ -3828,7 +3435,7 @@ proxies:
     headers:
       Host: uae.unixzone.us
     path: /
-- name: '[US] 16-ermaozi | US_speednode_0179 · fb78c1'
+- name: '[SG] 16-ermaozi | 新加坡_speednode_0179 · fb78c1'
   port: 443
   server: 172.64.68.89
   skip-cert-verify: true
