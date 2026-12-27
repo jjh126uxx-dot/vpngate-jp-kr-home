@@ -3,1226 +3,1641 @@ log-level: info
 ipv6: false
 unified-delay: true
 tcp-concurrent: true
-find-process-mode: strict
+memory-limit: 3221225472
+memory-safety-margin: 536870912
 profile:
   store-selected: true
   store-fake-ip: true
 proxy-providers:
-  02-lemonnova:
+  pool_top:
     type: http
-    url: https://raw.githubusercontent.com/lemonnova/free-clash-nodes/main/sub/auto.yaml
-    interval: 86400
-    path: ./providers/02-lemonnova.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_top.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '02-lemonnova | '
-  02-lemonnova-classified:
+  pool_auto_CN:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/02-lemonnova.yaml
-    interval: 86400
-    path: ./providers/classified/02-lemonnova.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_CN.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  03-nodesradar:
+  pool_CN:
     type: http
-    url: https://radarhub.top/clash.yaml
-    interval: 86400
-    path: ./providers/03-nodesradar.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_CN.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '03-nodesradar | '
-  03-nodesradar-classified:
+  pool_TW:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/03-nodesradar.yaml
-    interval: 86400
-    path: ./providers/classified/03-nodesradar.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_TW.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  04-haiwanai:
+  pool_auto_HK:
     type: http
-    url: https://cdn.jsdelivr.net/gh/haiwanai/free-nodes@main/sub.yaml
-    interval: 86400
-    path: ./providers/04-haiwanai.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_HK.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '04-haiwanai | '
-  04-haiwanai-classified:
+  pool_HK:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/04-haiwanai.yaml
-    interval: 86400
-    path: ./providers/classified/04-haiwanai.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_HK.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  05-looomix:
+  pool_auto_JP:
     type: http
-    url: https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/fast.yaml
-    interval: 86400
-    path: ./providers/05-looomix.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_JP.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '05-looomix | '
-  05-looomix-classified:
+  pool_JP:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/05-looomix.yaml
-    interval: 86400
-    path: ./providers/classified/05-looomix.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_JP.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  06-au1rxx:
+  pool_auto_KR:
     type: http
-    url: https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/clash-US.yaml
-    interval: 86400
-    path: ./providers/06-au1rxx.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_KR.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '06-au1rxx | '
-  06-au1rxx-classified:
+  pool_KR:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/06-au1rxx.yaml
-    interval: 86400
-    path: ./providers/classified/06-au1rxx.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_KR.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  07-passionsu-su:
+  pool_auto_SG:
     type: http
-    url: https://cdn.jsdelivr.net/gh/passionsu-su/free-nodes@main/clash/all.yaml
-    interval: 86400
-    path: ./providers/07-passionsu-su.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_SG.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '07-passionsu-su | '
-  07-passionsu-su-classified:
+  pool_SG:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/07-passionsu-su.yaml
-    interval: 86400
-    path: ./providers/classified/07-passionsu-su.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_SG.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  08-passionsu-su-2:
+  pool_auto_MY:
     type: http
-    url: https://cdn.jsdelivr.net/gh/passionsu-su/free-nodes@main/region/clash/us.yaml
-    interval: 86400
-    path: ./providers/08-passionsu-su-2.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_MY.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '08-passionsu-su-2 | '
-  08-passionsu-su-2-classified:
+  pool_MY:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/08-passionsu-su-2.yaml
-    interval: 86400
-    path: ./providers/classified/08-passionsu-su-2.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_MY.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  09-zhuhaiuk:
+  pool_auto_TH:
     type: http
-    url: https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/clash_config.yaml
-    interval: 86400
-    path: ./providers/09-zhuhaiuk.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_TH.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '09-zhuhaiuk | '
-  09-zhuhaiuk-classified:
+  pool_TH:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/09-zhuhaiuk.yaml
-    interval: 86400
-    path: ./providers/classified/09-zhuhaiuk.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_TH.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  10-komeiji6:
+  pool_auto_VN:
     type: http
-    url: https://cdn.jsdelivr.net/gh/Komeiji6/Clash-config@main/cmfa-merged-config.yaml
-    interval: 86400
-    path: ./providers/10-komeiji6.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_VN.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '10-komeiji6 | '
-  10-komeiji6-classified:
+  pool_VN:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/10-komeiji6.yaml
-    interval: 86400
-    path: ./providers/classified/10-komeiji6.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_VN.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  11-f0rc3run:
+  pool_PH:
     type: http
-    url: https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/refs/heads/main/Best-Results/clash.yaml
-    interval: 86400
-    path: ./providers/11-f0rc3run.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_PH.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '11-f0rc3run | '
-  11-f0rc3run-classified:
+  pool_auto_ID:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/11-f0rc3run.yaml
-    interval: 86400
-    path: ./providers/classified/11-f0rc3run.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_ID.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  12-nostalume:
+  pool_ID:
     type: http
-    url: https://cdn.jsdelivr.net/gh/nostalume/FreeNodes/nodes/merged.yaml
-    interval: 86400
-    path: ./providers/12-nostalume.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_ID.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '12-nostalume | '
-  12-nostalume-classified:
+  pool_KH:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/12-nostalume.yaml
-    interval: 86400
-    path: ./providers/classified/12-nostalume.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_KH.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  13-snakem982:
+  pool_auto_IN:
     type: http
-    url: https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml
-    interval: 86400
-    path: ./providers/13-snakem982.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_IN.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '13-snakem982 | '
-  13-snakem982-classified:
+  pool_IN:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/13-snakem982.yaml
-    interval: 86400
-    path: ./providers/classified/13-snakem982.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_IN.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  14-peasoft:
+  pool_PK:
     type: http
-    url: https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.meta.yml
-    interval: 86400
-    path: ./providers/14-peasoft.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_PK.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '14-peasoft | '
-  14-peasoft-classified:
+  pool_MN:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/14-peasoft.yaml
-    interval: 86400
-    path: ./providers/classified/14-peasoft.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_MN.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  15-ripaojiedian:
+  pool_auto_KZ:
     type: http
-    url: https://raw.githubusercontent.com/ripaojiedian/freenode/main/clash
-    interval: 86400
-    path: ./providers/15-ripaojiedian.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_KZ.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '15-ripaojiedian | '
-  15-ripaojiedian-classified:
+  pool_KZ:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/15-ripaojiedian.yaml
-    interval: 86400
-    path: ./providers/classified/15-ripaojiedian.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_KZ.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  16-ermaozi:
+  pool_KG:
     type: http
-    url: https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml
-    interval: 86400
-    path: ./providers/16-ermaozi.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_KG.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '16-ermaozi | '
-  16-ermaozi-classified:
+  pool_TJ:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/16-ermaozi.yaml
-    interval: 86400
-    path: ./providers/classified/16-ermaozi.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_TJ.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  17-anaer:
+  pool_TM:
     type: http
-    url: https://raw.githubusercontent.com/VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy/main/combine/clash.config.yaml
-    interval: 86400
-    path: ./providers/17-anaer.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_TM.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '17-anaer | '
-  17-anaer-classified:
+  pool_UZ:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/17-anaer.yaml
-    interval: 86400
-    path: ./providers/classified/17-anaer.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_UZ.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  18-jiedianshouce:
+  pool_auto_AU:
     type: http
-    url: https://jiedianshouce.com/free-nodes/latest.yaml
-    interval: 86400
-    path: ./providers/18-jiedianshouce.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_AU.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '18-jiedianshouce | '
-  18-jiedianshouce-classified:
+  pool_AU:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/18-jiedianshouce.yaml
-    interval: 86400
-    path: ./providers/classified/18-jiedianshouce.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_AU.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  19-hulibuld:
+  pool_auto_NZ:
     type: http
-    url: https://raw.githubusercontent.com/hulibuld/free-nodes-daily/main/output/clash.yaml
-    interval: 86400
-    path: ./providers/19-hulibuld.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_NZ.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '19-hulibuld | '
-  19-hulibuld-classified:
+  pool_NZ:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/19-hulibuld.yaml
-    interval: 86400
-    path: ./providers/classified/19-hulibuld.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_NZ.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  20-kooker:
+  pool_auto_GB:
     type: http
-    url: https://raw.githubusercontent.com/kooker/FreeSubsCheck/main/mihomo.yaml
-    interval: 86400
-    path: ./providers/20-kooker.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_GB.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '20-kooker | '
-  20-kooker-classified:
+  pool_GB:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/20-kooker.yaml
-    interval: 86400
-    path: ./providers/classified/20-kooker.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_GB.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  21-auuuu4:
+  pool_auto_IE:
     type: http
-    url: https://raw.githubusercontent.com/auuuu4/clash-sub-auto/main/s/y37ocm2gmz4m018gwkfbrraeaijr/sub.yaml
-    interval: 86400
-    path: ./providers/21-auuuu4.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_IE.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '21-auuuu4 | '
-  21-auuuu4-classified:
+  pool_IE:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/21-auuuu4.yaml
-    interval: 86400
-    path: ./providers/classified/21-auuuu4.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_IE.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  22-longyang1233:
+  pool_auto_FR:
     type: http
-    url: https://cdn.jsdelivr.net/gh/longyang1233/free-nodes-sub@main/clash.yaml
-    interval: 86400
-    path: ./providers/22-longyang1233.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_FR.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '22-longyang1233 | '
-  22-longyang1233-classified:
+  pool_FR:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/22-longyang1233.yaml
-    interval: 86400
-    path: ./providers/classified/22-longyang1233.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_FR.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  23-sunmiao4458:
+  pool_auto_DE:
     type: http
-    url: https://sunmiao4458.github.io/free-proxy-airport/clash.yaml
-    interval: 86400
-    path: ./providers/23-sunmiao4458.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_DE.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '23-sunmiao4458 | '
-  23-sunmiao4458-classified:
+  pool_DE:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/23-sunmiao4458.yaml
-    interval: 86400
-    path: ./providers/classified/23-sunmiao4458.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_DE.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  24-share-daily:
+  pool_auto_NL:
     type: http
-    url: https://raw.githubusercontent.com/share-daily/node/main/clash.yaml
-    interval: 86400
-    path: ./providers/24-share-daily.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_NL.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '24-share-daily | '
-  24-share-daily-classified:
+  pool_NL:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/24-share-daily.yaml
-    interval: 86400
-    path: ./providers/classified/24-share-daily.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_NL.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  25-shuaidaoya:
+  pool_auto_BE:
     type: http
-    url: https://gist.githubusercontent.com/shuaidaoya/9e5cf2749c0ce79932dd9229d9b4162b/raw/mihomo.yaml
-    interval: 86400
-    path: ./providers/25-shuaidaoya.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_BE.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '25-shuaidaoya | '
-  25-shuaidaoya-classified:
+  pool_BE:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/25-shuaidaoya.yaml
-    interval: 86400
-    path: ./providers/classified/25-shuaidaoya.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_BE.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  26-awesome-vpn:
+  pool_LU:
     type: http
-    url: https://raw.githubusercontent.com/awesome-vpn/awesome-vpn/master/clash.yaml
-    interval: 86400
-    path: ./providers/26-awesome-vpn.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_LU.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '26-awesome-vpn | '
-  26-awesome-vpn-classified:
+  pool_auto_CH:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/26-awesome-vpn.yaml
-    interval: 86400
-    path: ./providers/classified/26-awesome-vpn.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_CH.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  27-oversizexl:
+  pool_CH:
     type: http
-    url: https://raw.githubusercontent.com/oversizexl/FreeSubsCheck/main/mihomo.yaml
-    interval: 86400
-    path: ./providers/27-oversizexl.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_CH.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '27-oversizexl | '
-  27-oversizexl-classified:
+  pool_auto_AT:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/27-oversizexl.yaml
-    interval: 86400
-    path: ./providers/classified/27-oversizexl.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_AT.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  28-hoooou:
+  pool_AT:
     type: http
-    url: https://raw.githubusercontent.com/hoooou/my_yml/main/%E4%BC%98%E9%80%89%E9%85%8D%E7%BD%AE.yaml
-    interval: 86400
-    path: ./providers/28-hoooou.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_AT.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '28-hoooou | '
-  28-hoooou-classified:
+  pool_auto_IT:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/28-hoooou.yaml
-    interval: 86400
-    path: ./providers/classified/28-hoooou.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_IT.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  29-hdyou:
+  pool_IT:
     type: http
-    url: https://raw.githubusercontent.com/HDYOU/porxy/main/rules/github-clash.yaml
-    interval: 86400
-    path: ./providers/29-hdyou.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_IT.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '29-hdyou | '
-  29-hdyou-classified:
+  pool_auto_ES:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/29-hdyou.yaml
-    interval: 86400
-    path: ./providers/classified/29-hdyou.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_ES.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  30-yy1588133:
+  pool_ES:
     type: http
-    url: https://raw.githubusercontent.com/yy1588133/proxy-pool/main/clash.yaml
-    interval: 86400
-    path: ./providers/30-yy1588133.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_ES.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '30-yy1588133 | '
-  30-yy1588133-classified:
+  pool_auto_PT:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/30-yy1588133.yaml
-    interval: 86400
-    path: ./providers/classified/30-yy1588133.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_PT.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  31-ghafas:
+  pool_PT:
     type: http
-    url: https://ghafas.github.io/hamyarvpnproxy-sub/clash.yaml
-    interval: 86400
-    path: ./providers/31-ghafas.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_PT.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '31-ghafas | '
-  31-ghafas-classified:
+  pool_auto_DK:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/31-ghafas.yaml
-    interval: 86400
-    path: ./providers/classified/31-ghafas.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_DK.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  32-0xradikal:
+  pool_DK:
     type: http
-    url: https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/clash.yaml
-    interval: 86400
-    path: ./providers/32-0xradikal.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_DK.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '32-0xradikal | '
-  32-0xradikal-classified:
+  pool_auto_NO:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/32-0xradikal.yaml
-    interval: 86400
-    path: ./providers/classified/32-0xradikal.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_NO.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  33-guo0914:
+  pool_NO:
     type: http
-    url: https://raw.githubusercontent.com/guo0914/Free-Node/main/clash.yaml
-    interval: 86400
-    path: ./providers/33-guo0914.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_NO.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '33-guo0914 | '
-  33-guo0914-classified:
+  pool_auto_SE:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/33-guo0914.yaml
-    interval: 86400
-    path: ./providers/classified/33-guo0914.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_SE.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  34-mhmdxahmd:
+  pool_SE:
     type: http
-    url: https://raw.githubusercontent.com/mhmdxahmd/mafly/main/MAfly1/HTTPandSocks5-live/httpsocks5node.yaml
-    interval: 86400
-    path: ./providers/34-mhmdxahmd.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_SE.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '34-mhmdxahmd | '
-  34-mhmdxahmd-classified:
+  pool_auto_FI:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/34-mhmdxahmd.yaml
-    interval: 86400
-    path: ./providers/classified/34-mhmdxahmd.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_FI.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  35-hamzawih0:
+  pool_FI:
     type: http
-    url: https://raw.githubusercontent.com/hamzawih0/zorVPN/main/clash.yaml
-    interval: 86400
-    path: ./providers/35-hamzawih0.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_FI.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '35-hamzawih0 | '
-  35-hamzawih0-classified:
+  pool_auto_IS:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/35-hamzawih0.yaml
-    interval: 86400
-    path: ./providers/classified/35-hamzawih0.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_IS.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  36-yugezhang27:
+  pool_IS:
     type: http
-    url: https://raw.githubusercontent.com/yugezhang27-bit/my-free-nodes/main/clash.yaml
-    interval: 86400
-    path: ./providers/36-yugezhang27.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_IS.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '36-yugezhang27 | '
-  36-yugezhang27-classified:
+  pool_auto_EE:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/36-yugezhang27.yaml
-    interval: 86400
-    path: ./providers/classified/36-yugezhang27.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_EE.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  37-xifan001:
+  pool_EE:
     type: http
-    url: https://raw.githubusercontent.com/xifan001-lab/clash-sub/main/clash.yaml
-    interval: 86400
-    path: ./providers/37-xifan001.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_EE.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '37-xifan001 | '
-  37-xifan001-classified:
+  pool_auto_LV:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/37-xifan001.yaml
-    interval: 86400
-    path: ./providers/classified/37-xifan001.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_LV.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  38-billow001:
+  pool_LV:
     type: http
-    url: https://raw.githubusercontent.com/Billow001/free-nodes-sub/main/FreeNodes001.yaml
-    interval: 86400
-    path: ./providers/38-billow001.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_LV.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '38-billow001 | '
-  38-billow001-classified:
+  pool_auto_LT:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/38-billow001.yaml
-    interval: 86400
-    path: ./providers/classified/38-billow001.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_LT.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  39-lanzm:
+  pool_LT:
     type: http
-    url: https://raw.githubusercontent.com/lanzm/MetaFetch/master/list.meta.yml
-    interval: 86400
-    path: ./providers/39-lanzm.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_LT.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '39-lanzm | '
-  39-lanzm-classified:
+  pool_auto_PL:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/39-lanzm.yaml
-    interval: 86400
-    path: ./providers/classified/39-lanzm.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_PL.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: false
-  40-source-2:
+  pool_PL:
     type: http
-    url: https://raw.githubusercontent.com/lucas8864/freesub/main/output/residential-by-country/clash-TW.yaml
-    interval: 86400
-    path: ./providers/40-source-2.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_PL.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '🏠 40-source-2 | '
-  40-source-2-classified:
+  pool_auto_CZ:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/40-source-2.yaml
-    interval: 86400
-    path: ./providers/classified/40-source-2.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_CZ.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: true
-  41-source-3:
+  pool_CZ:
     type: http
-    url: https://raw.githubusercontent.com/lucas8864/freesub/main/output/residential-by-country/clash-HK.yaml
-    interval: 86400
-    path: ./providers/41-source-3.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_CZ.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '🏠 41-source-3 | '
-  41-source-3-classified:
+  pool_auto_SK:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/41-source-3.yaml
-    interval: 86400
-    path: ./providers/classified/41-source-3.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_SK.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: true
-  42-source-4:
+  pool_SK:
     type: http
-    url: https://raw.githubusercontent.com/lucas8864/freesub/main/output/residential-by-country/clash-KR.yaml
-    interval: 86400
-    path: ./providers/42-source-4.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_SK.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '🏠 42-source-4 | '
-  42-source-4-classified:
+  pool_auto_HU:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/42-source-4.yaml
-    interval: 86400
-    path: ./providers/classified/42-source-4.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_HU.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: true
-  43-2:
+  pool_HU:
     type: http
-    url: https://raw.githubusercontent.com/Butterfiy810906/freeip/main/output/residential-by-country/clash-KR.yaml
-    interval: 86400
-    path: ./providers/43-2.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_HU.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '🏠 43-2 | '
-  43-2-classified:
+  pool_auto_RO:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/43-2.yaml
-    interval: 86400
-    path: ./providers/classified/43-2.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_RO.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: true
-  44-source-5:
+  pool_RO:
     type: http
-    url: https://raw.githubusercontent.com/lucas8864/freesub/main/output/residential-by-country/clash-VN.yaml
-    interval: 86400
-    path: ./providers/44-source-5.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_RO.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '🏠 44-source-5 | '
-  44-source-5-classified:
+  pool_auto_BG:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/44-source-5.yaml
-    interval: 86400
-    path: ./providers/classified/44-source-5.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_BG.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: true
-  45-2-2:
+  pool_BG:
     type: http
-    url: https://raw.githubusercontent.com/Butterfiy810906/freeip/main/output/residential-by-country/clash-VN.yaml
-    interval: 86400
-    path: ./providers/45-2-2.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_BG.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '🏠 45-2-2 | '
-  45-2-2-classified:
+  pool_auto_GR:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/45-2-2.yaml
-    interval: 86400
-    path: ./providers/classified/45-2-2.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_GR.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: true
-  46-vpn-gate:
+  pool_GR:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/vpngate-jp-kr.yaml
-    interval: 86400
-    path: ./providers/46-vpn-gate.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_GR.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    override:
-      additional-prefix: '🏠 46-vpn-gate | '
-  46-vpn-gate-classified:
+  pool_AL:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/classified-providers/46-vpn-gate.yaml
-    interval: 86400
-    path: ./providers/classified/46-vpn-gate.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_AL.yaml
+    interval: 3600
+    proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://www.gstatic.com/generate_204
-      interval: 300
-      timeout: 5000
-      expected-status: '204'
+      interval: 0
+      timeout: 2500
       lazy: true
-    x-residential: true
+  pool_RS:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_RS.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_auto_HR:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_HR.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_BA:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_BA.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_ME:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_ME.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_MK:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_MK.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_MD:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_MD.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_auto_UA:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_UA.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_UA:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_UA.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_auto_BY:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_BY.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_BY:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_BY.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_auto_RU:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_RU.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_RU:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_RU.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_auto_US:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_US.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_US:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_US.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_auto_CA:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_CA.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_CA:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_CA.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_auto_MX:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_MX.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_MX:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_MX.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_BZ:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_BZ.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_CR:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_CR.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_DO:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_DO.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_auto_CW:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_CW.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_GL:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_GL.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_auto_BR:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_BR.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_BR:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_BR.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_auto_AR:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_AR.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_AR:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_AR.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_CL:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_CL.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_auto_PE:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_PE.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_EC:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_EC.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_auto_CO:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_CO.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_auto_AE:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_AE.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_AE:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_AE.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_auto_SA:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_SA.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_SA:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_SA.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_KW:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_KW.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_auto_BH:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_BH.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_auto_OM:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_OM.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_IR:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_IR.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_auto_IL:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_IL.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_IL:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_IL.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_auto_TR:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_TR.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_TR:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_TR.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_CY:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_CY.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_AM:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_AM.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_AZ:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_AZ.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_auto_ZA:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_ZA.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_ZA:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_ZA.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_EG:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_EG.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_auto_NG:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_NG.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_NG:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_NG.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_GH:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_GH.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_SS:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_SS.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_auto_CM:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_CM.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_SC:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_SC.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_res_auto:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_res_auto.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_res:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_res.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+  pool_all_rest:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_all_rest.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
+proxies: []
 proxy-groups:
 - name: 🧭 节点总控
   type: select
@@ -1243,12 +1658,13 @@ proxy-groups:
   - 🇮🇩 印度尼西亚
   - 🇰🇭 柬埔寨
   - 🇮🇳 印度
-  - 🇱🇰 斯里兰卡
-  - 🇧🇩 孟加拉国
-  - 🇳🇵 尼泊尔
+  - 🇵🇰 巴基斯坦
+  - 🇲🇳 蒙古
   - 🇰🇿 哈萨克斯坦
+  - 🇰🇬 吉尔吉斯斯坦
   - 🇹🇯 塔吉克斯坦
   - 🇹🇲 土库曼斯坦
+  - 🇺🇿 乌兹别克斯坦
   - 🇦🇺 澳大利亚
   - 🇳🇿 新西兰
   - 🇬🇧 英国
@@ -1282,6 +1698,8 @@ proxy-groups:
   - 🇷🇸 塞尔维亚
   - 🇭🇷 克罗地亚
   - 🇧🇦 波斯尼亚和黑塞哥维那
+  - 🇲🇪 黑山
+  - 🇲🇰 北马其顿
   - 🇲🇩 摩尔多瓦
   - 🇺🇦 乌克兰
   - 🇧🇾 白俄罗斯
@@ -1289,28 +1707,37 @@ proxy-groups:
   - 🇺🇸 美国
   - 🇨🇦 加拿大
   - 🇲🇽 墨西哥
-  - 🇵🇦 巴拿马
+  - 🇧🇿 伯利兹
+  - 🇨🇷 哥斯达黎加
+  - 🇩🇴 多米尼加
   - 🇨🇼 库拉索
+  - 🇬🇱 格陵兰
   - 🇧🇷 巴西
   - 🇦🇷 阿根廷
   - 🇨🇱 智利
   - 🇵🇪 秘鲁
+  - 🇪🇨 厄瓜多尔
   - 🇨🇴 哥伦比亚
   - 🇦🇪 阿拉伯联合酋长国
   - 🇸🇦 沙特阿拉伯
   - 🇰🇼 科威特
   - 🇧🇭 巴林
   - 🇴🇲 阿曼
+  - 🇮🇷 伊朗
   - 🇮🇱 以色列
   - 🇹🇷 土耳其
+  - 🇨🇾 塞浦路斯
   - 🇦🇲 亚美尼亚
-  - 🇬🇪 格鲁吉亚
+  - 🇦🇿 阿塞拜疆
   - 🇿🇦 南非
   - 🇪🇬 埃及
   - 🇳🇬 尼日利亚
+  - 🇬🇭 加纳
+  - 🇸🇸 南苏丹
   - 🇨🇲 喀麦隆
   - 🇸🇨 塞舌尔
   - 🏠 台灣
+  - 🏠 香港
   - 🏠 日本
   - 🏠 韩国
   - 🏠 泰国
@@ -1318,94 +1745,22 @@ proxy-groups:
   - 🏠 印度尼西亚
   - 🏠 法国
   - 🏠 德国
+  - 🏠 荷兰
+  - 🏠 西班牙
+  - 🏠 墨西哥
   - 🏠 喀麦隆
+  interval: 0
+  timeout: 2500
+  lazy: true
 - name: 🚀 自动选择
   type: url-test
-  proxies:
-  - 🇨🇳 中国 · 自动选择
-  - 🇹🇼 台灣 · 自动选择
-  - 🇭🇰 香港 · 自动选择
-  - 🇯🇵 日本 · 自动选择
-  - 🇰🇷 韩国 · 自动选择
-  - 🇸🇬 新加坡 · 自动选择
-  - 🇲🇾 马来西亚 · 自动选择
-  - 🇹🇭 泰国 · 自动选择
-  - 🇻🇳 越南 · 自动选择
-  - 🇵🇭 菲律宾 · 自动选择
-  - 🇮🇩 印度尼西亚 · 自动选择
-  - 🇰🇭 柬埔寨 · 自动选择
-  - 🇮🇳 印度 · 自动选择
-  - 🇱🇰 斯里兰卡 · 自动选择
-  - 🇧🇩 孟加拉国 · 自动选择
-  - 🇳🇵 尼泊尔 · 自动选择
-  - 🇰🇿 哈萨克斯坦 · 自动选择
-  - 🇹🇯 塔吉克斯坦 · 自动选择
-  - 🇹🇲 土库曼斯坦 · 自动选择
-  - 🇦🇺 澳大利亚 · 自动选择
-  - 🇳🇿 新西兰 · 自动选择
-  - 🇬🇧 英国 · 自动选择
-  - 🇮🇪 爱尔兰 · 自动选择
-  - 🇫🇷 法国 · 自动选择
-  - 🇩🇪 德国 · 自动选择
-  - 🇳🇱 荷兰 · 自动选择
-  - 🇧🇪 比利时 · 自动选择
-  - 🇱🇺 卢森堡 · 自动选择
-  - 🇨🇭 瑞士 · 自动选择
-  - 🇦🇹 奥地利 · 自动选择
-  - 🇮🇹 意大利 · 自动选择
-  - 🇪🇸 西班牙 · 自动选择
-  - 🇵🇹 葡萄牙 · 自动选择
-  - 🇩🇰 丹麦 · 自动选择
-  - 🇳🇴 挪威 · 自动选择
-  - 🇸🇪 瑞典 · 自动选择
-  - 🇫🇮 芬兰 · 自动选择
-  - 🇮🇸 冰岛 · 自动选择
-  - 🇪🇪 爱沙尼亚 · 自动选择
-  - 🇱🇻 拉脱维亚 · 自动选择
-  - 🇱🇹 立陶宛 · 自动选择
-  - 🇵🇱 波兰 · 自动选择
-  - 🇨🇿 捷克 · 自动选择
-  - 🇸🇰 斯洛伐克 · 自动选择
-  - 🇭🇺 匈牙利 · 自动选择
-  - 🇷🇴 罗马尼亚 · 自动选择
-  - 🇧🇬 保加利亚 · 自动选择
-  - 🇬🇷 希腊 · 自动选择
-  - 🇦🇱 阿尔巴尼亚 · 自动选择
-  - 🇷🇸 塞尔维亚 · 自动选择
-  - 🇭🇷 克罗地亚 · 自动选择
-  - 🇧🇦 波斯尼亚和黑塞哥维那 · 自动选择
-  - 🇲🇩 摩尔多瓦 · 自动选择
-  - 🇺🇦 乌克兰 · 自动选择
-  - 🇧🇾 白俄罗斯 · 自动选择
-  - 🇷🇺 俄罗斯 · 自动选择
-  - 🇺🇸 美国 · 自动选择
-  - 🇨🇦 加拿大 · 自动选择
-  - 🇲🇽 墨西哥 · 自动选择
-  - 🇵🇦 巴拿马 · 自动选择
-  - 🇨🇼 库拉索 · 自动选择
-  - 🇧🇷 巴西 · 自动选择
-  - 🇦🇷 阿根廷 · 自动选择
-  - 🇨🇱 智利 · 自动选择
-  - 🇵🇪 秘鲁 · 自动选择
-  - 🇨🇴 哥伦比亚 · 自动选择
-  - 🇦🇪 阿拉伯联合酋长国 · 自动选择
-  - 🇸🇦 沙特阿拉伯 · 自动选择
-  - 🇰🇼 科威特 · 自动选择
-  - 🇧🇭 巴林 · 自动选择
-  - 🇴🇲 阿曼 · 自动选择
-  - 🇮🇱 以色列 · 自动选择
-  - 🇹🇷 土耳其 · 自动选择
-  - 🇦🇲 亚美尼亚 · 自动选择
-  - 🇬🇪 格鲁吉亚 · 自动选择
-  - 🇿🇦 南非 · 自动选择
-  - 🇪🇬 埃及 · 自动选择
-  - 🇳🇬 尼日利亚 · 自动选择
-  - 🇨🇲 喀麦隆 · 自动选择
-  - 🇸🇨 塞舌尔 · 自动选择
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_top
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
 - name: 🌍 全部节点
   type: select
@@ -1425,12 +1780,13 @@ proxy-groups:
   - 🇮🇩 印度尼西亚
   - 🇰🇭 柬埔寨
   - 🇮🇳 印度
-  - 🇱🇰 斯里兰卡
-  - 🇧🇩 孟加拉国
-  - 🇳🇵 尼泊尔
+  - 🇵🇰 巴基斯坦
+  - 🇲🇳 蒙古
   - 🇰🇿 哈萨克斯坦
+  - 🇰🇬 吉尔吉斯斯坦
   - 🇹🇯 塔吉克斯坦
   - 🇹🇲 土库曼斯坦
+  - 🇺🇿 乌兹别克斯坦
   - 🇦🇺 澳大利亚
   - 🇳🇿 新西兰
   - 🇬🇧 英国
@@ -1464,6 +1820,8 @@ proxy-groups:
   - 🇷🇸 塞尔维亚
   - 🇭🇷 克罗地亚
   - 🇧🇦 波斯尼亚和黑塞哥维那
+  - 🇲🇪 黑山
+  - 🇲🇰 北马其顿
   - 🇲🇩 摩尔多瓦
   - 🇺🇦 乌克兰
   - 🇧🇾 白俄罗斯
@@ -1471,28 +1829,37 @@ proxy-groups:
   - 🇺🇸 美国
   - 🇨🇦 加拿大
   - 🇲🇽 墨西哥
-  - 🇵🇦 巴拿马
+  - 🇧🇿 伯利兹
+  - 🇨🇷 哥斯达黎加
+  - 🇩🇴 多米尼加
   - 🇨🇼 库拉索
+  - 🇬🇱 格陵兰
   - 🇧🇷 巴西
   - 🇦🇷 阿根廷
   - 🇨🇱 智利
   - 🇵🇪 秘鲁
+  - 🇪🇨 厄瓜多尔
   - 🇨🇴 哥伦比亚
   - 🇦🇪 阿拉伯联合酋长国
   - 🇸🇦 沙特阿拉伯
   - 🇰🇼 科威特
   - 🇧🇭 巴林
   - 🇴🇲 阿曼
+  - 🇮🇷 伊朗
   - 🇮🇱 以色列
   - 🇹🇷 土耳其
+  - 🇨🇾 塞浦路斯
   - 🇦🇲 亚美尼亚
-  - 🇬🇪 格鲁吉亚
+  - 🇦🇿 阿塞拜疆
   - 🇿🇦 南非
   - 🇪🇬 埃及
   - 🇳🇬 尼日利亚
+  - 🇬🇭 加纳
+  - 🇸🇸 南苏丹
   - 🇨🇲 喀麦隆
   - 🇸🇨 塞舌尔
   - 🏠 台灣
+  - 🏠 香港
   - 🏠 日本
   - 🏠 韩国
   - 🏠 泰国
@@ -1500,77 +1867,168 @@ proxy-groups:
   - 🏠 印度尼西亚
   - 🏠 法国
   - 🏠 德国
+  - 🏠 荷兰
+  - 🏠 西班牙
+  - 🏠 墨西哥
   - 🏠 喀麦隆
+  interval: 0
+  timeout: 2500
+  lazy: true
   use:
-  - 02-lemonnova-classified
-  - 03-nodesradar-classified
-  - 04-haiwanai-classified
-  - 05-looomix-classified
-  - 06-au1rxx-classified
-  - 07-passionsu-su-classified
-  - 08-passionsu-su-2-classified
-  - 09-zhuhaiuk-classified
-  - 10-komeiji6-classified
-  - 11-f0rc3run-classified
-  - 12-nostalume-classified
-  - 13-snakem982-classified
-  - 14-peasoft-classified
-  - 15-ripaojiedian-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 18-jiedianshouce-classified
-  - 19-hulibuld-classified
-  - 20-kooker-classified
-  - 21-auuuu4-classified
-  - 22-longyang1233-classified
-  - 23-sunmiao4458-classified
-  - 24-share-daily-classified
-  - 25-shuaidaoya-classified
-  - 26-awesome-vpn-classified
-  - 27-oversizexl-classified
-  - 28-hoooou-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 33-guo0914-classified
-  - 34-mhmdxahmd-classified
-  - 35-hamzawih0-classified
-  - 36-yugezhang27-classified
-  - 37-xifan001-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  - 40-source-2-classified
-  - 41-source-3-classified
-  - 42-source-4-classified
-  - 43-2-classified
-  - 44-source-5-classified
-  - 45-2-2-classified
-  - 46-vpn-gate-classified
-  empty-fallback: REJECT
-- name: 🏠 住宅 · 自动选择
-  type: url-test
-  hidden: true
-  proxies:
-  - 🏠 台灣 · 自动选择
-  - 🏠 日本 · 自动选择
-  - 🏠 韩国 · 自动选择
-  - 🏠 泰国 · 自动选择
-  - 🏠 越南 · 自动选择
-  - 🏠 印度尼西亚 · 自动选择
-  - 🏠 法国 · 自动选择
-  - 🏠 德国 · 自动选择
-  - 🏠 喀麦隆 · 自动选择
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 0
-  expected-status: '204'
-  empty-fallback: REJECT
+  - pool_top
+  - pool_auto_CN
+  - pool_CN
+  - pool_TW
+  - pool_auto_HK
+  - pool_HK
+  - pool_auto_JP
+  - pool_JP
+  - pool_auto_KR
+  - pool_KR
+  - pool_auto_SG
+  - pool_SG
+  - pool_auto_MY
+  - pool_MY
+  - pool_auto_TH
+  - pool_TH
+  - pool_auto_VN
+  - pool_VN
+  - pool_PH
+  - pool_auto_ID
+  - pool_ID
+  - pool_KH
+  - pool_auto_IN
+  - pool_IN
+  - pool_PK
+  - pool_MN
+  - pool_auto_KZ
+  - pool_KZ
+  - pool_KG
+  - pool_TJ
+  - pool_TM
+  - pool_UZ
+  - pool_auto_AU
+  - pool_AU
+  - pool_auto_NZ
+  - pool_NZ
+  - pool_auto_GB
+  - pool_GB
+  - pool_auto_IE
+  - pool_IE
+  - pool_auto_FR
+  - pool_FR
+  - pool_auto_DE
+  - pool_DE
+  - pool_auto_NL
+  - pool_NL
+  - pool_auto_BE
+  - pool_BE
+  - pool_LU
+  - pool_auto_CH
+  - pool_CH
+  - pool_auto_AT
+  - pool_AT
+  - pool_auto_IT
+  - pool_IT
+  - pool_auto_ES
+  - pool_ES
+  - pool_auto_PT
+  - pool_PT
+  - pool_auto_DK
+  - pool_DK
+  - pool_auto_NO
+  - pool_NO
+  - pool_auto_SE
+  - pool_SE
+  - pool_auto_FI
+  - pool_FI
+  - pool_auto_IS
+  - pool_IS
+  - pool_auto_EE
+  - pool_EE
+  - pool_auto_LV
+  - pool_LV
+  - pool_auto_LT
+  - pool_LT
+  - pool_auto_PL
+  - pool_PL
+  - pool_auto_CZ
+  - pool_CZ
+  - pool_auto_SK
+  - pool_SK
+  - pool_auto_HU
+  - pool_HU
+  - pool_auto_RO
+  - pool_RO
+  - pool_auto_BG
+  - pool_BG
+  - pool_auto_GR
+  - pool_GR
+  - pool_AL
+  - pool_RS
+  - pool_auto_HR
+  - pool_BA
+  - pool_ME
+  - pool_MK
+  - pool_MD
+  - pool_auto_UA
+  - pool_UA
+  - pool_auto_BY
+  - pool_BY
+  - pool_auto_RU
+  - pool_RU
+  - pool_auto_US
+  - pool_US
+  - pool_auto_CA
+  - pool_CA
+  - pool_auto_MX
+  - pool_MX
+  - pool_BZ
+  - pool_CR
+  - pool_DO
+  - pool_auto_CW
+  - pool_GL
+  - pool_auto_BR
+  - pool_BR
+  - pool_auto_AR
+  - pool_AR
+  - pool_CL
+  - pool_auto_PE
+  - pool_EC
+  - pool_auto_CO
+  - pool_auto_AE
+  - pool_AE
+  - pool_auto_SA
+  - pool_SA
+  - pool_KW
+  - pool_auto_BH
+  - pool_auto_OM
+  - pool_IR
+  - pool_auto_IL
+  - pool_IL
+  - pool_auto_TR
+  - pool_TR
+  - pool_CY
+  - pool_AM
+  - pool_AZ
+  - pool_auto_ZA
+  - pool_ZA
+  - pool_EG
+  - pool_auto_NG
+  - pool_NG
+  - pool_GH
+  - pool_SS
+  - pool_auto_CM
+  - pool_SC
+  - pool_res_auto
+  - pool_res
+  - pool_all_rest
 - name: 🏠 住宅
   type: select
   proxies:
   - 🏠 住宅 · 自动选择
   - 🏠 台灣
+  - 🏠 香港
   - 🏠 日本
   - 🏠 韩国
   - 🏠 泰国
@@ -1578,2503 +2036,2410 @@ proxy-groups:
   - 🏠 印度尼西亚
   - 🏠 法国
   - 🏠 德国
+  - 🏠 荷兰
+  - 🏠 西班牙
+  - 🏠 墨西哥
   - 🏠 喀麦隆
+  interval: 0
+  timeout: 2500
+  lazy: true
+- name: 🏠 住宅 · 自动选择
+  type: url-test
   use:
-  - 40-source-2-classified
-  - 41-source-3-classified
-  - 42-source-4-classified
-  - 43-2-classified
-  - 44-source-5-classified
-  - 45-2-2-classified
-  - 46-vpn-gate-classified
-  filter: ^🏠 \[
+  - pool_res_auto
+  interval: 86400
+  timeout: 2500
+  tolerance: 0
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
+  hidden: true
 - name: 🇨🇳 中国 · 自动选择
   type: url-test
-  hidden: true
-  use: &id001
-  - 31-ghafas-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_CN
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[CN\] '
+  filter: '^\[CN\]\ '
+  hidden: true
 - name: 🇨🇳 中国
   type: select
   proxies:
   - 🇨🇳 中国 · 自动选择
-  use: *id001
-  filter: '^\[CN\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_CN
+  - pool_top
+  - pool_CN
+  - pool_all_rest
+  filter: '^\[CN\]\ '
 - name: 🇹🇼 台灣 · 自动选择
   type: url-test
-  hidden: true
-  use: &id002
-  - 05-looomix-classified
-  - 11-f0rc3run-classified
-  - 12-nostalume-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 19-hulibuld-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 36-yugezhang27-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_top
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[TW\] '
+  filter: '^\[TW\]\ '
+  hidden: true
 - name: 🇹🇼 台灣
   type: select
   proxies:
   - 🇹🇼 台灣 · 自动选择
-  use: *id002
-  filter: '^\[TW\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_TW
+  - pool_all_rest
+  filter: '^\[TW\]\ '
 - name: 🇭🇰 香港 · 自动选择
   type: url-test
-  hidden: true
-  use: &id003
-  - 03-nodesradar-classified
-  - 04-haiwanai-classified
-  - 07-passionsu-su-classified
-  - 09-zhuhaiuk-classified
-  - 11-f0rc3run-classified
-  - 12-nostalume-classified
-  - 13-snakem982-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 18-jiedianshouce-classified
-  - 19-hulibuld-classified
-  - 24-share-daily-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 34-mhmdxahmd-classified
-  - 35-hamzawih0-classified
-  - 36-yugezhang27-classified
-  - 37-xifan001-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_top
+  - pool_auto_HK
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[HK\] '
+  filter: '^\[HK\]\ '
+  hidden: true
 - name: 🇭🇰 香港
   type: select
   proxies:
   - 🇭🇰 香港 · 自动选择
-  use: *id003
-  filter: '^\[HK\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_auto_HK
+  - pool_HK
+  - pool_all_rest
+  filter: '^\[HK\]\ '
 - name: 🇯🇵 日本 · 自动选择
   type: url-test
-  hidden: true
-  use: &id004
-  - 04-haiwanai-classified
-  - 05-looomix-classified
-  - 07-passionsu-su-classified
-  - 09-zhuhaiuk-classified
-  - 11-f0rc3run-classified
-  - 12-nostalume-classified
-  - 13-snakem982-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 18-jiedianshouce-classified
-  - 19-hulibuld-classified
-  - 20-kooker-classified
-  - 23-sunmiao4458-classified
-  - 24-share-daily-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 36-yugezhang27-classified
-  - 37-xifan001-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_top
+  - pool_auto_JP
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[JP\] '
+  filter: '^\[JP\]\ '
+  hidden: true
 - name: 🇯🇵 日本
   type: select
   proxies:
   - 🇯🇵 日本 · 自动选择
-  use: *id004
-  filter: '^\[JP\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_auto_JP
+  - pool_JP
+  - pool_all_rest
+  filter: '^\[JP\]\ '
 - name: 🇰🇷 韩国 · 自动选择
   type: url-test
-  hidden: true
-  use: &id005
-  - 04-haiwanai-classified
-  - 07-passionsu-su-classified
-  - 09-zhuhaiuk-classified
-  - 11-f0rc3run-classified
-  - 12-nostalume-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 18-jiedianshouce-classified
-  - 19-hulibuld-classified
-  - 21-auuuu4-classified
-  - 25-shuaidaoya-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 36-yugezhang27-classified
-  - 37-xifan001-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_top
+  - pool_auto_KR
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[KR\] '
+  filter: '^\[KR\]\ '
+  hidden: true
 - name: 🇰🇷 韩国
   type: select
   proxies:
   - 🇰🇷 韩国 · 自动选择
-  use: *id005
-  filter: '^\[KR\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_auto_KR
+  - pool_KR
+  - pool_all_rest
+  filter: '^\[KR\]\ '
 - name: 🇸🇬 新加坡 · 自动选择
   type: url-test
-  hidden: true
-  use: &id006
-  - 04-haiwanai-classified
-  - 07-passionsu-su-classified
-  - 08-passionsu-su-2-classified
-  - 09-zhuhaiuk-classified
-  - 11-f0rc3run-classified
-  - 12-nostalume-classified
-  - 14-peasoft-classified
-  - 15-ripaojiedian-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 19-hulibuld-classified
-  - 21-auuuu4-classified
-  - 24-share-daily-classified
-  - 28-hoooou-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 35-hamzawih0-classified
-  - 37-xifan001-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_top
+  - pool_auto_SG
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[SG\] '
+  filter: '^\[SG\]\ '
+  hidden: true
 - name: 🇸🇬 新加坡
   type: select
   proxies:
   - 🇸🇬 新加坡 · 自动选择
-  use: *id006
-  filter: '^\[SG\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_auto_SG
+  - pool_SG
+  - pool_all_rest
+  filter: '^\[SG\]\ '
 - name: 🇲🇾 马来西亚 · 自动选择
   type: url-test
-  hidden: true
-  use: &id007
-  - 07-passionsu-su-classified
-  - 11-f0rc3run-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_top
+  - pool_auto_MY
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[MY\] '
+  filter: '^\[MY\]\ '
+  hidden: true
 - name: 🇲🇾 马来西亚
   type: select
   proxies:
   - 🇲🇾 马来西亚 · 自动选择
-  use: *id007
-  filter: '^\[MY\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_auto_MY
+  - pool_MY
+  - pool_all_rest
+  filter: '^\[MY\]\ '
 - name: 🇹🇭 泰国 · 自动选择
   type: url-test
-  hidden: true
-  use: &id008
-  - 04-haiwanai-classified
-  - 07-passionsu-su-classified
-  - 11-f0rc3run-classified
-  - 12-nostalume-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 28-hoooou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 34-mhmdxahmd-classified
-  - 37-xifan001-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_top
+  - pool_auto_TH
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[TH\] '
+  filter: '^\[TH\]\ '
+  hidden: true
 - name: 🇹🇭 泰国
   type: select
   proxies:
   - 🇹🇭 泰国 · 自动选择
-  use: *id008
-  filter: '^\[TH\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_auto_TH
+  - pool_TH
+  - pool_all_rest
+  filter: '^\[TH\]\ '
 - name: 🇻🇳 越南 · 自动选择
   type: url-test
-  hidden: true
-  use: &id009
-  - 04-haiwanai-classified
-  - 07-passionsu-su-classified
-  - 09-zhuhaiuk-classified
-  - 11-f0rc3run-classified
-  - 12-nostalume-classified
-  - 13-snakem982-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 23-sunmiao4458-classified
-  - 28-hoooou-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 32-0xradikal-classified
-  - 36-yugezhang27-classified
-  - 37-xifan001-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_top
+  - pool_auto_VN
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[VN\] '
+  filter: '^\[VN\]\ '
+  hidden: true
 - name: 🇻🇳 越南
   type: select
   proxies:
   - 🇻🇳 越南 · 自动选择
-  use: *id009
-  filter: '^\[VN\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_auto_VN
+  - pool_VN
+  - pool_all_rest
+  filter: '^\[VN\]\ '
 - name: 🇵🇭 菲律宾 · 自动选择
   type: url-test
-  hidden: true
-  use: &id010
-  - 07-passionsu-su-classified
-  - 11-f0rc3run-classified
-  - 12-nostalume-classified
-  - 24-share-daily-classified
-  - 30-yy1588133-classified
-  - 34-mhmdxahmd-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_top
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[PH\] '
+  filter: '^\[PH\]\ '
+  hidden: true
 - name: 🇵🇭 菲律宾
   type: select
   proxies:
   - 🇵🇭 菲律宾 · 自动选择
-  use: *id010
-  filter: '^\[PH\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_PH
+  - pool_all_rest
+  filter: '^\[PH\]\ '
 - name: 🇮🇩 印度尼西亚 · 自动选择
   type: url-test
-  hidden: true
-  use: &id011
-  - 07-passionsu-su-classified
-  - 09-zhuhaiuk-classified
-  - 11-f0rc3run-classified
-  - 12-nostalume-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 24-share-daily-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 34-mhmdxahmd-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_top
+  - pool_auto_ID
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[ID\] '
+  filter: '^\[ID\]\ '
+  hidden: true
 - name: 🇮🇩 印度尼西亚
   type: select
   proxies:
   - 🇮🇩 印度尼西亚 · 自动选择
-  use: *id011
-  filter: '^\[ID\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_auto_ID
+  - pool_ID
+  - pool_all_rest
+  filter: '^\[ID\]\ '
 - name: 🇰🇭 柬埔寨 · 自动选择
-  type: url-test
-  hidden: true
-  use: &id012
-  - 11-f0rc3run-classified
-  - 12-nostalume-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 0
-  expected-status: '204'
-  empty-fallback: REJECT
-  filter: '^\[KH\] '
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
 - name: 🇰🇭 柬埔寨
   type: select
   proxies:
   - 🇰🇭 柬埔寨 · 自动选择
-  use: *id012
-  filter: '^\[KH\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_KH
+  - pool_all_rest
+  filter: '^\[KH\]\ '
 - name: 🇮🇳 印度 · 自动选择
   type: url-test
-  hidden: true
-  use: &id013
-  - 11-f0rc3run-classified
-  - 13-snakem982-classified
-  - 16-ermaozi-classified
-  - 21-auuuu4-classified
-  - 23-sunmiao4458-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 36-yugezhang27-classified
-  - 37-xifan001-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_top
+  - pool_auto_IN
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[IN\] '
+  filter: '^\[IN\]\ '
+  hidden: true
 - name: 🇮🇳 印度
   type: select
   proxies:
   - 🇮🇳 印度 · 自动选择
-  use: *id013
-  filter: '^\[IN\] '
-  empty-fallback: REJECT
-- name: 🇱🇰 斯里兰卡 · 自动选择
-  type: url-test
-  hidden: true
-  use: &id014
-  - 07-passionsu-su-classified
-  - 11-f0rc3run-classified
-  - 12-nostalume-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 0
-  expected-status: '204'
-  empty-fallback: REJECT
-  filter: '^\[LK\] '
-- name: 🇱🇰 斯里兰卡
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_auto_IN
+  - pool_IN
+  - pool_all_rest
+  filter: '^\[IN\]\ '
+- name: 🇵🇰 巴基斯坦 · 自动选择
   type: select
   proxies:
-  - 🇱🇰 斯里兰卡 · 自动选择
-  use: *id014
-  filter: '^\[LK\] '
-  empty-fallback: REJECT
-- name: 🇧🇩 孟加拉国 · 自动选择
-  type: url-test
-  hidden: true
-  use: &id015
-  - 11-f0rc3run-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 0
-  expected-status: '204'
-  empty-fallback: REJECT
-  filter: '^\[BD\] '
-- name: 🇧🇩 孟加拉国
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+- name: 🇵🇰 巴基斯坦
   type: select
   proxies:
-  - 🇧🇩 孟加拉国 · 自动选择
-  use: *id015
-  filter: '^\[BD\] '
-  empty-fallback: REJECT
-- name: 🇳🇵 尼泊尔 · 自动选择
-  type: url-test
-  hidden: true
-  use: &id016
-  - 11-f0rc3run-classified
-  - 12-nostalume-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 0
-  expected-status: '204'
-  empty-fallback: REJECT
-  filter: '^\[NP\] '
-- name: 🇳🇵 尼泊尔
+  - 🇵🇰 巴基斯坦 · 自动选择
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_PK
+  - pool_all_rest
+  filter: '^\[PK\]\ '
+- name: 🇲🇳 蒙古 · 自动选择
   type: select
   proxies:
-  - 🇳🇵 尼泊尔 · 自动选择
-  use: *id016
-  filter: '^\[NP\] '
-  empty-fallback: REJECT
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+- name: 🇲🇳 蒙古
+  type: select
+  proxies:
+  - 🇲🇳 蒙古 · 自动选择
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_MN
+  - pool_all_rest
+  filter: '^\[MN\]\ '
 - name: 🇰🇿 哈萨克斯坦 · 自动选择
   type: url-test
-  hidden: true
-  use: &id017
-  - 13-snakem982-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 23-sunmiao4458-classified
-  - 28-hoooou-classified
-  - 30-yy1588133-classified
-  - 32-0xradikal-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_KZ
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[KZ\] '
+  filter: '^\[KZ\]\ '
+  hidden: true
 - name: 🇰🇿 哈萨克斯坦
   type: select
   proxies:
   - 🇰🇿 哈萨克斯坦 · 自动选择
-  use: *id017
-  filter: '^\[KZ\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_KZ
+  - pool_top
+  - pool_KZ
+  - pool_all_rest
+  filter: '^\[KZ\]\ '
+- name: 🇰🇬 吉尔吉斯斯坦 · 自动选择
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+- name: 🇰🇬 吉尔吉斯斯坦
+  type: select
+  proxies:
+  - 🇰🇬 吉尔吉斯斯坦 · 自动选择
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_KG
+  - pool_all_rest
+  filter: '^\[KG\]\ '
 - name: 🇹🇯 塔吉克斯坦 · 自动选择
-  type: url-test
-  hidden: true
-  use: &id018
-  - 03-nodesradar-classified
-  - 11-f0rc3run-classified
-  - 17-anaer-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 0
-  expected-status: '204'
-  empty-fallback: REJECT
-  filter: '^\[TJ\] '
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
 - name: 🇹🇯 塔吉克斯坦
   type: select
   proxies:
   - 🇹🇯 塔吉克斯坦 · 自动选择
-  use: *id018
-  filter: '^\[TJ\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_TJ
+  - pool_all_rest
+  filter: '^\[TJ\]\ '
 - name: 🇹🇲 土库曼斯坦 · 自动选择
-  type: url-test
-  hidden: true
-  use: &id019
-  - 03-nodesradar-classified
-  - 11-f0rc3run-classified
-  - 17-anaer-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 0
-  expected-status: '204'
-  empty-fallback: REJECT
-  filter: '^\[TM\] '
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
 - name: 🇹🇲 土库曼斯坦
   type: select
   proxies:
   - 🇹🇲 土库曼斯坦 · 自动选择
-  use: *id019
-  filter: '^\[TM\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_TM
+  - pool_all_rest
+  filter: '^\[TM\]\ '
+- name: 🇺🇿 乌兹别克斯坦 · 自动选择
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+- name: 🇺🇿 乌兹别克斯坦
+  type: select
+  proxies:
+  - 🇺🇿 乌兹别克斯坦 · 自动选择
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_UZ
+  - pool_all_rest
+  filter: '^\[UZ\]\ '
 - name: 🇦🇺 澳大利亚 · 自动选择
   type: url-test
-  hidden: true
-  use: &id020
-  - 04-haiwanai-classified
-  - 07-passionsu-su-classified
-  - 11-f0rc3run-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 18-jiedianshouce-classified
-  - 24-share-daily-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_top
+  - pool_auto_AU
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[AU\] '
+  filter: '^\[AU\]\ '
+  hidden: true
 - name: 🇦🇺 澳大利亚
   type: select
   proxies:
   - 🇦🇺 澳大利亚 · 自动选择
-  use: *id020
-  filter: '^\[AU\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_auto_AU
+  - pool_AU
+  - pool_all_rest
+  filter: '^\[AU\]\ '
 - name: 🇳🇿 新西兰 · 自动选择
   type: url-test
-  hidden: true
-  use: &id021
-  - 04-haiwanai-classified
-  - 07-passionsu-su-classified
-  - 11-f0rc3run-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 24-share-daily-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_top
+  - pool_auto_NZ
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[NZ\] '
+  filter: '^\[NZ\]\ '
+  hidden: true
 - name: 🇳🇿 新西兰
   type: select
   proxies:
   - 🇳🇿 新西兰 · 自动选择
-  use: *id021
-  filter: '^\[NZ\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_auto_NZ
+  - pool_NZ
+  - pool_all_rest
+  filter: '^\[NZ\]\ '
 - name: 🇬🇧 英国 · 自动选择
   type: url-test
-  hidden: true
-  use: &id022
-  - 02-lemonnova-classified
-  - 03-nodesradar-classified
-  - 04-haiwanai-classified
-  - 07-passionsu-su-classified
-  - 11-f0rc3run-classified
-  - 12-nostalume-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 18-jiedianshouce-classified
-  - 20-kooker-classified
-  - 21-auuuu4-classified
-  - 23-sunmiao4458-classified
-  - 24-share-daily-classified
-  - 26-awesome-vpn-classified
-  - 28-hoooou-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 36-yugezhang27-classified
-  - 37-xifan001-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_GB
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[GB\] '
+  filter: '^\[GB\]\ '
+  hidden: true
 - name: 🇬🇧 英国
   type: select
   proxies:
   - 🇬🇧 英国 · 自动选择
-  use: *id022
-  filter: '^\[GB\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_GB
+  - pool_top
+  - pool_GB
+  - pool_all_rest
+  filter: '^\[GB\]\ '
 - name: 🇮🇪 爱尔兰 · 自动选择
   type: url-test
-  hidden: true
-  use: &id023
-  - 03-nodesradar-classified
-  - 11-f0rc3run-classified
-  - 24-share-daily-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_IE
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[IE\] '
+  filter: '^\[IE\]\ '
+  hidden: true
 - name: 🇮🇪 爱尔兰
   type: select
   proxies:
   - 🇮🇪 爱尔兰 · 自动选择
-  use: *id023
-  filter: '^\[IE\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_IE
+  - pool_top
+  - pool_IE
+  - pool_all_rest
+  filter: '^\[IE\]\ '
 - name: 🇫🇷 法国 · 自动选择
   type: url-test
-  hidden: true
-  use: &id024
-  - 02-lemonnova-classified
-  - 03-nodesradar-classified
-  - 04-haiwanai-classified
-  - 07-passionsu-su-classified
-  - 09-zhuhaiuk-classified
-  - 10-komeiji6-classified
-  - 11-f0rc3run-classified
-  - 12-nostalume-classified
-  - 13-snakem982-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 18-jiedianshouce-classified
-  - 20-kooker-classified
-  - 21-auuuu4-classified
-  - 23-sunmiao4458-classified
-  - 24-share-daily-classified
-  - 26-awesome-vpn-classified
-  - 28-hoooou-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 36-yugezhang27-classified
-  - 37-xifan001-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_top
+  - pool_auto_FR
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[FR\] '
+  filter: '^\[FR\]\ '
+  hidden: true
 - name: 🇫🇷 法国
   type: select
   proxies:
   - 🇫🇷 法国 · 自动选择
-  use: *id024
-  filter: '^\[FR\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_auto_FR
+  - pool_FR
+  - pool_all_rest
+  filter: '^\[FR\]\ '
 - name: 🇩🇪 德国 · 自动选择
   type: url-test
-  hidden: true
-  use: &id025
-  - 02-lemonnova-classified
-  - 03-nodesradar-classified
-  - 04-haiwanai-classified
-  - 07-passionsu-su-classified
-  - 08-passionsu-su-2-classified
-  - 09-zhuhaiuk-classified
-  - 10-komeiji6-classified
-  - 11-f0rc3run-classified
-  - 12-nostalume-classified
-  - 13-snakem982-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 20-kooker-classified
-  - 21-auuuu4-classified
-  - 23-sunmiao4458-classified
-  - 24-share-daily-classified
-  - 26-awesome-vpn-classified
-  - 28-hoooou-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 33-guo0914-classified
-  - 34-mhmdxahmd-classified
-  - 36-yugezhang27-classified
-  - 37-xifan001-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_DE
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[DE\] '
+  filter: '^\[DE\]\ '
+  hidden: true
 - name: 🇩🇪 德国
   type: select
   proxies:
   - 🇩🇪 德国 · 自动选择
-  use: *id025
-  filter: '^\[DE\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_DE
+  - pool_top
+  - pool_DE
+  - pool_all_rest
+  filter: '^\[DE\]\ '
 - name: 🇳🇱 荷兰 · 自动选择
   type: url-test
-  hidden: true
-  use: &id026
-  - 02-lemonnova-classified
-  - 03-nodesradar-classified
-  - 04-haiwanai-classified
-  - 07-passionsu-su-classified
-  - 10-komeiji6-classified
-  - 11-f0rc3run-classified
-  - 12-nostalume-classified
-  - 13-snakem982-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 18-jiedianshouce-classified
-  - 20-kooker-classified
-  - 21-auuuu4-classified
-  - 23-sunmiao4458-classified
-  - 24-share-daily-classified
-  - 26-awesome-vpn-classified
-  - 27-oversizexl-classified
-  - 28-hoooou-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 34-mhmdxahmd-classified
-  - 35-hamzawih0-classified
-  - 36-yugezhang27-classified
-  - 37-xifan001-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_top
+  - pool_auto_NL
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[NL\] '
+  filter: '^\[NL\]\ '
+  hidden: true
 - name: 🇳🇱 荷兰
   type: select
   proxies:
   - 🇳🇱 荷兰 · 自动选择
-  use: *id026
-  filter: '^\[NL\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_auto_NL
+  - pool_NL
+  - pool_all_rest
+  filter: '^\[NL\]\ '
 - name: 🇧🇪 比利时 · 自动选择
   type: url-test
-  hidden: true
-  use: &id027
-  - 03-nodesradar-classified
-  - 07-passionsu-su-classified
-  - 11-f0rc3run-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 24-share-daily-classified
-  - 26-awesome-vpn-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 36-yugezhang27-classified
-  - 37-xifan001-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_BE
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[BE\] '
+  filter: '^\[BE\]\ '
+  hidden: true
 - name: 🇧🇪 比利时
   type: select
   proxies:
   - 🇧🇪 比利时 · 自动选择
-  use: *id027
-  filter: '^\[BE\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_BE
+  - pool_top
+  - pool_BE
+  - pool_all_rest
+  filter: '^\[BE\]\ '
 - name: 🇱🇺 卢森堡 · 自动选择
-  type: url-test
-  hidden: true
-  use: &id028
-  - 03-nodesradar-classified
-  - 11-f0rc3run-classified
-  - 17-anaer-classified
-  - 24-share-daily-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 0
-  expected-status: '204'
-  empty-fallback: REJECT
-  filter: '^\[LU\] '
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
 - name: 🇱🇺 卢森堡
   type: select
   proxies:
   - 🇱🇺 卢森堡 · 自动选择
-  use: *id028
-  filter: '^\[LU\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_LU
+  - pool_all_rest
+  filter: '^\[LU\]\ '
 - name: 🇨🇭 瑞士 · 自动选择
   type: url-test
-  hidden: true
-  use: &id029
-  - 03-nodesradar-classified
-  - 04-haiwanai-classified
-  - 07-passionsu-su-classified
-  - 11-f0rc3run-classified
-  - 12-nostalume-classified
-  - 13-snakem982-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 18-jiedianshouce-classified
-  - 21-auuuu4-classified
-  - 24-share-daily-classified
-  - 26-awesome-vpn-classified
-  - 28-hoooou-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 37-xifan001-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_CH
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[CH\] '
+  filter: '^\[CH\]\ '
+  hidden: true
 - name: 🇨🇭 瑞士
   type: select
   proxies:
   - 🇨🇭 瑞士 · 自动选择
-  use: *id029
-  filter: '^\[CH\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_CH
+  - pool_top
+  - pool_CH
+  - pool_all_rest
+  filter: '^\[CH\]\ '
 - name: 🇦🇹 奥地利 · 自动选择
   type: url-test
-  hidden: true
-  use: &id030
-  - 03-nodesradar-classified
-  - 04-haiwanai-classified
-  - 07-passionsu-su-classified
-  - 11-f0rc3run-classified
-  - 13-snakem982-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 24-share-daily-classified
-  - 26-awesome-vpn-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_AT
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[AT\] '
+  filter: '^\[AT\]\ '
+  hidden: true
 - name: 🇦🇹 奥地利
   type: select
   proxies:
   - 🇦🇹 奥地利 · 自动选择
-  use: *id030
-  filter: '^\[AT\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_AT
+  - pool_top
+  - pool_AT
+  - pool_all_rest
+  filter: '^\[AT\]\ '
 - name: 🇮🇹 意大利 · 自动选择
   type: url-test
-  hidden: true
-  use: &id031
-  - 03-nodesradar-classified
-  - 04-haiwanai-classified
-  - 07-passionsu-su-classified
-  - 11-f0rc3run-classified
-  - 12-nostalume-classified
-  - 13-snakem982-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 21-auuuu4-classified
-  - 23-sunmiao4458-classified
-  - 24-share-daily-classified
-  - 26-awesome-vpn-classified
-  - 28-hoooou-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 33-guo0914-classified
-  - 36-yugezhang27-classified
-  - 37-xifan001-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_top
+  - pool_auto_IT
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[IT\] '
+  filter: '^\[IT\]\ '
+  hidden: true
 - name: 🇮🇹 意大利
   type: select
   proxies:
   - 🇮🇹 意大利 · 自动选择
-  use: *id031
-  filter: '^\[IT\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_auto_IT
+  - pool_IT
+  - pool_all_rest
+  filter: '^\[IT\]\ '
 - name: 🇪🇸 西班牙 · 自动选择
   type: url-test
-  hidden: true
-  use: &id032
-  - 03-nodesradar-classified
-  - 04-haiwanai-classified
-  - 07-passionsu-su-classified
-  - 11-f0rc3run-classified
-  - 13-snakem982-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 21-auuuu4-classified
-  - 23-sunmiao4458-classified
-  - 24-share-daily-classified
-  - 26-awesome-vpn-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_ES
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[ES\] '
+  filter: '^\[ES\]\ '
+  hidden: true
 - name: 🇪🇸 西班牙
   type: select
   proxies:
   - 🇪🇸 西班牙 · 自动选择
-  use: *id032
-  filter: '^\[ES\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_ES
+  - pool_top
+  - pool_ES
+  - pool_all_rest
+  filter: '^\[ES\]\ '
 - name: 🇵🇹 葡萄牙 · 自动选择
   type: url-test
-  hidden: true
-  use: &id033
-  - 03-nodesradar-classified
-  - 04-haiwanai-classified
-  - 07-passionsu-su-classified
-  - 11-f0rc3run-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 24-share-daily-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_PT
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[PT\] '
+  filter: '^\[PT\]\ '
+  hidden: true
 - name: 🇵🇹 葡萄牙
   type: select
   proxies:
   - 🇵🇹 葡萄牙 · 自动选择
-  use: *id033
-  filter: '^\[PT\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_PT
+  - pool_top
+  - pool_PT
+  - pool_all_rest
+  filter: '^\[PT\]\ '
 - name: 🇩🇰 丹麦 · 自动选择
   type: url-test
-  hidden: true
-  use: &id034
-  - 11-f0rc3run-classified
-  - 17-anaer-classified
-  - 24-share-daily-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_DK
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[DK\] '
+  filter: '^\[DK\]\ '
+  hidden: true
 - name: 🇩🇰 丹麦
   type: select
   proxies:
   - 🇩🇰 丹麦 · 自动选择
-  use: *id034
-  filter: '^\[DK\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_DK
+  - pool_top
+  - pool_DK
+  - pool_all_rest
+  filter: '^\[DK\]\ '
 - name: 🇳🇴 挪威 · 自动选择
   type: url-test
-  hidden: true
-  use: &id035
-  - 03-nodesradar-classified
-  - 11-f0rc3run-classified
-  - 17-anaer-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_NO
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[NO\] '
+  filter: '^\[NO\]\ '
+  hidden: true
 - name: 🇳🇴 挪威
   type: select
   proxies:
   - 🇳🇴 挪威 · 自动选择
-  use: *id035
-  filter: '^\[NO\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_NO
+  - pool_top
+  - pool_NO
+  - pool_all_rest
+  filter: '^\[NO\]\ '
 - name: 🇸🇪 瑞典 · 自动选择
   type: url-test
-  hidden: true
-  use: &id036
-  - 02-lemonnova-classified
-  - 03-nodesradar-classified
-  - 04-haiwanai-classified
-  - 07-passionsu-su-classified
-  - 09-zhuhaiuk-classified
-  - 11-f0rc3run-classified
-  - 12-nostalume-classified
-  - 13-snakem982-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 18-jiedianshouce-classified
-  - 23-sunmiao4458-classified
-  - 24-share-daily-classified
-  - 28-hoooou-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 35-hamzawih0-classified
-  - 36-yugezhang27-classified
-  - 37-xifan001-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_SE
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[SE\] '
+  filter: '^\[SE\]\ '
+  hidden: true
 - name: 🇸🇪 瑞典
   type: select
   proxies:
   - 🇸🇪 瑞典 · 自动选择
-  use: *id036
-  filter: '^\[SE\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_SE
+  - pool_top
+  - pool_SE
+  - pool_all_rest
+  filter: '^\[SE\]\ '
 - name: 🇫🇮 芬兰 · 自动选择
   type: url-test
-  hidden: true
-  use: &id037
-  - 03-nodesradar-classified
-  - 04-haiwanai-classified
-  - 07-passionsu-su-classified
-  - 11-f0rc3run-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 21-auuuu4-classified
-  - 23-sunmiao4458-classified
-  - 26-awesome-vpn-classified
-  - 28-hoooou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 35-hamzawih0-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_FI
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[FI\] '
+  filter: '^\[FI\]\ '
+  hidden: true
 - name: 🇫🇮 芬兰
   type: select
   proxies:
   - 🇫🇮 芬兰 · 自动选择
-  use: *id037
-  filter: '^\[FI\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_FI
+  - pool_top
+  - pool_FI
+  - pool_all_rest
+  filter: '^\[FI\]\ '
 - name: 🇮🇸 冰岛 · 自动选择
   type: url-test
-  hidden: true
-  use: &id038
-  - 03-nodesradar-classified
-  - 07-passionsu-su-classified
-  - 11-f0rc3run-classified
-  - 12-nostalume-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 24-share-daily-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_IS
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[IS\] '
+  filter: '^\[IS\]\ '
+  hidden: true
 - name: 🇮🇸 冰岛
   type: select
   proxies:
   - 🇮🇸 冰岛 · 自动选择
-  use: *id038
-  filter: '^\[IS\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_IS
+  - pool_top
+  - pool_IS
+  - pool_all_rest
+  filter: '^\[IS\]\ '
 - name: 🇪🇪 爱沙尼亚 · 自动选择
   type: url-test
-  hidden: true
-  use: &id039
-  - 02-lemonnova-classified
-  - 03-nodesradar-classified
-  - 04-haiwanai-classified
-  - 07-passionsu-su-classified
-  - 10-komeiji6-classified
-  - 11-f0rc3run-classified
-  - 12-nostalume-classified
-  - 13-snakem982-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 20-kooker-classified
-  - 23-sunmiao4458-classified
-  - 24-share-daily-classified
-  - 28-hoooou-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_EE
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[EE\] '
+  filter: '^\[EE\]\ '
+  hidden: true
 - name: 🇪🇪 爱沙尼亚
   type: select
   proxies:
   - 🇪🇪 爱沙尼亚 · 自动选择
-  use: *id039
-  filter: '^\[EE\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_EE
+  - pool_top
+  - pool_EE
+  - pool_all_rest
+  filter: '^\[EE\]\ '
 - name: 🇱🇻 拉脱维亚 · 自动选择
   type: url-test
-  hidden: true
-  use: &id040
-  - 03-nodesradar-classified
-  - 07-passionsu-su-classified
-  - 11-f0rc3run-classified
-  - 12-nostalume-classified
-  - 17-anaer-classified
-  - 18-jiedianshouce-classified
-  - 28-hoooou-classified
-  - 30-yy1588133-classified
-  - 32-0xradikal-classified
-  - 36-yugezhang27-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_LV
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[LV\] '
+  filter: '^\[LV\]\ '
+  hidden: true
 - name: 🇱🇻 拉脱维亚
   type: select
   proxies:
   - 🇱🇻 拉脱维亚 · 自动选择
-  use: *id040
-  filter: '^\[LV\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_LV
+  - pool_top
+  - pool_LV
+  - pool_all_rest
+  filter: '^\[LV\]\ '
 - name: 🇱🇹 立陶宛 · 自动选择
   type: url-test
-  hidden: true
-  use: &id041
-  - 03-nodesradar-classified
-  - 11-f0rc3run-classified
-  - 12-nostalume-classified
-  - 18-jiedianshouce-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_LT
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[LT\] '
+  filter: '^\[LT\]\ '
+  hidden: true
 - name: 🇱🇹 立陶宛
   type: select
   proxies:
   - 🇱🇹 立陶宛 · 自动选择
-  use: *id041
-  filter: '^\[LT\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_LT
+  - pool_top
+  - pool_LT
+  - pool_all_rest
+  filter: '^\[LT\]\ '
 - name: 🇵🇱 波兰 · 自动选择
   type: url-test
-  hidden: true
-  use: &id042
-  - 03-nodesradar-classified
-  - 04-haiwanai-classified
-  - 07-passionsu-su-classified
-  - 11-f0rc3run-classified
-  - 13-snakem982-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 18-jiedianshouce-classified
-  - 23-sunmiao4458-classified
-  - 24-share-daily-classified
-  - 28-hoooou-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 36-yugezhang27-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_PL
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[PL\] '
+  filter: '^\[PL\]\ '
+  hidden: true
 - name: 🇵🇱 波兰
   type: select
   proxies:
   - 🇵🇱 波兰 · 自动选择
-  use: *id042
-  filter: '^\[PL\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_PL
+  - pool_top
+  - pool_PL
+  - pool_all_rest
+  filter: '^\[PL\]\ '
 - name: 🇨🇿 捷克 · 自动选择
   type: url-test
-  hidden: true
-  use: &id043
-  - 04-haiwanai-classified
-  - 07-passionsu-su-classified
-  - 11-f0rc3run-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 18-jiedianshouce-classified
-  - 23-sunmiao4458-classified
-  - 24-share-daily-classified
-  - 28-hoooou-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 36-yugezhang27-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_CZ
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[CZ\] '
+  filter: '^\[CZ\]\ '
+  hidden: true
 - name: 🇨🇿 捷克
   type: select
   proxies:
   - 🇨🇿 捷克 · 自动选择
-  use: *id043
-  filter: '^\[CZ\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_CZ
+  - pool_top
+  - pool_CZ
+  - pool_all_rest
+  filter: '^\[CZ\]\ '
 - name: 🇸🇰 斯洛伐克 · 自动选择
   type: url-test
-  hidden: true
-  use: &id044
-  - 03-nodesradar-classified
-  - 11-f0rc3run-classified
-  - 17-anaer-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_SK
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[SK\] '
+  filter: '^\[SK\]\ '
+  hidden: true
 - name: 🇸🇰 斯洛伐克
   type: select
   proxies:
   - 🇸🇰 斯洛伐克 · 自动选择
-  use: *id044
-  filter: '^\[SK\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_SK
+  - pool_top
+  - pool_SK
+  - pool_all_rest
+  filter: '^\[SK\]\ '
 - name: 🇭🇺 匈牙利 · 自动选择
   type: url-test
-  hidden: true
-  use: &id045
-  - 17-anaer-classified
-  - 24-share-daily-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_HU
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[HU\] '
+  filter: '^\[HU\]\ '
+  hidden: true
 - name: 🇭🇺 匈牙利
   type: select
   proxies:
   - 🇭🇺 匈牙利 · 自动选择
-  use: *id045
-  filter: '^\[HU\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_HU
+  - pool_top
+  - pool_HU
+  - pool_all_rest
+  filter: '^\[HU\]\ '
 - name: 🇷🇴 罗马尼亚 · 自动选择
   type: url-test
-  hidden: true
-  use: &id046
-  - 02-lemonnova-classified
-  - 03-nodesradar-classified
-  - 07-passionsu-su-classified
-  - 11-f0rc3run-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 18-jiedianshouce-classified
-  - 20-kooker-classified
-  - 24-share-daily-classified
-  - 27-oversizexl-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 36-yugezhang27-classified
-  - 37-xifan001-classified
-  - 38-billow001-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_RO
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[RO\] '
+  filter: '^\[RO\]\ '
+  hidden: true
 - name: 🇷🇴 罗马尼亚
   type: select
   proxies:
   - 🇷🇴 罗马尼亚 · 自动选择
-  use: *id046
-  filter: '^\[RO\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_RO
+  - pool_top
+  - pool_RO
+  - pool_all_rest
+  filter: '^\[RO\]\ '
 - name: 🇧🇬 保加利亚 · 自动选择
   type: url-test
-  hidden: true
-  use: &id047
-  - 03-nodesradar-classified
-  - 11-f0rc3run-classified
-  - 24-share-daily-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_BG
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[BG\] '
+  filter: '^\[BG\]\ '
+  hidden: true
 - name: 🇧🇬 保加利亚
   type: select
   proxies:
   - 🇧🇬 保加利亚 · 自动选择
-  use: *id047
-  filter: '^\[BG\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_BG
+  - pool_top
+  - pool_BG
+  - pool_all_rest
+  filter: '^\[BG\]\ '
 - name: 🇬🇷 希腊 · 自动选择
   type: url-test
-  hidden: true
-  use: &id048
-  - 24-share-daily-classified
-  - 32-0xradikal-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_GR
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[GR\] '
+  filter: '^\[GR\]\ '
+  hidden: true
 - name: 🇬🇷 希腊
   type: select
   proxies:
   - 🇬🇷 希腊 · 自动选择
-  use: *id048
-  filter: '^\[GR\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_GR
+  - pool_top
+  - pool_GR
+  - pool_all_rest
+  filter: '^\[GR\]\ '
 - name: 🇦🇱 阿尔巴尼亚 · 自动选择
-  type: url-test
-  hidden: true
-  use: &id049
-  - 17-anaer-classified
-  - 24-share-daily-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 0
-  expected-status: '204'
-  empty-fallback: REJECT
-  filter: '^\[AL\] '
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
 - name: 🇦🇱 阿尔巴尼亚
   type: select
   proxies:
   - 🇦🇱 阿尔巴尼亚 · 自动选择
-  use: *id049
-  filter: '^\[AL\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_AL
+  - pool_all_rest
+  filter: '^\[AL\]\ '
 - name: 🇷🇸 塞尔维亚 · 自动选择
-  type: url-test
-  hidden: true
-  use: &id050
-  - 11-f0rc3run-classified
-  - 24-share-daily-classified
-  - 26-awesome-vpn-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 0
-  expected-status: '204'
-  empty-fallback: REJECT
-  filter: '^\[RS\] '
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
 - name: 🇷🇸 塞尔维亚
   type: select
   proxies:
   - 🇷🇸 塞尔维亚 · 自动选择
-  use: *id050
-  filter: '^\[RS\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_RS
+  - pool_all_rest
+  filter: '^\[RS\]\ '
 - name: 🇭🇷 克罗地亚 · 自动选择
   type: url-test
-  hidden: true
-  use: &id051
-  - 03-nodesradar-classified
-  - 11-f0rc3run-classified
-  - 24-share-daily-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_HR
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[HR\] '
+  filter: '^\[HR\]\ '
+  hidden: true
 - name: 🇭🇷 克罗地亚
   type: select
   proxies:
   - 🇭🇷 克罗地亚 · 自动选择
-  use: *id051
-  filter: '^\[HR\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_HR
+  - pool_top
+  - pool_all_rest
+  filter: '^\[HR\]\ '
 - name: 🇧🇦 波斯尼亚和黑塞哥维那 · 自动选择
-  type: url-test
-  hidden: true
-  use: &id052
-  - 24-share-daily-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 0
-  expected-status: '204'
-  empty-fallback: REJECT
-  filter: '^\[BA\] '
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
 - name: 🇧🇦 波斯尼亚和黑塞哥维那
   type: select
   proxies:
   - 🇧🇦 波斯尼亚和黑塞哥维那 · 自动选择
-  use: *id052
-  filter: '^\[BA\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_BA
+  - pool_all_rest
+  filter: '^\[BA\]\ '
+- name: 🇲🇪 黑山 · 自动选择
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+- name: 🇲🇪 黑山
+  type: select
+  proxies:
+  - 🇲🇪 黑山 · 自动选择
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_ME
+  - pool_all_rest
+  filter: '^\[ME\]\ '
+- name: 🇲🇰 北马其顿 · 自动选择
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+- name: 🇲🇰 北马其顿
+  type: select
+  proxies:
+  - 🇲🇰 北马其顿 · 自动选择
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_MK
+  - pool_all_rest
+  filter: '^\[MK\]\ '
 - name: 🇲🇩 摩尔多瓦 · 自动选择
-  type: url-test
-  hidden: true
-  use: &id053
-  - 03-nodesradar-classified
-  - 07-passionsu-su-classified
-  - 11-f0rc3run-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 0
-  expected-status: '204'
-  empty-fallback: REJECT
-  filter: '^\[MD\] '
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
 - name: 🇲🇩 摩尔多瓦
   type: select
   proxies:
   - 🇲🇩 摩尔多瓦 · 自动选择
-  use: *id053
-  filter: '^\[MD\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_MD
+  - pool_all_rest
+  filter: '^\[MD\]\ '
 - name: 🇺🇦 乌克兰 · 自动选择
   type: url-test
-  hidden: true
-  use: &id054
-  - 03-nodesradar-classified
-  - 07-passionsu-su-classified
-  - 11-f0rc3run-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_UA
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[UA\] '
+  filter: '^\[UA\]\ '
+  hidden: true
 - name: 🇺🇦 乌克兰
   type: select
   proxies:
   - 🇺🇦 乌克兰 · 自动选择
-  use: *id054
-  filter: '^\[UA\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_UA
+  - pool_top
+  - pool_UA
+  - pool_all_rest
+  filter: '^\[UA\]\ '
 - name: 🇧🇾 白俄罗斯 · 自动选择
   type: url-test
-  hidden: true
-  use: &id055
-  - 32-0xradikal-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_BY
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[BY\] '
+  filter: '^\[BY\]\ '
+  hidden: true
 - name: 🇧🇾 白俄罗斯
   type: select
   proxies:
   - 🇧🇾 白俄罗斯 · 自动选择
-  use: *id055
-  filter: '^\[BY\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_BY
+  - pool_top
+  - pool_BY
+  - pool_all_rest
+  filter: '^\[BY\]\ '
 - name: 🇷🇺 俄罗斯 · 自动选择
   type: url-test
-  hidden: true
-  use: &id056
-  - 03-nodesradar-classified
-  - 07-passionsu-su-classified
-  - 11-f0rc3run-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_RU
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[RU\] '
+  filter: '^\[RU\]\ '
+  hidden: true
 - name: 🇷🇺 俄罗斯
   type: select
   proxies:
   - 🇷🇺 俄罗斯 · 自动选择
-  use: *id056
-  filter: '^\[RU\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_RU
+  - pool_top
+  - pool_RU
+  - pool_all_rest
+  filter: '^\[RU\]\ '
 - name: 🇺🇸 美国 · 自动选择
   type: url-test
-  hidden: true
-  use: &id057
-  - 02-lemonnova-classified
-  - 03-nodesradar-classified
-  - 04-haiwanai-classified
-  - 05-looomix-classified
-  - 06-au1rxx-classified
-  - 07-passionsu-su-classified
-  - 08-passionsu-su-2-classified
-  - 09-zhuhaiuk-classified
-  - 10-komeiji6-classified
-  - 11-f0rc3run-classified
-  - 12-nostalume-classified
-  - 13-snakem982-classified
-  - 14-peasoft-classified
-  - 15-ripaojiedian-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 18-jiedianshouce-classified
-  - 19-hulibuld-classified
-  - 20-kooker-classified
-  - 21-auuuu4-classified
-  - 22-longyang1233-classified
-  - 23-sunmiao4458-classified
-  - 24-share-daily-classified
-  - 26-awesome-vpn-classified
-  - 27-oversizexl-classified
-  - 28-hoooou-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 34-mhmdxahmd-classified
-  - 35-hamzawih0-classified
-  - 36-yugezhang27-classified
-  - 37-xifan001-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_top
+  - pool_auto_US
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[US\] '
+  filter: '^\[US\]\ '
+  hidden: true
 - name: 🇺🇸 美国
   type: select
   proxies:
   - 🇺🇸 美国 · 自动选择
-  use: *id057
-  filter: '^\[US\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_auto_US
+  - pool_US
+  - pool_all_rest
+  filter: '^\[US\]\ '
 - name: 🇨🇦 加拿大 · 自动选择
   type: url-test
-  hidden: true
-  use: &id058
-  - 03-nodesradar-classified
-  - 04-haiwanai-classified
-  - 05-looomix-classified
-  - 07-passionsu-su-classified
-  - 11-f0rc3run-classified
-  - 12-nostalume-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 19-hulibuld-classified
-  - 21-auuuu4-classified
-  - 23-sunmiao4458-classified
-  - 24-share-daily-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 37-xifan001-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_CA
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[CA\] '
+  filter: '^\[CA\]\ '
+  hidden: true
 - name: 🇨🇦 加拿大
   type: select
   proxies:
   - 🇨🇦 加拿大 · 自动选择
-  use: *id058
-  filter: '^\[CA\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_CA
+  - pool_top
+  - pool_CA
+  - pool_all_rest
+  filter: '^\[CA\]\ '
 - name: 🇲🇽 墨西哥 · 自动选择
   type: url-test
-  hidden: true
-  use: &id059
-  - 02-lemonnova-classified
-  - 04-haiwanai-classified
-  - 05-looomix-classified
-  - 07-passionsu-su-classified
-  - 10-komeiji6-classified
-  - 11-f0rc3run-classified
-  - 12-nostalume-classified
-  - 13-snakem982-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 22-longyang1233-classified
-  - 24-share-daily-classified
-  - 28-hoooou-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 33-guo0914-classified
-  - 36-yugezhang27-classified
-  - 37-xifan001-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_MX
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[MX\] '
+  filter: '^\[MX\]\ '
+  hidden: true
 - name: 🇲🇽 墨西哥
   type: select
   proxies:
   - 🇲🇽 墨西哥 · 自动选择
-  use: *id059
-  filter: '^\[MX\] '
-  empty-fallback: REJECT
-- name: 🇵🇦 巴拿马 · 自动选择
-  type: url-test
-  hidden: true
-  use: &id060
-  - 24-share-daily-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 0
-  expected-status: '204'
-  empty-fallback: REJECT
-  filter: '^\[PA\] '
-- name: 🇵🇦 巴拿马
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_MX
+  - pool_top
+  - pool_MX
+  - pool_all_rest
+  filter: '^\[MX\]\ '
+- name: 🇧🇿 伯利兹 · 自动选择
   type: select
   proxies:
-  - 🇵🇦 巴拿马 · 自动选择
-  use: *id060
-  filter: '^\[PA\] '
-  empty-fallback: REJECT
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+- name: 🇧🇿 伯利兹
+  type: select
+  proxies:
+  - 🇧🇿 伯利兹 · 自动选择
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_BZ
+  - pool_all_rest
+  filter: '^\[BZ\]\ '
+- name: 🇨🇷 哥斯达黎加 · 自动选择
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+- name: 🇨🇷 哥斯达黎加
+  type: select
+  proxies:
+  - 🇨🇷 哥斯达黎加 · 自动选择
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_CR
+  - pool_all_rest
+  filter: '^\[CR\]\ '
+- name: 🇩🇴 多米尼加 · 自动选择
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+- name: 🇩🇴 多米尼加
+  type: select
+  proxies:
+  - 🇩🇴 多米尼加 · 自动选择
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_DO
+  - pool_all_rest
+  filter: '^\[DO\]\ '
 - name: 🇨🇼 库拉索 · 自动选择
   type: url-test
-  hidden: true
-  use: &id061
-  - 37-xifan001-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_CW
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[CW\] '
+  filter: '^\[CW\]\ '
+  hidden: true
 - name: 🇨🇼 库拉索
   type: select
   proxies:
   - 🇨🇼 库拉索 · 自动选择
-  use: *id061
-  filter: '^\[CW\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_CW
+  - pool_top
+  - pool_all_rest
+  filter: '^\[CW\]\ '
+- name: 🇬🇱 格陵兰 · 自动选择
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+- name: 🇬🇱 格陵兰
+  type: select
+  proxies:
+  - 🇬🇱 格陵兰 · 自动选择
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_GL
+  - pool_all_rest
+  filter: '^\[GL\]\ '
 - name: 🇧🇷 巴西 · 自动选择
   type: url-test
-  hidden: true
-  use: &id062
-  - 02-lemonnova-classified
-  - 04-haiwanai-classified
-  - 07-passionsu-su-classified
-  - 09-zhuhaiuk-classified
-  - 10-komeiji6-classified
-  - 11-f0rc3run-classified
-  - 12-nostalume-classified
-  - 13-snakem982-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 18-jiedianshouce-classified
-  - 20-kooker-classified
-  - 23-sunmiao4458-classified
-  - 24-share-daily-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 33-guo0914-classified
-  - 36-yugezhang27-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_BR
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[BR\] '
+  filter: '^\[BR\]\ '
+  hidden: true
 - name: 🇧🇷 巴西
   type: select
   proxies:
   - 🇧🇷 巴西 · 自动选择
-  use: *id062
-  filter: '^\[BR\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_BR
+  - pool_top
+  - pool_BR
+  - pool_all_rest
+  filter: '^\[BR\]\ '
 - name: 🇦🇷 阿根廷 · 自动选择
   type: url-test
-  hidden: true
-  use: &id063
-  - 11-f0rc3run-classified
-  - 24-share-daily-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_AR
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[AR\] '
+  filter: '^\[AR\]\ '
+  hidden: true
 - name: 🇦🇷 阿根廷
   type: select
   proxies:
   - 🇦🇷 阿根廷 · 自动选择
-  use: *id063
-  filter: '^\[AR\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_AR
+  - pool_top
+  - pool_AR
+  - pool_all_rest
+  filter: '^\[AR\]\ '
 - name: 🇨🇱 智利 · 自动选择
-  type: url-test
-  hidden: true
-  use: &id064
-  - 11-f0rc3run-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 0
-  expected-status: '204'
-  empty-fallback: REJECT
-  filter: '^\[CL\] '
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
 - name: 🇨🇱 智利
   type: select
   proxies:
   - 🇨🇱 智利 · 自动选择
-  use: *id064
-  filter: '^\[CL\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_CL
+  - pool_all_rest
+  filter: '^\[CL\]\ '
 - name: 🇵🇪 秘鲁 · 自动选择
   type: url-test
-  hidden: true
-  use: &id065
-  - 11-f0rc3run-classified
-  - 24-share-daily-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_PE
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[PE\] '
+  filter: '^\[PE\]\ '
+  hidden: true
 - name: 🇵🇪 秘鲁
   type: select
   proxies:
   - 🇵🇪 秘鲁 · 自动选择
-  use: *id065
-  filter: '^\[PE\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_PE
+  - pool_top
+  - pool_all_rest
+  filter: '^\[PE\]\ '
+- name: 🇪🇨 厄瓜多尔 · 自动选择
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+- name: 🇪🇨 厄瓜多尔
+  type: select
+  proxies:
+  - 🇪🇨 厄瓜多尔 · 自动选择
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_EC
+  - pool_all_rest
+  filter: '^\[EC\]\ '
 - name: 🇨🇴 哥伦比亚 · 自动选择
   type: url-test
-  hidden: true
-  use: &id066
-  - 11-f0rc3run-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_CO
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[CO\] '
+  filter: '^\[CO\]\ '
+  hidden: true
 - name: 🇨🇴 哥伦比亚
   type: select
   proxies:
   - 🇨🇴 哥伦比亚 · 自动选择
-  use: *id066
-  filter: '^\[CO\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_CO
+  - pool_top
+  - pool_all_rest
+  filter: '^\[CO\]\ '
 - name: 🇦🇪 阿拉伯联合酋长国 · 自动选择
   type: url-test
-  hidden: true
-  use: &id067
-  - 04-haiwanai-classified
-  - 07-passionsu-su-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 23-sunmiao4458-classified
-  - 28-hoooou-classified
-  - 30-yy1588133-classified
-  - 32-0xradikal-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_AE
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[AE\] '
+  filter: '^\[AE\]\ '
+  hidden: true
 - name: 🇦🇪 阿拉伯联合酋长国
   type: select
   proxies:
   - 🇦🇪 阿拉伯联合酋长国 · 自动选择
-  use: *id067
-  filter: '^\[AE\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_AE
+  - pool_top
+  - pool_AE
+  - pool_all_rest
+  filter: '^\[AE\]\ '
 - name: 🇸🇦 沙特阿拉伯 · 自动选择
   type: url-test
-  hidden: true
-  use: &id068
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_SA
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[SA\] '
+  filter: '^\[SA\]\ '
+  hidden: true
 - name: 🇸🇦 沙特阿拉伯
   type: select
   proxies:
   - 🇸🇦 沙特阿拉伯 · 自动选择
-  use: *id068
-  filter: '^\[SA\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_SA
+  - pool_top
+  - pool_SA
+  - pool_all_rest
+  filter: '^\[SA\]\ '
 - name: 🇰🇼 科威特 · 自动选择
-  type: url-test
-  hidden: true
-  use: &id069
-  - 18-jiedianshouce-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 0
-  expected-status: '204'
-  empty-fallback: REJECT
-  filter: '^\[KW\] '
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
 - name: 🇰🇼 科威特
   type: select
   proxies:
   - 🇰🇼 科威特 · 自动选择
-  use: *id069
-  filter: '^\[KW\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_KW
+  - pool_all_rest
+  filter: '^\[KW\]\ '
 - name: 🇧🇭 巴林 · 自动选择
   type: url-test
-  hidden: true
-  use: &id070
-  - 32-0xradikal-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_BH
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[BH\] '
+  filter: '^\[BH\]\ '
+  hidden: true
 - name: 🇧🇭 巴林
   type: select
   proxies:
   - 🇧🇭 巴林 · 自动选择
-  use: *id070
-  filter: '^\[BH\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_BH
+  - pool_top
+  - pool_all_rest
+  filter: '^\[BH\]\ '
 - name: 🇴🇲 阿曼 · 自动选择
   type: url-test
-  hidden: true
-  use: &id071
-  - 32-0xradikal-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_OM
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[OM\] '
+  filter: '^\[OM\]\ '
+  hidden: true
 - name: 🇴🇲 阿曼
   type: select
   proxies:
   - 🇴🇲 阿曼 · 自动选择
-  use: *id071
-  filter: '^\[OM\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_OM
+  - pool_top
+  - pool_all_rest
+  filter: '^\[OM\]\ '
+- name: 🇮🇷 伊朗 · 自动选择
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+- name: 🇮🇷 伊朗
+  type: select
+  proxies:
+  - 🇮🇷 伊朗 · 自动选择
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_IR
+  - pool_all_rest
+  filter: '^\[IR\]\ '
 - name: 🇮🇱 以色列 · 自动选择
   type: url-test
-  hidden: true
-  use: &id072
-  - 04-haiwanai-classified
-  - 07-passionsu-su-classified
-  - 11-f0rc3run-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 19-hulibuld-classified
-  - 23-sunmiao4458-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 37-xifan001-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_IL
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[IL\] '
+  filter: '^\[IL\]\ '
+  hidden: true
 - name: 🇮🇱 以色列
   type: select
   proxies:
   - 🇮🇱 以色列 · 自动选择
-  use: *id072
-  filter: '^\[IL\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_IL
+  - pool_top
+  - pool_IL
+  - pool_all_rest
+  filter: '^\[IL\]\ '
 - name: 🇹🇷 土耳其 · 自动选择
   type: url-test
-  hidden: true
-  use: &id073
-  - 07-passionsu-su-classified
-  - 11-f0rc3run-classified
-  - 17-anaer-classified
-  - 28-hoooou-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 36-yugezhang27-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_TR
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[TR\] '
+  filter: '^\[TR\]\ '
+  hidden: true
 - name: 🇹🇷 土耳其
   type: select
   proxies:
   - 🇹🇷 土耳其 · 自动选择
-  use: *id073
-  filter: '^\[TR\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_TR
+  - pool_top
+  - pool_TR
+  - pool_all_rest
+  filter: '^\[TR\]\ '
+- name: 🇨🇾 塞浦路斯 · 自动选择
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+- name: 🇨🇾 塞浦路斯
+  type: select
+  proxies:
+  - 🇨🇾 塞浦路斯 · 自动选择
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_CY
+  - pool_all_rest
+  filter: '^\[CY\]\ '
 - name: 🇦🇲 亚美尼亚 · 自动选择
-  type: url-test
-  hidden: true
-  use: &id074
-  - 17-anaer-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 0
-  expected-status: '204'
-  empty-fallback: REJECT
-  filter: '^\[AM\] '
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
 - name: 🇦🇲 亚美尼亚
   type: select
   proxies:
   - 🇦🇲 亚美尼亚 · 自动选择
-  use: *id074
-  filter: '^\[AM\] '
-  empty-fallback: REJECT
-- name: 🇬🇪 格鲁吉亚 · 自动选择
-  type: url-test
-  hidden: true
-  use: &id075
-  - 24-share-daily-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 0
-  expected-status: '204'
-  empty-fallback: REJECT
-  filter: '^\[GE\] '
-- name: 🇬🇪 格鲁吉亚
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_AM
+  - pool_all_rest
+  filter: '^\[AM\]\ '
+- name: 🇦🇿 阿塞拜疆 · 自动选择
   type: select
   proxies:
-  - 🇬🇪 格鲁吉亚 · 自动选择
-  use: *id075
-  filter: '^\[GE\] '
-  empty-fallback: REJECT
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+- name: 🇦🇿 阿塞拜疆
+  type: select
+  proxies:
+  - 🇦🇿 阿塞拜疆 · 自动选择
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_AZ
+  - pool_all_rest
+  filter: '^\[AZ\]\ '
 - name: 🇿🇦 南非 · 自动选择
   type: url-test
-  hidden: true
-  use: &id076
-  - 04-haiwanai-classified
-  - 07-passionsu-su-classified
-  - 11-f0rc3run-classified
-  - 14-peasoft-classified
-  - 16-ermaozi-classified
-  - 17-anaer-classified
-  - 23-sunmiao4458-classified
-  - 24-share-daily-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 32-0xradikal-classified
-  - 37-xifan001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_ZA
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[ZA\] '
+  filter: '^\[ZA\]\ '
+  hidden: true
 - name: 🇿🇦 南非
   type: select
   proxies:
   - 🇿🇦 南非 · 自动选择
-  use: *id076
-  filter: '^\[ZA\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_ZA
+  - pool_top
+  - pool_ZA
+  - pool_all_rest
+  filter: '^\[ZA\]\ '
 - name: 🇪🇬 埃及 · 自动选择
-  type: url-test
-  hidden: true
-  use: &id077
-  - 03-nodesradar-classified
-  - 11-f0rc3run-classified
-  - 17-anaer-classified
-  - 32-0xradikal-classified
-  - 38-billow001-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 0
-  expected-status: '204'
-  empty-fallback: REJECT
-  filter: '^\[EG\] '
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
 - name: 🇪🇬 埃及
   type: select
   proxies:
   - 🇪🇬 埃及 · 自动选择
-  use: *id077
-  filter: '^\[EG\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_EG
+  - pool_all_rest
+  filter: '^\[EG\]\ '
 - name: 🇳🇬 尼日利亚 · 自动选择
   type: url-test
-  hidden: true
-  use: &id078
-  - 02-lemonnova-classified
-  - 07-passionsu-su-classified
-  - 09-zhuhaiuk-classified
-  - 11-f0rc3run-classified
-  - 16-ermaozi-classified
-  - 20-kooker-classified
-  - 29-hdyou-classified
-  - 30-yy1588133-classified
-  - 31-ghafas-classified
-  - 32-0xradikal-classified
-  - 39-lanzm-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_NG
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[NG\] '
+  filter: '^\[NG\]\ '
+  hidden: true
 - name: 🇳🇬 尼日利亚
   type: select
   proxies:
   - 🇳🇬 尼日利亚 · 自动选择
-  use: *id078
-  filter: '^\[NG\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_NG
+  - pool_top
+  - pool_NG
+  - pool_all_rest
+  filter: '^\[NG\]\ '
+- name: 🇬🇭 加纳 · 自动选择
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+- name: 🇬🇭 加纳
+  type: select
+  proxies:
+  - 🇬🇭 加纳 · 自动选择
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_GH
+  - pool_all_rest
+  filter: '^\[GH\]\ '
+- name: 🇸🇸 南苏丹 · 自动选择
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+- name: 🇸🇸 南苏丹
+  type: select
+  proxies:
+  - 🇸🇸 南苏丹 · 自动选择
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_SS
+  - pool_all_rest
+  filter: '^\[SS\]\ '
 - name: 🇨🇲 喀麦隆 · 自动选择
   type: url-test
-  hidden: true
-  use: &id079
-  - 07-passionsu-su-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_auto_CM
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^\[CM\] '
+  filter: '^\[CM\]\ '
+  hidden: true
 - name: 🇨🇲 喀麦隆
   type: select
   proxies:
   - 🇨🇲 喀麦隆 · 自动选择
-  use: *id079
-  filter: '^\[CM\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_auto_CM
+  - pool_top
+  - pool_all_rest
+  filter: '^\[CM\]\ '
 - name: 🇸🇨 塞舌尔 · 自动选择
-  type: url-test
-  hidden: true
-  use: &id080
-  - 17-anaer-classified
-  - 32-0xradikal-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 0
-  expected-status: '204'
-  empty-fallback: REJECT
-  filter: '^\[SC\] '
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
 - name: 🇸🇨 塞舌尔
   type: select
   proxies:
   - 🇸🇨 塞舌尔 · 自动选择
-  use: *id080
-  filter: '^\[SC\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_SC
+  - pool_all_rest
+  filter: '^\[SC\]\ '
 - name: 🏠 台灣 · 自动选择
-  type: url-test
-  hidden: true
-  use: &id081
-  - 40-source-2-classified
-  - 41-source-3-classified
-  - 42-source-4-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 0
-  expected-status: '204'
-  empty-fallback: REJECT
-  filter: '^🏠 \[TW\] '
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
 - name: 🏠 台灣
   type: select
   proxies:
   - 🏠 台灣 · 自动选择
-  use: *id081
-  filter: '^🏠 \[TW\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_res_auto
+  - pool_res
+  filter: '^🏠\ \[TW\]\ '
+- name: 🏠 香港 · 自动选择
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+- name: 🏠 香港
+  type: select
+  proxies:
+  - 🏠 香港 · 自动选择
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_res_auto
+  - pool_res
+  filter: '^🏠\ \[HK\]\ '
 - name: 🏠 日本 · 自动选择
   type: url-test
-  hidden: true
-  use: &id082
-  - 41-source-3-classified
-  - 42-source-4-classified
-  - 43-2-classified
-  - 45-2-2-classified
-  - 46-vpn-gate-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_res_auto
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^🏠 \[JP\] '
+  filter: '^🏠\ \[JP\]\ '
+  hidden: true
 - name: 🏠 日本
   type: select
   proxies:
   - 🏠 日本 · 自动选择
-  use: *id082
-  filter: '^🏠 \[JP\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_res_auto
+  - pool_res
+  filter: '^🏠\ \[JP\]\ '
 - name: 🏠 韩国 · 自动选择
   type: url-test
-  hidden: true
-  use: &id083
-  - 46-vpn-gate-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_res_auto
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^🏠 \[KR\] '
+  filter: '^🏠\ \[KR\]\ '
+  hidden: true
 - name: 🏠 韩国
   type: select
   proxies:
   - 🏠 韩国 · 自动选择
-  use: *id083
-  filter: '^🏠 \[KR\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_res_auto
+  - pool_res
+  filter: '^🏠\ \[KR\]\ '
 - name: 🏠 泰国 · 自动选择
   type: url-test
-  hidden: true
-  use: &id084
-  - 46-vpn-gate-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_res_auto
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^🏠 \[TH\] '
+  filter: '^🏠\ \[TH\]\ '
+  hidden: true
 - name: 🏠 泰国
   type: select
   proxies:
   - 🏠 泰国 · 自动选择
-  use: *id084
-  filter: '^🏠 \[TH\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_res_auto
+  - pool_res
+  filter: '^🏠\ \[TH\]\ '
 - name: 🏠 越南 · 自动选择
   type: url-test
-  hidden: true
-  use: &id085
-  - 41-source-3-classified
-  - 42-source-4-classified
-  - 44-source-5-classified
-  - 46-vpn-gate-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_res_auto
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^🏠 \[VN\] '
+  filter: '^🏠\ \[VN\]\ '
+  hidden: true
 - name: 🏠 越南
   type: select
   proxies:
   - 🏠 越南 · 自动选择
-  use: *id085
-  filter: '^🏠 \[VN\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_res_auto
+  - pool_res
+  filter: '^🏠\ \[VN\]\ '
 - name: 🏠 印度尼西亚 · 自动选择
   type: url-test
-  hidden: true
-  use: &id086
-  - 46-vpn-gate-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_res_auto
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^🏠 \[ID\] '
+  filter: '^🏠\ \[ID\]\ '
+  hidden: true
 - name: 🏠 印度尼西亚
   type: select
   proxies:
   - 🏠 印度尼西亚 · 自动选择
-  use: *id086
-  filter: '^🏠 \[ID\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_res_auto
+  - pool_res
+  filter: '^🏠\ \[ID\]\ '
 - name: 🏠 法国 · 自动选择
   type: url-test
-  hidden: true
-  use: &id087
-  - 46-vpn-gate-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_res_auto
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^🏠 \[FR\] '
+  filter: '^🏠\ \[FR\]\ '
+  hidden: true
 - name: 🏠 法国
   type: select
   proxies:
   - 🏠 法国 · 自动选择
-  use: *id087
-  filter: '^🏠 \[FR\] '
-  empty-fallback: REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_res_auto
+  - pool_res
+  filter: '^🏠\ \[FR\]\ '
 - name: 🏠 德国 · 自动选择
   type: url-test
-  hidden: true
-  use: &id088
-  - 46-vpn-gate-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_res_auto
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^🏠 \[DE\] '
+  filter: '^🏠\ \[DE\]\ '
+  hidden: true
 - name: 🏠 德国
   type: select
   proxies:
   - 🏠 德国 · 自动选择
-  use: *id088
-  filter: '^🏠 \[DE\] '
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_res_auto
+  - pool_res
+  filter: '^🏠\ \[DE\]\ '
+- name: 🏠 荷兰 · 自动选择
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+- name: 🏠 荷兰
+  type: select
+  proxies:
+  - 🏠 荷兰 · 自动选择
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_res_auto
+  - pool_res
+  filter: '^🏠\ \[NL\]\ '
+- name: 🏠 西班牙 · 自动选择
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+- name: 🏠 西班牙
+  type: select
+  proxies:
+  - 🏠 西班牙 · 自动选择
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_res_auto
+  - pool_res
+  filter: '^🏠\ \[ES\]\ '
+- name: 🏠 墨西哥 · 自动选择
+  type: url-test
+  use:
+  - pool_res_auto
+  interval: 86400
+  timeout: 2500
+  tolerance: 0
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
+  filter: '^🏠\ \[MX\]\ '
+  hidden: true
+- name: 🏠 墨西哥
+  type: select
+  proxies:
+  - 🏠 墨西哥 · 自动选择
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_res_auto
+  - pool_res
+  filter: '^🏠\ \[MX\]\ '
 - name: 🏠 喀麦隆 · 自动选择
   type: url-test
-  hidden: true
-  use: &id089
-  - 46-vpn-gate-classified
-  url: https://www.gstatic.com/generate_204
-  interval: 300
+  use:
+  - pool_res_auto
+  interval: 86400
+  timeout: 2500
   tolerance: 0
-  expected-status: '204'
+  max-failed-times: 100
+  lazy: true
   empty-fallback: REJECT
-  filter: '^🏠 \[CM\] '
+  filter: '^🏠\ \[CM\]\ '
+  hidden: true
 - name: 🏠 喀麦隆
   type: select
   proxies:
   - 🏠 喀麦隆 · 自动选择
-  use: *id089
-  filter: '^🏠 \[CM\] '
-  empty-fallback: REJECT
-- name: _后台订阅刷新
-  type: select
-  hidden: true
+  interval: 0
+  timeout: 2500
+  lazy: true
   use:
-  - 02-lemonnova
-  - 03-nodesradar
-  - 04-haiwanai
-  - 05-looomix
-  - 06-au1rxx
-  - 07-passionsu-su
-  - 08-passionsu-su-2
-  - 09-zhuhaiuk
-  - 10-komeiji6
-  - 11-f0rc3run
-  - 12-nostalume
-  - 13-snakem982
-  - 14-peasoft
-  - 15-ripaojiedian
-  - 16-ermaozi
-  - 17-anaer
-  - 18-jiedianshouce
-  - 19-hulibuld
-  - 20-kooker
-  - 21-auuuu4
-  - 22-longyang1233
-  - 23-sunmiao4458
-  - 24-share-daily
-  - 25-shuaidaoya
-  - 26-awesome-vpn
-  - 27-oversizexl
-  - 28-hoooou
-  - 29-hdyou
-  - 30-yy1588133
-  - 31-ghafas
-  - 32-0xradikal
-  - 33-guo0914
-  - 34-mhmdxahmd
-  - 35-hamzawih0
-  - 36-yugezhang27
-  - 37-xifan001
-  - 38-billow001
-  - 39-lanzm
-  - 40-source-2
-  - 41-source-3
-  - 42-source-4
-  - 43-2
-  - 44-source-5
-  - 45-2-2
-  - 46-vpn-gate
-  exclude-filter: .*
+  - pool_res_auto
+  - pool_res
+  filter: '^🏠\ \[CM\]\ '
 rules:
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
 - MATCH,🧭 节点总控
