@@ -113,11 +113,19 @@ jobs:
             --manifest output/build-input-manifest.json \
             --json-out output/node-loss-audit.json
 
+      - name: Verify every automatic pool against its paired exit evidence
+        env:
+          PYTHONPATH: scripts
+        run: |
+          python scripts/verify_cloud_auto_pools.py \
+            cloud-aggregate.yaml exit-audit-cache.json \
+            --json-out output/auto-pool-evidence-audit.json
+
       - name: Commit and push cloud-aggregate.yaml to main
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add cloud-aggregate.yaml output/cloud-aggregate-stats.json output/node-loss-audit.json output/build-input-manifest.json exit-audit-cache.json || true
+          git add cloud-aggregate.yaml output/cloud-aggregate-stats.json output/node-loss-audit.json output/auto-pool-evidence-audit.json output/build-input-manifest.json exit-audit-cache.json || true
           git add -f .cache/cloud-geo-cache.json || true
           if [ -n "${PRIVATE_SOURCE_URL}" ]; then
             if git diff --cached | grep -F "${PRIVATE_SOURCE_URL}" >/dev/null 2>&1; then

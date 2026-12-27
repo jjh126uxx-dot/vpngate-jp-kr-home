@@ -42,6 +42,7 @@ sys.path.insert(0, str(SCRIPT_DIR))
 
 import build_cloud_aggregate as bca  # noqa: E402
 import verify_no_node_loss as nnl  # noqa: E402
+from verify_cloud_auto_pools import audit_auto_pools  # noqa: E402
 
 DATA = Path(os.environ.get("APPDATA", str(Path.home() / "AppData/Roaming"))) / "com.follow" / "clash"
 REPO_OWNER = "jjh126uxx-dot"
@@ -380,6 +381,20 @@ def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
         audit_rows = bca.load_audit_rows()
     cfg = bca.build_from_documents(source_docs, audit_rows, geo_cache_dir=REPO / ".cache")
     info = bca.validate_cloud_layout(cfg)
+    auto_report = audit_auto_pools(cfg, audit_rows)
+    result_auto = {
+        "groups_checked": auto_report["groups_checked"],
+        "members_checked": auto_report["members_checked"],
+        "errors": auto_report["errors"][:20],
+    }
+    assert auto_report["passed"], (
+        "refusing to publish an unverified or wrong-country automatic pool: "
+        + json.dumps(result_auto, ensure_ascii=False)
+    )
+    log(
+        f"automatic-pool evidence gate PASS: groups={auto_report['groups_checked']} "
+        f"members={auto_report['members_checked']}"
+    )
     # Hard gate: verify NO real node from any of the source snapshots is missing in cloud yaml.
     nn_report = nnl.audit_cloud_yaml(cfg, source_docs)
     assert nn_report["ok"], f"node loss detected in local sync before push: {nn_report['missing_details_sample']}"
