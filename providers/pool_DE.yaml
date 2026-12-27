@@ -1356,13 +1356,6 @@ proxies:
   cipher: auto
   tls: true
   servername: xmfhlpy.com
-- name: '[DE] 31-ghafas | 86 · 66847d'
-  type: ss
-  server: 8.209.124.50
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  udp: true
 - name: '[DE] 31-ghafas | 96 · 19139b'
   type: ss
   server: 79.127.141.103
@@ -7498,6 +7491,13 @@ proxies:
   skip-cert-verify: true
   servername: xmfhlpy.com
   udp: true
+- name: '[DE] 31-ghafas | 86 · 66847d'
+  type: ss
+  server: 8.209.124.50
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
 - name: '[DE] 38-billow001 | DE | 60C9EF · cd49a9'
   type: vmess
   server: 151.242.31.96
@@ -10059,21 +10059,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[DE] 39-lanzm | DE | 60290C · 31d0ae'
-  server: 31.70.206.203
-  port: 443
-  type: vless
-  uuid: cb50423e-92a1-4afb-b767-8bd6bc435b67
-  tls: true
-  udp: true
-  sni: storage.yandexcloud.net
-  servername: storage.yandexcloud.net
-  flow: xtls-rprx-vision
-  client-fingerprint: edge
-  reality-opts:
-    public-key: k9BuzZPnzofDcPTaa7ROHNIc9ww2jy3tLAJ04GuKvAQ
-    short-id: c44bcdb731f12c41
-  cipher: auto
 - name: '[DE] 32-0xradikal | DE | 44D1德国 · ee584a'
   server: 64.204.147.197
   port: 1270
@@ -10100,6 +10085,21 @@ proxies:
     short-id: c65dcdc7948e0259
   client-fingerprint: chrome
   cipher: auto
+- name: '[DE] 32-0xradikal | DE | 02A3F1 · 4448cf'
+  server: 196.196.148.187
+  port: 443
+  type: vless
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: 33999at.de22.hopnode.icu
+  reality-opts:
+    public-key: HTvcrX7gBbvxwZ_0Ok-P8fB_3tYJI_AxdnLi6qzpW2Q
+    short-id: 217d9020b82aa769
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[DE] 31-ghafas | 46 · 4115b7'
   type: vless
   server: 104.17.129.181
@@ -10116,20 +10116,20 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   cipher: auto
-- name: '[DE] 30-yy1588133 | 德国+ · e735c6'
-  type: vless
-  server: 109.66.98.63
+- name: '[DE] 39-lanzm | DE | 60290C · 31d0ae'
+  server: 31.70.206.203
   port: 443
-  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
-  udp: true
-  flow: xtls-rprx-vision
+  type: vless
+  uuid: cb50423e-92a1-4afb-b767-8bd6bc435b67
   tls: true
-  skip-cert-verify: true
-  servername: 33999at.de22.hopnode.icu
-  client-fingerprint: firefox
+  udp: true
+  sni: storage.yandexcloud.net
+  servername: storage.yandexcloud.net
+  flow: xtls-rprx-vision
+  client-fingerprint: edge
   reality-opts:
-    public-key: HTvcrX7gBbvxwZ_0Ok-P8fB_3tYJI_AxdnLi6qzpW2Q
-    short-id: 217d9020b82aa769
+    public-key: k9BuzZPnzofDcPTaa7ROHNIc9ww2jy3tLAJ04GuKvAQ
+    short-id: c44bcdb731f12c41
   cipher: auto
 - name: '[DE] 39-lanzm | 德国+ · ff777a'
   server: 196.196.148.187
@@ -10161,32 +10161,20 @@ proxies:
     short-id: 217d9020b82aa769
   flow: xtls-rprx-vision
   cipher: auto
-- name: '[DE] 32-0xradikal | DE | 02A3F1 · 4448cf'
-  server: 196.196.148.187
-  port: 443
+- name: '[DE] 30-yy1588133 | 德国+ · e735c6'
   type: vless
+  server: 109.66.98.63
+  port: 443
   uuid: 55bd4521-3f45-4749-9855-6f37d0140984
   udp: true
-  tls: true
   flow: xtls-rprx-vision
+  tls: true
+  skip-cert-verify: true
   servername: 33999at.de22.hopnode.icu
+  client-fingerprint: firefox
   reality-opts:
     public-key: HTvcrX7gBbvxwZ_0Ok-P8fB_3tYJI_AxdnLi6qzpW2Q
     short-id: 217d9020b82aa769
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
-- name: '[DE] 32-0xradikal | DE | 4F47B0 · 1a5e83'
-  server: 194.77.69.247
-  port: 443
-  type: vless
-  uuid: bf71cd88-704e-48d7-a914-5cd03bb2763e
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: de11.hagrid-connected.com
-  client-fingerprint: firefox
-  network: tcp
   cipher: auto
 - client-fingerprint: firefox
   flow: xtls-rprx-vision
@@ -13958,6 +13946,12 @@ proxies:
   network: tcp
   tls: false
   cipher: auto
+- name: '[DE] 31-ghafas | 150 · 34ae3a'
+  type: socks5
+  server: 157.90.113.23
+  port: 9052
+  username: Og
+  password: ''
 - name: '[DE] 31-ghafas | 151 · 300faf'
   type: socks5
   server: 91.109.47.96

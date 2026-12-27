@@ -1,4 +1,16 @@
 proxies:
+- name: '[AE] 04-haiwanai | 阿联酋 01 · d453c6'
+  type: vless
+  server: 95.174.68.188
+  port: 14430
+  uuid: 965ffbbe-c6b6-4d5f-8dea-6d8abc55d9c0
+  udp: true
+  network: ws
+  ws-opts:
+    path: /vless
+    headers:
+      Host: 95.174.68.188
+  cipher: auto
 - name: '[AE] 07-passionsu-su | [ermaozi] vless-AE-1... · 1a0e97'
   network: ws
   port: 14430
@@ -64,18 +76,35 @@ proxies:
       Host: 95.174.68.188
     path: /vless
   cipher: auto
-- name: '[AE] 04-haiwanai | 阿联酋 01 · d453c6'
-  type: vless
-  server: 95.174.68.188
-  port: 14430
-  uuid: 965ffbbe-c6b6-4d5f-8dea-6d8abc55d9c0
+- name: '[AE] 16-ermaozi | trojan-AE-... · b6694e'
+  password: 0bb3b49a-7573-4d28-bf0c-d3f7777d8f9b
+  port: 55619
+  server: 152.175.12.244
+  skip-cert-verify: true
+  sni: www.biliimg.com
+  type: trojan
+- password: 0bb3b49a-7573-4d28-bf0c-d3f7777d8f9b
+  port: 55619
+  server: 152.175.12.244
+  skip-cert-verify: true
+  sni: www.biliimg.com
+  type: trojan
+  name: '[AE] 17-anaer | trojan-AE-... · b6694e'
+- name: '[AE] 30-yy1588133 | trojan-AE-... · b6694e'
+  password: 0bb3b49a-7573-4d28-bf0c-d3f7777d8f9b
+  port: 55619
+  server: 152.175.12.244
+  skip-cert-verify: true
+  sni: www.biliimg.com
+  type: trojan
+- name: '[AE] 39-lanzm | 173 · b6694e'
+  server: 152.175.12.244
+  port: 55619
+  type: trojan
+  password: 0bb3b49a-7573-4d28-bf0c-d3f7777d8f9b
+  sni: www.biliimg.com
+  skip-cert-verify: true
   udp: true
-  network: ws
-  ws-opts:
-    path: /vless
-    headers:
-      Host: 95.174.68.188
-  cipher: auto
 - name: '[AE] 13-snakem982 | 阿联酋 | ARE · 1fa2e1'
   server: wtsvq1kce.szf-797q4z0thq1j-node.552213.xyz
   port: 13105
@@ -101,13 +130,6 @@ proxies:
   sni: hy2.aspidnet.xyz
   tls: false
   type: hysteria2
-- name: '[AE] 16-ermaozi | trojan-AE-... · b6694e'
-  password: 0bb3b49a-7573-4d28-bf0c-d3f7777d8f9b
-  port: 55619
-  server: 152.175.12.244
-  skip-cert-verify: true
-  sni: www.biliimg.com
-  type: trojan
 - alterId: '0'
   cipher: auto
   name: '[AE] 16-ermaozi | 阿联酋 | ARE #1 · eeef0a'
@@ -127,13 +149,6 @@ proxies:
   tls: false
   type: hysteria2
   name: '[AE] 17-anaer | #1 · 86b238'
-- password: 0bb3b49a-7573-4d28-bf0c-d3f7777d8f9b
-  port: 55619
-  server: 152.175.12.244
-  skip-cert-verify: true
-  sni: www.biliimg.com
-  type: trojan
-  name: '[AE] 17-anaer | trojan-AE-... · b6694e'
 - alterId: '0'
   cipher: auto
   network: tcp
@@ -153,13 +168,6 @@ proxies:
   sni: hy2.aspidnet.xyz
   tls: false
   type: hysteria2
-- name: '[AE] 30-yy1588133 | trojan-AE-... · b6694e'
-  password: 0bb3b49a-7573-4d28-bf0c-d3f7777d8f9b
-  port: 55619
-  server: 152.175.12.244
-  skip-cert-verify: true
-  sni: www.biliimg.com
-  type: trojan
 - name: '[AE] 31-ghafas | 阿拉伯联合酋长国 · 3ed393'
   type: hysteria2
   server: 128.254.186.222

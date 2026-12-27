@@ -5,6 +5,12 @@ proxies:
   port: 2443
   password: b652305a-0c63-4527-8cb3-0ea582076124
   sni: la7.freeguard.org
+- name: '[US] 31-ghafas | 365 · 4f0155'
+  type: hysteria2
+  server: 23.106.44.13
+  port: 2443
+  password: b652305a-0c63-4527-8cb3-0ea582076124
+  sni: sj5.freeguard.org
 - name: '[US] 38-billow001 | US | 7BCBDE · 62e860'
   type: vmess
   server: 82.102.31.202
@@ -1323,12 +1329,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
-- name: '[US] 31-ghafas | 365 · 4f0155'
-  type: hysteria2
-  server: 23.106.44.13
-  port: 2443
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  sni: sj5.freeguard.org
 - alterId: '0'
   cipher: auto
   name: '[US] 06-au1rxx | vmess · 43992e'
@@ -3555,15 +3555,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- alterId: '0'
-  cipher: none
-  name: '[US] 06-au1rxx | vmess · 73723f'
-  network: tcp
-  port: 18000
-  server: 169.197.142.22
-  type: vmess
-  udp: true
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
 - name: '[US] 07-passionsu-su | [ermaozi] 美国 | USA #3 · f52226'
   network: ws
   port: 443
@@ -5231,6 +5222,15 @@ proxies:
   server: 169.197.142.38
   type: ss
   udp: true
+- alterId: '0'
+  cipher: none
+  name: '[US] 06-au1rxx | vmess · 73723f'
+  network: tcp
+  port: 18000
+  server: 169.197.142.22
+  type: vmess
+  udp: true
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
 - name: '[US] 11-f0rc3run | US · Santa Clara · Shadowsocks · | 024 · 45e7c0'
   type: ss
   server: 169.197.142.38
@@ -36738,6 +36738,22 @@ proxies:
   tls: true
   servername: ''
   skip-cert-verify: true
+- name: '[US] 39-lanzm | US | 516E52 · c333a5'
+  server: 195.211.98.43
+  port: 443
+  type: vless
+  uuid: 1b4b11d5-4c2d-4533-9a55-636757cdee94
+  tls: true
+  udp: true
+  sni: www.cloudflare.com
+  servername: www.cloudflare.com
+  flow: xtls-rprx-vision
+  network: tcp
+  reality-opts:
+    public-key: xPnpkXu5qfwIArlHKvJsqKJnGdGbJK1tT2GzWMyLohA
+    short-id: 9c56fddf237e8eaf
+  client-fingerprint: chrome
+  cipher: auto
 - name: '[US] 32-0xradikal | US | EF674E · 77f635'
   server: 185.215.132.16
   port: 52014
@@ -37750,6 +37766,22 @@ proxies:
     short-id: ae003b493b7cb759
   client-fingerprint: chrome
   cipher: auto
+- type: vless
+  name: '[US] 36-yugezhang27 | 美国_youtube@资源分享师_264 · 00c22e'
+  server: dt.toe.qd.je
+  port: 5300
+  uuid: c29c809e-b066-4fc8-9f72-7f47e3675afd
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.microsoft.com
+  sni: www.microsoft.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 9S_C2iPVkWxxGjYN5xUZ7tzbD7vl18mLg9j7qsC_DzY
+    short-id: cdba94063c08331c
+  cipher: auto
 - name: '[US] 39-lanzm | US | 22ECF1 · 9ab31d'
   server: 195.123.240.202
   port: 443
@@ -38699,6 +38731,13 @@ proxies:
   client-fingerprint: random
   network: tcp
   cipher: auto
+- name: '[US] 37-xifan001 | 个人 P8 | 个人 seed8 · 44e295'
+  type: http
+  server: 70.91.247.164
+  port: 8443
+  tls: true
+  skip-cert-verify: true
+  udp: true
 - client-fingerprint: random
   flow: xtls-rprx-vision
   name: '[US] 06-au1rxx | vless · 12c894'
@@ -38893,6 +38932,22 @@ proxies:
   xudp: true
   packet-encoding: xudp
   servername: xmfhlpy.com
+- type: vless
+  name: '[US] 36-yugezhang27 | 美国_youtube@资源分享师_262 · aa88b2'
+  server: dt.toe.qd.je
+  port: 6302
+  uuid: dae3ffd9-4465-4a5f-a1cf-c86afbf4eeb7
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.microsoft.com
+  sni: www.microsoft.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 9S_C2iPVkWxxGjYN5xUZ7tzbD7vl18mLg9j7qsC_DzY
+    short-id: cdba94063c08331c
+  cipher: auto
 - name: '[US] 32-0xradikal | US | 05E10F · a9c9da'
   server: 173.249.164.43
   port: 52014
@@ -39260,6 +39315,18 @@ proxies:
   udp: true
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   cipher: auto
+- alterId: '0'
+  cipher: auto
+  name: '[US] 06-au1rxx | vmess · 0f6465'
+  network: tcp
+  port: 1270
+  server: 176.126.194.8
+  servername: 176.126.194.8
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - client-fingerprint: chrome
   name: '[US] 06-au1rxx | vless · 185c4a'
   network: tcp
@@ -39446,6 +39513,20 @@ proxies:
   client-fingerprint: firefox
   network: tcp
   cipher: auto
+- name: '[US] 31-ghafas | 美国 · 2ece39'
+  type: vless
+  server: 173.245.49.24
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  ws-opts:
+    path: '%2F'
+    headers:
+      Host: xx.jimobenpao.com
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  cipher: auto
 - client-fingerprint: random
   flow: xtls-rprx-vision
   name: '[US] 06-au1rxx | vless · 7ee470'
@@ -39505,22 +39586,6 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: random
   network: tcp
-  cipher: auto
-- type: vless
-  name: '[US] 36-yugezhang27 | 美国_youtube@资源分享师_266 · a96ad3'
-  server: dt.toe.qd.je
-  port: 5100
-  uuid: fe12c44d-84f3-457e-8cd1-e8eb07bef3bc
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: www.microsoft.com
-  sni: www.microsoft.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: 9S_C2iPVkWxxGjYN5xUZ7tzbD7vl18mLg9j7qsC_DzY
-    short-id: cdba94063c08331c
   cipher: auto
 - client-fingerprint: random
   flow: xtls-rprx-vision
@@ -39640,6 +39705,22 @@ proxies:
   type: vless
   udp: true
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  cipher: auto
+- type: vless
+  name: '[US] 36-yugezhang27 | 美国_youtube@资源分享师_203 · 55b08c'
+  server: dt.toe.qd.je
+  port: 6007
+  uuid: 0468e292-a6eb-45f1-9a27-cddfa4eec20e
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.microsoft.com
+  sni: www.microsoft.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 9S_C2iPVkWxxGjYN5xUZ7tzbD7vl18mLg9j7qsC_DzY
+    short-id: cdba94063c08331c
   cipher: auto
 - name: '[US] 37-xifan001 | 机房 P42 | ProxyPool / 美国 / USA 3 · d33b57'
   server: 40.27.216.61
@@ -39887,21 +39968,6 @@ proxies:
   udp: true
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   cipher: auto
-- alterId: '0'
-  cipher: auto
-  client-fingerprint: firefox
-  name: '[US] 30-yy1588133 | U ukn · 46ed83'
-  network: ws
-  port: 443
-  server: 172.67.190.164
-  servername: guanwang.awsno.com
-  tls: true
-  type: vmess
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  ws-opts:
-    headers:
-      Host: guanwang.awsno.com
-    path: /hls/cctv5phd.m3u8
 - name: '[US] 32-0xradikal | US | 01E670 · a885e3'
   server: 162.251.60.67
   port: 52014
@@ -40243,22 +40309,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- type: vless
-  name: '[US] 36-yugezhang27 | 美国_youtube@资源分享师_203 · 55b08c'
-  server: dt.toe.qd.je
-  port: 6007
-  uuid: 0468e292-a6eb-45f1-9a27-cddfa4eec20e
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: www.microsoft.com
-  sni: www.microsoft.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: 9S_C2iPVkWxxGjYN5xUZ7tzbD7vl18mLg9j7qsC_DzY
-    short-id: cdba94063c08331c
-  cipher: auto
 - name: '[US] 12-nostalume | HYSTERIA · clashstair · 075243'
   type: hysteria
   server: 137.175.82.41
@@ -40271,6 +40321,38 @@ proxies:
   alpn:
   - h3
   auth-str: dongtaiwang.com
+- type: vless
+  name: '[US] 36-yugezhang27 | 美国_youtube@资源分享师_195 · ee6f69'
+  server: dt.toe.qd.je
+  port: 5003
+  uuid: b968a8b9-e39e-496d-95e2-5ca14470b0f5
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.microsoft.com
+  sni: www.microsoft.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 9S_C2iPVkWxxGjYN5xUZ7tzbD7vl18mLg9j7qsC_DzY
+    short-id: cdba94063c08331c
+  cipher: auto
+- type: vmess
+  name: '[US] 10-komeiji6 | 美国 | 非代理·原生 | 03 · 1a6480'
+  server: 188.114.99.137
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  cipher: auto
+  alterId: '0'
+  tls: true
+  servername: guanwang.awsno.com
+  sni: guanwang.awsno.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
 - client-fingerprint: chrome
   flow: xtls-rprx-vision
   name: '[US] 06-au1rxx | vless · c01909'
@@ -40493,6 +40575,22 @@ proxies:
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   cipher: auto
 - type: vless
+  name: '[US] 36-yugezhang27 | 美国_youtube@资源分享师_263 · deee0e'
+  server: dt.toe.qd.je
+  port: 5101
+  uuid: 66f0ec22-85b9-4ed9-aa71-1496454cb417
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.microsoft.com
+  sni: www.microsoft.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 9S_C2iPVkWxxGjYN5xUZ7tzbD7vl18mLg9j7qsC_DzY
+    short-id: cdba94063c08331c
+  cipher: auto
+- type: vless
   name: '[US] 36-yugezhang27 | 美国_youtube@资源分享师_131 · 55848e'
   server: guessable-turnpikes.cdn-content.com
   port: 443
@@ -40541,22 +40639,6 @@ proxies:
   client-fingerprint: random
   network: tcp
   cipher: auto
-- type: vmess
-  name: '[US] 10-komeiji6 | 美国 | 非代理·原生 | 03 · 1a6480'
-  server: 188.114.99.137
-  port: 443
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  cipher: auto
-  alterId: '0'
-  tls: true
-  servername: guanwang.awsno.com
-  sni: guanwang.awsno.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /hls/cctv5phd.m3u8
-    headers:
-      Host: guanwang.awsno.com
 - client-fingerprint: chrome
   flow: xtls-rprx-vision
   name: '[US] 06-au1rxx | vless · a43097'
@@ -40602,22 +40684,21 @@ proxies:
   udp: true
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   cipher: auto
-- type: vless
-  name: '[US] 36-yugezhang27 | 美国_youtube@资源分享师_209 · 255ce6'
-  server: dt.toe.qd.je
-  port: 5301
-  uuid: 6d6fb9d2-521a-4046-873a-072de0b943cf
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: www.microsoft.com
-  sni: www.microsoft.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: 9S_C2iPVkWxxGjYN5xUZ7tzbD7vl18mLg9j7qsC_DzY
-    short-id: cdba94063c08331c
+- alterId: '0'
   cipher: auto
+  client-fingerprint: firefox
+  name: '[US] 30-yy1588133 | U ukn · 46ed83'
+  network: ws
+  port: 443
+  server: 172.67.190.164
+  servername: guanwang.awsno.com
+  tls: true
+  type: vmess
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  ws-opts:
+    headers:
+      Host: guanwang.awsno.com
+    path: /hls/cctv5phd.m3u8
 - server: piracy-android.video-streams.org
   port: 443
   type: vless
@@ -41301,6 +41382,22 @@ proxies:
     path: /ws
     headers:
       Host: imaginary-warren.video-streams.org
+  cipher: auto
+- type: vless
+  name: '[US] 36-yugezhang27 | 美国_youtube@资源分享师_209 · 255ce6'
+  server: dt.toe.qd.je
+  port: 5301
+  uuid: 6d6fb9d2-521a-4046-873a-072de0b943cf
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.microsoft.com
+  sni: www.microsoft.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 9S_C2iPVkWxxGjYN5xUZ7tzbD7vl18mLg9j7qsC_DzY
+    short-id: cdba94063c08331c
   cipher: auto
 - name: '[US] 32-0xradikal | US | 47E914 · d73cc5'
   server: 15.204.97.216
@@ -42118,6 +42215,20 @@ proxies:
   alpn:
   - h3
   auth-str: dongtaiwang.com
+- name: '[US] 39-lanzm | US | 028A48 · 27e6ca'
+  server: guanwang.awsno.com
+  port: 443
+  type: vmess
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: '0'
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: ''
 - client-fingerprint: chrome
   flow: xtls-rprx-vision
   name: '[US] 06-au1rxx | vless · cc7488'
@@ -42132,6 +42243,22 @@ proxies:
   type: vless
   udp: true
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  cipher: auto
+- type: vless
+  name: '[US] 36-yugezhang27 | 美国_youtube@资源分享师_266 · a96ad3'
+  server: dt.toe.qd.je
+  port: 5100
+  uuid: fe12c44d-84f3-457e-8cd1-e8eb07bef3bc
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.microsoft.com
+  sni: www.microsoft.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 9S_C2iPVkWxxGjYN5xUZ7tzbD7vl18mLg9j7qsC_DzY
+    short-id: cdba94063c08331c
   cipher: auto
 - alterId: '0'
   cipher: auto
@@ -42433,20 +42560,6 @@ proxies:
   type: hysteria
   up: 20Mbps
   protocol: udp
-- name: '[US] 39-lanzm | US | 028A48 · 27e6ca'
-  server: guanwang.awsno.com
-  port: 443
-  type: vmess
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  alterId: '0'
-  cipher: auto
-  network: ws
-  tls: true
-  udp: true
-  ws-opts:
-    path: /hls/cctv5phd.m3u8
-    headers:
-      Host: ''
 - client-fingerprint: chrome
   flow: xtls-rprx-vision
   name: '[US] 06-au1rxx | vless · 2b062f'
@@ -42461,22 +42574,6 @@ proxies:
   type: vless
   udp: true
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  cipher: auto
-- type: vless
-  name: '[US] 36-yugezhang27 | 美国_youtube@资源分享师_211 · cd8dae'
-  server: dt.toe.qd.je
-  port: 6314
-  uuid: ba3bfd94-5d55-4e50-b980-97049cad90e5
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: www.microsoft.com
-  sni: www.microsoft.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: 9S_C2iPVkWxxGjYN5xUZ7tzbD7vl18mLg9j7qsC_DzY
-    short-id: cdba94063c08331c
   cipher: auto
 - client-fingerprint: firefox
   name: '[US] 06-au1rxx | vless · b13871'
@@ -42521,6 +42618,22 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: random
   network: tcp
+  cipher: auto
+- type: vless
+  name: '[US] 36-yugezhang27 | 美国_youtube@资源分享师_205 · e40674'
+  server: dt.toe.qd.je
+  port: 5103
+  uuid: c6e1d005-7df9-46f3-9e05-8f59cf32636c
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.microsoft.com
+  sni: www.microsoft.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 9S_C2iPVkWxxGjYN5xUZ7tzbD7vl18mLg9j7qsC_DzY
+    short-id: cdba94063c08331c
   cipher: auto
 - client-fingerprint: chrome
   flow: xtls-rprx-vision
@@ -42681,21 +42794,19 @@ proxies:
   server: 162.251.60.45
   type: ss
   udp: true
-- type: vless
-  name: '[US] 36-yugezhang27 | 美国_youtube@资源分享师_263 · deee0e'
-  server: dt.toe.qd.je
-  port: 5101
-  uuid: 66f0ec22-85b9-4ed9-aa71-1496454cb417
-  flow: xtls-rprx-vision
+- name: '[US] 26-awesome-vpn | United States/Chicago [美国:barry-far/V2ray · e0aeef'
+  type: vless
+  server: 195.211.98.43
+  port: 443
+  uuid: 1b4b11d5-4c2d-4533-9a55-636757cdee94
   udp: true
+  flow: xtls-rprx-vision
   tls: true
-  servername: www.microsoft.com
-  sni: www.microsoft.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
+  servername: www.cloudflare.com
   reality-opts:
-    public-key: 9S_C2iPVkWxxGjYN5xUZ7tzbD7vl18mLg9j7qsC_DzY
-    short-id: cdba94063c08331c
+    public-key: xPnpkXu5qfwIArlHKvJsqKJnGdGbJK1tT2GzWMyLohA
+    short-id: 9c56fddf237e8eaf
+  client-fingerprint: chrome
   cipher: auto
 - name: '[US] 12-nostalume | HYSTERIA · shaoyouvip · a5baa6'
   type: hysteria
@@ -42733,22 +42844,6 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: random
   network: tcp
-  cipher: auto
-- type: vless
-  name: '[US] 36-yugezhang27 | 美国_youtube@资源分享师_195 · ee6f69'
-  server: dt.toe.qd.je
-  port: 5003
-  uuid: b968a8b9-e39e-496d-95e2-5ca14470b0f5
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: www.microsoft.com
-  sni: www.microsoft.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: 9S_C2iPVkWxxGjYN5xUZ7tzbD7vl18mLg9j7qsC_DzY
-    short-id: cdba94063c08331c
   cipher: auto
 - type: hysteria
   server: 204.202.24.22
@@ -42919,14 +43014,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[US] 37-xifan001 | 个人 P8 | US - zhuhai.uk 07 · 01b0d7'
-  type: http
-  server: 50.184.176.222
-  port: 8090
-  tls: true
-  sni: 50.184.176.222
-  skip-cert-verify: true
-  udp: true
 - name: '[US] 10-komeiji6 | 美国 | 非代理·原生 | 13 · 049d2a'
   server: 137.175.82.44
   port: 20022
@@ -43040,6 +43127,22 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
   network: tcp
+  cipher: auto
+- type: vless
+  name: '[US] 36-yugezhang27 | 美国_youtube@资源分享师_208 · e69fe4'
+  server: dt.toe.qd.je
+  port: 6316
+  uuid: 6ff13549-6879-4be2-a8fd-9290707903f3
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.microsoft.com
+  sni: www.microsoft.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 9S_C2iPVkWxxGjYN5xUZ7tzbD7vl18mLg9j7qsC_DzY
+    short-id: cdba94063c08331c
   cipher: auto
 - type: hysteria
   server: 204.202.24.20
@@ -43194,128 +43297,6 @@ proxies:
     headers:
       Host: v2ray1.dozapp.xyz
   servername: v2ray1.dozapp.xyz
-- alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: unsafe
-  encryption: mlkem768x25519plus.native.0rtt.LwKhz4TCnv9sz8Rwkf8MP7dn9SQVb7MYNIWF9QcCsAc
-  name: '[US] 07-passionsu-su | [ermaozi] US_2 · caa954'
-  network: xhttp
-  port: 443
-  server: 188.114.98.0
-  servername: usir.vgs.net.tr
-  tls: true
-  type: vless
-  udp: true
-  uuid: b9e92e24-c983-4e6d-9b9f-f36fc8d29ee7
-  xhttp-opts:
-    host: usir.vgs.net.tr
-    mode: auto
-    path: /requestdatasources
-    x-padding-bytes: 100-1000
-  xudp: true
-  cipher: auto
-- alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: unsafe
-  encryption: mlkem768x25519plus.native.0rtt.LwKhz4TCnv9sz8Rwkf8MP7dn9SQVb7MYNIWF9QcCsAc
-  name: '[US] 08-passionsu-su-2 | [ermaozi] US_2 · caa954'
-  network: xhttp
-  port: 443
-  server: 188.114.98.0
-  servername: usir.vgs.net.tr
-  tls: true
-  type: vless
-  udp: true
-  uuid: b9e92e24-c983-4e6d-9b9f-f36fc8d29ee7
-  xhttp-opts:
-    host: usir.vgs.net.tr
-    mode: auto
-    path: /requestdatasources
-    x-padding-bytes: 100-1000
-  xudp: true
-  cipher: auto
-- name: '[US] 12-nostalume | VLESS · shaoyouvip · caa954'
-  type: vless
-  server: 188.114.98.0
-  port: 443
-  uuid: b9e92e24-c983-4e6d-9b9f-f36fc8d29ee7
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: unsafe
-  encryption: mlkem768x25519plus.native.0rtt.LwKhz4TCnv9sz8Rwkf8MP7dn9SQVb7MYNIWF9QcCsAc
-  network: xhttp
-  tls: true
-  udp: true
-  xhttp-opts:
-    host: usir.vgs.net.tr
-    mode: auto
-    path: /requestdatasources
-    x-padding-bytes: 100-1000
-  xudp: true
-  packet-encoding: xudp
-  servername: usir.vgs.net.tr
-  cipher: auto
-- alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: unsafe
-  encryption: mlkem768x25519plus.native.0rtt.LwKhz4TCnv9sz8Rwkf8MP7dn9SQVb7MYNIWF9QcCsAc
-  name: '[US] 16-ermaozi | US_2 · caa954'
-  network: xhttp
-  port: 443
-  server: 188.114.98.0
-  servername: usir.vgs.net.tr
-  tls: true
-  type: vless
-  udp: true
-  uuid: b9e92e24-c983-4e6d-9b9f-f36fc8d29ee7
-  xhttp-opts:
-    host: usir.vgs.net.tr
-    mode: auto
-    path: /requestdatasources
-    x-padding-bytes: 100-1000
-  xudp: true
-  cipher: auto
-- alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: unsafe
-  encryption: mlkem768x25519plus.native.0rtt.LwKhz4TCnv9sz8Rwkf8MP7dn9SQVb7MYNIWF9QcCsAc
-  name: '[US] 30-yy1588133 | US_2 · caa954'
-  network: xhttp
-  port: 443
-  server: 188.114.98.0
-  servername: usir.vgs.net.tr
-  tls: true
-  type: vless
-  udp: true
-  uuid: b9e92e24-c983-4e6d-9b9f-f36fc8d29ee7
-  xhttp-opts:
-    host: usir.vgs.net.tr
-    mode: auto
-    path: /requestdatasources
-    x-padding-bytes: 100-1000
-  xudp: true
-  cipher: auto
-- type: vless
-  name: '[US] 36-yugezhang27 | 美国_youtube@资源分享师_205 · e40674'
-  server: dt.toe.qd.je
-  port: 5103
-  uuid: c6e1d005-7df9-46f3-9e05-8f59cf32636c
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: www.microsoft.com
-  sni: www.microsoft.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: 9S_C2iPVkWxxGjYN5xUZ7tzbD7vl18mLg9j7qsC_DzY
-    short-id: cdba94063c08331c
-  cipher: auto
 - name: '[US] 12-nostalume | SOCKS5 · clashmeta · b6e469'
   type: socks5
   server: 216.132.114.27
@@ -43339,6 +43320,22 @@ proxies:
   tls: true
   skip-cert-verify: true
   udp: true
+- type: vless
+  name: '[US] 36-yugezhang27 | 美国_youtube@资源分享师_265 · ec41d1'
+  server: dt.toe.qd.je
+  port: 5002
+  uuid: c8894762-a978-4c6f-81e5-3be1348bf9d2
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.microsoft.com
+  sni: www.microsoft.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 9S_C2iPVkWxxGjYN5xUZ7tzbD7vl18mLg9j7qsC_DzY
+    short-id: cdba94063c08331c
+  cipher: auto
 - port: 8443
   server: 162.191.87.112
   skip-cert-verify: true
@@ -43363,6 +43360,15 @@ proxies:
   type: socks5
   username: test123
   udp: true
+- alterId: '0'
+  cipher: auto
+  network: tcp
+  port: 48111
+  server: 129.146.143.80
+  tls: false
+  type: vmess
+  uuid: d4603cc2-e0ee-4651-83f5-1db5b7168177
+  name: '[US] 17-anaer | 美国 272 · dadb98'
 - name: '[US] 12-nostalume | HYSTERIA · wzmwayne · fad715'
   type: hysteria
   server: 204.202.24.21
@@ -43411,22 +43417,6 @@ proxies:
   client-fingerprint: firefox
   network: tcp
   cipher: auto
-- type: vless
-  name: '[US] 36-yugezhang27 | 美国_youtube@资源分享师_265 · ec41d1'
-  server: dt.toe.qd.je
-  port: 5002
-  uuid: c8894762-a978-4c6f-81e5-3be1348bf9d2
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: www.microsoft.com
-  sni: www.microsoft.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: 9S_C2iPVkWxxGjYN5xUZ7tzbD7vl18mLg9j7qsC_DzY
-    short-id: cdba94063c08331c
-  cipher: auto
 - name: '[US] 31-ghafas | 175 · e45020'
   type: trojan
   server: 186.241.106.5
@@ -43469,54 +43459,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- type: vless
-  name: '[US] 36-yugezhang27 | 美国_youtube@资源分享师_208 · e69fe4'
-  server: dt.toe.qd.je
-  port: 6316
-  uuid: 6ff13549-6879-4be2-a8fd-9290707903f3
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: www.microsoft.com
-  sni: www.microsoft.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: 9S_C2iPVkWxxGjYN5xUZ7tzbD7vl18mLg9j7qsC_DzY
-    short-id: cdba94063c08331c
-  cipher: auto
-- type: vless
-  name: '[US] 36-yugezhang27 | 美国_youtube@资源分享师_264 · 00c22e'
-  server: dt.toe.qd.je
-  port: 5300
-  uuid: c29c809e-b066-4fc8-9f72-7f47e3675afd
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: www.microsoft.com
-  sni: www.microsoft.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: 9S_C2iPVkWxxGjYN5xUZ7tzbD7vl18mLg9j7qsC_DzY
-    short-id: cdba94063c08331c
-  cipher: auto
-- type: vless
-  name: '[US] 36-yugezhang27 | 美国_youtube@资源分享师_262 · aa88b2'
-  server: dt.toe.qd.je
-  port: 6302
-  uuid: dae3ffd9-4465-4a5f-a1cf-c86afbf4eeb7
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: www.microsoft.com
-  sni: www.microsoft.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: 9S_C2iPVkWxxGjYN5xUZ7tzbD7vl18mLg9j7qsC_DzY
-    short-id: cdba94063c08331c
-  cipher: auto
 - name: '[US] 12-nostalume | HYSTERIA · wzmwayne · b381ad'
   type: hysteria
   server: 204.202.24.20
@@ -43739,22 +43681,20 @@ proxies:
   type: hysteria
   up: 20 Mbps
   name: '[US] 17-anaer | US_1 · 45fbc5'
-- type: vless
-  name: '[US] 36-yugezhang27 | 美国_youtube@资源分享师_259 · 36204e'
-  server: dt.toe.qd.je
-  port: 6300
-  uuid: 6d93aff5-ae4c-40a0-b822-551cbe27a917
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: www.microsoft.com
-  sni: www.microsoft.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: 9S_C2iPVkWxxGjYN5xUZ7tzbD7vl18mLg9j7qsC_DzY
-    short-id: cdba94063c08331c
+- name: '[US] 31-ghafas | 92 · f1b2b6'
+  type: vmess
+  server: 172.64.80.1
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: '0'
   cipher: auto
+  tls: true
+  network: ws
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+  servername: v2ray1.dozapp.xyz
 - alpn:
   - h3
   auth-str: github.com/Alvin9999-newpac/fanqiang
@@ -43971,6 +43911,19 @@ proxies:
   type: hysteria
   up: 20Mbps
   protocol: udp
+- name: '[US] 31-ghafas | 89 · e48cec'
+  type: vmess
+  server: 129.146.77.248
+  port: 39495
+  uuid: f836c736-87fc-4fde-aabc-00857ecdff3e
+  alterId: '0'
+  cipher: auto
+  tls: false
+  network: ws
+  ws-opts:
+    path: /cctv13.m3u8
+    headers:
+      Host: 129.146.77.248
 - name: '[US] 03-nodesradar | United States 53 · d05774'
   type: ss
   server: 139.64.165.238
@@ -44063,20 +44016,6 @@ proxies:
   network: ws
   ws-opts:
     path: /trojan-cf
-- name: '[US] 31-ghafas | 92 · f1b2b6'
-  type: vmess
-  server: 172.64.80.1
-  port: 8443
-  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
-  alterId: '0'
-  cipher: auto
-  tls: true
-  network: ws
-  ws-opts:
-    path: /lMnsZUN4/
-    headers:
-      Host: v2ray1.dozapp.xyz
-  servername: v2ray1.dozapp.xyz
 - name: '[US] 12-nostalume | HYSTERIA · shaoyouvip · 245304'
   type: hysteria
   server: 204.202.24.21
@@ -44192,19 +44131,6 @@ proxies:
   type: hysteria
   up: 11Mbps
   protocol: udp
-- name: '[US] 31-ghafas | 89 · e48cec'
-  type: vmess
-  server: 129.146.77.248
-  port: 39495
-  uuid: f836c736-87fc-4fde-aabc-00857ecdff3e
-  alterId: '0'
-  cipher: auto
-  tls: false
-  network: ws
-  ws-opts:
-    path: /cctv13.m3u8
-    headers:
-      Host: 129.146.77.248
 - name: '[US] 01-source | 美国 01 高速 · ce70c6'
   type: anytls
   server: dnsjp.85s.me
@@ -44775,6 +44701,20 @@ proxies:
   servername: www.cloudflare.com
   tls: true
   udp: true
+  cipher: auto
+- name: '[US] 12-nostalume | VLESS · au1rxx-v2ray · f361b6'
+  type: vless
+  server: cf.0sm.com
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
   cipher: auto
 - name: '[US] 12-nostalume | VLESS · clashstair · 66f8c6'
   type: vless
@@ -45727,6 +45667,20 @@ proxies:
       Host: www.31270022.xyz
     path: /path/1704188270531
   name: '[US] 17-anaer | 美国 005 · 94e91d'
+- client-fingerprint: chrome
+  network: ws
+  port: 443
+  server: www.garmin.com
+  servername: xx.jimobenpao.com
+  tls: true
+  type: vless
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  ws-opts:
+    headers:
+      Host: xx.jimobenpao.com
+    path: /
+  name: '[US] 17-anaer | 美国 005 · 9c5300'
+  cipher: auto
 - network: ws
   port: 443
   server: 104.19.0.1
@@ -52951,15 +52905,6 @@ proxies:
     path: /proxyip=sjc.o00o.ooo
   name: '[US] 17-anaer | 美国 271 · 7e8791'
   cipher: auto
-- alterId: '0'
-  cipher: auto
-  network: tcp
-  port: 48111
-  server: 129.146.143.80
-  tls: false
-  type: vmess
-  uuid: d4603cc2-e0ee-4651-83f5-1db5b7168177
-  name: '[US] 17-anaer | 美国 272 · dadb98'
 - client-fingerprint: chrome
   encryption: none
   network: ws
@@ -62975,20 +62920,6 @@ proxies:
   tls: true
   type: http
 - ip: 172.16.0.2/32
-  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
-  mtu: 1280
-  name: '[US] 30-yy1588133 | Other_2 · b52174'
-  port: 1180
-  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
-  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
-  reserved:
-  - 0
-  - 0
-  - 0
-  server: 8.6.112.246
-  type: wireguard
-  udp: true
-- ip: 172.16.0.2/32
   keepalive: '5'
   mtu: 1280
   name: '[US] 30-yy1588133 | Other_3 · 2b52d4'
@@ -65102,6 +65033,22 @@ proxies:
   servername: tr63.msi-tech.ir
   client-fingerprint: chrome
   cipher: auto
+- name: '[US] 31-ghafas | 美国 · 75f058'
+  type: vless
+  server: 172.67.74.177
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+  servername: xx.jimobenpao.com
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  cipher: auto
 - name: '[US] 31-ghafas | 美国 · 8f2ac4'
   type: vless
   server: 2.27.197.1
@@ -65724,6 +65671,21 @@ proxies:
     x-padding-bytes: 100-1000
   udp: true
   cipher: auto
+- name: '[US] 37-xifan001 | 个人 P8 | US - zhuhai.uk 07 · 01b0d7'
+  type: http
+  server: 50.184.176.222
+  port: 8090
+  tls: true
+  sni: 50.184.176.222
+  skip-cert-verify: true
+  udp: true
+- name: '[US] 37-xifan001 | 个人 P8 | US 机房 / 104.36.250.217:443 · 945b15'
+  type: http
+  server: 104.36.250.217
+  port: 443
+  tls: true
+  skip-cert-verify: true
+  udp: true
 - name: '[US] 37-xifan001 | 个人 P8 | 个人 P55 · 8f2a60'
   port: 8090
   server: 98.101.229.212
