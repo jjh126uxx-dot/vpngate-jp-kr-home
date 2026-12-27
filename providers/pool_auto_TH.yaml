@@ -46,19 +46,6 @@ proxies:
   type: vless
   uuid: 64f1b1f0-6544-41c0-9ebf-c57997383b63
   cipher: auto
-- name: '[TH] 12-nostalume | VLESS · wzmwayne · 9902f6'
-  type: vless
-  server: 119.59.98.52
-  port: 443
-  reality-opts:
-    public-key: bmQbCKcwi4TgSEPMOd9q0mcsvHc50R9NS3IHpHJyq3A
-    short-id: a6d88500078b6e0e
-  uuid: 64f1b1f0-6544-41c0-9ebf-c57997383b63
-  client-fingerprint: chrome
-  network: tcp
-  servername: www.cloudflare.com
-  tls: true
-  cipher: auto
 - client-fingerprint: chrome
   name: '[TH] 30-yy1588133 | A res[ ] · 9902f6'
   network: tcp
@@ -126,18 +113,26 @@ proxies:
       Host: d37bawnvqx75hf.cloudfront.net
   name: '[TH] 28-hoooou | 泰国01 | 机房 | 纯净度100.0% · 7f5dee'
   cipher: auto
+- name: '[TH] 32-0xradikal | TH | C8A3泰国 · 7f5dee'
+  server: aisplay.ais.co.th
+  port: 80
+  type: vless
+  uuid: 376a3c7f-f765-403d-ab16-b8ff7fed1f1a
+  udp: true
+  tls: false
+  servername: d37bawnvqx75hf.cloudfront.net
+  network: ws
+  ws-opts:
+    path: /yay
+    headers:
+      Host: d37bawnvqx75hf.cloudfront.net
+  cipher: auto
 - name: '[TH] 07-passionsu-su | D hos · 8b0fd8'
   password: wj2sNvDu
   port: 62000
   server: 45.201.39.74
   type: socks5
   username: y2stTQnf
-- name: '[TH] 12-nostalume | SOCKS5 · wzmwayne · 8b0fd8'
-  type: socks5
-  server: 45.201.39.74
-  port: 62000
-  username: y2stTQnf
-  password: wj2sNvDu
 - name: '[TH] 30-yy1588133 | D hos · 8b0fd8'
   password: wj2sNvDu
   port: 62000
@@ -152,12 +147,6 @@ proxies:
   type: socks5
   username: ks878449260d
   udp: true
-- name: '[TH] 12-nostalume | SOCKS5 · wzmwayne · 2e08dc'
-  type: socks5
-  server: 87.83.236.160
-  port: 62000
-  username: ks8783236c597
-  password: -D3s0GRfhYcd9Z4vaBy04ina
 - name: '[TH] 30-yy1588133 | A res · 2e08dc'
   password: -D3s0GRfhYcd9Z4vaBy04ina
   port: 62000
@@ -484,4 +473,19 @@ proxies:
   server: 87.81.70.239
   type: socks5
   username: user2523
+  udp: true
+- name: '[TH] 37-xifan001 | 机房 P78 | TH_1/ /K001-260618 · c8d3f7'
+  password: wj2sNvDu
+  port: 62000
+  server: 45.201.39.74
+  skip-cert-verify: true
+  type: socks5
+  username: y2stTQnf
+  udp: true
+- name: '[TH] 37-xifan001 | 机房 P78 | TH_6/ /R002-260618 · edc3d5'
+  password: YlRoWvE0dL_cUqS94wPeKnA4
+  port: 62000
+  server: 87.84.49.206
+  type: socks5
+  username: ks878449260d
   udp: true

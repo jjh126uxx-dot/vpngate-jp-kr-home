@@ -117,7 +117,7 @@ proxies:
     path: /proxyip=13.192.18.59
   name: '[FI] 17-anaer | 芬兰 012 · d20c41'
   cipher: auto
-- name: '[FI] 21-auuuu4 | CAP-01 static · a6d081'
+- name: '[FI] 21-auuuu4 | CAP-01 static #2 · a6d081'
   type: hysteria2
   server: 95.216.27.15
   port: 8447
@@ -488,6 +488,21 @@ proxies:
   grpc-opts:
     grpc-service-name: grpc
   cipher: auto
+- name: '[FI] 32-0xradikal | FI | A5CDEE · 3fbb94'
+  server: ryazan.forno-pizza.online
+  port: 443
+  type: vless
+  uuid: 073ae8ca-120b-47d1-b3e7-711f262511d0
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: ryazan.forno-pizza.online
+  reality-opts:
+    public-key: _8wz2pUMlkCj-MVL55SFvoryiSQhtQ1vWv03g1GdX0A
+    short-id: 1c334df86d2ad496
+  client-fingerprint: firefox
+  network: tcp
+  cipher: auto
 - name: '[FI] 32-0xradikal | FI | C97F35 · 0364aa'
   server: 193.233.23.187
   port: 4443
@@ -524,17 +539,6 @@ proxies:
     host: sempre.moscow
     mode: auto
   cipher: auto
-- name: '[FI] 32-0xradikal | FI | 芬兰 FI 5C7291 · a4542d'
-  server: 81.163.22.114
-  port: 443
-  type: vless
-  uuid: 00000000-0000-0001-0000-000000000000
-  udp: true
-  tls: true
-  servername: oecxdhvdfbmwptoldi.fcloudservices.lat
-  client-fingerprint: ios
-  network: tcp
-  cipher: auto
 - name: '[FI] 32-0xradikal | FI | 芬兰8B57 · 34e5d2'
   server: 31.76.19.245
   port: 24445
@@ -552,6 +556,21 @@ proxies:
     path: /20bc1d07aa38
     host: www.microsoft.com
     mode: auto
+  cipher: auto
+- name: '[FI] 32-0xradikal | FI | 芬兰8CFC · c5a984'
+  server: api.ferrin.uk
+  port: 443
+  type: vless
+  uuid: bc28780a-98a3-409f-9343-70bf2260f31e
+  udp: true
+  tls: true
+  servername: bc28780a.ferrin.uk
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /fi
+    host: bc28780a.ferrin.uk
+    mode: stream-one
   cipher: auto
 - name: '[FI] 35-hamzawih0 | Finland #02 VLESS · 135302'
   type: vless
@@ -575,18 +594,20 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: oEIwqvy6WfbQ6Yze4IOb_16U-obRWY6w
   udp: true
-- name: '[FI] 39-lanzm | FI | 8D81FD · 34c490'
-  server: 31.77.138.12
-  port: 443
+- name: '[FI] 39-lanzm | FI | 69芬兰08 · dbcbb3'
+  server: 2.26.52.146
+  port: 2053
   type: vless
-  uuid: 073ae8ca-120b-47d1-b3e7-711f262511d0
+  uuid: 6cc640c4-6c30-47a0-92bb-e9b8251d188e
   tls: true
   udp: true
-  sni: ryazan.forno-pizza.online
-  servername: ryazan.forno-pizza.online
-  flow: xtls-rprx-vision
+  sni: www.asus.com
+  servername: www.asus.com
   client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-service-name: grpc
   reality-opts:
-    public-key: _8wz2pUMlkCj-MVL55SFvoryiSQhtQ1vWv03g1GdX0A
-    short-id: 1c334df86d2ad496
+    public-key: tPQRefXOJunsTsqgywAqflGivA-7fjxLEXHCY37UgSI
+    short-id: a1b2c3d4e5f6a7b8
   cipher: auto

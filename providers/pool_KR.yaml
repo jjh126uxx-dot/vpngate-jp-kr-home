@@ -1,12 +1,4 @@
 proxies:
-- port: 1080
-  server: 183.106.215.208
-  type: socks5
-  name: '[KR] 17-anaer | KR - zhuhai.uk 02 · fc3cc7'
-- name: '[KR] 20-kooker | KR_1 · fc3cc7'
-  port: 1080
-  server: 183.106.215.208
-  type: socks5
 - name: '[KR] 30-yy1588133 | D hos · fc3cc7'
   port: 1080
   server: 183.106.215.208
@@ -23,6 +15,21 @@ proxies:
   cipher: aes-256-cfb
   password: 1234!@#$
   udp: true
+- name: '[KR] 32-0xradikal | KR | B37B15 · 213dd8'
+  server: 47.80.19.173
+  port: 2053
+  type: vless
+  uuid: 319d5ffb-57e8-4bbd-ac0c-5d55d0c253de
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: gateway.icloud.com
+  reality-opts:
+    public-key: DfFU5OG93GxB1x25Dl2BTkxKsBTFF4Su4PXYPbYvmms
+    short-id: 3c4041d3
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[KR] 32-0xradikal | KR | D688D6 · e6e5bb'
   server: 203.227.191.97
   port: 443
@@ -535,18 +542,6 @@ proxies:
   password: 31591f6d-a620-4d78-80c1-a2c1625f8192
   sni: 43.200.1.210
   udp: true
-- name: '[KR] 32-0xradikal | KR | C1BBF7 · d65cc7'
-  server: 132.145.80.230
-  port: 80
-  type: vmess
-  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: false
-  network: ws
-  ws-opts:
-    path: /cctv13.m3u8
 - type: trojan
   name: '[KR] 36-yugezhang27 | 韩国_youtube@资源分享师_149 · 547729'
   server: 43.200.1.210

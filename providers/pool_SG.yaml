@@ -55,6 +55,13 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- name: '[SG] 12-nostalume | SS · au1rxx-clash · 01c523'
+  type: ss
+  server: 128.1.186.132
+  port: 8080
+  cipher: rc4-md5
+  udp: true
+  password: 14fFPrbezE3HDZzsMOr6
 - name: '[SG] 12-nostalume | SS · au1rxx-clash · 340de4'
   type: ss
   server: 128.1.186.73
@@ -447,16 +454,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
-- name: '[SG] 04-haiwanai | 新加坡 06 · d057b5'
-  type: vmess
-  server: 91.124.168.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
 - name: '[SG] 31-ghafas | 15 · 1d761a'
   type: trojan
   server: 45.135.228.80
@@ -542,17 +539,6 @@ proxies:
   port: 33000
   password: 21a94b87-449a-4542-8537-af5f97599d5b
   sni: hy0.kipfel.dev
-- name: '[SG] 32-0xradikal | SG | C83新加坡5 · 45f442'
-  server: 149.88.106.67
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
 - name: '[SG] 32-0xradikal | SG | FC8A36 · 8053eb'
   server: 158.173.142.8
   port: 1270
@@ -872,21 +858,6 @@ proxies:
   client-fingerprint: random
   network: tcp
   cipher: auto
-- name: '[SG] 32-0xradikal | SG | 38D053 · 9fcc7c'
-  server: 149.88.106.67
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: random
-  network: tcp
-  cipher: auto
 - name: '[SG] 38-billow001 | SG | 35336C · d98dbb'
   type: vmess
   server: 178.83.114.62
@@ -897,6 +868,20 @@ proxies:
   tls: true
   servername: ''
   skip-cert-verify: true
+- name: '[SG] 32-0xradikal | SG | 60F5F0 · b8bb16'
+  server: 217.142.185.237
+  port: 2053
+  type: vless
+  uuid: 5c03c190-b7e7-40ee-bdff-df71a1be8e29
+  udp: true
+  tls: false
+  servername: 217.142.185.237
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 217.142.185.237
+  cipher: auto
 - name: '[SG] 11-f0rc3run | SG · Singapore · Vmess · | 720 · c33251'
   type: vmess
   server: 178.83.114.44
@@ -1346,14 +1331,6 @@ proxies:
   client-fingerprint: random
   network: tcp
   cipher: auto
-- name: '[SG] 12-nostalume | TROJAN · au1rxx-clash · 703677'
-  type: trojan
-  server: 45.135.228.80
-  port: 443
-  skip-cert-verify: false
-  sni: faithful-lemming.otter826.click
-  udp: true
-  password: UX82473651
 - name: '[SG] 32-0xradikal | SG | 9615C3 · c568c4'
   server: 149.88.106.76
   port: 52014
@@ -1450,6 +1427,21 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
+  cipher: auto
+- name: '[SG] 12-nostalume | VLESS · au1rxx-clash · 8fc26a'
+  type: vless
+  server: 163.128.98.245
+  port: 443
+  reality-opts:
+    public-key: ttU-Vneu-8G5Msy0QXGSfzwRILjC-bdAKAzkqZQjZVM
+    short-id: f85930b7b7fd1b57
+  uuid: 999ccd5a-7f5d-4cd2-8686-176bb0dc507b
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  network: tcp
+  servername: www.apple.com
+  tls: true
+  udp: true
   cipher: auto
 - name: '[SG] 29-hdyou | 新加坡 · ab50e7'
   type: vmess
@@ -1733,13 +1725,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[SG] 12-nostalume | HTTP · shaoyouvip · 81f1da'
-  type: http
-  server: 154.26.138.186
-  port: 443
-  skip-cert-verify: true
-  tls: true
-  udp: true
 - name: '[SG] 14-peasoft | SG_speednode_0139 · 81f1da'
   port: 443
   server: 154.26.138.186
@@ -1861,13 +1846,6 @@ proxies:
   type: socks5
   server: 66.80.2.252
   port: 62000
-  username: usereb7d
-  password: c0a34a
-- name: '[SG] 12-nostalume | SOCKS5 · shaoyouvip · 210860'
-  type: socks5
-  server: 66.80.2.252
-  port: 62000
-  udp: true
   username: usereb7d
   password: c0a34a
 - port: 443
@@ -2050,6 +2028,21 @@ proxies:
   cipher: auto
 - name: '[SG] 32-0xradikal | SG | 84A175 · 68c3ea'
   server: 149.88.107.37
+  port: 8443
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: random
+  network: tcp
+  cipher: auto
+- name: '[SG] 32-0xradikal | SG | 16F6D3 · 64283a'
+  server: 149.88.107.40
   port: 8443
   type: vless
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
@@ -2713,21 +2706,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[SG] 32-0xradikal | SG | DC5407 · 3d0501'
-  server: 149.88.106.67
-  port: 8443
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: adfstat.yandex.ru
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: random
-  network: tcp
-  cipher: auto
 - name: '[SG] 30-yy1588133 | C hos[ ] · f7a1f9'
   port: 443
   server: 154.26.139.14
@@ -2863,13 +2841,6 @@ proxies:
   skip-cert-verify: true
   tls: true
   type: http
-  udp: true
-- name: '[SG] 12-nostalume | HTTP · shaoyouvip · 5545ee'
-  type: http
-  server: 154.26.138.216
-  port: 443
-  skip-cert-verify: true
-  tls: true
   udp: true
 - name: '[SG] 14-peasoft | SG_speednode_0149 · 5545ee'
   port: 443
@@ -3135,6 +3106,26 @@ proxies:
   tls: true
   type: http
   udp: true
+- name: '[SG] 07-passionsu-su | [roosterkid] [ ] vless-SG (2) · d50783'
+  type: vless
+  server: specialforces.asia
+  port: 443
+  uuid: ced310d4-b55a-484a-a048-7d5151347c55
+  encryption: none
+  tls: true
+  servername: m.zoom.us
+  skip-cert-verify: true
+  cipher: auto
+- name: '[SG] 29-hdyou | vless-SG-1... #1 · d50783'
+  type: vless
+  server: specialforces.asia
+  port: 443
+  uuid: ced310d4-b55a-484a-a048-7d5151347c55
+  udp: true
+  tls: true
+  servername: m.zoom.us
+  skip-cert-verify: true
+  cipher: auto
 - name: '[SG] 07-passionsu-su | [ermaozi] SG_speednode_0145 · 1aaad4'
   port: 443
   server: 154.26.139.27
@@ -3234,36 +3225,6 @@ proxies:
   cipher: auto
   tls: true
   servername: xmfhlpy.com
-- name: '[SG] 32-0xradikal | SG | F3B632 · 9c380f'
-  server: 141.193.213.20
-  port: 2096
-  type: vless
-  uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
-  udp: true
-  tls: true
-  servername: specialforces.asia
-  client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: specialforces.asia
-  cipher: auto
-- server: 188.114.99.137
-  port: 8443
-  type: vless
-  uuid: bb92a111-892e-48a9-ab64-18e263edd643
-  udp: true
-  tls: true
-  servername: freenettunneling.sahanwickraramasinghe.tech
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
-    headers:
-      Host: freenettunneling.sahanwickraramasinghe.tech
-  name: '[SG] 28-hoooou | 新加坡27 | 机房 | 纯净度100.0% · 06406b'
-  cipher: auto
 - server: 188.114.99.137
   port: 8443
   type: vless
@@ -3338,52 +3299,35 @@ proxies:
   servername: freenettunneling.sahanwickraramasinghe.tech
   client-fingerprint: '360'
   cipher: auto
-- alpn:
-  - h2
-  client-fingerprint: chrome
-  name: '[SG] 07-passionsu-su | C hos[ ] · 6bf74f'
-  network: ws
-  port: 2096
-  server: news.zoom.us
-  servername: specialforces.asia
-  tls: true
+- server: 104.17.70.206
+  port: 8443
   type: vless
-  uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
-  ws-opts:
-    headers:
-      Host: specialforces.asia
-    path: /
-  cipher: auto
-- alpn:
-  - h2
-  client-fingerprint: chrome
-  name: '[SG] 30-yy1588133 | C hos[ ] · 6bf74f'
-  network: ws
-  port: 2096
-  server: news.zoom.us
-  servername: specialforces.asia
-  tls: true
-  type: vless
-  uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
-  ws-opts:
-    headers:
-      Host: specialforces.asia
-    path: /
-  cipher: auto
-- name: '[SG] 32-0xradikal | SG | 3073F6 · 97b350'
-  server: news.zoom.us
-  port: 2096
-  type: vless
-  uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
+  uuid: bb92a111-892e-48a9-ab64-18e263edd643
   udp: true
   tls: true
-  servername: specialforces.asia
+  servername: freenettunneling.sahanwickraramasinghe.tech
+  client-fingerprint: '360'
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: freenettunneling.sahanwickraramasinghe.tech
+  name: '[SG] 28-hoooou | 新加坡22 | 机房 | 纯净度100.0% · 2d5d9b'
+  cipher: auto
+- server: 188.114.99.137
+  port: 2096
+  type: vless
+  uuid: 4574ff5c-01b6-4eb2-a32a-aaaef69a3d62
+  udp: true
+  tls: true
+  servername: freenettunneling.sahanwickraramasinghe.tech
   client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /
     headers:
-      Host: specialforces.asia
+      Host: freenettunneling.sahanwickraramasinghe.tech
+  name: '[SG] 28-hoooou | 新加坡26 | 机房 | 纯净度100.0% · 3a5d83'
   cipher: auto
 - server: 104.17.70.206
   port: 8443
@@ -3534,13 +3478,6 @@ proxies:
     path: /pages
     headers:
       Host: 8.222.172.146
-- name: '[SG] 12-nostalume | HYSTERIA2 · wzmwayne · a3fbb3'
-  type: hysteria2
-  server: zaobasg.890718.xyz
-  port: 16435
-  skip-cert-verify: true
-  sni: zaobasg.890718.xyz
-  password: dca14e9f-0501-4b65-b740-b801c09fd80c
 - name: '[SG] 14-peasoft | trojan-SG-... #1 · f6d438'
   network: ws
   password: ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f
@@ -5553,6 +5490,35 @@ proxies:
   alterId: '0'
   cipher: auto
   tls: false
+- name: '[SG] 32-0xradikal | SG | 67977E · ceec05'
+  server: 5.34.176.191
+  port: 443
+  type: vless
+  uuid: 31e35168-4ef3-48ac-adb8-fd001e021a3a
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: sg-cdn.xhttp.dev
+  reality-opts:
+    public-key: RHft3k9A1v9U-vt4m5NxZ7CR1tEZDx-IAXdpybHa4gE
+    short-id: 4640a2f00a8b7e07
+  client-fingerprint: firefox
+  network: tcp
+  cipher: auto
+- name: '[SG] 32-0xradikal | SG | C98BAD · 678c8f'
+  server: 138.2.100.146
+  port: 8443
+  type: vless
+  uuid: 4e45bb9e-df5c-430d-8204-d43b12ae528a
+  udp: true
+  tls: false
+  servername: 138.2.100.146
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 138.2.100.146
+  cipher: auto
 - name: '[SG] 32-0xradikal | SG | D53E8E · d259b4'
   server: rostov.forno-pizza.online
   port: 443
@@ -5701,16 +5667,6 @@ proxies:
     public-key: agjji_VYEZdv5rZ_Ltldpq3k5ANT75V10t8NugOe2w8
     short-id: ad6afa194ef87d66
   cipher: auto
-- name: '[SG] 39-lanzm | SG | 新加坡0750 · 534022'
-  server: 129.226.157.220
-  port: 59121
-  type: vmess
-  uuid: d9865d63-d95c-454b-ba07-8e88b838a801
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  tls: false
-  udp: true
 - name: '[SG] 39-lanzm | SG_speednode_0148 · 3edd62'
   server: 13.229.94.83
   port: 8443

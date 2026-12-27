@@ -1,11 +1,4 @@
 proxies:
-- name: '[US] 32-0xradikal | US | B655A3 · 32add1'
-  server: 45.43.206.9
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - name: '[US] 32-0xradikal | US | EF37E9 · 6714e9'
   server: 45.43.206.99
   port: 19999
@@ -74,6 +67,13 @@ proxies:
   server: 149.102.225.244
   type: ss
   udp: true
+- cipher: aes-256-gcm
+  name: '[US] 06-au1rxx | shadowsocks · 9b1bac'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 172.252.128.45
+  type: ss
+  udp: true
 - name: '[US] 11-f0rc3run | US · Las Vegas · Shadowsocks · | 046 · 547c0f'
   type: ss
   server: 82.102.31.114
@@ -88,6 +88,13 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- name: '[US] 12-nostalume | SS · au1rxx-clash · 9b1bac'
+  type: ss
+  server: 172.252.128.45
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: '[US] 39-lanzm | 1285 · 547c0f'
   server: 82.102.31.114
   port: 19999
@@ -130,13 +137,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[US] 12-nostalume | SS · au1rxx-clash · db633e'
-  type: ss
-  server: 172.252.128.9
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: '[US] 31-ghafas | 310 · b44163'
   type: ss
   server: 82.102.31.194
@@ -144,6 +144,17 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- name: '[US] 32-0xradikal | US | 511A77 · e0bd0c'
+  server: 188.208.51.8
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
 - name: '[US] 32-0xradikal | US | 76D7E8 · b91dc4'
   server: 172.252.128.36
   port: 19999
@@ -158,17 +169,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[US] 32-0xradikal | US | CDEF34 · e0bd0c'
-  server: 188.208.51.8
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
 - name: '[US] 39-lanzm | 203 · db633e'
   server: 172.252.128.9
   port: 19999
@@ -400,6 +400,12 @@ proxies:
   server: 169.197.142.83
   type: ss
   udp: true
+- name: '[US] 08-passionsu-su-2 | A+ mob · 9d56f6'
+  password: tta09q3b
+  port: 62000
+  server: 23.230.200.136
+  type: socks5
+  username: uqywawrz
 - name: '[US] 11-f0rc3run | US · Santa Clara · Shadowsocks · | 035 · b40dd9'
   type: ss
   server: 169.197.142.83
@@ -413,6 +419,18 @@ proxies:
   port: 62000
   username: uqywawrz
   password: tta09q3b
+- name: '[US] 12-nostalume | VMESS · au1rxx-clash · 79f724'
+  type: vmess
+  server: 172.252.128.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  udp: true
 - name: '[US] 38-billow001 | US | 09A285 · 4e927f'
   type: vmess
   server: 172.252.128.6
@@ -423,20 +441,3 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
-- name: '[US] 38-billow001 | US | E1C56F · 4f089d'
-  type: vmess
-  server: 79.110.53.2
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-- name: '[US] 39-lanzm | 622 · b40dd9'
-  server: 169.197.142.83
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true

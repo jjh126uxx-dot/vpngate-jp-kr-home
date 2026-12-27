@@ -1,24 +1,4 @@
 proxies:
-- name: '[AT] 03-nodesradar | Austria 01 · 243340'
-  type: ss
-  server: 152.53.1.57
-  port: 8388
-  cipher: chacha20-ietf-poly1305
-  password: AdawffFMHymlasRb0VOP3HFf7sTG5sJx
-  udp: true
-- name: '[AT] 04-haiwanai | 奥地利 01 · 243340'
-  type: ss
-  server: 152.53.1.57
-  port: 8388
-  cipher: chacha20-ietf-poly1305
-  password: AdawffFMHymlasRb0VOP3HFf7sTG5sJx
-  udp: true
-- cipher: chacha20-ietf-poly1305
-  name: '[AT] 07-passionsu-su | [ermaozi] ss-AT-1614... · 243340'
-  password: AdawffFMHymlasRb0VOP3HFf7sTG5sJx
-  port: 8388
-  server: 152.53.1.57
-  type: ss
 - name: '[AT] 11-f0rc3run | AT · Vienna · Shadowsocks · | 834 · 243340'
   type: ss
   server: 152.53.1.57
@@ -77,6 +57,20 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: AdawffFMHymlasRb0VOP3HFf7sTG5sJx
   udp: true
+- name: '[AT] 04-haiwanai | 奥地利 02 · 5f8bec'
+  type: vless
+  server: 82.110.60.16
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: random
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  flow: xtls-rprx-vision
+  cipher: auto
 - name: '[AT] 32-0xradikal | AT | EF4AB6 · e156e9'
   server: 82.110.60.7
   port: 52014
@@ -164,6 +158,22 @@ proxies:
   tls: true
   servername: ''
   skip-cert-verify: true
+- name: '[AT] 39-lanzm | AT | ABF4EF · e2ccbc'
+  server: 154.47.19.44
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  udp: true
+  sni: cloudflare.com
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  network: tcp
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  cipher: auto
 - name: '[AT] 32-0xradikal | AT | 813B8D · b27e78'
   server: 82.110.60.6
   port: 11371

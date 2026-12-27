@@ -16,13 +16,6 @@ proxies:
   password: 1671a252e2a97dc2bda4e515475931da
   skip-cert-verify: true
   sni: 132.226.226.189
-- name: '[KR] 12-nostalume | HYSTERIA2 · au1rxx-clash · af8319'
-  type: hysteria2
-  server: 132.226.226.189
-  port: 50160
-  skip-cert-verify: true
-  sni: www.bing.com,kr
-  password: 1671a252e2a97dc2bda4e515475931da
 - name: '[KR] 31-ghafas | 13 · a074d7'
   type: hysteria2
   server: 193.122.106.29
@@ -31,13 +24,6 @@ proxies:
   sni: hy2-kr.whuiy.xyz
   obfs: salamander
   obfs-password: C0DD7bgChaltqnh/T2az6ijM
-- name: '[KR] 12-nostalume | HYSTERIA2 · au1rxx-clash · df6809'
-  type: hysteria2
-  server: 132.226.226.189
-  port: 50160
-  skip-cert-verify: true
-  sni: 132.226.226.189%2ckr
-  password: 1671a252e2a97dc2bda4e515475931da
 - name: '[KR] 11-f0rc3run | KR · Seoul · Shadowsocks · | 290 · 91a14e'
   type: ss
   server: 141.164.37.134
@@ -45,6 +31,14 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- name: '[KR] 12-nostalume | VMESS · freeclashnode · dc279f'
+  type: vmess
+  server: 129.154.61.196
+  port: 800
+  uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
+  alterId: '0'
+  cipher: auto
+  network: raw
 - name: '[KR] 11-f0rc3run | KR · Seoul · Shadowsocks · | 276 · 6dd7c3'
   type: ss
   server: 141.164.54.56
@@ -52,6 +46,13 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- name: '[KR] 12-nostalume | SS · au1rxx-clash · 6dd7c3'
+  type: ss
+  server: 141.164.54.56
+  port: 19999
+  cipher: aes-256-gcm
+  udp: true
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: '[KR] 31-ghafas | 10 · 6dd7c3'
   type: ss
   server: 141.164.54.56
@@ -88,17 +89,17 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- name: '[KR] 12-nostalume | HYSTERIA2 · au1rxx-clash · a27e4c'
+  type: hysteria2
+  server: 132.226.226.189
+  port: 50160
+  skip-cert-verify: true
+  sni: www.bing.com%2ckr%2ckr
+  password: 1671a252e2a97dc2bda4e515475931da
 - name: '[KR] 32-0xradikal | KR | 6FE00B · 132036'
   server: 158.247.239.153
   port: 19999
   type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[KR] 39-lanzm | KR | 6FE00B · 132036'
-  type: ss
-  server: 158.247.239.153
-  port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
@@ -112,13 +113,6 @@ proxies:
   ws-opts:
     path: /
   cipher: auto
-- name: '[KR] 32-0xradikal | KR | 9616D8 · 5a169d'
-  server: 141.164.34.105
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - name: '[KR] 04-haiwanai | 韩国 01 · 5376a0'
   type: vless
   server: 152.69.226.63
@@ -143,6 +137,20 @@ proxies:
     path: /cctv13.m3u8
     headers:
       Host: kr02.a0a.xyz
+- name: '[KR] 32-0xradikal | KR | 168118 · 71b0e4'
+  server: 217.142.138.61
+  port: 80
+  type: vmess
+  uuid: ac1b933d-afff-4487-93ef-f57130a55dff
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: false
+  network: http
+  http-opts:
+    method: GET
+    path:
+    - /
 - name: '[KR] 38-billow001 | KR | 77F675 · 263f7f'
   type: vmess
   server: 141.164.37.134
@@ -287,6 +295,14 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
+- name: '[KR] 12-nostalume | VLESS · au1rxx-clash · 78b211'
+  type: vless
+  server: 152.69.226.63
+  port: 25555
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+  network: ws
+  udp: true
+  cipher: auto
 - name: '[KR] 07-passionsu-su | [ermaozi] vless-KR-1... · d57d7e'
   network: ws
   port: 25555
@@ -415,17 +431,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[KR] 32-0xradikal | KR | 30C2DD · 0a2ef6'
-  server: 129.154.61.196
-  port: 800
-  type: vmess
-  uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: false
-  servername: 129.154.61.196
-  network: tcp
 - name: '[KR] 31-ghafas | 韩国 · 9d20b2'
   type: vless
   server: 158.247.239.153
@@ -455,18 +460,6 @@ proxies:
   client-fingerprint: random
   network: tcp
   cipher: auto
-- name: '[KR] 12-nostalume | VMESS · wzmwayne · a8bdee'
-  type: vmess
-  server: 158.247.233.85
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  udp: true
 - name: '[KR] 32-0xradikal | KR | 93C4EA · 51aad7'
   server: 141.164.54.56
   port: 1270
@@ -492,14 +485,6 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: random
   network: tcp
-  cipher: auto
-- name: '[KR] 12-nostalume | VLESS · au1rxx-clash · 78b211'
-  type: vless
-  server: 152.69.226.63
-  port: 25555
-  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
-  network: ws
-  udp: true
   cipher: auto
 - name: '[KR] 32-0xradikal | KR | 5C22韩国 · 21e9f9'
   server: 141.164.54.56
@@ -537,7 +522,7 @@ proxies:
   tls: true
   servername: ''
   skip-cert-verify: true
-- name: '[KR] 12-nostalume | VMESS · radikal · a9496e'
+- name: '[KR] 12-nostalume | VMESS · au1rxx-v2ray · a9496e'
   type: vmess
   server: 158.247.239.153
   port: 1270
@@ -558,21 +543,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[KR] 32-0xradikal | KR | 3B631B · fafb2b'
-  server: 141.164.37.134
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: random
-  network: tcp
-  cipher: auto
 - name: '[KR] 32-0xradikal | KR | B7179B · dccf64'
   server: 141.164.54.56
   port: 52014
@@ -652,3 +622,15 @@ proxies:
   type: socks5
   server: 183.106.215.208
   port: 1080
+- name: '[KR] 12-nostalume | SOCKS5 · wzmwayne · fc3cc7'
+  type: socks5
+  server: 183.106.215.208
+  port: 1080
+- port: 1080
+  server: 183.106.215.208
+  type: socks5
+  name: '[KR] 17-anaer | KR - zhuhai.uk 02 · fc3cc7'
+- name: '[KR] 20-kooker | KR_1 · fc3cc7'
+  port: 1080
+  server: 183.106.215.208
+  type: socks5

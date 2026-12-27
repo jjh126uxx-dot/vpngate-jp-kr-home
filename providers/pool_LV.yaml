@@ -1,4 +1,64 @@
 proxies:
+- name: '[LV] 31-ghafas | 拉脱维亚 · 085d0d'
+  type: vless
+  server: 195.123.213.218
+  port: 443
+  uuid: d59ebc9b-7dbb-4794-a033-c6688b986d70
+  network: tcp
+  tls: true
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: yPYdZ8v0Sq9aIWHXPQHzmYPLCCJEc4AHFC5FJrNzKSw
+    short-id: 3893b2c91ed5b2e3
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[LV] 31-ghafas | 拉脱维亚 · 437e4d'
+  type: vless
+  server: 195.123.208.230
+  port: 443
+  uuid: 703403ba-a2e8-48b4-9bb2-1afaa39694a6
+  network: tcp
+  tls: true
+  servername: www.ubuntu.com
+  reality-opts:
+    public-key: AeXSoF7BJ5RmBfZ7VMvR1RbjFMDTR4cflSTTEiis5WM
+    short-id: 0487227ce0c90d69
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  cipher: auto
+- type: vless
+  name: '[LV] 36-yugezhang27 | 拉脱维亚_youtube@资源分享师_164 · b789df'
+  server: 195.123.208.230
+  port: 443
+  uuid: 703403ba-a2e8-48b4-9bb2-1afaa39694a6
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.ubuntu.com
+  sni: www.ubuntu.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: AeXSoF7BJ5RmBfZ7VMvR1RbjFMDTR4cflSTTEiis5WM
+    short-id: 0487227ce0c90d69
+  cipher: auto
+- type: vless
+  name: '[LV] 36-yugezhang27 | 拉脱维亚_youtube@资源分享师_78 · b789df'
+  server: 195.123.208.230
+  port: 443
+  uuid: 703403ba-a2e8-48b4-9bb2-1afaa39694a6
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.ubuntu.com
+  sni: www.ubuntu.com
+  skip-cert-verify: false
+  reality-opts:
+    public-key: AeXSoF7BJ5RmBfZ7VMvR1RbjFMDTR4cflSTTEiis5WM
+    short-id: 0487227ce0c90d69
+  client-fingerprint: chrome
+  cipher: auto
 - encryption: none
   network: tcp
   packet-encoding: xudp
@@ -29,21 +89,6 @@ proxies:
   port: 443
   password: 1e66c28d-0132-43a2-9cd7-713bce32aed7
   sni: media.embrofree.org
-- name: '[LV] 32-0xradikal | LV | 4721A3 · 6e0700'
-  server: 177.3.211.2
-  port: 7443
-  type: vless
-  uuid: 347538df-ce1a-4e17-9229-cc487a7a5161
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: twitch.tv
-  reality-opts:
-    public-key: kzhPwgKmXTIwn9kd3tMnqYnfUAVGmybuXgkRFktcrjE
-    short-id: 2eed55aa231b90bd
-  client-fingerprint: firefox
-  network: tcp
-  cipher: auto
 - name: '[LV] 32-0xradikal | LV | 9B527B · 11ef56'
   server: 31.58.46.81
   port: 8443

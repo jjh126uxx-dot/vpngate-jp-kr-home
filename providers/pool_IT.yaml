@@ -1,19 +1,4 @@
 proxies:
-- name: '[IT] 21-auuuu4 | CAP-01 static · 6a5bb2'
-  type: hysteria2
-  server: 57.131.38.163
-  port: 8444
-  password: capadm7792ee98:F0N5vY8ihGmvjBd8hEKJcuEt
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: XeOkp8byYwmJn2rw
-- cipher: aes-256-gcm
-  name: '[IT] 30-yy1588133 | ss-IT-1625... · 686d03'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.101
-  type: ss
 - name: '[IT] 32-0xradikal | IT | 8B9F9D · 670e96'
   server: 202.50.253.54
   port: 19999
@@ -77,6 +62,13 @@ proxies:
 - name: '[IT] 03-nodesradar | Italy 21 · 4034c4'
   type: ss
   server: 202.50.253.72
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[IT] 04-haiwanai | 意大利 06 · 24e8f8'
+  type: ss
+  server: 202.50.253.90
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -197,7 +189,7 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[IT] 04-haiwanai | 意大利 05 · 2bedf3'
+- name: '[IT] 04-haiwanai | 意大利 02 · 2bedf3'
   type: ss
   server: 202.50.253.119
   port: 19999
@@ -279,6 +271,13 @@ proxies:
   port: 19999
   server: 202.50.253.119
   type: ss
+- name: '[IT] 32-0xradikal | IT | D2083D · 2bedf3'
+  server: 202.50.253.119
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 - cipher: aes-256-gcm
   name: '[IT] 38-billow001 | ss-IT-1625... #1 · 2bedf3'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -437,7 +436,7 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[IT] 04-haiwanai | 意大利 04 · a68a29'
+- name: '[IT] 04-haiwanai | 意大利 05 · a68a29'
   type: ss
   server: 202.50.253.63
   port: 19999
@@ -988,13 +987,6 @@ proxies:
   udp: true
   tls: false
   skip-cert-verify: false
-- name: '[IT] 12-nostalume | SS · clashstair · f7df1a'
-  type: ss
-  server: 202.50.253.65
-  port: 19999
-  cipher: aes-256-gcm
-  udp: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: '[IT] 39-lanzm | 2076 · f7df1a'
   server: 202.50.253.65
   port: 19999
@@ -1155,7 +1147,7 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[IT] 04-haiwanai | 意大利 03 · efa006'
+- name: '[IT] 04-haiwanai | 意大利 01 · efa006'
   type: ss
   server: 202.50.253.81
   port: 19999
@@ -1327,6 +1319,13 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
+- name: '[IT] 32-0xradikal | IT | A44819 · 4f585b'
+  server: 202.50.253.2
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 - name: '[IT] 03-nodesradar | Italy 22 · f950c0'
   type: ss
   server: 202.50.253.29
@@ -1434,6 +1433,17 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
+- name: '[IT] 32-0xradikal | IT | 1AEBC7 · c2e8a2'
+  server: 185.164.175.78
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
 - name: '[IT] 38-billow001 | IT | 0E3522 · d4586f'
   type: vmess
   server: 185.164.175.33
@@ -1499,20 +1509,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[IT] 12-nostalume | VLESS · clashstair · eb29db'
-  type: vless
-  server: 202.50.253.70
-  port: 52014
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  client-fingerprint: random
-  servername: cloudflare.com
-  cipher: auto
 - name: '[IT] 11-f0rc3run | IT · Milan · Vmess · | 730 · 209595'
   type: vmess
   server: 81.22.36.8
@@ -1542,20 +1538,6 @@ proxies:
   tls: true
   servername: ''
   skip-cert-verify: true
-- name: '[IT] 12-nostalume | VLESS · clashstair · 8fb66c'
-  type: vless
-  server: 202.50.253.97
-  port: 52014
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  client-fingerprint: random
-  servername: cloudflare.com
-  cipher: auto
 - name: '[IT] 38-billow001 | 意大利 010 · b93b7b'
   type: vmess
   network: tcp
@@ -1645,6 +1627,17 @@ proxies:
   tls: true
   servername: ''
   skip-cert-verify: true
+- name: '[IT] 12-nostalume | VMESS · clashstair · d24bd3'
+  type: vmess
+  server: 202.50.253.69
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
 - alterId: '0'
   cipher: auto
   name: '[IT] 14-peasoft | 意大利 | ITA · d24bd3'
@@ -1722,6 +1715,26 @@ proxies:
   servername: xmfhlpy.com
   sni: xmfhlpy.com
   skip-cert-verify: false
+- name: '[IT] 12-nostalume | VMESS · clashstair · 65337a'
+  type: vmess
+  server: 202.50.253.69
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: '[IT] 12-nostalume | VMESS · clashstair · 65337a (2)'
+  type: vmess
+  server: 202.50.253.69
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
 - name: '[IT] 12-nostalume | VMESS · jichangx · 65337a'
   type: vmess
   server: 202.50.253.69
@@ -1783,16 +1796,6 @@ proxies:
   tls: true
   servername: ''
   skip-cert-verify: true
-- name: '[IT] 12-nostalume | VMESS · radikal · 84ca53'
-  type: vmess
-  server: 202.50.253.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
 - name: '[IT] 32-0xradikal | IT | B8C550 · 84ca53'
   server: 202.50.253.6
   port: 11371
@@ -1839,7 +1842,7 @@ proxies:
   client-fingerprint: random
   network: tcp
   cipher: auto
-- name: '[IT] 04-haiwanai | 意大利 07 · 47b5c4'
+- name: '[IT] 04-haiwanai | 意大利 04 · 47b5c4'
   type: vmess
   server: 202.50.253.69
   port: 11371
@@ -1858,15 +1861,16 @@ proxies:
   tls: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: '[IT] 12-nostalume | VMESS · wzmwayne · 47b5c4'
+- name: '[IT] 12-nostalume | VMESS · clashstair · 47b5c4'
   type: vmess
   server: 202.50.253.69
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
-  servername: xmfhlpy.com
+  udp: true
   tls: true
+  servername: xmfhlpy.com
 - name: '[IT] 31-ghafas | 意大利 · 47b5c4'
   type: vmess
   server: 202.50.253.69
@@ -2008,6 +2012,21 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: random
+  network: tcp
+  cipher: auto
+- name: '[IT] 32-0xradikal | IT | 635C47 · a58e43'
+  server: 202.50.253.124
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: firefox
   network: tcp
   cipher: auto
 - name: '[IT] 32-0xradikal | IT | 7E215E · af2671'
