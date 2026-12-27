@@ -1,11 +1,10 @@
 proxies:
 - port: 443
-  server: 154.26.139.24
+  server: 51.15.24.45
   skip-cert-verify: true
   tls: true
   type: http
-  udp: true
-  name: '[SG] 28-hoooou | 新加坡06 | 机房 | 纯净度99.9% · 1111fa'
+  name: '[NL] 28-hoooou | 荷兰18 | 机房 | 纯净度99.7% · 099d59'
 - type: vless
   server: 164.138.2.35
   port: 8443
@@ -19,7 +18,7 @@ proxies:
   reality-opts:
     public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
     short-id: 6ba85179e30d4fc2
-  name: '[FR] 28-hoooou | 法国03 | 机房 | 纯净度99.6% · 11c262'
+  name: '[FR] 28-hoooou | 法国02 | 机房 | 纯净度99.6% · 11c262'
 - port: 19362
   server: 51.159.225.197
   skip-cert-verify: true
@@ -27,7 +26,21 @@ proxies:
   tls: true
   type: http
   udp: true
-  name: '[NL] 28-hoooou | 荷兰01 | 未知 | 纯净度未知 · 1202c8'
+  name: '[NL] 28-hoooou | 荷兰01 | 机房 | 纯净度100.0% · 1202c8'
+- server: 79.108.164.182
+  port: 443
+  type: vless
+  uuid: 12f2c5df-affe-48f1-bd49-614288282dd1
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: swe.srv.hiddenmedia.pw
+  reality-opts:
+    public-key: T-qDypPpfavzWteKpx1KjpW1USCjkBvNc6mzpRglw00
+    short-id: e496f788cd4b7402
+  client-fingerprint: chrome
+  network: tcp
+  name: '[SE] 28-hoooou | 瑞典02 | 机房 | 纯净度100.0% · 1221b9'
 - server: 178.83.209.160
   port: 52014
   type: vless
@@ -48,7 +61,47 @@ proxies:
   tls: true
   type: http
   udp: true
-  name: '[NL] 28-hoooou | 荷兰06 | 未知 | 纯净度未知 · 16421a'
+  name: '[NL] 28-hoooou | 荷兰05 | 机房 | 纯净度97.1% · 16421a'
+- server: 104.17.70.206
+  port: 8443
+  type: vless
+  uuid: bb92a111-892e-48a9-ab64-18e263edd643
+  udp: true
+  tls: true
+  servername: freenettunneling.sahanwickraramasinghe.tech
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
+    headers:
+      Host: freenettunneling.sahanwickraramasinghe.tech
+  name: '[SG] 28-hoooou | 新加坡21 | 机房 | 纯净度100.0% · 171d94'
+- encryption: none
+  network: ws
+  port: 443
+  server: 104.21.236.255
+  sub_tag: B004-260618
+  tls: true
+  type: vless
+  udp: true
+  uuid: fa8bf33c-5684-499d-a793-83cadaa213c5
+  ws-opts:
+    headers:
+      Host: dkt9xnol9qmo.k67412042.workers.dev
+      User-Agent: Mozilla/5.0 (Linux; Android 6.0; CAM-L21 Build/HUAWEICAM-L21; wv)
+        AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/62.0.3202.84 Mobile
+        Safari/537.36
+    path: /stream/NV_CORE/83cadaa213c5
+  xudp: true
+  packet-encoding: xudp
+  servername: dkt9xnol9qmo.k67412042.workers.dev
+  name: '[SG] 28-hoooou | 新加坡23 | 未知 | 纯净度未知 · 180812'
+- password: VvUAFi2E
+  port: 62000
+  server: 72.57.228.30
+  type: socks5
+  username: UBXich0K
+  name: '[MX] 28-hoooou | MX04 | 机房 | 纯净度100.0% · 192009'
 - type: http
   server: 154.26.139.24
   port: 443
@@ -57,14 +110,21 @@ proxies:
   tls: true
   sni: 154.26.139.24
   skip-cert-verify: true
-  name: '[SG] 28-hoooou | 新加坡12 | 机房 | 纯净度99.9% · 193744'
+  name: '[SG] 28-hoooou | 新加坡18 | 机房 | 纯净度99.9% · 193744'
+- cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 64.204.147.90
+  type: ss
+  udp: true
+  name: '[DE] 28-hoooou | 德国20 | 机房 | 纯净度95.3% · 1b1cc1'
 - type: http
   server: 84.17.47.126
   port: 9002
   tls: true
   sni: 84.17.47.126
   skip-cert-verify: true
-  name: '[NL] 28-hoooou | 荷兰11 | 机房 | 纯净度97.3% · 1b9ed6'
+  name: '[NL] 28-hoooou | 荷兰14 | 机房 | 纯净度97.3% · 1b9ed6'
 - server: 2.27.197.1
   port: 443
   type: vless
@@ -77,28 +137,50 @@ proxies:
     short-id: db04ce8bdb8900f1
   client-fingerprint: firefox
   network: tcp
-  name: '[US] 28-hoooou | 美国08 | 机房 | 纯净度99.6% · 1d09e9'
-- server: 92.246.136.77
-  port: 9544
+  name: '[US] 28-hoooou | 美国12 | 机房 | 纯净度99.6% · 1d09e9'
+- server: 138.124.78.116
+  port: 8444
   type: vless
   uuid: c3b671ab-3673-4ec9-9a98-e027401c8e08
   udp: true
   tls: true
-  servername: at.crovani.com
+  servername: ger.crovani.com
   reality-opts:
     public-key: 00OTJZ6FoqHVoluWjZHLDrD_BOcV-RVJd_KWfW98lmo
-    short-id: ''
+    short-id: d49c146bda2b5eb1
   client-fingerprint: firefox
   network: grpc
   grpc-opts:
     grpc-service-name: grpcsvc
-  name: '[AT] 28-hoooou | 奥地利01 | 未知 | 纯净度未知 · 1d4bad'
-- type: http
-  server: 154.26.138.157
+  name: '[FR] 28-hoooou | 法国06 | 机房 | 纯净度100.0% · 1dec3a'
+- server: 185.235.137.80
   port: 443
+  type: vless
+  uuid: 06a3a1e6-5ab7-425c-8e25-15a7845dc59a
+  udp: true
   tls: true
-  skip-cert-verify: true
-  name: '[SG] 28-hoooou | 新加坡03 | 机房 | 纯净度99.9% · 1fdea5'
+  flow: xtls-rprx-vision
+  servername: de9.hagrid-connected.com
+  client-fingerprint: firefox
+  network: tcp
+  name: '[DE] 28-hoooou | 德国13 | 机房 | 纯净度100.0% · 229caf'
+- server: r8.pythonmakemigreat.wiki
+  port: 8443
+  type: vless
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  tls: true
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+  servername: cdn.study.golangwikito.cfd
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: cdn.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  udp: true
+  name: '[SE] 28-hoooou | 瑞典05 | 机房 | 纯净度100.0% · 243aee'
 - type: vmess
   network: tcp
   server: 64.204.147.53
@@ -109,38 +191,14 @@ proxies:
   alterId: '0'
   cipher: auto
   delay: 2946
-  name: '[DE] 28-hoooou | 德国12 | 未知 | 纯净度未知 · 268b6f'
-- password: e4b72b531a2d10900519
-  port: 443
-  server: 82.196.9.7
-  skip-cert-verify: true
-  sub_tag: K001-260618
-  tls: true
-  type: http
-  username: testuser1
-  udp: true
-  name: '[NL] 28-hoooou | 荷兰13 | 机房 | 纯净度99.9% · 26cca4'
+  name: '[DE] 28-hoooou | 德国02 | 机房 | 纯净度95.3% · 268b6f'
 - port: 9002
   server: 84.17.47.150
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
-  name: '[NL] 28-hoooou | 荷兰02 | 机房 | 纯净度97.3% · 2a1df5'
-- port: 443
-  server: 185.250.38.137
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  name: '[SG] 28-hoooou | 新加坡10 | 机房 | 纯净度99.6% · 2a5d4e'
-- port: 443
-  server: 154.26.138.249
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  name: '[SG] 28-hoooou | 新加坡05 | 机房 | 纯净度99.9% · 2b20e7'
+  name: '[NL] 28-hoooou | 荷兰16 | 机房 | 纯净度97.3% · 2a1df5'
 - server: 132.243.65.220
   port: 8443
   type: vless
@@ -154,7 +212,7 @@ proxies:
     path: /connect
     host: ee3.relayhub.icu
     mode: packet-up
-  name: '[EE] 28-hoooou | 爱沙尼亚04 | 机房 | 纯净度100.0% · 2db144'
+  name: '[EE] 28-hoooou | 爱沙尼亚03 | 机房 | 纯净度100.0% · 2db144'
 - port: 9002
   server: 84.17.47.150
   skip-cert-verify: true
@@ -163,7 +221,7 @@ proxies:
   tls: true
   type: http
   udp: true
-  name: '[NL] 28-hoooou | 荷兰04 | 机房 | 纯净度97.3% · 2f6c6a'
+  name: '[NL] 28-hoooou | 荷兰06 | 机房 | 纯净度97.3% · 2f6c6a'
 - password: e4b72b531a2d10900519
   port: 443
   server: 162.243.146.243
@@ -172,7 +230,7 @@ proxies:
   type: http
   udp: true
   username: testuser1
-  name: '[US] 28-hoooou | 美国12 | 机房 | 纯净度99.3% · 322e78'
+  name: '[US] 28-hoooou | 美国13 | 机房 | 纯净度99.3% · 322e78'
 - server: 138.124.242.87
   port: 10444
   type: vless
@@ -185,14 +243,23 @@ proxies:
   grpc-opts:
     grpc-service-name: api.v0e5d
   name: '[CH] 28-hoooou | 瑞士02 | 机房 | 纯净度100.0% · 383b7f'
-- type: http
-  server: 159.69.94.125
+- password: 'null'
   port: 443
+  server: 159.69.94.125
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
   username: 'null'
-  password: 'null'
+  x-toolall-mihomo: true
+  name: '[DE] 28-hoooou | 德国28 | 机房 | 纯净度100.0% · 388f86'
+- type: http
+  server: 51.158.243.91
+  port: 443
   tls: true
   skip-cert-verify: true
-  name: '[DE] 28-hoooou | 德国07 | 机房 | 纯净度100.0% · 388f86'
+  name: '[NL] 28-hoooou | 荷兰19 | 机房 | 纯净度99.7% · 3a0f0e'
 - server: 64.204.147.69
   port: 11371
   type: vmess
@@ -203,21 +270,65 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-  name: '[DE] 28-hoooou | 德国17 | 未知 | 纯净度未知 · 3b411d'
-- port: 443
-  server: 154.26.138.166
+  name: '[DE] 28-hoooou | 德国12 | 机房 | 纯净度95.3% · 3b411d'
+- server: 132.243.221.139
+  port: 8443
+  type: vless
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  udp: true
+  tls: true
+  servername: nl2.relaysurf.icu
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /connect
+    host: nl2.relaysurf.icu
+    mode: packet-up
+  name: '[AE] 28-hoooou | 阿拉伯联合酋长国12 | 机房 | 纯净度99.2% · 3df125'
+- server: 82.41.188.145
+  port: 443
+  type: vless
+  uuid: d667b167-9fb1-46b9-a1fc-0893028bc8da
+  udp: true
+  tls: true
+  servername: 5852aax.pl7.fernpath.top
+  reality-opts:
+    public-key: H4v527IkwSBPHiYJ_X4MNt6hBM4OZ1PF8WYoX_9GEQ8
+    short-id: c03a3603d7c73b68
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /6f05d6ead046
+    host: 5852aax.pl7.fernpath.top
+    mode: auto
+  name: '[PL] 28-hoooou | 波兰05 | 机房 | 纯净度100.0% · 43e4d8'
+- server: r7.pythonmakemigreat.wiki
+  port: 8443
+  type: vless
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  udp: true
+  tls: true
+  servername: cdn.study.golangwikito.cfd
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+    short-id: 40a4b9403abe554c
+  client-fingerprint: edge
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: cdn.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  name: '[SE] 28-hoooou | 瑞典22 | 机房 | 纯净度98.8% · 4650ed'
+- password: e4b72b531a2d10900519
+  port: 443
+  server: 167.172.172.190
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
-  name: '[SG] 28-hoooou | 新加坡13 | 机房 | 纯净度99.9% · 3d0849'
-- port: 443
-  server: 154.26.139.14
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  name: '[SG] 28-hoooou | 新加坡07 | 机房 | 纯净度99.9% · 3e0e27'
+  username: testuser1
+  name: '[DE] 28-hoooou | 德国23 | 机房 | 纯净度98.8% · 465b77'
 - type: anytls
   server: us014.fjolskylduoryggisverndar.com
   port: 443
@@ -225,7 +336,20 @@ proxies:
   udp: true
   sni: us014.fjolskylduoryggisverndar.com
   skip-cert-verify: true
-  name: '[US] 28-hoooou | 美国01 | 机房 | 纯净度99.3% · 4b4aba'
+  name: '[US] 28-hoooou | 美国03 | 机房 | 纯净度99.3% · 4b4aba'
+- alterId: '0'
+  cipher: auto
+  network: tcp
+  port: 1270
+  server: 64.204.147.161
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  name: '[DE] 28-hoooou | 德国34 | 机房 | 纯净度95.3% · 4c6c18'
 - server: 64.204.147.89
   port: 1270
   type: vmess
@@ -236,31 +360,52 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-  name: '[DE] 28-hoooou | 德国09 | 未知 | 纯净度未知 · 4c9f9b'
+  name: '[DE] 28-hoooou | 德国03 | 机房 | 纯净度95.3% · 4c9f9b'
 - password: KsPAxZGn
   port: 42000
   server: 94.194.166.52
   skip-cert-verify: true
   sub_tag: B007-260618
   type: socks5
-  username: userLRgK
   udp: true
-  name: '[MX] 28-hoooou | MX02 | 未知 | 纯净度未知 · 4d06c3'
-- type: socks5
-  server: 2.26.204.46
-  port: 31003
-  username: socks
-  password: pLBgZ2mOWDopvTI6CUWu5ZkI
-  name: '[HK] 28-hoooou | 香港09 | 未知 | 纯净度未知 · 4d92df'
-- type: http
-  server: 51.159.225.197
+  username: userLRgK
+  x-toolall-mihomo: true
+  name: '[MX] 28-hoooou | MX02 | 机房 | 纯净度99.9% · 4d06c3'
+- password: 'null'
   port: 19362
-  username: 'null'
-  password: 'null'
-  tls: true
-  sni: 51.159.225.197
+  server: 51.159.225.197
   skip-cert-verify: true
-  name: '[NL] 28-hoooou | 荷兰14 | 未知 | 纯净度未知 · 4fc518'
+  sni: 51.159.225.197
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  username: 'null'
+  udp: true
+  name: '[NL] 28-hoooou | 荷兰02 | 机房 | 纯净度100.0% · 4fc518'
+- server: 201.24.113.15
+  port: 7443
+  type: vless
+  uuid: 69d4ab17-6127-4dd2-a5da-b583f29c1993
+  udp: true
+  tls: true
+  servername: rockdash113.argonaft2.online
+  network: ws
+  ws-opts:
+    path: /api
+    headers:
+      Host: rockdash113.argonaft2.online
+  name: '[IT] 28-hoooou | 意大利02 | 机房 | 纯净度100.0% · 50705f'
+- server: 64.204.147.69
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
+  name: '[DE] 28-hoooou | 德国14 | 机房 | 纯净度95.3% · 50a4d5'
 - password: ''
   port: 9002
   server: 84.17.47.124
@@ -270,7 +415,24 @@ proxies:
   type: http
   username: ''
   udp: true
-  name: '[NL] 28-hoooou | 荷兰12 | 未知 | 纯净度未知 · 524e9c'
+  name: '[NL] 28-hoooou | 荷兰04 | 机房 | 纯净度97.1% · 524e9c'
+- encryption: none
+  network: ws
+  port: 443
+  server: 37.120.188.7
+  type: vless
+  udp: true
+  uuid: 64e6830d-b8f2-47bf-9cf2-3145daa7d4ff
+  ws-opts:
+    early-data-header-name: Sec-WebSocket-Protocol
+    headers:
+      Host: 37.120.188.7
+      User-Agent: Mozilla/5.0 (Linux; Android 7.0; SM-J710F Build/NRD90M) AppleWebKit/537.36
+        (KHTML, like Gecko) Chrome/62.0.3202.84 Mobile Safari/537.36
+    max-early-data: 2560
+    path: /
+  xudp: true
+  name: '[DE] 28-hoooou | 德国21 | 机房 | 纯净度100.0% · 5323d7'
 - alterId: '0'
   cipher: auto
   port: 1270
@@ -281,7 +443,7 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  name: '[DE] 28-hoooou | 德国16 | 未知 | 纯净度未知 · 58586b'
+  name: '[DE] 28-hoooou | 德国11 | 机房 | 纯净度95.3% · 58586b'
 - server: 64.204.147.161
   port: 1270
   type: vmess
@@ -292,7 +454,48 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-  name: '[DE] 28-hoooou | 德国01 | 未知 | 纯净度未知 · 5b0552'
+  name: '[DE] 28-hoooou | 德国18 | 机房 | 纯净度95.3% · 5b0552'
+- server: 18.160.218.56
+  port: 443
+  type: vless
+  uuid: 17199980-6251-4e11-9e61-878a238b43d7
+  udp: true
+  tls: true
+  servername: d76eob7wpy03j.cloudfront.net
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /vless
+    headers:
+      Host: d76eob7wpy03j.cloudfront.net
+  name: '[US] 28-hoooou | 美国14 | 机房 | 纯净度99.9% · 5e8ba3'
+- server: aisplay.ais.co.th
+  port: 80
+  type: vless
+  uuid: 376a3c7f-f765-403d-ab16-b8ff7fed1f1a
+  udp: true
+  tls: false
+  servername: d37bawnvqx75hf.cloudfront.net
+  network: ws
+  ws-opts:
+    path: /yay
+    headers:
+      Host: d37bawnvqx75hf.cloudfront.net
+  name: '[TH] 28-hoooou | 泰国01 | 机房 | 纯净度100.0% · 65f315'
+- server: 104.17.148.22
+  port: 8443
+  type: vless
+  uuid: 06f8e342-d637-490e-9cb4-f47e2a53563e
+  udp: true
+  tls: true
+  servername: tr63.msi-tech.ir
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: tr63.msi-tech.ir
+  name: '[TR] 28-hoooou | 土耳其02 | 机房 | 纯净度100.0% · 66b5e9'
 - server: aisplay.ais.co.th
   port: 80
   type: vless
@@ -306,20 +509,27 @@ proxies:
     headers:
       Host: ds6fb3q8fg3nh.cloudfront.net
   name: '[TH] 28-hoooou | 泰国02 | 机房 | 纯净度100.0% · 6a38e1'
-- server: 188.114.99.137
-  port: 2083
+- port: 8443
+  server: 77.221.136.60
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: '[SE] 28-hoooou | 瑞典06 | 机房 | 纯净度100.0% · 6bf971'
+- server: 87.82.61.52
+  port: 52014
   type: vless
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
   tls: true
-  servername: site.check-looks.space
-  client-fingerprint: qq
-  network: ws
-  ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2048
-    headers:
-      Host: site.check-looks.space
-  name: '[DE] 28-hoooou | 德国19 | 机房 | 纯净度100.0% · 6a8f1f'
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: random
+  network: tcp
+  name: '[GB] 28-hoooou | 英国05 | 未知 | 纯净度98.8% · 6d88ef'
 - alterId: '0'
   cipher: auto
   port: 1270
@@ -330,24 +540,22 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  name: '[DE] 28-hoooou | 德国10 | 未知 | 纯净度未知 · 6e1762'
-- password: e4b72b531a2d10900519
-  port: 443
+  name: '[DE] 28-hoooou | 德国09 | 机房 | 纯净度95.3% · 6e1762'
+- type: http
   server: 82.196.9.7
-  sni: 52c40907.acsnet.co
-  sub_tag: R002-260618
-  tls: true
-  type: http
+  port: 443
   username: testuser1
-  udp: true
-  name: '[NL] 28-hoooou | 荷兰18 | 机房 | 纯净度99.9% · 6e7949'
+  password: e4b72b531a2d10900519
+  tls: true
+  sni: 52c40907.acsnet.co
+  name: '[NL] 28-hoooou | 荷兰17 | 机房 | 纯净度99.9% · 6e7949'
 - server: 64.204.147.216
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-  name: '[DE] 28-hoooou | 德国14 | 未知 | 纯净度未知 · 70edc9'
+  name: '[DE] 28-hoooou | 德国16 | 机房 | 纯净度95.3% · 70edc9'
 - password: VvUAFi2E
   port: 62000
   server: 72.57.228.30
@@ -356,68 +564,70 @@ proxies:
   type: socks5
   username: UBXich0K
   udp: true
-  name: '[MX] 28-hoooou | MX01 | 机房 | 纯净度100.0% · 71d83b'
-- type: http
-  server: 154.26.138.248
+  name: '[MX] 28-hoooou | MX03 | 机房 | 纯净度100.0% · 71d83b'
+- alpn:
+  - http/1.1
+  encryption: none
+  network: ws
   port: 443
+  server: 188.114.98.0
+  sub_tag: B004-260618
   tls: true
-  skip-cert-verify: true
-  name: '[SG] 28-hoooou | 新加坡04 | 机房 | 纯净度99.9% · 72e2bb'
+  type: vless
+  udp: true
+  uuid: fa8bf33c-5684-499d-a793-83cadaa213c5
+  ws-opts:
+    headers:
+      Host: dkt9xnol9qmo.k67412042.workers.dev
+      User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like
+        Gecko) Chrome/44.0.2403.157 Safari/537.36
+    path: /stream/NV_CORE/83cadaa213c5
+  xudp: true
+  packet-encoding: xudp
+  servername: dkt9xnol9qmo.k67412042.workers.dev
+  name: '[SG] 28-hoooou | 新加坡16 | 未知 | 纯净度未知 · 73b5a9'
 - port: 443
   server: 23.133.176.14
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
-  name: '[US] 28-hoooou | 美国03 | 机房 | 纯净度100.0% · 779bb0'
-- server: 23.108.41.72
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-  name: '[US] 28-hoooou | 美国07 | 机房 | 纯净度99.6% · 7add72'
-- server: 191.217.244.170
-  port: 443
-  type: vless
-  uuid: 0ddc8954-b7ea-4f61-8a4e-56d6341fcd41
-  udp: true
+  name: '[US] 28-hoooou | 美国01 | 机房 | 纯净度100.0% · 779bb0'
+- client-fingerprint: chrome
+  network: ws
+  port: 7443
+  server: 201.24.113.15
+  servername: rockdash113.argonaft2.online
   tls: true
-  flow: xtls-rprx-vision
-  servername: m.lyard.ru
-  reality-opts:
-    public-key: x56un-2RMDIwXT8_D2qiMCyV-IZ7s-nFAf7sinOL2ko
-    short-id: 49ba45948553221f
-  client-fingerprint: firefox
-  network: tcp
-  name: '[US] 28-hoooou | 美国04 | 机房 | 纯净度100.0% · 7c1bdd'
-- client-fingerprint: firefox
-  network: xhttp
+  type: vless
+  udp: true
+  uuid: 69d4ab17-6127-4dd2-a5da-b583f29c1993
+  ws-opts:
+    headers:
+      Host: rockdash113.argonaft2.online
+    path: /api
+  name: '[IT] 28-hoooou | 意大利01 | 机房 | 纯净度100.0% · 7b1162'
+- server: 132.243.65.76
   port: 8443
-  server: 132.243.65.76
-  servername: ee2.relaysurf.icu
-  tls: true
   type: vless
-  udp: true
   uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  xhttp-opts:
-    mode: packet-up
-    path: /connect
-  name: '[EE] 28-hoooou | 爱沙尼亚02 | 机房 | 纯净度100.0% · 7fe1d4'
-- port: 443
-  server: 154.26.138.186
-  skip-cert-verify: true
-  tls: true
-  type: http
   udp: true
-  name: '[SG] 28-hoooou | 新加坡08 | 机房 | 纯净度99.9% · 81f1da'
+  tls: true
+  servername: ee2.relaysurf.icu
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /connect
+    host: ee2.relaysurf.icu
+    mode: packet-up
+  name: '[EE] 28-hoooou | 爱沙尼亚01 | 机房 | 纯净度100.0% · 7fe1d4'
 - type: http
   server: 159.69.94.125
   port: 443
   tls: true
   sni: 159.69.94.125
   skip-cert-verify: true
-  name: '[DE] 28-hoooou | 德国05 | 机房 | 纯净度100.0% · 8564bb'
+  name: '[DE] 28-hoooou | 德国33 | 机房 | 纯净度100.0% · 8564bb'
 - server: 132.243.65.76
   port: 8443
   type: vless
@@ -431,21 +641,28 @@ proxies:
     path: /connect
     host: ee2.relaysurf.icu
     mode: packet-up
-  name: '[EE] 28-hoooou | 爱沙尼亚01 | 机房 | 纯净度100.0% · 89f622'
-- port: 443
-  server: 162.217.114.50
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  name: '[US] 28-hoooou | 美国13 | 机房 | 纯净度100.0% · 8a54e0'
+  name: '[EE] 28-hoooou | 爱沙尼亚02 | 机房 | 纯净度100.0% · 89f622'
 - port: 443
   server: 213.109.163.119
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
-  name: '[DE] 28-hoooou | 德国13 | 机房 | 纯净度99.8% · 8abce9'
+  name: '[DE] 28-hoooou | 德国22 | 机房 | 纯净度99.8% · 8abce9'
+- server: 104.17.70.206
+  port: 8443
+  type: vless
+  uuid: bb92a111-892e-48a9-ab64-18e263edd643
+  udp: true
+  tls: true
+  servername: freenettunneling.sahanwickraramasinghe.tech
+  client-fingerprint: '360'
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: freenettunneling.sahanwickraramasinghe.tech
+  name: '[SG] 28-hoooou | 新加坡22 | 机房 | 纯净度100.0% · 8c1053'
 - server: 177.202.94.2
   port: 443
   type: vless
@@ -458,7 +675,7 @@ proxies:
     short-id: db04ce8bdb8900f1
   client-fingerprint: firefox
   network: tcp
-  name: '[GB] 28-hoooou | 英国01 | 机房 | 纯净度100.0% · 8c328b'
+  name: '[GB] 28-hoooou | 英国04 | 机房 | 纯净度100.0% · 8c328b'
 - type: http
   server: 162.243.146.243
   port: 443
@@ -466,7 +683,7 @@ proxies:
   password: e4b72b531a2d10900519
   tls: true
   sni: a2f392f3.acsnet.co
-  name: '[US] 28-hoooou | 美国02 | 机房 | 纯净度99.3% · 8e68a9'
+  name: '[US] 28-hoooou | 美国06 | 机房 | 纯净度99.3% · 8e68a9'
 - server: aisplay.ais.co.th
   port: 80
   type: vless
@@ -480,49 +697,79 @@ proxies:
     headers:
       Host: d37bawnvqx75hf.cloudfront.net
   name: '[TH] 28-hoooou | 泰国03 | 机房 | 纯净度100.0% · 93fa25'
-- type: http
-  server: 45.33.55.200
-  port: 443
-  tls: true
-  skip-cert-verify: true
-  name: '[US] 28-hoooou | 美国10 | 未知 | 纯净度未知 · 998d51'
-- port: 443
-  server: 134.65.17.77
-  skip-cert-verify: true
-  sni: 134.65.17.77
-  sub_tag: R002-260618
-  tls: true
-  type: http
+- server: 104.17.70.206
+  port: 8443
+  type: vless
+  uuid: bb92a111-892e-48a9-ab64-18e263edd643
   udp: true
-  name: '[BR] 28-hoooou | BR01 | 机房 | 纯净度100.0% · a8c32e'
+  tls: true
+  servername: freenettunneling.sahanwickraramasinghe.tech
+  client-fingerprint: '360'
+  network: ws
+  ws-opts:
+    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
+    headers:
+      Host: freenettunneling.sahanwickraramasinghe.tech
+  name: '[SG] 28-hoooou | 新加坡23 | 机房 | 纯净度100.0% · 953bdc'
+- server: 188.114.99.137
+  port: 2083
+  type: vless
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  udp: true
+  tls: true
+  servername: site.check-looks.space
+  client-fingerprint: qq
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+  name: '[DE] 28-hoooou | 德国01 | 机房 | 纯净度100.0% · 967845'
+- server: 109.66.98.170
+  port: 443
+  type: vless
+  uuid: d667b167-9fb1-46b9-a1fc-0893028bc8da
+  udp: true
+  tls: true
+  servername: 6bab49t.pl4.fernpath.top
+  reality-opts:
+    public-key: pEyJlQvRSBJYTJDa04wUUE2lxhaQ-RS-tsjKCw8Jjl8
+    short-id: 3fa7061ba75a8305
+  client-fingerprint: firefox
+  network: tcp
+  name: '[PL] 28-hoooou | 波兰07 | 机房 | 纯净度100.0% · 971364'
 - port: 443
   server: 159.69.94.125
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
-  name: '[DE] 28-hoooou | 德国06 | 机房 | 纯净度100.0% · aa0c50'
-- server: 195.123.227.30
-  port: 4443
-  type: vless
-  uuid: 729fb096-fbee-11f1-8229-2b51a9fc0fbf
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: www.chatgpt.com
-  reality-opts:
-    public-key: RUEbF1_5M5q5FOruXFAS30LXXsVYijYCrZnvLksTRyo
-    short-id: c12684306c7cd4ec
-  client-fingerprint: chrome
-  network: tcp
-  name: '[BG] 28-hoooou | 保加利亚01 | 机房 | 纯净度100.0% · ab4c37'
+  name: '[DE] 28-hoooou | 德国29 | 机房 | 纯净度100.0% · aa0c50'
 - port: 9002
   server: 84.17.47.126
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
-  name: '[NL] 28-hoooou | 荷兰10 | 机房 | 纯净度97.3% · abeb78'
+  name: '[NL] 28-hoooou | 荷兰08 | 机房 | 纯净度97.3% · abeb78'
+- server: r8.pythonmakemigreat.wiki
+  port: 8443
+  type: vless
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  udp: true
+  tls: true
+  servername: cdn.study.golangwikito.cfd
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+    short-id: ''
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: cdn.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  name: '[SE] 28-hoooou | 瑞典06 | 机房 | 纯净度100.0% · ac9e65'
 - server: 64.204.147.251
   port: 1270
   type: vmess
@@ -533,7 +780,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-  name: '[DE] 28-hoooou | 德国21 | 未知 | 纯净度未知 · aebcfa'
+  name: '[DE] 28-hoooou | 德国08 | 机房 | 纯净度95.3% · aebcfa'
 - server: 164.138.2.35
   port: 8443
   type: vless
@@ -547,12 +794,24 @@ proxies:
     short-id: 6ba85179e30d4fc2
   client-fingerprint: chrome
   network: tcp
-  name: '[FR] 28-hoooou | 法国04 | 机房 | 纯净度99.6% · b1abad'
-- type: http
-  server: 06hal61pq37073nnvpmnj8j5pf5aehv24lmkc9e5v7tcs19nrhl4938ia0.by-us-fmt-5-edge-3.bringyour.com
-  port: 7119
+  name: '[FR] 28-hoooou | 法国05 | 机房 | 纯净度99.6% · b1abad'
+- server: 136.176.125.6
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
   tls: true
-  name: '[ES] 28-hoooou | 西班牙01 | 未知 | 纯净度未知 · b1b730'
+  servername: xmfhlpy.com
+  network: tcp
+  name: '[KZ] 28-hoooou | 哈萨克斯坦05 | 机房 | 纯净度100.0% · b28f64'
+- type: socks5
+  server: 103.184.113.84
+  port: 62000
+  username: qT46DZLv
+  password: jHsK2gqs
+  name: '[VN] 28-hoooou | 越南01 | 未知 | 纯净度100.0% · b2c716'
 - server: 213.109.192.190
   port: 443
   type: vless
@@ -566,7 +825,7 @@ proxies:
     short-id: 4ed57c6cd3bc1096
   client-fingerprint: chrome
   network: tcp
-  name: '[IT] 28-hoooou | 意大利01 | 机房 | 纯净度100.0% · b4caf6'
+  name: '[IT] 28-hoooou | 意大利03 | 机房 | 纯净度100.0% · b4caf6'
 - alterId: '0'
   cipher: auto
   network: tcp
@@ -579,16 +838,7 @@ proxies:
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   xudp: true
-  name: '[DE] 28-hoooou | 德国11 | 未知 | 纯净度未知 · b517af'
-- password: 75bPoRcB
-  port: 62000
-  server: 216.132.114.27
-  skip-cert-verify: true
-  sub_tag: B007-260618
-  type: socks5
-  username: JzufiJ62
-  udp: true
-  name: '[US] 28-hoooou | 美国09 | 机房 | 纯净度99.6% · b6e469'
+  name: '[DE] 28-hoooou | 德国06 | 机房 | 纯净度95.3% · b517af'
 - alterId: '0'
   cipher: auto
   network: tcp
@@ -601,7 +851,7 @@ proxies:
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   xudp: true
-  name: '[DE] 28-hoooou | 德国03 | 未知 | 纯净度未知 · b708e4'
+  name: '[DE] 28-hoooou | 德国10 | 机房 | 纯净度95.3% · b708e4'
 - server: 79.108.164.182
   port: 443
   type: vless
@@ -615,36 +865,31 @@ proxies:
     short-id: e496f788cd4b7402
   client-fingerprint: firefox
   network: tcp
-  name: '[SE] 28-hoooou | 瑞典02 | 未知 | 纯净度未知 · b7bc0f'
-- server: 92.246.136.77
-  port: 8544
+  name: '[SE] 28-hoooou | 瑞典01 | 机房 | 纯净度100.0% · b7bc0f'
+- server: 138.124.78.116
+  port: 443
   type: vless
   uuid: c3b671ab-3673-4ec9-9a98-e027401c8e08
   udp: true
   tls: true
-  servername: pl.crovani.com
+  servername: 138.124.78.116
   reality-opts:
-    public-key: 00OTJZ6FoqHVoluWjZHLDrD_BOcV-RVJd_KWfW98lmo
-    short-id: ''
+    public-key: OhQq-WITYawGEDsNMCJRKyEtJSydJQwu17_uicW5D0c
+    short-id: 789c12ff18bc7991
   client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-service-name: grpcsvc
-  name: '[PL] 28-hoooou | 波兰01 | 未知 | 纯净度未知 · b8ada6'
-- type: http
-  server: 134.65.17.77
-  port: 443
-  username: 'null'
-  password: 'null'
-  tls: true
-  skip-cert-verify: true
-  name: '[BR] 28-hoooou | BR02 | 机房 | 纯净度100.0% · b94a63'
+  network: xhttp
+  xhttp-opts:
+    path: /a664e4bc59299ff73a51
+    host: 138.124.78.116
+    mode: auto
+  name: '[FR] 28-hoooou | 法国07 | 机房 | 纯净度100.0% · bca1e4'
 - port: 443
   server: 64.98.50.100
   skip-cert-verify: true
   tls: true
   type: http
-  name: '[US] 28-hoooou | 美国04 | 机房 | 纯净度100.0% · bd504a'
+  udp: true
+  name: '[US] 28-hoooou | 美国09 | 机房 | 纯净度100.0% · bd504a'
 - server: 132.243.65.220
   port: 8443
   type: vless
@@ -660,7 +905,92 @@ proxies:
     path: /connect
     mode: packet-up
   udp: true
-  name: '[EE] 28-hoooou | 爱沙尼亚03 | 机房 | 纯净度100.0% · bfa025'
+  name: '[EE] 28-hoooou | 爱沙尼亚04 | 机房 | 纯净度100.0% · bfa025'
+- server: 188.114.99.137
+  port: 2096
+  type: vless
+  uuid: 4574ff5c-01b6-4eb2-a32a-aaaef69a3d62
+  udp: true
+  tls: true
+  servername: freenettunneling.sahanwickraramasinghe.tech
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: freenettunneling.sahanwickraramasinghe.tech
+  name: '[SG] 28-hoooou | 新加坡26 | 机房 | 纯净度100.0% · c01c8a'
+- password: VvUAFi2E
+  port: 62000
+  server: 72.57.228.87
+  skip-cert-verify: true
+  type: socks5
+  username: UBXich0K
+  name: '[MX] 28-hoooou | MX01 | 机房 | 纯净度100.0% · c140ce'
+- encryption: none
+  network: ws
+  port: 443
+  server: 104.16.253.248
+  sub_tag: M003-260806
+  tls: true
+  type: vless
+  udp: true
+  uuid: fa8bf33c-5684-499d-a793-83cadaa213c5
+  ws-opts:
+    headers:
+      Host: dkt9xnol9qmo.k67412042.workers.dev
+      User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML,
+        like Gecko) Chrome/57.0.2987.133 Safari/537.36
+    path: /stream/NV_CORE/83cadaa213c5
+  xudp: true
+  packet-encoding: xudp
+  servername: dkt9xnol9qmo.k67412042.workers.dev
+  name: '[SG] 28-hoooou | 新加坡17 | 未知 | 纯净度未知 · c191d4'
+- server: 188.114.99.137
+  port: 2083
+  type: vless
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  udp: true
+  tls: true
+  servername: site.check-looks.space
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
+    headers:
+      Host: site.check-looks.space
+  name: '[DE] 28-hoooou | 德国25 | 机房 | 纯净度100.0% · c276ac'
+- server: 188.114.99.137
+  port: 8443
+  type: vless
+  uuid: bb92a111-892e-48a9-ab64-18e263edd643
+  udp: true
+  tls: true
+  servername: freenettunneling.sahanwickraramasinghe.tech
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: freenettunneling.sahanwickraramasinghe.tech
+  name: '[SG] 28-hoooou | 新加坡25 | 机房 | 纯净度100.0% · c3f279'
+- server: 79.182.72.100
+  port: 443
+  type: vless
+  uuid: d667b167-9fb1-46b9-a1fc-0893028bc8da
+  udp: true
+  tls: true
+  servername: 5852aax.pl7.fernpath.top
+  reality-opts:
+    public-key: H4v527IkwSBPHiYJ_X4MNt6hBM4OZ1PF8WYoX_9GEQ8
+    short-id: c03a3603d7c73b68
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /6f05d6ead046
+    host: 5852aax.pl7.fernpath.top
+    mode: auto
+  name: '[PL] 28-hoooou | 波兰06 | 机房 | 纯净度100.0% · c40051'
 - password: 'null'
   port: 9002
   server: 84.17.47.124
@@ -670,21 +1000,14 @@ proxies:
   type: http
   username: 'null'
   udp: true
-  name: '[NL] 28-hoooou | 荷兰07 | 未知 | 纯净度未知 · c648b1'
+  name: '[NL] 28-hoooou | 荷兰03 | 机房 | 纯净度97.1% · c648b1'
 - type: http
   server: 84.17.47.124
   port: 9002
   tls: true
   sni: 84.17.47.124
   skip-cert-verify: true
-  name: '[NL] 28-hoooou | 荷兰08 | 未知 | 纯净度未知 · c699d9'
-- port: 443
-  server: 194.233.73.140
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  name: '[SG] 28-hoooou | 新加坡02 | 机房 | 纯净度99.5% · c7e602'
+  name: '[NL] 28-hoooou | 荷兰09 | 机房 | 纯净度97.1% · c699d9'
 - type: http
   server: 206.189.118.214
   port: 443
@@ -694,14 +1017,16 @@ proxies:
   sni: 206.189.118.214
   skip-cert-verify: true
   name: '[GB] 28-hoooou | 英国03 | 机房 | 纯净度98.7% · c82fbc'
-- type: http
-  server: 206.189.118.214
+- password: e4b72b531a2d10900519
   port: 443
-  username: testuser1
-  password: e4b72b531a2d10900519
-  tls: true
+  server: 206.189.118.214
   sni: cebd76d6.acsnet.co
-  name: '[GB] 28-hoooou | 英国02 | 机房 | 纯净度98.7% · c947e6'
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  username: testuser1
+  udp: true
+  name: '[GB] 28-hoooou | 英国01 | 机房 | 纯净度98.7% · c947e6'
 - server: 144.31.217.127
   port: 443
   type: vless
@@ -716,7 +1041,34 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: e5a7bdb1f8ee
-  name: '[DE] 28-hoooou | 德国20 | 机房 | 纯净度99.2% · ca9f94'
+  name: '[DE] 28-hoooou | 德国15 | 机房 | 纯净度99.2% · ca9f94'
+- password: 'null'
+  port: 443
+  server: 103.97.88.154
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: 'null'
+  name: '[NL] 28-hoooou | 荷兰24 | 机房 | 纯净度100.0% · cb30b3'
+- server: 45.88.182.244
+  port: 8443
+  type: vless
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  udp: true
+  tls: true
+  servername: stream.study.golangwikito.cfd
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+    short-id: ''
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: stream.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  name: '[FI] 28-hoooou | 芬兰02 | 机房 | 纯净度99.6% · cf84a6'
 - alterId: '0'
   cipher: auto
   port: 1270
@@ -727,7 +1079,7 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  name: '[DE] 28-hoooou | 德国15 | 未知 | 纯净度未知 · d17c34'
+  name: '[DE] 28-hoooou | 德国35 | 机房 | 纯净度95.3% · d17c34'
 - alterId: '0'
   cipher: auto
   network: tcp
@@ -740,14 +1092,55 @@ proxies:
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   xudp: true
-  name: '[DE] 28-hoooou | 德国23 | 未知 | 纯净度未知 · d2cc09'
-- port: 443
-  server: 154.26.139.23
-  skip-cert-verify: true
-  tls: true
-  type: http
+  name: '[DE] 28-hoooou | 德国07 | 机房 | 纯净度95.3% · d2cc09'
+- server: 66.90.116.6
+  port: 443
+  type: vless
+  uuid: 4be71a5d-e218-4eff-9c03-314744957519
   udp: true
-  name: '[SG] 28-hoooou | 新加坡01 | 机房 | 纯净度99.9% · d396dd'
+  tls: true
+  flow: xtls-rprx-vision
+  servername: sg01.importmsk.org
+  reality-opts:
+    public-key: uFDV2gwiXJLwiBiYdbZ6JDZJNbw7alxas-lk9ZUCwmA
+    short-id: 0a5e85f2b078666b
+  client-fingerprint: firefox
+  network: tcp
+  name: '[SG] 28-hoooou | 新加坡06 | 机房 | 纯净度99.9% · d55d2b'
+- server: 104.17.70.206
+  port: 8443
+  type: vless
+  uuid: bb92a111-892e-48a9-ab64-18e263edd643
+  udp: true
+  tls: true
+  servername: freenettunneling.sahanwickraramasinghe.tech
+  client-fingerprint: '360'
+  network: ws
+  ws-opts:
+    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
+    headers:
+      Host: freenettunneling.sahanwickraramasinghe.tech
+  name: '[SG] 28-hoooou | 新加坡24 | 机房 | 纯净度100.0% · d7797e'
+- alpn:
+  - http/1.1
+  network: ws
+  port: 443
+  server: 188.114.98.0
+  sub_tag: M003-260806
+  tls: true
+  type: vless
+  udp: true
+  uuid: 3bbc98cb-46b1-4441-9d55-02a100000020
+  ws-opts:
+    headers:
+      Host: cf-smart-354.pnihastam7021.workers.dev
+      User-Agent: Mozilla/5.0 (Windows NT 5.1; Win64; x64) AppleWebKit/537.36 (KHTML,
+        like Gecko) Chrome/60.0.3112.90 Safari/537.36
+    path: /sync
+  xudp: true
+  packet-encoding: xudp
+  servername: cf-smart-354.pnihastam7021.workers.dev
+  name: '[SG] 28-hoooou | 新加坡15 | 机房 | 纯净度99.2% · d790c7'
 - alterId: '0'
   cipher: auto
   port: 1270
@@ -758,7 +1151,7 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  name: '[DE] 28-hoooou | 德国22 | 未知 | 纯净度未知 · d7f1ae'
+  name: '[DE] 28-hoooou | 德国17 | 机房 | 纯净度95.3% · d7f1ae'
 - password: 'null'
   port: 9002
   server: 84.17.47.150
@@ -767,7 +1160,42 @@ proxies:
   type: http
   udp: true
   username: 'null'
-  name: '[NL] 28-hoooou | 荷兰03 | 机房 | 纯净度97.3% · d90e47'
+  name: '[NL] 28-hoooou | 荷兰15 | 机房 | 纯净度97.3% · d90e47'
+- server: 109.66.98.105
+  port: 443
+  type: vless
+  uuid: 8bb9eb74-b75c-42a5-8679-eec47e8169ec
+  udp: true
+  tls: true
+  servername: 19636dx.pl15.hollins.pics
+  reality-opts:
+    public-key: ildGPZpxpu1jNk2WeZS5_pOU_z5UkiaxIXEO7GdpazM
+    short-id: 466cbc3ae8aac71c
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /b8781628721c
+    host: 19636dx.pl15.hollins.pics
+    mode: auto
+  name: '[PL] 28-hoooou | 波兰09 | 机房 | 纯净度99.6% · d9454e'
+- server: r9.pythonmakemigreat.wiki
+  port: 8443
+  type: vless
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  udp: true
+  tls: true
+  servername: stream.study.golangwikito.cfd
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+    short-id: ''
+  client-fingerprint: safari
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: stream.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  name: '[FI] 28-hoooou | 芬兰03 | 机房 | 纯净度99.6% · d952fc'
 - server: 37.120.188.7
   port: 443
   type: vless
@@ -780,7 +1208,21 @@ proxies:
     path: /
     headers:
       Host: 37.120.188.7
-  name: '[DE] 28-hoooou | 德国02 | 机房 | 纯净度100.0% · da7704'
+  name: '[DE] 28-hoooou | 德国24 | 机房 | 纯净度100.0% · da7704'
+- server: 172.66.40.229
+  port: 2096
+  type: vless
+  uuid: 4574ff5c-01b6-4eb2-a32a-aaaef69a3d62
+  udp: true
+  tls: true
+  servername: freenettunneling.sahanwickraramasinghe.tech
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: freenettunneling.sahanwickraramasinghe.tech
+  name: '[SG] 28-hoooou | 新加坡28 | 机房 | 纯净度100.0% · dae464'
 - server: 45.86.67.8
   port: 8444
   type: vless
@@ -795,7 +1237,7 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: grpcsvc
-  name: '[US] 28-hoooou | 美国05 | 未知 | 纯净度未知 · dc1505'
+  name: '[US] 28-hoooou | 美国02 | 机房 | 纯净度98.8% · dc1505'
 - server: 132.243.221.183
   port: 8443
   type: vless
@@ -809,21 +1251,40 @@ proxies:
     path: /connect
     host: nl3.relayhub.icu
     mode: packet-up
-  name: '[NL] 28-hoooou | 荷兰05 | 机房 | 纯净度99.6% · dcc6f7'
-- server: 144.31.2.26
-  port: 443
+  name: '[NL] 28-hoooou | 荷兰13 | 机房 | 纯净度99.6% · dcc6f7'
+- server: 31.77.30.169
+  port: 8443
   type: vless
-  uuid: 0ddc8954-b7ea-4f61-8a4e-56d6341fcd41
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
   udp: true
   tls: true
-  flow: xtls-rprx-vision
-  servername: gmb2.khinikadze.com
-  reality-opts:
-    public-key: bcyEv1CJt6exOyN9Mk1NnVxkMTbDVWFOMoqNRwIT3As
-    short-id: ''
-  client-fingerprint: qq
-  network: tcp
-  name: '[PL] 28-hoooou | 波兰03 | 机房 | 纯净度99.2% · dd502a'
+  servername: ee1.relayhub.icu
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /connect
+    host: ee1.relayhub.icu
+    mode: packet-up
+  name: '[EE] 28-hoooou | 爱沙尼亚06 | 机房 | 纯净度100.0% · e23c69'
+- client-fingerprint: chrome
+  network: ws
+  port: 443
+  server: 172.67.226.201
+  sub_tag: B004-260618
+  tls: true
+  type: vless
+  udp: true
+  uuid: fa8bf33c-5684-499d-a793-83cadaa213c5
+  ws-opts:
+    headers:
+      Host: dkt9xnol9qmo.k67412042.workers.dev
+      User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_10_3) AppleWebKit/537.36
+        (KHTML, like Gecko) Chrome/42.0.2311.90 Safari/537.36
+    path: /stream/NV_CORE/83cadaa213c5?ed
+  xudp: true
+  packet-encoding: xudp
+  servername: dkt9xnol9qmo.k67412042.workers.dev
+  name: '[SG] 28-hoooou | 新加坡20 | 机房 | 纯净度未知 · e3584b'
 - server: 64.204.147.53
   port: 1270
   type: vmess
@@ -834,7 +1295,30 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-  name: '[DE] 28-hoooou | 德国04 | 未知 | 纯净度未知 · e38c08'
+  name: '[DE] 28-hoooou | 德国04 | 机房 | 纯净度95.3% · e38c08'
+- password: 'null'
+  port: 443
+  server: 185.140.209.235
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: 'null'
+  name: '[NL] 28-hoooou | 荷兰20 | 机房 | 纯净度99.6% · e5af66'
+- server: 188.114.99.137
+  port: 2083
+  type: vless
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  udp: true
+  tls: true
+  servername: site.check-looks.space
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+  name: '[DE] 28-hoooou | 德国27 | 机房 | 纯净度100.0% · ed4c81'
 - type: http
   server: 84.17.47.126
   port: 9002
@@ -842,4 +1326,4 @@ proxies:
   password: 'null'
   tls: true
   skip-cert-verify: true
-  name: '[NL] 28-hoooou | 荷兰09 | 机房 | 纯净度97.3% · f9bfca'
+  name: '[NL] 28-hoooou | 荷兰11 | 机房 | 纯净度97.3% · f9bfca'

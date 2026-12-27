@@ -11,21 +11,7 @@ proxies:
   servername: xmfhlpy.com
   sni: xmfhlpy.com
   skip-cert-verify: false
-- name: '[DE] 23-sunmiao4458 | 德国 | DEU 2 · 00ff19'
-  server: 64.204.147.25
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: random
-  network: tcp
-  udp: true
-- name: '[BR] 23-sunmiao4458 | 巴西 | BRA 11 · 02433a'
+- name: '[BR] 23-sunmiao4458 | 巴西 | BRA 6 · 02433a'
   server: 151.244.213.33
   port: 11371
   type: vmess
@@ -48,16 +34,34 @@ proxies:
   servername: xmfhlpy.com
   sni: xmfhlpy.com
   skip-cert-verify: false
-- name: '[BR] 23-sunmiao4458 | 巴西 | BRA 14 · 0b6db8'
-  server: 151.244.213.60
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
+- name: '[JP] 23-sunmiao4458 | 日本 | JPN · 0e0002'
+  server: 172.81.96.32
+  port: 443
+  type: vless
+  uuid: ecf94f91-d273-44d6-aa61-b57b67668141
   tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
+  packet-encoding: xudp
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: L2PXlm7SPJfrbtRYr_AFKBurqhnI3K8HCRa9udBgcxw
+    short-id: 6fe1b8edbe2e29e7
+  servername: www.17173.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: '[SE] 23-sunmiao4458 | 瑞典 | SWE 3 · 0f771c'
+  server: 109.66.98.61
+  port: 443
+  type: vless
+  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
+  tls: true
+  packet-encoding: xudp
+  reality-opts:
+    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
+    short-id: 5d790b096b251cd7
+  servername: 6d0d3ct.se5.h1clayd.shop
+  client-fingerprint: firefox
+  network: tcp
   udp: true
 - type: vmess
   name: '[US] 23-sunmiao4458 | US美国 (2) · 11d2ae'
@@ -71,61 +75,6 @@ proxies:
   servername: xmfhlpy.com
   sni: xmfhlpy.com
   skip-cert-verify: false
-- name: '[DE] 23-sunmiao4458 | 德国 | DEU · 132b3e'
-  server: 82.153.62.145
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[AU] 23-sunmiao4458 | 澳大利亚 | AUS · 138382'
-  server: 203.57.51.177
-  port: 8443
-  type: vless
-  uuid: cc6d1712-d08a-4462-b468-772f3aa772d9
-  tls: false
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: 203.57.51.177
-  udp: true
-- name: '[PL] 23-sunmiao4458 | 波兰 | POL · 1530e8'
-  server: 19636dx.pl15.hollins.pics
-  port: 443
-  type: vless
-  uuid: 8bb9eb74-b75c-42a5-8679-eec47e8169ec
-  tls: true
-  reality-opts:
-    public-key: ildGPZpxpu1jNk2WeZS5_pOU_z5UkiaxIXEO7GdpazM
-    short-id: 466cbc3ae8aac71c
-  servername: 19636dx.pl15.hollins.pics
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /b8781628721c
-    host: 19636dx.pl15.hollins.pics
-    mode: auto
-  udp: true
-- name: '[BR] 23-sunmiao4458 | 巴西 | BRA 3 · 16baa3'
-  server: 151.244.213.54
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[FR] 23-sunmiao4458 | 法国 | FRA · 16dbbf'
-  server: 163.172.117.163
-  port: 36699
-  type: hysteria
-  auth_str: dongtaiwang.com
-  auth-str: dongtaiwang.com
-  up: 11
-  down: 55
-  protocol: udp
-  skip-cert-verify: true
-  alpn:
-  - h3
 - type: ss
   name: '[IT] 23-sunmiao4458 | 未知丨 (24) · 1c0c47'
   server: 202.50.253.63
@@ -135,16 +84,19 @@ proxies:
   udp: true
   tls: false
   skip-cert-verify: false
-- name: '[US] 23-sunmiao4458 | 美国 | USA 5 · 1d576e'
-  server: 38.86.135.39
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
+- name: '[US] 23-sunmiao4458 | 美国 | USA 2 · 1d09e9'
+  server: 2.27.197.1
+  port: 443
+  type: vless
+  uuid: 3835ddf1-0858-47f9-9bf4-38e6b9db5aa2
   tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
+  reality-opts:
+    public-key: fNfokzklCF4l_c8k8PciOCjm5ecNoF_sNLjEtaO-xzI
+    short-id: db04ce8bdb8900f1
+  servername: 1.1.1.1
+  client-fingerprint: firefox
+  network: tcp
+  udp: true
 - type: ss
   name: '[IT] 23-sunmiao4458 | 未知丨 (25) · 1d76ed'
   server: 202.50.253.99
@@ -154,17 +106,39 @@ proxies:
   udp: true
   tls: false
   skip-cert-verify: false
-- name: '[US] 23-sunmiao4458 | 美国 | USA 2 · 2372df'
-  server: 146.235.213.231
+- name: '[SE] 23-sunmiao4458 | 瑞典 | DEU 12 · 243aee'
+  server: r8.pythonmakemigreat.wiki
   port: 8443
   type: vless
-  uuid: 1a7bd342-f410-4d08-bd52-124ac97f01df
-  tls: false
-  network: ws
-  ws-opts:
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  tls: true
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+  servername: cdn.study.golangwikito.cfd
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
     path: /
-    headers:
-      Host: 146.235.213.231
+    host: cdn.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  udp: true
+- name: '[NL] 23-sunmiao4458 | 荷兰 | NLD · 284776'
+  server: 164.37.224.249
+  port: 443
+  type: vless
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  tls: true
+  reality-opts:
+    public-key: jhVdP7NFUaEXGfrmOqJlMCHTvqn3fymbzPfPT6NO4i0
+    short-id: f72d4a2c7cbbacb1
+  servername: 80cb66x.nl13.h1clayd.click
+  client-fingerprint: qq
+  network: xhttp
+  xhttp-opts:
+    path: /d610f026b146
+    host: 80cb66x.nl13.h1clayd.click
+    mode: auto
   udp: true
 - type: ss
   name: '[IT] 23-sunmiao4458 | IT意大利丨 (2) · 2b092e'
@@ -184,21 +158,24 @@ proxies:
   udp: true
   tls: false
   skip-cert-verify: false
-- name: '[US] 23-sunmiao4458 | 美国 | USA 4 · 314647'
-  server: 9.247.54.226
-  port: 443
+- name: '[SG] 23-sunmiao4458 | 新加坡 | SGP · 31cb73'
+  server: 217.142.185.237
+  port: 2053
   type: vless
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  tls: true
-  reality-opts:
-    public-key: LsaTohbE6CqCH9UbYKwIybVXG3E5Wgz_X9czqas2LAI
-    short-id: 9acff4d98e2fbcc6
-  servername: 35295cx.us8.h1clayd.click
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /1812842934d4
-    host: 35295cx.us8.h1clayd.click
+  uuid: 5c03c190-b7e7-40ee-bdff-df71a1be8e29
+  tls: false
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 217.142.185.237
+  udp: true
+- name: '[US] 23-sunmiao4458 | 美国 | USA 6 · 3595cf'
+  server: 185.116.173.18
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - type: vmess
   name: '[IT] 23-sunmiao4458 | IT意大利 · 38a927'
@@ -212,25 +189,6 @@ proxies:
   servername: xmfhlpy.com
   sni: xmfhlpy.com
   skip-cert-verify: false
-- name: '[BR] 23-sunmiao4458 | 巴西 | BRA 13 · 39b03f'
-  server: 151.244.213.53
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
-- name: '[DE] 23-sunmiao4458 | 德国 | DEU 9 · 3ef219'
-  server: sclass-c2.catcat321.com
-  port: 20003
-  type: trojan
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  sni: hk.catxstar.com
-  skip-cert-verify: true
-  udp: true
 - type: ss
   name: '[IT] 23-sunmiao4458 | 未知丨 (13) · 4275da'
   server: 202.50.253.36
@@ -240,34 +198,35 @@ proxies:
   udp: true
   tls: false
   skip-cert-verify: false
-- name: '[BR] 23-sunmiao4458 | 巴西 | BRA 2 · 44ec5c'
-  server: 151.244.213.45
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[NL] 23-sunmiao4458 | 荷兰 | NLD · 4c0885'
-  server: 172.233.38.91
-  port: 47751
-  type: hysteria2
-  password: kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU
-  auth: kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU
-  sni: api.push.apple.com
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: wyoOcudctAvHXATWFq6_2dNYgOD3htWY
-- name: '[SE] 23-sunmiao4458 | 瑞典 | SWE · 4c3f92'
-  server: 6d0d3ct.se5.h1clayd.shop
+- name: '[PL] 23-sunmiao4458 | 波兰 | POL · 43e4d8'
+  server: 82.41.188.145
   port: 443
   type: vless
-  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
+  uuid: d667b167-9fb1-46b9-a1fc-0893028bc8da
+  tls: true
+  reality-opts:
+    public-key: H4v527IkwSBPHiYJ_X4MNt6hBM4OZ1PF8WYoX_9GEQ8
+    short-id: c03a3603d7c73b68
+  servername: 5852aax.pl7.fernpath.top
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /6f05d6ead046
+    host: 5852aax.pl7.fernpath.top
+    mode: auto
+  udp: true
+- name: '[ES] 23-sunmiao4458 | 西班牙 | ESP 3 · 4e9e61'
+  server: 154.62.226.179
+  port: 443
+  type: vless
+  uuid: f357b6d2-3b94-4f7e-9427-e17738544c7c
   tls: true
   packet-encoding: xudp
+  flow: xtls-rprx-vision
   reality-opts:
-    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
-    short-id: 5d790b096b251cd7
-  servername: 6d0d3ct.se5.h1clayd.shop
+    public-key: SXEvAlWSpx8VROCOaaExX_U8UIvs7yzGVgJ1yssN9lA
+    short-id: e2632df1b15fa649
+  servername: www.ubuntu.com
   client-fingerprint: chrome
   network: tcp
   udp: true
@@ -294,38 +253,22 @@ proxies:
   servername: xmfhlpy.com
   sni: xmfhlpy.com
   skip-cert-verify: false
-- name: '[DE] 23-sunmiao4458 | 德国 | DEU 7 · 58586b'
-  server: 64.204.147.89
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
-- name: '[US] 23-sunmiao4458 | 美国 | USA · 62949f'
-  server: 38.86.135.39
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CH] 23-sunmiao4458 | 瑞士 | CHE · 64a268'
-  server: 178.94.213.16
-  port: 52014
+- name: '[DE] 23-sunmiao4458 | 德国 | DEU 7 · 573d14'
+  server: 46.28.65.25
+  port: 443
   type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  uuid: ec1195e3-3dba-455b-b289-87c54b105c73
   tls: true
+  packet-encoding: xudp
   flow: xtls-rprx-vision
   reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: random
+    public-key: pp79bTIQXSXzBRV2xisOMCq_XABcnbcJHPve3sPdHww
+    short-id: bcc73a37f53824d1
+  servername: www.ubuntu.com
+  client-fingerprint: chrome
   network: tcp
-- name: '[BR] 23-sunmiao4458 | 巴西 | ARE · 6ba9e4'
+  udp: true
+- name: '[BR] 23-sunmiao4458 | 巴西 | BRA 2 · 6ba9e4'
   server: 151.244.213.42
   port: 11371
   type: vmess
@@ -345,50 +288,17 @@ proxies:
   udp: true
   tls: false
   skip-cert-verify: false
-- name: '[BR] 23-sunmiao4458 | 巴西 | BRA 9 · 6de63d'
-  server: 151.244.213.24
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
-- name: '[DE] 23-sunmiao4458 | 德国 | DEU 5 · 6e1762'
-  server: 64.204.147.53
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
-- name: '[MX] 23-sunmiao4458 | 墨西哥 | MEX · 74d871'
-  server: 151.242.20.26
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
-- name: '[US] 23-sunmiao4458 | 美国 | USA 3 · 784de6'
-  server: 152.67.255.223
+- name: '[SG] 23-sunmiao4458 | 新加坡 | SGP 2 · 6e8f8c'
+  server: 213.35.126.38
   port: 443
   type: vless
-  uuid: 21c3e20d-f0e2-4d6c-b489-bc8801686fed
+  uuid: 9744a73b-359d-4524-818d-0935f015692c
   tls: false
   network: ws
   ws-opts:
     path: /
     headers:
-      Host: 152.67.255.223
+      Host: 213.35.126.38
   udp: true
 - type: vless
   name: '[NL] 23-sunmiao4458 | 荷兰丨 · 78fabb'
@@ -404,48 +314,6 @@ proxies:
   reality-opts:
     public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
     short-id: 361d0dd59c70516f
-- name: '[BR] 23-sunmiao4458 | 巴西 | BRA 5 · 7a2dcf'
-  server: 151.244.213.25
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: random
-  network: tcp
-  udp: true
-- name: '[BR] 23-sunmiao4458 | 巴西 | BRA 8 · 7a9cd5'
-  server: 151.244.213.7
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: random
-  network: tcp
-  udp: true
-- name: '[IT] 23-sunmiao4458 | 意大利 | ITA · 7b1162'
-  server: 201.24.113.15
-  port: 7443
-  type: vless
-  uuid: 69d4ab17-6127-4dd2-a5da-b583f29c1993
-  tls: true
-  servername: rockdash113.argonaft2.online
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /api
-    headers:
-      Host: rockdash113.argonaft2.online
-  udp: true
 - type: ss
   name: '[IT] 23-sunmiao4458 | 未知丨 (17) · 7c2d0d'
   server: 202.50.253.18
@@ -455,18 +323,22 @@ proxies:
   udp: true
   tls: false
   skip-cert-verify: false
-- name: '[EE] 23-sunmiao4458 | 爱沙尼亚 | EST 2 · 7fe1d4'
-  server: 132.243.65.76
-  port: 8443
+- name: '[DE] 23-sunmiao4458 | 德国 | DEU · 7d5098'
+  server: ab9f61x.de27.hopnode.icu
+  port: 443
   type: vless
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
   tls: true
-  servername: ee2.relaysurf.icu
+  reality-opts:
+    public-key: dUaGw_Y9L3CegLxlRNaOZfzWM5hOCxCfDUthiBAjb2s
+    short-id: e7679b0c4e887974
+  servername: ab9f61x.de27.hopnode.icu
   client-fingerprint: firefox
   network: xhttp
   xhttp-opts:
-    path: /connect
-    mode: packet-up
+    path: /cc16e528cd9d
+    host: ab9f61x.de27.hopnode.icu
+    mode: auto
   udp: true
 - type: ss
   name: '[IT] 23-sunmiao4458 | 未知丨 (11) · 8b800f'
@@ -477,8 +349,28 @@ proxies:
   udp: true
   tls: false
   skip-cert-verify: false
-- name: '[BR] 23-sunmiao4458 | 巴西 | BRA 6 · 9bf42d'
-  server: 151.244.213.43
+- name: '[NL] 23-sunmiao4458 | 荷兰 | NLD 3 · 90fbbe'
+  server: 167.17.33.127
+  port: 49448
+  type: vless
+  uuid: 0aee6f21-b9cc-47e4-a447-c83d0976d57c
+  tls: true
+  reality-opts:
+    public-key: NfFW9fJiDRgE8y9wzlkW1YiSu8zc-cG6h04o6UBdUkY
+    short-id: 896ca4
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
+  network: http
+  http-opts:
+    method: GET
+    path:
+    - /
+    headers:
+      Host:
+      - www.cloudflare.com
+  udp: true
+- name: '[BR] 23-sunmiao4458 | 巴西 | BRA 5 · 911d08'
+  server: 151.244.213.61
   port: 52014
   type: vless
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
@@ -491,16 +383,19 @@ proxies:
   client-fingerprint: random
   network: tcp
   udp: true
-- name: '[BR] 23-sunmiao4458 | 巴西 | BRA 12 · a26799'
-  server: 151.244.213.51
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
+- name: '[IL] 23-sunmiao4458 | 以色列 | ISR · 924cb2'
+  server: 14l4y4cde.szf-797q4z0thq1j-node.552213.xyz
+  port: 14105
+  type: vless
+  uuid: a7c5d30b-ce9b-4e34-b5cb-66f8308790ef
   tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: o1D-9s7_1YruUbZCI-n-Js0ajm8tRhg7Z7OY0UOlKDg
+    short-id: c6c33208
+  servername: makona.is
+  client-fingerprint: chrome
+  network: tcp
   udp: true
 - type: vmess
   name: '[ES] 23-sunmiao4458 | ES西班牙 · acf5ec'
@@ -514,35 +409,62 @@ proxies:
   servername: xmfhlpy.com
   sni: xmfhlpy.com
   skip-cert-verify: false
-- name: '[DE] 23-sunmiao4458 | 德国 | DEU 8 · b08abf'
-  server: 82.153.62.44
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
+- name: '[DE] 23-sunmiao4458 | 德国 | DEU 9 · ad0c18'
+  server: 3.79.185.165
+  port: 443
+  type: ss
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
   udp: true
-- name: '[BR] 23-sunmiao4458 | 巴西 | BRA 10 · bcd152'
-  server: 151.244.213.26
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
+- name: '[SE] 23-sunmiao4458 | 瑞典 | SWE 2 · ad4c89'
+  server: 196.196.148.227
+  port: 443
+  type: vless
+  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
   tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
+  reality-opts:
+    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
+    short-id: 5d790b096b251cd7
+  servername: 6d0d3ct.se5.h1clayd.shop
+  client-fingerprint: chrome
+  network: tcp
   udp: true
-- name: '[TR] 23-sunmiao4458 | 土耳其 | TUR · be0618'
+- name: '[SE] 23-sunmiao4458 | 瑞典 | DEU 11 · b45503'
+  server: r7.pythonmakemigreat.wiki
+  port: 8443
+  type: vless
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  tls: true
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+    short-id: 40a4b9403abe554c
+  servername: cdn.study.golangwikito.cfd
+  client-fingerprint: safari
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: cdn.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  udp: true
+- name: '[ID] 23-sunmiao4458 | 印尼 | IDN · b690cb'
+  server: 168.110.215.172
+  port: 8443
+  type: vless
+  uuid: 00f9eb23-97a7-45c2-84f5-2e977eb61a51
+  tls: false
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 168.110.215.172
+  udp: true
+- name: '[TR] 23-sunmiao4458 | 土耳其 | TUR 2 · be0618'
   server: 164.5.225.111
   port: 443
   type: vless
   uuid: 45e66283-51ea-4184-8104-bef27b73b989
   tls: true
-  packet-encoding: xudp
   flow: xtls-rprx-vision
   reality-opts:
     public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
@@ -550,22 +472,6 @@ proxies:
   servername: 6eceedt.tr2.safetunn.shop
   client-fingerprint: firefox
   network: tcp
-  udp: true
-- name: '[EE] 23-sunmiao4458 | 爱沙尼亚 | EST · bfa025'
-  server: 132.243.65.220
-  port: 8443
-  type: vless
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  tls: true
-  alpn:
-  - h2
-  - http/1.1
-  servername: ee3.relayhub.icu
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /connect
-    mode: packet-up
   udp: true
 - type: ss
   name: '[JP] 23-sunmiao4458 | JP日本丨 (4) · c66a2d'
@@ -576,15 +482,8 @@ proxies:
   udp: true
   tls: false
   skip-cert-verify: false
-- name: '[BR] 23-sunmiao4458 | 巴西 | BRA · c9b5a7'
-  server: 151.244.213.27
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[DE] 23-sunmiao4458 | 德国 | DEU 3 · d17c34'
-  server: 64.204.147.161
+- name: '[BR] 23-sunmiao4458 | 巴西 | BRA 3 · cca40c'
+  server: 151.244.213.44
   port: 1270
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -594,7 +493,45 @@ proxies:
   skip-cert-verify: true
   servername: xmfhlpy.com
   udp: true
-- name: '[IT] 23-sunmiao4458 | 意大利 | ITA 2 · d24bd3'
+- name: '[DE] 23-sunmiao4458 | 德国 | DEU 4 · cd563b'
+  server: 8.211.31.20
+  port: 443
+  type: ss
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+- name: '[NL] 23-sunmiao4458 | 荷兰 | NLD 4 · ce2008'
+  server: 195.123.217.226
+  port: 443
+  type: vless
+  uuid: 6688df19-344d-43a4-a88e-74818287e3d2
+  tls: true
+  packet-encoding: xudp
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JOFRhs2gRd2i2jViV4LIprSTCW4L1KjTBV1D77kvPEg
+    short-id: fbdbf5ffcf9db4f5
+  servername: www.ubuntu.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: '[US] 23-sunmiao4458 | 美国 | USA · cef574'
+  server: piracy-android.video-streams.org
+  port: 443
+  type: vless
+  uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+  tls: true
+  alpn:
+  - http/1.1
+  servername: piracy-android.video-streams.org
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: piracy-android.video-streams.org
+  udp: true
+- name: '[IT] 23-sunmiao4458 | 意大利 | ITA · d24bd3'
   server: 202.50.253.69
   port: 11371
   type: vmess
@@ -605,23 +542,68 @@ proxies:
   skip-cert-verify: true
   servername: xmfhlpy.com
   udp: true
-- name: '[BR] 23-sunmiao4458 | 巴西 | BRA 4 · d5099a'
-  server: 151.244.213.9
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[DE] 23-sunmiao4458 | 德国 | DEU 4 · d7f1ae'
-  server: 64.204.147.251
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
+- name: '[BR] 23-sunmiao4458 | 巴西 | BRA · d4ba22'
+  server: 151.244.213.34
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
+  network: tcp
+  udp: true
+- name: '[TR] 23-sunmiao4458 | 土耳其 | TUR · d51c6f'
+  server: 6eceedt.tr2.safetunn.shop
+  port: 443
+  type: vless
+  uuid: 45e66283-51ea-4184-8104-bef27b73b989
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
+    short-id: 35743ad235e9b7aa
+  servername: 6eceedt.tr2.safetunn.shop
+  client-fingerprint: firefox
+  network: tcp
+  udp: true
+- name: '[DE] 23-sunmiao4458 | 德国 | DEU 5 · d5e446'
+  server: 47.245.170.82
+  port: 443
+  type: ss
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+- name: '[HK] 23-sunmiao4458 | 香港 | HKG 2 · d808e1'
+  server: 103.238.227.211
+  port: 21004
+  type: vless
+  uuid: 52d2187c-34e1-40fd-a6f5-0a74ff7d3e9a
+  tls: true
+  reality-opts:
+    public-key: EXU8eOS1kf_ROqC68NO-zbzRFGx7U5zE6WvjxRzYeTo
+    short-id: 2f34703f16523c80
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: '[JP] 23-sunmiao4458 | 日本 | JPN 2 · d85a40'
+  server: 107.148.1.49
+  port: 443
+  type: vless
+  uuid: 2b28fe03-b5f4-4991-b138-313eefe031dc
+  tls: true
+  packet-encoding: xudp
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: bV_aPGlygkKzS8pTeDnO5wMSKYyPPwMD-2onTzzFj2Y
+    short-id: 8cba9f8699227340
+  servername: www.17173.com
+  client-fingerprint: chrome
+  network: tcp
   udp: true
 - type: ss
   name: '[IT] 23-sunmiao4458 | IT意大利丨 (3) · dc2533'
@@ -632,30 +614,28 @@ proxies:
   udp: true
   tls: false
   skip-cert-verify: false
-- name: '[FR] 23-sunmiao4458 | 法国 | FRA 2 · df7010'
-  server: 195.154.44.227
-  port: 55668
-  type: hysteria
-  auth_str: github.com/Alvin9999-newpac/fanqiang
-  auth-str: github.com/Alvin9999-newpac/fanqiang
-  up: 20
-  down: 20
-  skip-cert-verify: true
-  alpn:
-  - h3
-- name: '[GB] 23-sunmiao4458 | 英国 | GBR · e0c157'
-  server: 38.114.120.97
-  port: 52014
+- name: '[FR] 23-sunmiao4458 | 法国 | FRA · dd99e4'
+  server: 54.36.209.221
+  port: 22
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: rvwD6ST56X0IqCVxinkkz7
+  udp: true
+- name: '[EE] 23-sunmiao4458 | 爱沙尼亚 | EST · de0bc8'
+  server: 31.77.30.169
+  port: 8443
   type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
   tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: random
-  network: tcp
+  alpn:
+  - h2
+  - http/1.1
+  servername: ee1.relayhub.icu
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /connect
+    mode: packet-up
   udp: true
 - type: ss
   name: '[IT] 23-sunmiao4458 | IT意大利丨 (6) · ebcfe8'
@@ -666,21 +646,70 @@ proxies:
   udp: true
   tls: false
   skip-cert-verify: false
-- name: '[BR] 23-sunmiao4458 | 巴西 | BRA 7 · f1b0c3'
-  server: 151.244.213.52
-  port: 52014
+- name: '[NL] 23-sunmiao4458 | 荷兰 | NLD 2 · f05521'
+  server: foriran.captain-na.com
+  port: 49448
   type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  uuid: 0aee6f21-b9cc-47e4-a447-c83d0976d57c
+  tls: true
+  reality-opts:
+    public-key: NfFW9fJiDRgE8y9wzlkW1YiSu8zc-cG6h04o6UBdUkY
+    short-id: 896ca4
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
+  network: http
+  http-opts:
+    method: GET
+    path:
+    - /
+    headers:
+      Host:
+      - www.cloudflare.com
+  udp: true
+- name: '[DE] 23-sunmiao4458 | 德国 | DEU 10 · f57b24'
+  server: 185.235.137.80
+  port: 443
+  type: vless
+  uuid: 06a3a1e6-5ab7-425c-8e25-15a7845dc59a
+  tls: true
+  alpn:
+  - h2
+  - http/1.1
+  flow: xtls-rprx-vision
+  servername: de9.hagrid-connected.com
+  client-fingerprint: firefox
+  network: tcp
+  udp: true
+- name: '[CA] 23-sunmiao4458 | 加拿大 | CAN · f6d366'
+  server: 185.206.170.102
+  port: 443
+  type: vless
+  uuid: da0c11c7-d837-4727-a018-ee7ae38be7bd
+  tls: true
+  packet-encoding: xudp
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: dKE4kAMr8YkxL_kSwgzLKu0QGU8C8iPrfgb09zRhfg8
+    short-id: bf073f62c1c2f9d3
+  servername: www.ubuntu.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: '[US] 23-sunmiao4458 | 美国 | USA 3 · f777f2'
+  server: 38.180.90.30
+  port: 443
+  type: vless
+  uuid: d2f54800-2f9d-47e8-b358-823db05b6fb4
   tls: true
   flow: xtls-rprx-vision
   reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  servername: cloudflare.com
-  client-fingerprint: random
+    public-key: 8Z0uSEL6CB7SD8HA6wcWo5g5aFugYwaeO2E8uDA4mGU
+    short-id: 1f0edd3675488f96
+  servername: www.ubuntu.com
+  client-fingerprint: chrome
   network: tcp
   udp: true
-- name: '[BR] 23-sunmiao4458 | 巴西 | BRA 15 · fa0ebe'
+- name: '[BR] 23-sunmiao4458 | 巴西 | BRA 4 · fa0ebe'
   server: 151.244.213.62
   port: 1270
   type: vmess
