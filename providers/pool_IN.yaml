@@ -1,13 +1,23 @@
 proxies:
-- name: '[IN] 21-auuuu4 | CAP-01 static #2 · c6b1e9'
-  type: hysteria2
-  server: 194.61.31.126
-  port: 8446
-  password: capadmf1d2526a:kLv257VD0xaNnv8Zni55g7dC
-  sni: vpn.local
+- name: '[IN] 10-komeiji6 | 印度 | 非代理·广播 | 02 · 886a21'
+  password: 0768f4c8-8aaa-4f69-aff7-dcc462b93320
+  port: 31159
+  server: bgp2.abyssvpn.com
   skip-cert-verify: true
-  obfs: salamander
-  obfs-password: 4Aq0dfygV4UbmCmN
+  type: hysteria2
+- name: '[IN] 11-f0rc3run | IN · Mumbai · Vmess · | 848 · 48c1c7'
+  type: vmess
+  server: 152.67.8.205
+  port: 80
+  uuid: 9db4c708-aef8-4359-821b-38e47990be0d
+  alterId: '0'
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 152.67.8.205
 - alterId: '0'
   cipher: auto
   h2-opts: {}
@@ -111,15 +121,6 @@ proxies:
   uuid: 93761b91-be43-4f3f-af40-65ea34d3eae2
   name: '[IN] 17-anaer | 印度 005 · b9242d'
   cipher: auto
-- name: '[IN] 21-auuuu4 | CAP-01 static #3 · 63ac2b'
-  type: hysteria2
-  server: 194.61.31.126
-  port: 8444
-  password: capadmf1d2526a:kLv257VD0xaNnv8Zni55g7dC
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: 4Aq0dfygV4UbmCmN
 - name: '[IN] 31-ghafas | 印度 · 04270c'
   type: vmess
   server: 152.67.8.205

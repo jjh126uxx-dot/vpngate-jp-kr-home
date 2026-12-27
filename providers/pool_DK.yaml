@@ -10,24 +10,47 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   client-fingerprint: chrome
-- name: '[DK] 24-share-daily | DK-HTTP-01 · 3045e6'
-  type: http
-  server: 185.245.84.50
-  port: 9443
-  udp: true
-  tls: true
-  skip-cert-verify: true
-- name: '[DK] 24-share-daily | DK-HTTP-02 · 27540c'
-  type: http
-  server: 185.245.84.50
+- name: '[DK] 31-ghafas | 丹麦 · f3054c'
+  type: vless
+  server: dani.gramstar.online
   port: 443
+  uuid: 1bfd5099-9a9b-4bdf-8246-768c539c7cc1
+  network: tcp
+  tls: true
+  servername: dani.gramstar.online
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: 2DO2LtoA2Yjr2vEpClcNV7Q7bVGOtu6h8hh_eZLqNng
+    short-id: 2094e88715d91b81
+  flow: xtls-rprx-vision
+  cipher: auto
+- name: '[DK] 32-0xradikal | DK | 344852 · f3054c'
+  server: dani.gramstar.online
+  port: 443
+  type: vless
+  uuid: 1bfd5099-9a9b-4bdf-8246-768c539c7cc1
   udp: true
   tls: true
-  skip-cert-verify: true
-- name: '[DK] 24-share-daily | DK-HTTP-03 · 3045e6'
-  type: http
-  server: 185.245.84.50
-  port: 9443
+  flow: xtls-rprx-vision
+  servername: dani.gramstar.online
+  reality-opts:
+    public-key: 2DO2LtoA2Yjr2vEpClcNV7Q7bVGOtu6h8hh_eZLqNng
+    short-id: 2094e88715d91b81
+  client-fingerprint: firefox
+  network: tcp
+  cipher: auto
+- name: '[DK] 32-0xradikal | DK | 97C8丹麦 · e4f1ed'
+  server: 109.176.202.7
+  port: 443
+  type: vless
+  uuid: 7f116341-0109-4266-875b-828176e74040
   udp: true
   tls: true
-  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: id-nl-01.mintrocket.org
+  reality-opts:
+    public-key: XU7da9vkBex4TUPo1d-ctFY_N6zouBiCRnbnUK82i3Q
+    short-id: fee1f986a72444db
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto

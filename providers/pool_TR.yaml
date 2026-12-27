@@ -13,6 +13,13 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: H9vW7oL8UTevqoEvAZDf_iMhDY9QsleA
   udp: true
+- name: '[TR] 16-ermaozi | trojan-TR-... · d0d4bf'
+  password: 2c9c8720-b76c-4249-a4dc-612732d6a469
+  port: 55619
+  server: 152.175.12.244
+  skip-cert-verify: true
+  sni: www.biliimg.com
+  type: trojan
 - password: 2c9c8720-b76c-4249-a4dc-612732d6a469
   port: 55619
   server: 152.175.12.244
@@ -185,6 +192,38 @@ proxies:
   uuid: ec25f1e3-9a28-4222-ab0e-1f2d8ac8d426
   name: '[TR] 17-anaer | 土耳其 053 · 84d687'
   cipher: auto
+- name: '[TR] 24-share-daily | TR-ANYTLS-01 · 9ee38f'
+  type: anytls
+  server: jx-1.44661573.xyz
+  port: 64071
+  udp: true
+  password: 9f2f602f-19f2-4ee9-bd5a-f9038594148d
+  client-fingerprint: chrome
+  sni: 9527app.site
+  skip-cert-verify: true
+- name: '[TR] 24-share-daily | TR-ANYTLS-02 · df1c4e'
+  type: anytls
+  server: jx-1.44661573.xyz
+  port: 64072
+  udp: true
+  password: 9f2f602f-19f2-4ee9-bd5a-f9038594148d
+  client-fingerprint: chrome
+  sni: 9527app.site
+  skip-cert-verify: true
+- name: '[TR] 24-share-daily | TR-SS-01 · 36f2d1'
+  type: ss
+  server: cloud-app-iepl-558c-8oc0-cc88o9.358.onl
+  port: 65071
+  udp: true
+  cipher: 2022-blake3-aes-256-gcm
+  password: YmQ5Y2E3MGRlNmU1NDVkZTNhZGIyMmIyZDJjZjM3NGI=:OWYyZjYwMmYtMTlmMi00ZWU5LWJkNWEtZjkwMzg1OTQ=
+- name: '[TR] 24-share-daily | TR-SS-02 · ed5fc1'
+  type: ss
+  server: cloud-app-iepl-558c-8oc0-cc88o9.358.onl
+  port: 65072
+  udp: true
+  cipher: 2022-blake3-aes-256-gcm
+  password: YmQ5Y2E3MGRlNmU1NDVkZTNhZGIyMmIyZDJjZjM3NGI=:OWYyZjYwMmYtMTlmMi00ZWU5LWJkNWEtZjkwMzg1OTQ=
 - server: 104.17.148.22
   port: 8443
   type: vless
@@ -215,16 +254,13 @@ proxies:
       Host: tr63.msi-tech.ir
   name: '[TR] 28-hoooou | 土耳其02 | 机房 | 纯净度100.0% · 40af6c'
   cipher: auto
-- name: '[TR] 31-ghafas | 土耳其 · 0f4549'
-  type: vmess
-  server: 176.53.17.118
-  port: 443
-  uuid: 673a94f7-504e-43cc-8e4e-6c38086e696e
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: free.ertebatgoostar.ir
-  client-fingerprint: firefox
+- name: '[TR] 30-yy1588133 | trojan-TR-... · d0d4bf'
+  password: 2c9c8720-b76c-4249-a4dc-612732d6a469
+  port: 55619
+  server: 152.175.12.244
+  skip-cert-verify: true
+  sni: www.biliimg.com
+  type: trojan
 - name: '[TR] 31-ghafas | 土耳其 · 6c96c3'
   type: vless
   server: 107.181.155.217
@@ -241,17 +277,26 @@ proxies:
   alterId: '0'
   cipher: auto
   tls: false
-- name: '[TR] 31-ghafas | 土耳其 · 97ef29'
-  type: vless
-  server: game.celvixo.ir
-  port: 2087
-  uuid: 6bee1578-8f25-4bb7-397a-1bd894b25e71
-  network: ws
+- name: '[TR] 31-ghafas | 土耳其 · a208e7'
+  type: vmess
+  server: TR.SwagVip.sbs
+  port: 11652
+  uuid: a98a1e56-1e67-41a8-854d-1fab53760019
+  alterId: '0'
+  cipher: auto
   tls: false
+  network: ws
   ws-opts:
-    path: /
+    path: SwagMeli
     headers:
-      Host: cp.xelzano.ir
+      Host: SwagMeli
+- name: '[TR] 31-ghafas | 土耳其 · bf90cd'
+  type: vless
+  server: tr.subscriptionservice.ir
+  port: 8443
+  uuid: bec1ae7f-b329-4eec-98d2-7b53f36c1d4a
+  network: tcp
+  tls: false
   cipher: auto
 - name: '[TR] 31-ghafas | 土耳其 · ea2f94'
   type: hysteria2
@@ -266,20 +311,6 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: 0tOUnml_H3lHtCC4DUt6FQIt4V3aU452
   udp: true
-- name: '[TR] 31-ghafas | 土耳其 · fd6756'
-  type: vless
-  server: 201.50.115.101
-  port: 443
-  uuid: 1bfd5099-9a9b-4bdf-8246-768c539c7cc1
-  network: tcp
-  tls: true
-  servername: turk.gramstar.online
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: j9DHD5-d7LZNY3QE-FY9vDHmvPHVwJnrhPDJGxgfI34
-    short-id: 356e1f17650145d8
-  flow: xtls-rprx-vision
-  cipher: auto
 - name: '[TR] 32-0xradikal | TR | 14D0C3 · 82fef5'
   server: 206.1.96.242
   port: 4545
@@ -305,26 +336,11 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: 0tOUnml_H3lHtCC4DUt6FQIt4V3aU452
   udp: true
-- name: '[TR] 32-0xradikal | TR | BC0BFD · eb0be3'
-  server: 206.1.101.215
-  port: 443
-  type: vless
-  uuid: 7072eeba-94fd-4fb3-92f2-a4506dd84cd8
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: tree.eidoslab.link
-  reality-opts:
-    public-key: p7X0vRL9R-23Ey-MZZZj7FY0g87nQq0Jzc01DwuryRk
-    short-id: 7597c5df264bcc10
-  client-fingerprint: firefox
-  network: tcp
-  cipher: auto
-- name: '[TR] 32-0xradikal | TR | F0A6E4 · e1d879'
+- name: '[TR] 32-0xradikal | TR | D9C9A6 · 5f8524'
   server: tr.subscriptionservice.ir
   port: 8443
   type: vless
-  uuid: 8fe8e9d1-0767-42ad-8a9f-829954eaffe5
+  uuid: 839ec4a3-d6aa-464c-87d2-026a645b8fda
   udp: true
   tls: false
   encryption: mlkem768x25519plus.native.0rtt.i-mCIgozdUXjdnvwa_1h7C1tM-A4lq45e1XfJTCQawk
@@ -352,22 +368,6 @@ proxies:
     short-id: 69b5e8164bb0a4
   servername: wwwqa.microsoft.com
   client-fingerprint: chrome
-  cipher: auto
-- name: '[TR] 39-lanzm | TR | 089123 · f7d4f6'
-  server: turk.gramstar.online
-  port: 443
-  type: vless
-  uuid: 1bfd5099-9a9b-4bdf-8246-768c539c7cc1
-  tls: true
-  udp: true
-  sni: turk.gramstar.online
-  servername: turk.gramstar.online
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  network: tcp
-  reality-opts:
-    public-key: j9DHD5-d7LZNY3QE-FY9vDHmvPHVwJnrhPDJGxgfI34
-    short-id: 356e1f17650145d8
   cipher: auto
 - name: '[TR] 39-lanzm | TR_土耳其-> _土耳其_土耳其 · 214008'
   type: vless
