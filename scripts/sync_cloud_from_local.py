@@ -9,8 +9,8 @@ What this script does (and never does):
   1) Local FlClash snapshot for each of the 46 subscriptions (where local has non-empty nodes),
   2) On-disk repo cache / fallbacks for sources whose local snapshot is temporarily 0,
   3) Private source nodes (never prints or embeds its URL in any committed file).
-- Builds a 100% self-contained `cloud-aggregate.yaml` (all nodes inline, 0 dropped).
-- Pushes `cloud-aggregate.yaml` to `main` (so `https://raw.githubusercontent.com/.../main/cloud-aggregate.yaml`
+- Builds a small `cloud-aggregate.yaml` shell plus complete `providers/*.yaml` (0 dropped).
+- Pushes the shell, complete node pools, and same-generation audit evidence to `main` (so `https://raw.githubusercontent.com/.../main/cloud-aggregate.yaml`
   updates within seconds, and FlClash's native URL updater pulls it on schedule).
 - Pushes node-only snapshots (NO URLs!) to branch `local-snapshots` and dispatches `repository_dispatch`
   so GitHub Actions can also pull fresh upstream sources in the cloud and rebuild later.
@@ -43,6 +43,12 @@ sys.path.insert(0, str(SCRIPT_DIR))
 import build_cloud_aggregate as bca  # noqa: E402
 import verify_no_node_loss as nnl  # noqa: E402
 from verify_cloud_auto_pools import audit_auto_pools  # noqa: E402
+from remote_cloud_release import (  # noqa: E402
+    remote_provider_documents,
+    serialize_remote_providers,
+    shell_with_provider_payloads,
+    validate_remote_release,
+)
 
 DATA = Path(os.environ.get("APPDATA", str(Path.home() / "AppData/Roaming"))) / "com.follow" / "clash"
 REPO_OWNER = "jjh126uxx-dot"
@@ -318,6 +324,7 @@ def push_atomic_release(
     manifest: dict,
     node_loss_report: dict,
     auto_pool_report: dict,
+    provider_files: dict[str, bytes] | None = None,
 ) -> str:
     """Publish YAML, its exact exit evidence and its no-loss proof atomically.
 
@@ -329,6 +336,9 @@ def push_atomic_release(
     evidence_text = json.dumps(audit_rows, ensure_ascii=False, separators=(",", ":"))
     payloads = {
         "cloud-aggregate.yaml": yaml_text.encode("utf-8"),
+        "output/cloud-aggregate-stats.json": (
+            json.dumps(info, ensure_ascii=False, indent=2) + "\n"
+        ).encode("utf-8"),
         "exit-audit-cache.json": evidence_text.encode("utf-8"),
         "output/build-input-manifest.json": (
             json.dumps(manifest, ensure_ascii=False) + "\n"
@@ -340,6 +350,8 @@ def push_atomic_release(
             json.dumps(auto_pool_report, ensure_ascii=False, indent=2) + "\n"
         ).encode("utf-8"),
     }
+    assert provider_files, "remote release requires actual fetched-node provider files"
+    payloads.update(provider_files)
     api_base = f"/repos/{REPO_OWNER}/{REPO_NAME}"
     blobs: dict[str, str] = {}
     for path, data in payloads.items():
@@ -478,7 +490,20 @@ def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
     assert manifest_report["ok"] and manifest_report["sources_count"] == 46, (
         "release manifest does not match the built nodes"
     )
-    yaml_text = yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False, width=10_000)
+    shell, remote_payloads = remote_provider_documents(cfg)
+    transport_info = validate_remote_release(shell, cfg, remote_payloads)
+    # Audit the exact shell and provider bytes; no transport rewrite can erase
+    # a source, a manually selectable node, or an automatic-pool guarantee.
+    provider_files = serialize_remote_providers(remote_payloads)
+    remote_audit_cfg = shell_with_provider_payloads(shell, remote_payloads)
+    remote_loss = nnl.audit_cloud_yaml(remote_audit_cfg, manifest_docs)
+    assert remote_loss["ok"] and remote_loss["sources_count"] == 46
+    remote_auto = audit_auto_pools(remote_audit_cfg, audit_rows)
+    assert remote_auto["passed"]
+    yaml_text = yaml.safe_dump(shell, allow_unicode=True, sort_keys=False, width=10_000)
+    info = {**info, **transport_info}
+    manifest_report = remote_loss
+    auto_report = remote_auto
     # Hard guard: private token/URL must never appear in output
     for bad in (("spin" + "plus"),):
         assert bad not in yaml_text.lower(), f"private token/keyword {bad} found in cloud yaml"
@@ -490,7 +515,10 @@ def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
 
     local_mihomo_precheck(yaml_text)
     evidence_text = json.dumps(audit_rows, ensure_ascii=False, separators=(",", ":"))
-    digest = hashlib.sha256(yaml_text.encode("utf-8") + b"\0" + evidence_text.encode("utf-8")).hexdigest()
+    release_digest = hashlib.sha256()
+    for path, content in sorted({"cloud-aggregate.yaml": yaml_text.encode("utf-8"), **provider_files}.items()):
+        release_digest.update(path.encode("utf-8") + b"\0" + content + b"\0")
+    digest = release_digest.hexdigest()
     prev_state = {}
     if STATE_FILE.exists():
         try:
@@ -509,7 +537,12 @@ def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
     if dry_run:
         out = Path(tempfile.gettempdir()) / "cloud-aggregate-dry-run.yaml"
         out.write_text(yaml_text, encoding="utf-8")
+        provider_dir = Path(tempfile.gettempdir()) / "cloud-aggregate-dry-run-providers"
+        provider_dir.mkdir(parents=True, exist_ok=True)
+        for path, raw in provider_files.items():
+            (provider_dir / Path(path).name).write_bytes(raw)
         result["dry_run_file"] = str(out)
+        result["dry_run_provider_dir"] = str(provider_dir)
         log(f"dry run built: {info}, yaml={len(yaml_text)} bytes")
         return result
 
@@ -520,6 +553,7 @@ def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
     # One atomic commit for both files; no worktree or local checkout mutation.
     result["commit_sha"] = push_atomic_release(
         yaml_text, audit_rows, info, manifest, manifest_report, auto_report,
+        provider_files=provider_files,
     )
     result["pushed"] = True
     log(f"pushed cloud-aggregate.yaml and paired exit evidence atomically: commit={result['commit_sha'][:10]}")

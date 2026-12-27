@@ -48,7 +48,31 @@ def conn_sig(n: dict) -> str:
 
 def audit_cloud_yaml(cloud_doc: dict, source_docs: list[tuple[dict, dict, str]]) -> dict:
     assert "proxies" in cloud_doc and isinstance(cloud_doc["proxies"], list), "cloud yaml missing `proxies`"
-    top_proxies = cloud_doc["proxies"]
+    if cloud_doc["proxies"]:
+        top_proxies = cloud_doc["proxies"]
+    else:
+        # A remote shell deliberately has no inline nodes.  The no-loss gate
+        # must receive the fetched provider documents explicitly; it never
+        # invents nodes or assumes a URL returned the expected content.
+        providers = cloud_doc.get("proxy-providers") or {}
+        if providers and all(
+            isinstance(p, dict) and p.get("type") == "http" and "payload" not in p
+            for p in providers.values()
+        ):
+            raise AssertionError(
+                "remote provider documents are not loaded; refusing an empty/vacuous node-loss audit"
+            )
+        seen_names: set[str] = set()
+        top_proxies = []
+        for provider in providers.values():
+            for node in provider.get("payload") or []:
+                name = node.get("name")
+                if name in seen_names:
+                    continue
+                seen_names.add(name)
+                top_proxies.append(node)
+        if not top_proxies:
+            raise AssertionError("cloud yaml contains neither inline nodes nor provider payloads")
     names = [p["name"] for p in top_proxies]
     dup_names = [k for k, v in Counter(names).items() if v > 1]
     assert not dup_names, f"duplicate node names in cloud yaml: {dup_names[:5]}"
@@ -116,7 +140,46 @@ def audit_cloud_yaml(cloud_doc: dict, source_docs: list[tuple[dict, dict, str]])
         })
 
     groups = {g["name"]: g for g in cloud_doc.get("proxy-groups") or []}
-    bca.validate_cloud_layout(cloud_doc)
+    if top_proxies is cloud_doc["proxies"]:
+        bca.validate_cloud_layout(cloud_doc)
+    else:
+        # Transport-only URL fields are validated separately.  The original
+        # strict country/auto invariants still run against fetched payloads.
+        inline = dict(cloud_doc)
+        inline["proxies"] = top_proxies
+        inline["proxy-providers"] = {
+            name: {**provider, "type": "inline", "payload": list(provider.get("payload") or [])}
+            for name, provider in (cloud_doc.get("proxy-providers") or {}).items()
+            if provider.get("payload")
+        }
+        import copy as _copy
+        from geo_classify import country_label as _country_label
+        remote_labels = {
+            _country_label(code, residential)
+            for code in BY_CODE for residential in (False, True)
+        }
+        inline_groups = []
+        for original_group in inline.get("proxy-groups") or []:
+            group = _copy.deepcopy(original_group)
+            if group.get("type") == "select" and group.get("use"):
+                if group.get("name") in remote_labels:
+                    # Rebuild only the in-memory audit representation from the
+                    # already validated remote selector.  The actual shell is
+                    # never rewritten here.
+                    group["proxies"] = [
+                        group["proxies"][0],
+                        *[
+                            node["name"]
+                            for provider_name in group.get("use") or []
+                            for node in inline["proxy-providers"][provider_name]["payload"]
+                            if not group.get("filter")
+                            or __import__("re").search(group["filter"], node.get("name", ""))
+                        ],
+                    ]
+                group["use"] = []
+            inline_groups.append(group)
+        inline["proxy-groups"] = inline_groups
+        bca.validate_cloud_layout(inline)
 
     raw_text = yaml.safe_dump(cloud_doc, allow_unicode=True)
     for bad in (("spin" + "plus"),):
@@ -125,6 +188,7 @@ def audit_cloud_yaml(cloud_doc: dict, source_docs: list[tuple[dict, dict, str]])
     return {
         "ok": not missing_details,
         "cloud_inline_nodes": len(top_proxies),
+        "storage": "inline" if cloud_doc["proxies"] else "fetched-remote-providers",
         "expected_distinct_named_nodes_sum": total_expected_instances,
         "sources_count": len(per_source_report),
         "missing_details_sample": missing_details,
@@ -186,6 +250,12 @@ def main() -> int:
         cloud_path = root / cloud_path
     loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
     cloud_doc = yaml.load(cloud_path.read_text(encoding="utf-8"), Loader=loader)
+    if not (cloud_doc.get("proxies") or []):
+        from remote_cloud_release import load_remote_provider_documents
+
+        payloads = load_remote_provider_documents(cloud_path, cloud_doc)
+        for name, document in payloads.items():
+            cloud_doc["proxy-providers"][name]["payload"] = document["proxies"]
     snapshots_dir = Path(args.snapshots_dir).resolve() if args.snapshots_dir else None
     cache_dir = Path(args.cache_dir).resolve() if args.cache_dir else root / ".cache" / "flclash-sources"
 

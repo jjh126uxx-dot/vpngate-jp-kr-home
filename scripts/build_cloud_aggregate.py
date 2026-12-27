@@ -1045,7 +1045,26 @@ def main() -> None:
             "members_checked": auto_report["members_checked"],
             "errors": auto_report["errors"][:20],
         }, ensure_ascii=False))
-    build.atomic_write(root / args.output, yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False, width=10_000))
+    from remote_cloud_release import (
+        remote_provider_documents, serialize_remote_providers,
+        shell_with_provider_payloads, validate_remote_release,
+    )
+
+    shell, remote_payloads = remote_provider_documents(cfg)
+    transport_info = validate_remote_release(shell, cfg, remote_payloads)
+    remote_audit_cfg = shell_with_provider_payloads(shell, remote_payloads)
+    remote_loss = nnl.audit_cloud_yaml(remote_audit_cfg, manifest_docs)
+    remote_auto = audit_auto_pools(remote_audit_cfg, audit_rows)
+    if not remote_loss["ok"] or not remote_auto["passed"]:
+        raise SystemExit("refusing cloud release: remote transport changed source or automatic pools")
+    build.atomic_write(root / args.output, yaml.safe_dump(shell, allow_unicode=True, sort_keys=False, width=10_000))
+    for path, raw in serialize_remote_providers(remote_payloads).items():
+        target = root / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        build.atomic_write(target, raw.decode("utf-8"))
+    no_loss = remote_loss
+    auto_report = remote_auto
+    info = {**info, **transport_info}
     manifest_sources = manifest["sources"]
     build.atomic_write(root / "output" / "build-input-manifest.json", json.dumps({"sources": manifest_sources}, ensure_ascii=False) + "\n")
     build.atomic_write(root / "output" / "node-loss-audit.json", json.dumps(no_loss, ensure_ascii=False, indent=2) + "\n")

@@ -52,7 +52,12 @@ def audit_auto_pools(
             if not isinstance(provider, dict):
                 errors.append({"group": name, "provider": provider_name, "reason": "missing_provider"})
                 continue
-            for node in provider.get("payload") or []:
+            provider_nodes = provider.get("payload")
+            if provider_nodes is None:
+                if provider.get("type") == "http":
+                    raise AssertionError(f"provider {provider_name} has no fetched payload")
+                provider_nodes = []
+            for node in provider_nodes:
                 if pattern is not None and not pattern.search(str(node.get("name") or "")):
                     continue
                 count += 1
@@ -95,6 +100,12 @@ def load_and_verify(yaml_path: Path, evidence_path: Path, *, now: float | None =
         yaml_path.read_text(encoding="utf-8"),
         Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader),
     ) or {}
+    if not (doc.get("proxies") or []):
+        from remote_cloud_release import load_remote_provider_documents
+
+        payloads = load_remote_provider_documents(yaml_path, doc)
+        for name, document in payloads.items():
+            doc["proxy-providers"][name]["payload"] = document["proxies"]
     rows = json.loads(evidence_path.read_text(encoding="utf-8"))
     return audit_auto_pools(doc, rows, now=now)
 
@@ -104,8 +115,19 @@ def main() -> None:
     parser.add_argument("cloud_yaml", type=Path)
     parser.add_argument("evidence_json", type=Path)
     parser.add_argument("--json-out", type=Path)
+    parser.add_argument("--provider-dir", type=Path, default=None,
+                        help="Actual fetched provider YAMLs for a remote shell")
     args = parser.parse_args()
-    report = load_and_verify(args.cloud_yaml, args.evidence_json)
+    if args.provider_dir:
+        doc = yaml.load(args.cloud_yaml.read_text(encoding="utf-8"),
+                        Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
+        for name, provider in (doc.get("proxy-providers") or {}).items():
+            provider_doc = yaml.load((args.provider_dir / f"{name}.yaml").read_text(encoding="utf-8"),
+                                     Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
+            provider["payload"] = provider_doc["proxies"]
+        report = audit_auto_pools(doc, json.loads(args.evidence_json.read_text(encoding="utf-8")))
+    else:
+        report = load_and_verify(args.cloud_yaml, args.evidence_json)
     text = json.dumps(report, ensure_ascii=False, indent=2)
     if args.json_out:
         args.json_out.parent.mkdir(parents=True, exist_ok=True)

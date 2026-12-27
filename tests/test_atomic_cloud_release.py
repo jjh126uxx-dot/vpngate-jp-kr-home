@@ -38,7 +38,8 @@ class AtomicCloudReleaseTests(unittest.TestCase):
             self.assertEqual({x["path"] for x in body["tree"]}, {
                 "cloud-aggregate.yaml", "exit-audit-cache.json",
                 "output/build-input-manifest.json", "output/node-loss-audit.json",
-                "output/auto-pool-evidence-audit.json",
+                "output/auto-pool-evidence-audit.json", "output/cloud-aggregate-stats.json",
+                "providers/pool_top.yaml",
             })
             return 201, {"sha": "release-tree"}
         if method == "POST" and path.endswith("/git/commits"):
@@ -51,11 +52,11 @@ class AtomicCloudReleaseTests(unittest.TestCase):
 
     def test_yaml_and_evidence_share_one_non_forced_commit(self):
         with patch.object(sync, "github_token", return_value="test-token"), patch.object(sync, "gh_api", side_effect=self.api):
-            commit = sync.push_atomic_release(self.yaml, self.rows, {"total_inline_nodes": 1}, {"sources": []}, {"ok": True}, {"passed": True})
+            commit = sync.push_atomic_release(self.yaml, self.rows, {"total_inline_nodes": 1}, {"sources": []}, {"ok": True}, {"passed": True}, provider_files={"providers/pool_top.yaml": b"proxies: []\n"})
         self.assertEqual(commit, "release1")
         self.assertEqual(self.force_values, [False])
         self.assertEqual(self.blobs["blob0"], self.yaml.encode())
-        self.assertEqual(json.loads(self.blobs["blob1"]), self.rows)
+        self.assertEqual(json.loads(self.blobs["blob2"]), self.rows)
         self.assertIn("output/build-input-manifest.json", json.dumps(self.calls))
         commit_calls = [x for x in self.calls if x[0] == "POST" and x[1].endswith("/git/commits")]
         self.assertEqual(len(commit_calls), 1)
@@ -73,7 +74,7 @@ class AtomicCloudReleaseTests(unittest.TestCase):
             return original(method, path, body, token)
 
         with patch.object(sync, "github_token", return_value="test-token"), patch.object(sync, "gh_api", side_effect=flaky), patch.object(sync.time, "sleep"):
-            commit = sync.push_atomic_release(self.yaml, self.rows, {"total_inline_nodes": 1}, {"sources": []}, {"ok": True}, {"passed": True})
+            commit = sync.push_atomic_release(self.yaml, self.rows, {"total_inline_nodes": 1}, {"sources": []}, {"ok": True}, {"passed": True}, provider_files={"providers/pool_top.yaml": b"proxies: []\n"})
         self.assertEqual(commit, "release2")
         self.assertEqual(self.force_values, [False, False])
 
