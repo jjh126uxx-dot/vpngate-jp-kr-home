@@ -1,14 +1,27 @@
 proxies:
-- name: '[KR] 38-billow001 | KR | 232D4A · 85b99c'
+- name: '[KR] 11-f0rc3run | KR · Seoul · Vmess · | 616 · a9d0be'
   type: vmess
-  server: 158.247.225.206
-  port: 1270
+  server: 141.164.54.56
+  port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
+  udp: true
   tls: true
   servername: xmfhlpy.com
-  skip-cert-verify: true
+- name: '[KR] 31-ghafas | 韩国 · 8aba73'
+  type: vmess
+  server: 132.145.80.230
+  port: 80
+  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
+  alterId: '0'
+  cipher: auto
+  tls: false
+  network: ws
+  ws-opts:
+    path: /cctv13.m3u8
+    headers:
+      Host: kr02.a0a.xyz
 - name: '[KR] 38-billow001 | KR | 5C22韩国 · bdb88e'
   type: vmess
   server: 141.164.54.56
@@ -713,19 +726,6 @@ proxies:
   alterId: '0'
   cipher: auto
   tls: false
-- name: '[KR] 31-ghafas | 韩国 · 8aba73'
-  type: vmess
-  server: 132.145.80.230
-  port: 80
-  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
-  alterId: '0'
-  cipher: auto
-  tls: false
-  network: ws
-  ws-opts:
-    path: /cctv13.m3u8
-    headers:
-      Host: kr02.a0a.xyz
 - name: '[KR] 31-ghafas | 韩国 · ab6cb5'
   type: trojan
   server: 43.200.1.210

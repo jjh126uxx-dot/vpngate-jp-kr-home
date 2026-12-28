@@ -1021,6 +1021,17 @@ proxy-providers:
       interval: 0
       timeout: 2500
       lazy: true
+  pool_HR:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_HR.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
   pool_BA:
     type: http
     url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_BA.yaml
@@ -1318,6 +1329,17 @@ proxy-providers:
       interval: 0
       timeout: 2500
       lazy: true
+  pool_PE:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_PE.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
   pool_auto_EC:
     type: http
     url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_EC.yaml
@@ -1343,17 +1365,6 @@ proxy-providers:
   pool_auto_CO:
     type: http
     url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_CO.yaml
-    interval: 3600
-    proxy: DIRECT
-    health-check:
-      enable: false
-      url: https://www.gstatic.com/generate_204
-      interval: 0
-      timeout: 2500
-      lazy: true
-  pool_auto_AE:
-    type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_AE.yaml
     interval: 3600
     proxy: DIRECT
     health-check:
@@ -1967,6 +1978,7 @@ proxy-groups:
   - pool_AL
   - pool_RS
   - pool_auto_HR
+  - pool_HR
   - pool_BA
   - pool_ME
   - pool_MK
@@ -1994,10 +2006,10 @@ proxy-groups:
   - pool_AR
   - pool_CL
   - pool_auto_PE
+  - pool_PE
   - pool_auto_EC
   - pool_EC
   - pool_auto_CO
-  - pool_auto_AE
   - pool_AE
   - pool_auto_SA
   - pool_SA
@@ -3303,6 +3315,7 @@ proxy-groups:
   use:
   - pool_auto_HR
   - pool_top
+  - pool_HR
   - pool_all_rest
   filter: '^\[HR\]\ '
 - name: 🇧🇦 波斯尼亚和黑塞哥维那 · 自动选择
@@ -3459,7 +3472,6 @@ proxy-groups:
 - name: 🇺🇸 美国 · 自动选择
   type: url-test
   use:
-  - pool_top
   - pool_auto_US
   interval: 86400
   timeout: 2500
@@ -3477,8 +3489,8 @@ proxy-groups:
   timeout: 2500
   lazy: true
   use:
-  - pool_top
   - pool_auto_US
+  - pool_top
   - pool_US
   - pool_all_rest
   filter: '^\[US\]\ '
@@ -3718,6 +3730,7 @@ proxy-groups:
   use:
   - pool_auto_PE
   - pool_top
+  - pool_PE
   - pool_all_rest
   filter: '^\[PE\]\ '
 - name: 🇪🇨 厄瓜多尔 · 自动选择
@@ -3772,7 +3785,7 @@ proxy-groups:
 - name: 🇦🇪 阿拉伯联合酋长国 · 自动选择
   type: url-test
   use:
-  - pool_auto_AE
+  - pool_top
   interval: 86400
   timeout: 2500
   tolerance: 0
@@ -3789,7 +3802,6 @@ proxy-groups:
   timeout: 2500
   lazy: true
   use:
-  - pool_auto_AE
   - pool_top
   - pool_AE
   - pool_all_rest
@@ -4390,17 +4402,12 @@ proxy-groups:
   - pool_res
   filter: '^🏠\ \[ES\]\ '
 - name: 🏠 墨西哥 · 自动选择
-  type: url-test
-  use:
-  - pool_res_auto
-  interval: 86400
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
   timeout: 2500
-  tolerance: 0
-  max-failed-times: 100
   lazy: true
-  empty-fallback: REJECT
-  filter: '^🏠\ \[MX\]\ '
-  hidden: true
 - name: 🏠 墨西哥
   type: select
   proxies:
