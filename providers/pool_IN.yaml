@@ -1,4 +1,10 @@
 proxies:
+- name: '[IN] 10-komeiji6 | 印度 | 非代理·广播 | 02 · 886a21'
+  password: 0768f4c8-8aaa-4f69-aff7-dcc462b93320
+  port: 31159
+  server: bgp2.abyssvpn.com
+  skip-cert-verify: true
+  type: hysteria2
 - name: '[IN] 11-f0rc3run | IN · Mumbai · Vmess · | 848 · 48c1c7'
   type: vmess
   server: 152.67.8.205
@@ -12,26 +18,6 @@ proxies:
     path: /
     headers:
       Host: 152.67.8.205
-- name: '[IN] 37-xifan001 | 个人 P8 | IN 个人 · 56e47c'
-  type: http
-  server: 161.248.65.133
-  port: 443
-  tls: true
-  skip-cert-verify: true
-  udp: true
-- name: '[IN] 37-xifan001 | 个人 P8 | IN 个人 · d627af'
-  type: http
-  server: 161.248.64.25
-  port: 443
-  tls: true
-  skip-cert-verify: true
-  udp: true
-- name: '[IN] 10-komeiji6 | 印度 | 非代理·广播 | 02 · 886a21'
-  password: 0768f4c8-8aaa-4f69-aff7-dcc462b93320
-  port: 31159
-  server: bgp2.abyssvpn.com
-  skip-cert-verify: true
-  type: hysteria2
 - alterId: '0'
   cipher: auto
   h2-opts: {}
@@ -142,17 +128,6 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[IN] 31-ghafas | 印度 · 04270c'
-  type: vmess
-  server: 152.67.8.205
-  port: 80
-  uuid: 9db4c708-aef8-4359-821b-38e47990be0d
-  alterId: '0'
-  cipher: auto
-  tls: false
-  network: ws
-  ws-opts:
-    path: /
 - name: '[IN] 31-ghafas | 印度 · 9e8f15'
   type: hysteria2
   server: mumbai-3.nezhasu.com

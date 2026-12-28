@@ -1,5 +1,27 @@
 proxies:
+- ip: 172.16.0.2
+  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c
+  mtu: 1280
+  name: '[CN] 30-yy1588133 | D hos[ ] · 0d1d95'
+  port: 955
+  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  reserved:
+  - 0
+  - 0
+  - 0
+  server: 8.6.112.100
+  type: wireguard
+  udp: true
 - name: '[CN] 09-zhuhaiuk | CN - zhuhai.uk · 52764e'
+  type: vmess
+  server: 120.48.133.162
+  port: 10086
+  uuid: c2739007-0b45-4799-8c8f-63265965d926
+  alterId: '0'
+  cipher: auto
+  network: ws
+- name: '[CN] 30-yy1588133 | CN - zhuhai.uk · 52764e'
   type: vmess
   server: 120.48.133.162
   port: 10086
@@ -20,39 +42,6 @@ proxies:
   - 217
   - 102
   server: 162.159.192.6
-  type: wireguard
-  udp: true
-  wnoise: quic
-  wnoisecount: '5'
-  wnoisedelay: '5'
-  wpayloadsize: 40-90
-- ip: 172.16.0.2/32
-  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
-  mtu: 1280
-  name: '[CN] 16-ermaozi | CN_1 · cd6ddf'
-  port: 8742
-  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
-  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
-  reserved:
-  - 0
-  - 0
-  - 0
-  server: 8.6.112.207
-  type: wireguard
-  udp: true
-- ip: 172.16.0.2/32
-  keepalive: '5'
-  mtu: 1280
-  name: '[CN] 16-ermaozi | CN_3 · cceae2'
-  persistent-keepalive: '5'
-  port: 4500
-  private-key: QB+xyMCK7DvH59ditStC1knU3bhSVJfbzpgvbSj/plI=
-  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
-  reserved:
-  - 111
-  - 85
-  - 82
-  server: 162.159.192.5
   type: wireguard
   udp: true
   wnoise: quic
@@ -104,14 +93,6 @@ proxies:
   type: vmess
   uuid: 418048af-a293-4b99-9b0c-98ca3580dd24
   name: '[CN] 17-anaer | 中国 082 · effecb'
-- name: '[CN] 30-yy1588133 | CN - zhuhai.uk · 52764e'
-  type: vmess
-  server: 120.48.133.162
-  port: 10086
-  uuid: c2739007-0b45-4799-8c8f-63265965d926
-  alterId: '0'
-  cipher: auto
-  network: ws
 - ip: 172.16.0.2/32
   ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
   mtu: 1280
@@ -124,20 +105,6 @@ proxies:
   - 0
   - 0
   server: 8.6.112.200
-  type: wireguard
-  udp: true
-- ip: 172.16.0.2/32
-  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
-  mtu: 1280
-  name: '[CN] 30-yy1588133 | CN_1 · cd6ddf'
-  port: 8742
-  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
-  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
-  reserved:
-  - 0
-  - 0
-  - 0
-  server: 8.6.112.207
   type: wireguard
   udp: true
 - ip: 172.16.0.2/32
@@ -191,25 +158,6 @@ proxies:
   - 217
   - 102
   server: 162.159.192.6
-  type: wireguard
-  udp: true
-  wnoise: quic
-  wnoisecount: '5'
-  wnoisedelay: '5'
-  wpayloadsize: 40-90
-- ip: 172.16.0.2/32
-  keepalive: '5'
-  mtu: 1280
-  name: '[CN] 30-yy1588133 | CN_3 · cceae2'
-  persistent-keepalive: '5'
-  port: 4500
-  private-key: QB+xyMCK7DvH59ditStC1knU3bhSVJfbzpgvbSj/plI=
-  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
-  reserved:
-  - 111
-  - 85
-  - 82
-  server: 162.159.192.5
   type: wireguard
   udp: true
   wnoise: quic

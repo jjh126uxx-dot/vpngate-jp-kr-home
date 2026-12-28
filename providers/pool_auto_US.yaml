@@ -1,24 +1,10 @@
 proxies:
-- name: '[US] 32-0xradikal | US | DBEC27 · df1cc4'
-  server: 49.51.39.148
-  port: 443
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: LCvps-199-168-136-193-bak8443
-  udp: true
 - cipher: rc4-md5
   name: '[US] 06-au1rxx | shadowsocks · 303eb1'
   password: 14fFPrbezE3HDZzsMOr6
   port: 8080
   server: 79.110.54.250
   type: ss
-  udp: true
-- name: '[US] 31-ghafas | 311 · 303eb1'
-  type: ss
-  server: 79.110.54.250
-  port: 8080
-  cipher: rc4-md5
-  password: 14fFPrbezE3HDZzsMOr6
   udp: true
 - cipher: rc4-md5
   obfs: plain
@@ -28,6 +14,20 @@ proxies:
   server: 107.151.182.253
   type: ssr
   name: '[US] 17-anaer | SSR-美国-美国解锁自制剧-ChatGPT-TikTok-YouTube-107. · 795740'
+- name: '[US] 31-ghafas | 311 · 303eb1'
+  type: ss
+  server: 79.110.54.250
+  port: 8080
+  cipher: rc4-md5
+  password: 14fFPrbezE3HDZzsMOr6
+  udp: true
+- name: '[US] 32-0xradikal | US | DBEC27 · df1cc4'
+  server: 49.51.39.148
+  port: 443
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: LCvps-199-168-136-193-bak8443
+  udp: true
 - name: '[US] 12-nostalume | ANYTLS · wzmwayne · 62896f'
   type: anytls
   server: us010.fjolskylduoryggisverndar.com
@@ -41,6 +41,20 @@ proxies:
   server: us010.fjolskylduoryggisverndar.com
   skip-cert-verify: true
   type: anytls
+  udp: true
+- name: '[US] 12-nostalume | SS · au1rxx-clash · 615273'
+  type: ss
+  server: 107.155.57.11
+  port: 8080
+  cipher: rc4-md5
+  udp: true
+  password: 14fFPrbezE3HDZzsMOr6
+- cipher: rc4-md5
+  name: '[US] 06-au1rxx | shadowsocks · 55ab5a'
+  password: 14fFPrbezE3HDZzsMOr6
+  port: 8080
+  server: 107.151.182.253
+  type: ss
   udp: true
 - name: '[US] 31-ghafas | 367 · 29da17'
   type: hysteria2
@@ -76,15 +90,6 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: H12pAAJYL
   udp: true
-- name: '[US] 21-auuuu4 | CAP-01 static · c9a0a6'
-  type: hysteria2
-  server: 74.208.55.79
-  port: 8444
-  password: capadm3ef1363f:1GdM6pA9CiqY35ffsN4UAn34
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: JGdHdB3KKnCG9sTv
 - name: '[US] 19-hulibuld | US | ss · e8e01d'
   server: 108.181.88.2
   port: 443
@@ -175,16 +180,23 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: JGdHdB3KKnCG9sTv
-- name: '[US] 38-billow001 | US | E7491E · 79b6df'
-  type: vmess
-  server: 45.43.192.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
+- type: anytls
+  server: us014.fjolskylduoryggisverndar.com
+  port: 443
+  password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
+  udp: true
+  sni: us014.fjolskylduoryggisverndar.com
   skip-cert-verify: true
+  name: '[US] 28-hoooou | 美国03 | 机房 | 纯净度99.3% · 4b4aba'
+- name: '[US] 21-auuuu4 | CAP-01 static · c9a0a6'
+  type: hysteria2
+  server: 74.208.55.79
+  port: 8444
+  password: capadm3ef1363f:1GdM6pA9CiqY35ffsN4UAn34
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: JGdHdB3KKnCG9sTv
 - name: '[US] 21-auuuu4 | FV-01 static #4 · f90a24'
   type: ss
   server: 38.99.82.34
@@ -255,6 +267,16 @@ proxies:
   cipher: aes-256-gcm
   password: m13uRzJs5YfZXFkaPTuxYdI8Ee+4nvvg
   udp: true
+- name: '[US] 38-billow001 | US | E1C56F · 4f089d'
+  type: vmess
+  server: 79.110.53.2
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
 - name: '[US] 32-0xradikal | US | 9E0E49 · 03e0f5'
   server: 15.204.247.244
   port: 443
@@ -262,26 +284,6 @@ proxies:
   cipher: aes-256-gcm
   password: pKEW8JPByTVTLtM
   udp: true
-- name: '[US] 38-billow001 | US | 美国93E1 · 333da9'
-  type: vmess
-  server: 45.43.192.78
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-- name: '[US] 38-billow001 | US | 024B65 · 342900'
-  type: vmess
-  server: 45.43.206.33
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
 - alterId: '0'
   cipher: auto
   name: '[US] 06-au1rxx | vmess · 96dbd3'
@@ -294,14 +296,16 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- type: anytls
-  server: us014.fjolskylduoryggisverndar.com
-  port: 443
-  password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
-  udp: true
-  sni: us014.fjolskylduoryggisverndar.com
+- name: '[US] 38-billow001 | US | E5AC5C · d8670e'
+  type: vmess
+  server: 45.43.192.87
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
   skip-cert-verify: true
-  name: '[US] 28-hoooou | 美国03 | 机房 | 纯净度99.3% · 4b4aba'
 - password: b652305a-0c63-4527-8cb3-0ea582076124
   port: 2443
   server: 209.50.228.248
@@ -310,17 +314,6 @@ proxies:
   tls: false
   type: hysteria2
   name: '[US] 17-anaer | Telegram = · 0a1990'
-- name: '[US] 32-0xradikal | US | 68751B · 408b40'
-  server: 45.43.206.116
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
 - name: '[US] 11-f0rc3run | US · Tallahassee · Shadowsocks · | 060 · 8dcd92'
   type: ss
   server: 91.219.212.162
@@ -328,6 +321,25 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- name: '[US] 12-nostalume | VMESS · au1rxx-v2ray · 63e564'
+  type: vmess
+  server: 45.43.206.150
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: raw
+  tls: true
+  servername: xmfhlpy.com
+- name: '[US] 31-ghafas | 86 · e3836b'
+  type: vmess
+  server: 79.110.54.186
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
 - name: '[US] 32-0xradikal | US | 0D38D3 · 89a97e'
   server: 45.43.206.114
   port: 11371
@@ -350,6 +362,16 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
+- name: '[US] 38-billow001 | US | 65DBD1 · ef12e8'
+  type: vmess
+  server: 45.43.206.105
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
 - alterId: '0'
   cipher: auto
   name: '[US] 06-au1rxx | vmess · 778b4e'
@@ -395,6 +417,12 @@ proxies:
   tls: true
   servername: ''
   skip-cert-verify: true
+- name: '[US] 31-ghafas | 350 · 4305fd'
+  type: hysteria2
+  server: 51.81.87.73
+  port: 2443
+  password: b652305a-0c63-4527-8cb3-0ea582076124
+  sni: rs6.freeguard.org
 - alterId: '0'
   cipher: auto
   name: '[US] 06-au1rxx | vmess · c78106'
@@ -407,25 +435,15 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: '[US] 38-billow001 | US | 7BCBDE · 62e860'
+- name: '[US] 38-billow001 | US | 4D2428 · e971ec'
   type: vmess
-  server: 82.102.31.202
-  port: 1270
+  server: 45.43.206.78
+  port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
   tls: true
   servername: xmfhlpy.com
-  skip-cert-verify: true
-- name: '[US] 38-billow001 | US | EF09A0 · dd1324'
-  type: vmess
-  server: 45.43.206.26
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
   skip-cert-verify: true
 - alterId: '0'
   cipher: auto
@@ -442,6 +460,17 @@ proxies:
 - name: '[US] 32-0xradikal | US | 0D8205 · 2265ed'
   server: 45.43.206.161
   port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[US] 32-0xradikal | US | C2104C · 73eabf'
+  server: 45.43.206.168
+  port: 11371
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
@@ -530,49 +559,6 @@ proxies:
   network: tcp
   port: 1270
   server: 79.110.53.2
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alterId: '0'
-  cipher: auto
-  name: '[US] 06-au1rxx | vmess · 39cd51'
-  network: tcp
-  port: 1270
-  server: 82.102.31.114
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- cipher: aes-256-gcm
-  name: '[US] 06-au1rxx | shadowsocks · 840c6f'
-  password: kDWvXYZoTBcGkC4
-  port: 8881
-  server: 15.204.246.108
-  type: ss
-  udp: true
-- alterId: '0'
-  cipher: auto
-  name: '[US] 06-au1rxx | vmess · a1e594'
-  network: tcp
-  port: 11371
-  server: 45.43.192.87
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alterId: '0'
-  cipher: auto
-  name: '[US] 06-au1rxx | vmess · a1e594 (2)'
-  network: tcp
-  port: 11371
-  server: 45.43.192.87
   servername: xmfhlpy.com
   skip-cert-verify: false
   tls: true

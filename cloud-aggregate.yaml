@@ -1021,17 +1021,6 @@ proxy-providers:
       interval: 0
       timeout: 2500
       lazy: true
-  pool_HR:
-    type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_HR.yaml
-    interval: 3600
-    proxy: DIRECT
-    health-check:
-      enable: false
-      url: https://www.gstatic.com/generate_204
-      interval: 0
-      timeout: 2500
-      lazy: true
   pool_BA:
     type: http
     url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_BA.yaml
@@ -1329,17 +1318,6 @@ proxy-providers:
       interval: 0
       timeout: 2500
       lazy: true
-  pool_PE:
-    type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_PE.yaml
-    interval: 3600
-    proxy: DIRECT
-    health-check:
-      enable: false
-      url: https://www.gstatic.com/generate_204
-      interval: 0
-      timeout: 2500
-      lazy: true
   pool_auto_EC:
     type: http
     url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_EC.yaml
@@ -1365,17 +1343,6 @@ proxy-providers:
   pool_auto_CO:
     type: http
     url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_CO.yaml
-    interval: 3600
-    proxy: DIRECT
-    health-check:
-      enable: false
-      url: https://www.gstatic.com/generate_204
-      interval: 0
-      timeout: 2500
-      lazy: true
-  pool_CO:
-    type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_CO.yaml
     interval: 3600
     proxy: DIRECT
     health-check:
@@ -1629,17 +1596,6 @@ proxy-providers:
   pool_auto_CM:
     type: http
     url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_CM.yaml
-    interval: 3600
-    proxy: DIRECT
-    health-check:
-      enable: false
-      url: https://www.gstatic.com/generate_204
-      interval: 0
-      timeout: 2500
-      lazy: true
-  pool_CM:
-    type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_CM.yaml
     interval: 3600
     proxy: DIRECT
     health-check:
@@ -2022,7 +1978,6 @@ proxy-groups:
   - pool_AL
   - pool_RS
   - pool_auto_HR
-  - pool_HR
   - pool_BA
   - pool_ME
   - pool_MK
@@ -2050,11 +2005,9 @@ proxy-groups:
   - pool_AR
   - pool_CL
   - pool_auto_PE
-  - pool_PE
   - pool_auto_EC
   - pool_EC
   - pool_auto_CO
-  - pool_CO
   - pool_auto_AE
   - pool_AE
   - pool_auto_SA
@@ -2078,7 +2031,6 @@ proxy-groups:
   - pool_GH
   - pool_SS
   - pool_auto_CM
-  - pool_CM
   - pool_SC
   - pool_res_auto
   - pool_res
@@ -2417,7 +2369,6 @@ proxy-groups:
 - name: 🇮🇳 印度 · 自动选择
   type: url-test
   use:
-  - pool_top
   - pool_auto_IN
   interval: 86400
   timeout: 2500
@@ -2435,8 +2386,8 @@ proxy-groups:
   timeout: 2500
   lazy: true
   use:
-  - pool_top
   - pool_auto_IN
+  - pool_top
   - pool_IN
   - pool_all_rest
   filter: '^\[IN\]\ '
@@ -3365,7 +3316,6 @@ proxy-groups:
   use:
   - pool_auto_HR
   - pool_top
-  - pool_HR
   - pool_all_rest
   filter: '^\[HR\]\ '
 - name: 🇧🇦 波斯尼亚和黑塞哥维那 · 自动选择
@@ -3780,7 +3730,6 @@ proxy-groups:
   use:
   - pool_auto_PE
   - pool_top
-  - pool_PE
   - pool_all_rest
   filter: '^\[PE\]\ '
 - name: 🇪🇨 厄瓜多尔 · 自动选择
@@ -3830,7 +3779,6 @@ proxy-groups:
   use:
   - pool_auto_CO
   - pool_top
-  - pool_CO
   - pool_all_rest
   filter: '^\[CO\]\ '
 - name: 🇦🇪 阿拉伯联合酋长国 · 自动选择
@@ -4205,7 +4153,6 @@ proxy-groups:
   use:
   - pool_auto_CM
   - pool_top
-  - pool_CM
   - pool_all_rest
   filter: '^\[CM\]\ '
 - name: 🇸🇨 塞舌尔 · 自动选择
