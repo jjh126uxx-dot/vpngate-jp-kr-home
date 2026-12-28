@@ -97,6 +97,35 @@ class AtomicCloudReleaseTests(unittest.TestCase):
         commit_calls = [x for x in self.calls if x[0] == "POST" and x[1].endswith("/git/commits")]
         self.assertEqual(len(commit_calls), 1)
 
+    def test_code_and_generated_release_share_one_commit(self):
+        original = self.api
+
+        def with_code(method, path, body=None, token=None):
+            if method == "POST" and path.endswith("/git/trees"):
+                self.assertIn("scripts/build_cloud_aggregate.py", {x["path"] for x in body["tree"]})
+                return 201, {"sha": "release-tree"}
+            return original(method, path, body, token)
+
+        with patch.object(sync, "github_token", return_value="test-token"), \
+                patch.object(sync, "gh_api", side_effect=with_code):
+            sync.push_atomic_release(
+                self.yaml, self.rows, {"total_inline_nodes": 1}, {"sources": []},
+                {"ok": True}, {"passed": True},
+                provider_files={"providers/pool_top.yaml": b"proxies: []\n"},
+                extra_files={"scripts/build_cloud_aggregate.py": b"# fixed\n"},
+                stats_document={"validation": {"total_inline_nodes": 1}, "sources": []},
+            )
+        self.assertIn(b"# fixed\n", self.blobs.values())
+        stats = next(raw for raw in self.blobs.values() if raw.startswith(b'{\n  "validation"'))
+        self.assertEqual(json.loads(stats)["sources"], [])
+        with self.assertRaises(AssertionError):
+            sync.push_atomic_release(
+                self.yaml, self.rows, {"total_inline_nodes": 1}, {"sources": []},
+                {"ok": True}, {"passed": True},
+                provider_files={"providers/pool_top.yaml": b"proxies: []\n"},
+                extra_files={"cloud-aggregate.yaml": b"overwrite"},
+            )
+
     def test_concurrent_ref_update_retries_without_force(self):
         shell = self.yaml
         attempts = [0]
@@ -114,6 +143,26 @@ class AtomicCloudReleaseTests(unittest.TestCase):
             commit = sync.push_atomic_release(shell, self.rows, {"total_inline_nodes": 1}, {"sources": []}, {"ok": True}, {"passed": True}, provider_files={"providers/pool_top.yaml": b"proxies: []\n"})
         self.assertEqual(commit, "release2")
         self.assertEqual(self.force_values, [False, False])
+
+    def test_known_base_never_retries_stale_generated_artifacts(self):
+        original = self.api
+
+        def newer(method, path, body=None, token=None):
+            if method == "GET" and path.endswith("/git/ref/heads/main"):
+                return 200, {"object": {"sha": "newer-main"}}
+            return original(method, path, body, token)
+
+        with patch.object(sync, "github_token", return_value="test-token"), \
+                patch.object(sync, "gh_api", side_effect=newer), \
+                patch.object(sync.time, "sleep") as sleep:
+            with self.assertRaisesRegex(RuntimeError, "release base changed"):
+                sync.push_atomic_release(
+                    self.yaml, self.rows, {"total_inline_nodes": 1}, {"sources": []},
+                    {"ok": True}, {"passed": True},
+                    provider_files={"providers/pool_top.yaml": b"proxies: []\n"},
+                    expected_base_sha="old-main",
+                )
+        sleep.assert_not_called()
 
     def test_testingcf_is_observed_not_assumed_purged(self):
         response = MagicMock()

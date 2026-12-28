@@ -201,22 +201,22 @@ class CloudAggregateTests(unittest.TestCase):
         groups = {g["name"]: g for g in cfg["proxy-groups"]}
         providers = cfg["proxy-providers"]
         group_names = set(groups)
-        # 1. All url-test groups: no url override, no proxies list, use inline providers, interval >= 86400, tolerance 0
+        # 1. Bounded providers, explicit shared UI URL, and no direct full-node list.
         for g in cfg["proxy-groups"]:
             self.assertNotEqual(g.get("empty-fallback"), "COMPATIBLE")
             if g["type"] == "url-test":
-                self.assertNotIn("url", g, g["name"])
+                self.assertEqual(g.get("url"), bca.TEST_URL, g["name"])
                 self.assertNotIn("proxies", g, g["name"])
                 self.assertTrue(g.get("use"))
                 self.assertGreaterEqual(g["interval"], 86400)
                 self.assertEqual(g["tolerance"], 0)
                 self.assertGreater(g["timeout"], 0)
-                self.assertLessEqual(g["timeout"], 3000)
+                self.assertLessEqual(g["timeout"], bca.PROBE_TIMEOUT_MS)
                 self.assertFalse(g.get("fixed"))
             elif g["type"] == "select":
                 self.assertEqual(g.get("interval", 0), 0)
                 self.assertGreater(g["timeout"], 0)
-                self.assertLessEqual(g["timeout"], 3000)
+                self.assertLessEqual(g["timeout"], bca.PROBE_TIMEOUT_MS)
         # 2. TOP_AUTO pool contains ONLY concrete node names (never any group names / 自动选择)
         top_members = []
         for pname in groups["🚀 自动选择"]["use"]:
@@ -234,7 +234,7 @@ class CloudAggregateTests(unittest.TestCase):
             if hc is not None:
                 self.assertFalse(hc.get("enable", True))
                 self.assertEqual(int(hc.get("interval") or 0), 0)
-                self.assertLessEqual(int(hc.get("timeout") or 0), 3000)
+                self.assertLessEqual(int(hc.get("timeout") or 0), bca.PROBE_TIMEOUT_MS)
         # 4. Every ordinary node with a country appears in its country visible selector (0 loss)
         all_vis = []
         for gname, g in groups.items():
@@ -243,6 +243,63 @@ class CloudAggregateTests(unittest.TestCase):
                 all_vis.extend(g["proxies"][1:])
         self.assertEqual(len(all_vis), 60)
         self.assertEqual(set(all_vis), {n["name"] for n in cfg["proxies"]})
+    def test_cn_auto_probe_url_and_no_startup_sweep_contract(self):
+        nodes = [
+            {"name": "🇸🇬 新加坡A", "type": "ss", "server": "203.0.113.201", "port": 8388, "cipher": "aes-256-gcm", "password": "a"},
+            {"name": "🇸🇬 新加坡B", "type": "ss", "server": "203.0.113.202", "port": 8388, "cipher": "aes-256-gcm", "password": "b"},
+        ]
+        import build_flclash_aggregate as base
+        rows = {base.node_key(bca.clean_base_node(n)): dual_row("SG", rtt=100 + i) for i, n in enumerate(nodes)}
+        cfg = bca.build_from_documents([({"key": "s", "label": "S"}, {"proxies": nodes}, "t")], rows)
+        bca.validate_cloud_layout(cfg)
+        # FlClash hides the default URL in group views. An explicit URL is
+        # therefore needed on both levels; otherwise it falls back to the
+        # device-local gstatic setting, and the UI reads a different delay map.
+        self.assertEqual(cfg["test-url"], bca.TEST_URL)
+        self.assertEqual(bca.TEST_URL, "https://cp.cloudflare.com/generate_204")
+        self.assertEqual(bca.PROBE_TIMEOUT_MS, 5000)
+        self.assertGreaterEqual(bca.INTERVAL, 86400)
+        for group in cfg["proxy-groups"]:
+            if group["type"] != "url-test":
+                continue
+            self.assertEqual(group.get("url"), bca.TEST_URL, group["name"])
+            self.assertEqual(group.get("expected-status"), bca.EXPECTED_STATUS)
+            self.assertGreaterEqual(group.get("interval"), 86400, group["name"])
+            self.assertEqual(group.get("timeout"), 5000, group["name"])
+            self.assertFalse(group.get("proxies"), group["name"])
+        for provider in cfg["proxy-providers"].values():
+            check = provider["health-check"]
+            self.assertEqual(check["url"], bca.TEST_URL)
+            self.assertFalse(check["enable"])
+            self.assertEqual(check["interval"], 0)
+    def test_release_evidence_snapshot_cannot_cross_expiry_boundary(self):
+        nodes = [
+            {"name": "🇸🇬 新加坡A", "type": "ss", "server": "203.0.113.201", "port": 8388, "cipher": "aes-256-gcm", "password": "a"},
+            {"name": "🇸🇬 新加坡B", "type": "ss", "server": "203.0.113.202", "port": 8388, "cipher": "aes-256-gcm", "password": "b"},
+        ]
+        import build_flclash_aggregate as base
+        rows = {base.node_key(bca.clean_base_node(n)): dual_row("SG", rtt=100 + i) for i, n in enumerate(nodes)}
+        source_docs = [({"key": "s", "label": "S"}, {"proxies": nodes}, "t")]
+        from unittest.mock import patch
+        # The second clock value is beyond the six-hour automatic-pool TTL.
+        # It must not be consulted midway through a build using the first one.
+        with patch.object(bca.GeoClassifier, "prepare", lambda self, hosts: None), \
+                patch.object(bca.time, "time", side_effect=[NOW, NOW + bca.AUTO_AUDIT_TTL_SECONDS + 10]):
+            cfg = bca.build_from_documents(source_docs, rows)
+        auto = next(g for g in cfg["proxy-groups"] if g["name"] == "🇸🇬 新加坡 · 自动选择")
+        self.assertEqual(auto["type"], "url-test")
+        self.assertIn("pool_top", auto["use"])
+        auto_nodes = [
+            node for provider in auto["use"]
+            for node in cfg["proxy-providers"][provider]["payload"]
+        ]
+        self.assertEqual({node["name"] for node in auto_nodes}, {
+            node["name"] for node in cfg["proxies"]
+        })
+        self.assertEqual(bca.verified_auto_country(rows[next(iter(rows))], now=NOW), "SG")
+        self.assertEqual(
+            bca.verified_auto_country(rows[next(iter(rows))], now=NOW + bca.AUTO_AUDIT_TTL_SECONDS + 10), "",
+        )
     def test_country_auto_and_selector_membership_match(self):
         nodes = [
             {"name": "🇯🇵 日本A", "type": "ss", "server": "203.0.113.101", "port": 8388, "cipher": "aes-256-gcm", "password": "p"},

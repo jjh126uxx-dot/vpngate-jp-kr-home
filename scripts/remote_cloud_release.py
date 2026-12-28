@@ -119,9 +119,9 @@ def remote_provider_documents(
         source = source_providers.get(name) or payloads[name]
         health_check = copy.deepcopy(source.get("health-check") or {
             "enable": False,
-            "url": "https://www.gstatic.com/generate_204",
+            "url": "https://cp.cloudflare.com/generate_204",
             "interval": 0,
-            "timeout": 2500,
+            "timeout": 5000,
             "lazy": True,
         })
         health_check.update({"enable": False, "interval": 0})
@@ -231,7 +231,8 @@ def validate_remote_cloud_layout(
             assert auto.get("tolerance") == 0 and not auto.get("fixed")
             assert auto.get("empty-fallback") == "REJECT"
             assert int(auto.get("interval") or 0) >= 86400
-            assert not auto.get("proxies") and not auto.get("url")
+            assert not auto.get("proxies")
+            assert auto.get("url") == "https://cp.cloudflare.com/generate_204"
         else:
             assert auto.get("proxies") == ["REJECT"] or auto.get("proxies")
     for auto_name in auto_names:

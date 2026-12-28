@@ -321,7 +321,14 @@ def trigger_cloud_action(reason: str = "local-subscriptions-updated") -> None:
         log(f"dispatch failed (non-fatal): {exc}")
 
 
-MIHOMO_PRECHECK_BINARIES = [Path('C:/Users/Administrator/Documents/Codex/2026-12-23/socks5-30-https-raw-githubusercontent-com-2/radarhub-import/mihomo/mihomo-windows-amd64.exe')]
+MIHOMO_PRECHECK_BINARIES = [
+    Path('I:/flclash-tmp/mihomo-v1.19.35/mihomo-windows-amd64.exe'),
+    Path('C:/Users/Administrator/Documents/Codex/2026-12-23/socks5-30-https-raw-githubusercontent-com-2/radarhub-import/mihomo/mihomo-windows-amd64.exe'),
+]
+
+
+class StaleReleaseSnapshot(RuntimeError):
+    """A moved main ref requires rebuilding, never replaying old artifacts."""
 
 
 def local_mihomo_precheck(yaml_text: str) -> None:
@@ -348,6 +355,9 @@ def push_atomic_release(
     node_loss_report: dict,
     auto_pool_report: dict,
     provider_files: dict[str, bytes] | None = None,
+    extra_files: dict[str, bytes] | None = None,
+    expected_base_sha: str | None = None,
+    stats_document: dict | None = None,
 ) -> str:
     """Publish YAML, its exact exit evidence and its no-loss proof atomically.
 
@@ -360,7 +370,7 @@ def push_atomic_release(
     payloads = {
         "cloud-aggregate.yaml": yaml_text.encode("utf-8"),
         "output/cloud-aggregate-stats.json": (
-            json.dumps(info, ensure_ascii=False, indent=2) + "\n"
+            json.dumps(info if stats_document is None else stats_document, ensure_ascii=False, indent=2) + "\n"
         ).encode("utf-8"),
         "exit-audit-cache.json": evidence_text.encode("utf-8"),
         "output/build-input-manifest.json": (
@@ -376,6 +386,11 @@ def push_atomic_release(
     assert provider_files, "remote release requires actual fetched-node provider files"
     payloads.update(provider_files)
     payloads.update(legacy_entry_aliases(yaml_text, provider_files))
+    if extra_files:
+        for path, data in extra_files.items():
+            assert path and not path.startswith(("/", "\\")) and ".." not in Path(path).parts
+            assert path not in payloads, f"extra release file collides with generated artifact: {path}"
+            payloads[path] = data
     api_base = f"/repos/{REPO_OWNER}/{REPO_NAME}"
     blobs: dict[str, str] = {}
     for path, data in payloads.items():
@@ -391,6 +406,15 @@ def push_atomic_release(
         try:
             _status, ref = gh_api("GET", f"{api_base}/git/ref/heads/main", token=token)
             parent_sha = ref["object"]["sha"]
+            if attempt == 0 and expected_base_sha and parent_sha != expected_base_sha:
+                raise StaleReleaseSnapshot(
+                    "release base changed; refusing to retry this stale generated snapshot: "
+                    f"expected={expected_base_sha} actual={parent_sha}"
+                )
+            if attempt > 0 and expected_base_sha:
+                raise StaleReleaseSnapshot(
+                    "concurrent main update requires a fresh audited build, not a stale-artifact retry"
+                )
             _status, parent = gh_api("GET", f"{api_base}/git/commits/{parent_sha}", token=token)
             _status, tree = gh_api("POST", f"{api_base}/git/trees", {
                 "base_tree": parent["tree"]["sha"],
@@ -409,6 +433,8 @@ def push_atomic_release(
                 "sha": commit["sha"], "force": False,
             }, token=token)
             return commit["sha"]
+        except StaleReleaseSnapshot:
+            raise
         except Exception as exc:
             last_error = str(exc)
             if attempt == 4:
@@ -453,6 +479,7 @@ def public_cache_status() -> dict[str, dict[str, Any]]:
 
 def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
     started = time.time()
+    evidence_now = time.time()
     source_docs, branch_snaps = read_local_source_snapshots()
     require_complete_sources(source_docs)
     audit_rows = bca.load_audit_rows()
@@ -489,9 +516,11 @@ def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
         )
         bca.merge_audit_cache(REPO / "exit-audit-cache.json", audit_rows, refreshed)
         audit_rows = bca.load_audit_rows()
-    cfg = bca.build_from_documents(source_docs, audit_rows, geo_cache_dir=REPO / ".cache")
+    cfg = bca.build_from_documents(
+        source_docs, audit_rows, geo_cache_dir=REPO / ".cache", now=evidence_now,
+    )
     info = bca.validate_cloud_layout(cfg)
-    auto_report = audit_auto_pools(cfg, audit_rows)
+    auto_report = audit_auto_pools(cfg, audit_rows, now=evidence_now)
     result_auto = {
         "groups_checked": auto_report["groups_checked"],
         "members_checked": auto_report["members_checked"],
@@ -522,8 +551,12 @@ def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
     remote_audit_cfg = shell_with_provider_payloads(shell, remote_payloads)
     remote_loss = nnl.audit_cloud_yaml(remote_audit_cfg, manifest_docs)
     assert remote_loss["ok"] and remote_loss["sources_count"] == 46
-    remote_auto = audit_auto_pools(remote_audit_cfg, audit_rows)
-    assert remote_auto["passed"]
+    remote_auto = audit_auto_pools(remote_audit_cfg, audit_rows, now=evidence_now)
+    assert remote_auto["passed"], "remote automatic-pool evidence changed: " + json.dumps({
+        "groups_checked": remote_auto["groups_checked"],
+        "members_checked": remote_auto["members_checked"],
+        "errors": remote_auto["errors"][:20],
+    }, ensure_ascii=False)
     yaml_text = yaml.safe_dump(shell, allow_unicode=True, sort_keys=False, width=10_000)
     alias_files = legacy_entry_aliases(yaml_text, provider_files)
     info = {**info, **transport_info}

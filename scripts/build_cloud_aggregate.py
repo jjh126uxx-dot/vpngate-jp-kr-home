@@ -20,7 +20,7 @@ Design requirements (user's explicit contract):
   - every country group `proxies[0] == '<group> · 自动选择'` (hidden url-test)
   - countries Asia-Pacific-first (both ordinary and residential)
   - residential nodes ONLY in `🏠` groups (never in ordinary country groups)
-  - `url-test` groups use `tolerance: 0`, `interval: 86400`, `use` inline providers, NO `url` override and NO direct `proxies` list (so Concord never starts background health-check timers or startup sweeps; they stay pure lowest-delay-of-measured without switching countries by themselves).
+  - `url-test` groups use `tolerance: 0`, `use` providers and an explicit Cloudflare 204 URL. Explicit URLs make the UI's group test use the same endpoint as the nodes. Provider health checks stay disabled: a group-card history is only written by testing that group, not by background member checks.
 """
 from __future__ import annotations
 import argparse
@@ -48,8 +48,10 @@ from geo_classify import (  # noqa: E402
     sort_country_codes,
 )
 from exit_consensus import CONSENSUS_URLS, advance_stability, consensus_country, dynamic_exit_ip, observed_country, stable_consensus_country  # noqa: E402
-TEST_URL = "https://www.gstatic.com/generate_204"
+TEST_URL = "https://cp.cloudflare.com/generate_204"
 EXPECTED_STATUS = "204"
+# With provider-backed groups this is not an active timer. Keeping the provider
+# URL equal to the group URL avoids Concord's register_extra startup sweeps.
 INTERVAL = 86400
 # Curated top-level global auto pool size (concrete leaf nodes, never sub-groups).
 TOP_AUTO_POOL_SIZE = 160
@@ -61,7 +63,7 @@ _CONFIRMED_DEAD_NAMES: set[str] = set()
 _FRESH_ALIVE_NAMES: set[str] = set()
 # Prevent background dial failures from kicking off simultaneous thousand-node health sweeps.
 MAX_FAILED_TIMES = 100
-PROBE_TIMEOUT_MS = 2500
+PROBE_TIMEOUT_MS = 5000
 LIVE_PROBE_TTL_SECONDS = 6 * 3600
 EXIT_AUDIT_TTL_SECONDS = 72 * 3600
 AUTO_AUDIT_TTL_SECONDS = 6 * 3600
@@ -260,24 +262,21 @@ def is_loopback_server(server: object) -> bool:
     except ValueError:
         return False
 def url_test_group(name: str, use: list[str], *, hidden: bool, lazy: bool = True, group_filter: str = "") -> dict:
-    """Build a `url-test` group that NEVER spawns background health-check loops.
-    Why these exact fields (verified against Concord source and isolated runtime):
-    - `proxies` is intentionally omitted (`own` empty -> `own_check` is None; `profile.rs` only
-      forces `interval=300` when `had_proxies` is True).
-    - `url` is intentionally omitted: in Concord `build.rs`, an explicit `def.url` on a group
-      with `use` calls `provider.check().register_extra(...)`, which `compare_exchange(0, interval)`
-      turns the provider's disabled health-check timer back ON -> startup probe storm!
-      With `url` omitted, `group.url()` falls back to core default `https://www.gstatic.com/generate_204`,
-      identical to FlClash's `defaultTestUrl`, so manual/UI delay tests share the exact same URL key.
-    - Inline providers have `health-check` omitted (`enable: false`, `interval_secs=0`, `url=None`),
-      so `check.period()` is None and no provider timer runs either.
-    - Result: `tolerance: 0` picks the lowest measured latency among pool members and NEVER switches
-      by itself in the background.
+    """A bounded automatic pool whose UI test uses the published 204 endpoint.
+
+    Concord skips provider timer registration when group and provider URLs
+    match. This is intentional: `lazy: true` still performs an initial round
+    for an enabled timer, which would probe every automatic pool at startup.
+    A group card has its own health record; probing members or merely selecting
+    the group does not synthesize that record. FlClash's single-group lightning
+    action does write it, using this explicit URL and the five-second budget.
     """
     g: dict[str, Any] = {
         "name": name,
         "type": "url-test",
         "use": list(use),
+        "url": TEST_URL,
+        "expected-status": EXPECTED_STATUS,
         "interval": INTERVAL,
         "timeout": PROBE_TIMEOUT_MS,
         "tolerance": 0,
@@ -308,9 +307,11 @@ def resolve_country(
     audit_row: dict | None,
     geo: GeoClassifier,
     server_country_cache: dict[str, str],
+    *,
+    now: float | None = None,
 ) -> str:
     # Fresh real-exit observations outrank GeoIP and server/name guesses.
-    observed_cc = verified_exit_country(audit_row)
+    observed_cc = verified_exit_country(audit_row, now=now)
     if observed_cc:
         return observed_cc
     if audit_row and audit_row.get("country_status") == "disagreement":
@@ -345,6 +346,8 @@ def ingest_source_nodes(
     audit_rows: dict[str, dict],
     geo: GeoClassifier,
     server_country_cache: dict[str, str],
+    *,
+    now: float | None = None,
 ) -> tuple[list[dict], dict[str, str], dict[str, tuple[bool, str, bool]]]:
     """Convert one source's nodes into standalone renamed nodes with chains preserved.
     Returns (list_of_nodes, old_name_to_new_name_map).
@@ -380,10 +383,10 @@ def ingest_source_nodes(
         for occurrence, (_fingerprint, _order, n) in enumerate(entries, start=1):
             kh = build.node_key(n)
             arow = audit_rows.get(kh)
-            cc = resolve_country(n, arow, geo, server_country_cache)
+            cc = resolve_country(n, arow, geo, server_country_cache, now=now)
             # Never let a newer/single-source label override the stricter automatic
             # country. This also corrects stale runtime rows after a merged audit.
-            auto_cc = verified_auto_country(arow)
+            auto_cc = verified_auto_country(arow, now=now)
             if cc and auto_cc and cc != auto_cc:
                 cc = auto_cc
             is_res = res_source or build.is_residential_labelled(orig) or build.is_residential_labelled(n.get("name", ""))
@@ -512,9 +515,9 @@ def build_cloud_groups(
         providers[name] = {
             "type": "inline",
             "payload": [by_name_obj[n] for n in dedup],
-            # enable=False -> interval_secs=0 -> period() is None -> NO background timer ever spawns.
-            # url+timeout attach a check budget to TEST_URL so FlClash UI delay.test (caller 8000ms)
-            # is capped at PROBE_TIMEOUT_MS per node (Concord DelayTarget::Named/Member uses check.timeout()).
+            # No standalone provider sweep or startup storm. The matching URL
+            # lets manual node/group tests share one UI-visible health record.
+            # 5 s covers domestic cross-border jitter better than the old 2.5 s.
             "health-check": {
                 "enable": False,
                 "url": TEST_URL,
@@ -649,9 +652,10 @@ def validate_cloud_layout(doc: dict) -> dict:
             assert g.get("tolerance", 0) == 0, f"url-test {g['name']} must have tolerance 0"
             assert not g.get("fixed"), f"url-test {g['name']} must not have fixed pin"
             assert not g.get("proxies"), f"url-test {g['name']} must use `use` (inline providers), not `proxies`, to avoid Concord forced interval and startup sweeps"
-            assert not g.get("url"), f"url-test {g['name']} must not set explicit `url` (triggers register_extra provider health timers)"
+            assert g.get("url") == TEST_URL, f"url-test {g['name']} must keep the provider/UI URL aligned"
             assert g.get("use"), f"url-test {g['name']} missing use"
-            assert int(g.get("interval", 0)) >= 86400, f"url-test {g['name']} interval must be >= 86400"
+            assert g.get("url") == TEST_URL and g.get("expected-status") == EXPECTED_STATUS, f"url-test {g['name']} must expose its explicit UI probe URL"
+            assert int(g.get("interval", 0)) >= 86400, f"url-test {g['name']} must not create a short-lived refresh plan"
             assert 0 < int(g.get("timeout", 0)) <= PROBE_TIMEOUT_MS, f"url-test {g['name']} timeout must be 1..{PROBE_TIMEOUT_MS}"
             assert g.get("max-failed-times", 0) >= 50, f"url-test {g['name']} missing max-failed-times guard"
         elif g.get("type") == "select":
@@ -754,7 +758,13 @@ def build_from_documents(
     audit_rows: dict[str, dict],
     geo_cache_dir: Path | None = None,
     geoip_db: Path | None = None,
+    *,
+    now: float | None = None,
 ) -> dict:
+    # All inline/remote gates for one release must evaluate the same evidence
+    # snapshot. Otherwise an item can expire between the two audits and make
+    # an otherwise unchanged transport look like a country-routing mismatch.
+    evidence_now = time.time() if now is None else now
     geo_db = geoip_db or (Path(__file__).resolve().parent.parent / "GeoLite2-Country.mmdb")
     cache_file = (geo_cache_dir or (Path(__file__).resolve().parent.parent / ".cache")) / "cloud-geo-cache.json"
     geo = GeoClassifier(geo_db, cache_file)
@@ -777,7 +787,7 @@ def build_from_documents(
             try:
                 lp_doc = json.loads(lp_file.read_text(encoding="utf-8"))
                 lp_ts = float(lp_doc.get("checked_at") or 0)
-                if 0 < (time.time() - lp_ts) <= LIVE_PROBE_TTL_SECONDS:
+                if 0 < (evidence_now - lp_ts) <= LIVE_PROBE_TTL_SECONDS:
                     for _nm, _res in (lp_doc.get("results") or {}).items():
                         live_probe_by_name[_nm] = {
                             "checked_at": lp_ts,
@@ -803,15 +813,18 @@ def build_from_documents(
             label = source.get("label", key)
             res_source = bool(source.get("residential")) if "residential" in source else is_residential(source)
             raw_nodes = doc.get("proxies") or []
-            nodes, _map, src_meta = ingest_source_nodes(key, label, res_source, raw_nodes, audit_rows, geo, server_country_cache)
+            nodes, _map, src_meta = ingest_source_nodes(
+                key, label, res_source, raw_nodes, audit_rows, geo, server_country_cache,
+                now=evidence_now,
+            )
             for n in nodes:
                 meta_by_name[n["name"]] = src_meta[n["name"]]
                 # Mark confirmed-dead ONLY when we have an explicit negative audit entry (not untested!)
                 # Match by node connection signature (build.node_key) of the cleaned node:
                 kh = build.node_key(n)
                 arow = audit_rows.get(kh) or {}
-                observed_cc = verified_exit_country(arow)
-                auto_cc = verified_auto_country(arow)
+                observed_cc = verified_exit_country(arow, now=evidence_now)
+                auto_cc = verified_auto_country(arow, now=evidence_now)
                 target_cc = src_meta[n["name"]][1]
                 if auto_cc and auto_cc == target_cc:
                     auto_trusted.add(n["name"])
@@ -844,6 +857,7 @@ def build_from_documents(
         "mode": "rule",
         "log-level": "info",
         "ipv6": False,
+        "test-url": TEST_URL,
         "unified-delay": True,
         "tcp-concurrent": True,
         # Concord memory watchdog: releases shared buffers & resets sessions under memory pressure;
@@ -993,6 +1007,7 @@ def main() -> None:
     parser.add_argument("--audit-only", action="store_true")
     args = parser.parse_args()
     root = Path(__file__).resolve().parent.parent
+    evidence_now = time.time()
     sources = json.loads((root / "sources.json").read_text(encoding="utf-8"))
     cache_dir = root / ".cache" / "flclash-sources"
     local_dir = Path(args.local_snapshots_dir).resolve() if args.local_snapshots_dir else None
@@ -1050,7 +1065,7 @@ def main() -> None:
         audit_rows = load_audit_rows()
         if args.audit_only:
             return
-    cfg = build_from_documents(source_docs, audit_rows)
+    cfg = build_from_documents(source_docs, audit_rows, now=evidence_now)
     info = validate_cloud_layout(cfg)
     expected_keys = {source["key"] for source in sources} | {priv_key}
     actual_keys = [source["key"] for source, _doc, _tag in source_docs]
@@ -1071,7 +1086,7 @@ def main() -> None:
         row["expected_distinct_named_nodes"] == 0 for row in no_loss["per_source"]
     ):
         raise SystemExit("refusing cloud release: source node audit failed or is vacuous")
-    auto_report = audit_auto_pools(cfg, audit_rows)
+    auto_report = audit_auto_pools(cfg, audit_rows, now=evidence_now)
     if not auto_report["passed"]:
         raise SystemExit("refusing cloud release: automatic-pool evidence audit failed: " + json.dumps({
             "groups_checked": auto_report["groups_checked"],
@@ -1087,7 +1102,7 @@ def main() -> None:
     transport_info = validate_remote_release(shell, cfg, remote_payloads)
     remote_audit_cfg = shell_with_provider_payloads(shell, remote_payloads)
     remote_loss = nnl.audit_cloud_yaml(remote_audit_cfg, manifest_docs)
-    remote_auto = audit_auto_pools(remote_audit_cfg, audit_rows)
+    remote_auto = audit_auto_pools(remote_audit_cfg, audit_rows, now=evidence_now)
     if not remote_loss["ok"] or not remote_auto["passed"]:
         raise SystemExit("refusing cloud release: remote transport changed source or automatic pools")
     build.atomic_write(root / args.output, yaml.safe_dump(shell, allow_unicode=True, sort_keys=False, width=10_000))
