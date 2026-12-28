@@ -1,11 +1,22 @@
 proxies:
-- name: '[HK] 37-xifan001 | 机房 P42 | HK - zhuhai.uk · 08c9aa'
-  type: socks5
-  server: 47.242.19.215
-  port: 8899
-  username: admin
-  password: admin
-  udp: true
+- cipher: chacha20-ietf-poly1305
+  name: '[HK] 16-ermaozi | ss-HK-1625... #1 · 81b816'
+  password: woHsND8gRnonokyrw9G0NjfOvmd5IWpsEZZWKfHY2jM
+  port: 3443
+  server: 38.207.142.92
+  type: ss
+- cipher: chacha20-ietf-poly1305
+  password: woHsND8gRnonokyrw9G0NjfOvmd5IWpsEZZWKfHY2jM
+  port: 3443
+  server: 38.207.142.92
+  type: ss
+  name: '[HK] 17-anaer | ss-HK-1625... #1 · 81b816'
+- cipher: chacha20-ietf-poly1305
+  name: '[HK] 30-yy1588133 | ss-HK-1625... #1 · 81b816'
+  password: woHsND8gRnonokyrw9G0NjfOvmd5IWpsEZZWKfHY2jM
+  port: 3443
+  server: 38.207.142.92
+  type: ss
 - name: '[HK] 39-lanzm | 94 · 81b816'
   server: 38.207.142.92
   port: 3443
@@ -13,27 +24,6 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: woHsND8gRnonokyrw9G0NjfOvmd5IWpsEZZWKfHY2jM
   udp: true
-- name: '[HK] 12-nostalume | VMESS · ts-sf-v2ray · dd4ee2'
-  type: vmess
-  server: 156.245.232.239
-  port: 35043
-  uuid: b15e481d-17e4-41a8-84c2-23d4f0514d9a
-  alterId: '0'
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /
-- name: '[HK] 31-ghafas | 香港 · 4ced54'
-  type: vmess
-  server: 156.245.232.239
-  port: 35043
-  uuid: b15e481d-17e4-41a8-84c2-23d4f0514d9a
-  alterId: '0'
-  cipher: auto
-  tls: false
-  network: ws
-  ws-opts:
-    path: /
 - name: '[HK] 07-passionsu-su | [ermaozi] 香港 | HKG 2 · 58f9bb'
   server: 103.238.227.211
   port: 21004
@@ -1406,6 +1396,14 @@ proxies:
   port: 55619
   type: trojan
   password: 0bb3b49a-7573-4d28-bf0c-d3f7777d8f9b
+  sni: www.biliimg.com
+  skip-cert-verify: true
+  udp: true
+- name: '[HK] 39-lanzm | 174 · 872b33'
+  server: 152.175.12.244
+  port: 55619
+  type: trojan
+  password: e9e6f86b-d4fe-4f3a-9d4a-d2cf7e0febc1
   sni: www.biliimg.com
   skip-cert-verify: true
   udp: true

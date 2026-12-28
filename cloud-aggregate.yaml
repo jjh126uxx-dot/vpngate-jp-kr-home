@@ -1417,17 +1417,6 @@ proxy-providers:
       interval: 0
       timeout: 2500
       lazy: true
-  pool_auto_OM:
-    type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_OM.yaml
-    interval: 3600
-    proxy: DIRECT
-    health-check:
-      enable: false
-      url: https://www.gstatic.com/generate_204
-      interval: 0
-      timeout: 2500
-      lazy: true
   pool_IR:
     type: http
     url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_IR.yaml
@@ -1604,6 +1593,17 @@ proxy-providers:
       interval: 0
       timeout: 2500
       lazy: true
+  pool_NE:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_NE.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
   pool_SC:
     type: http
     url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_SC.yaml
@@ -1746,6 +1746,7 @@ proxy-groups:
   - 🇬🇭 加纳
   - 🇸🇸 南苏丹
   - 🇨🇲 喀麦隆
+  - 🇳🇪 尼日尔
   - 🇸🇨 塞舌尔
   - 🏠 台灣
   - 🏠 香港
@@ -1868,6 +1869,7 @@ proxy-groups:
   - 🇬🇭 加纳
   - 🇸🇸 南苏丹
   - 🇨🇲 喀麦隆
+  - 🇳🇪 尼日尔
   - 🇸🇨 塞舌尔
   - 🏠 台灣
   - 🏠 香港
@@ -2014,7 +2016,6 @@ proxy-groups:
   - pool_SA
   - pool_KW
   - pool_auto_BH
-  - pool_auto_OM
   - pool_IR
   - pool_auto_IL
   - pool_IL
@@ -2031,6 +2032,7 @@ proxy-groups:
   - pool_GH
   - pool_SS
   - pool_auto_CM
+  - pool_NE
   - pool_SC
   - pool_res_auto
   - pool_res
@@ -2559,6 +2561,7 @@ proxy-groups:
 - name: 🇳🇿 新西兰 · 自动选择
   type: url-test
   use:
+  - pool_top
   - pool_auto_NZ
   interval: 86400
   timeout: 2500
@@ -2576,8 +2579,8 @@ proxy-groups:
   timeout: 2500
   lazy: true
   use:
-  - pool_auto_NZ
   - pool_top
+  - pool_auto_NZ
   - pool_NZ
   - pool_all_rest
   filter: '^\[NZ\]\ '
@@ -2661,7 +2664,6 @@ proxy-groups:
 - name: 🇩🇪 德国 · 自动选择
   type: url-test
   use:
-  - pool_top
   - pool_auto_DE
   interval: 86400
   timeout: 2500
@@ -2679,8 +2681,8 @@ proxy-groups:
   timeout: 2500
   lazy: true
   use:
-  - pool_top
   - pool_auto_DE
+  - pool_top
   - pool_DE
   - pool_all_rest
   filter: '^\[DE\]\ '
@@ -3877,7 +3879,7 @@ proxy-groups:
 - name: 🇴🇲 阿曼 · 自动选择
   type: url-test
   use:
-  - pool_auto_OM
+  - pool_top
   interval: 86400
   timeout: 2500
   tolerance: 0
@@ -3894,7 +3896,6 @@ proxy-groups:
   timeout: 2500
   lazy: true
   use:
-  - pool_auto_OM
   - pool_top
   - pool_all_rest
   filter: '^\[OM\]\ '
@@ -4155,6 +4156,25 @@ proxy-groups:
   - pool_top
   - pool_all_rest
   filter: '^\[CM\]\ '
+- name: 🇳🇪 尼日尔 · 自动选择
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 2500
+  lazy: true
+- name: 🇳🇪 尼日尔
+  type: select
+  proxies:
+  - 🇳🇪 尼日尔 · 自动选择
+  interval: 0
+  timeout: 2500
+  lazy: true
+  use:
+  - pool_top
+  - pool_NE
+  - pool_all_rest
+  filter: '^\[NE\]\ '
 - name: 🇸🇨 塞舌尔 · 自动选择
   type: select
   proxies:
