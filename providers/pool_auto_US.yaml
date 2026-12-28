@@ -6,6 +6,13 @@ proxies:
   server: 79.110.54.250
   type: ss
   udp: true
+- name: '[US] 31-ghafas | 311 · 303eb1'
+  type: ss
+  server: 79.110.54.250
+  port: 8080
+  cipher: rc4-md5
+  password: 14fFPrbezE3HDZzsMOr6
+  udp: true
 - cipher: rc4-md5
   obfs: plain
   password: 14fFPrbezE3HDZzsMOr6
@@ -14,13 +21,6 @@ proxies:
   server: 107.151.182.253
   type: ssr
   name: '[US] 17-anaer | SSR-美国-美国解锁自制剧-ChatGPT-TikTok-YouTube-107. · 795740'
-- name: '[US] 31-ghafas | 311 · 303eb1'
-  type: ss
-  server: 79.110.54.250
-  port: 8080
-  cipher: rc4-md5
-  password: 14fFPrbezE3HDZzsMOr6
-  udp: true
 - name: '[US] 32-0xradikal | US | DBEC27 · df1cc4'
   server: 49.51.39.148
   port: 443
@@ -76,20 +76,6 @@ proxies:
   skip-cert-verify: true
   sni: dal3.freeguard.org
   password: b652305a-0c63-4527-8cb3-0ea582076124
-- name: '[US] 19-hulibuld | US | ss · 0a38ea'
-  server: 108.181.133.138
-  port: 443
-  udp: true
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: H12pAAJYL
-- name: '[US] 21-auuuu4 | FV-01 static #2 · 0a38ea'
-  type: ss
-  server: 108.181.133.138
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: H12pAAJYL
-  udp: true
 - name: '[US] 19-hulibuld | US | ss · e8e01d'
   server: 108.181.88.2
   port: 443
@@ -132,12 +118,19 @@ proxies:
   cipher: aes-256-gcm
   password: itzvpn@321
   udp: true
-- name: '[US] 32-0xradikal | US | 9522DF · 0cd68c'
-  server: 15.204.247.244
-  port: 4444
+- name: '[US] 19-hulibuld | US | ss · 0a38ea'
+  server: 108.181.133.138
+  port: 443
+  udp: true
   type: ss
-  cipher: aes-256-gcm
-  password: pKEW8JPByTVTLtM
+  cipher: chacha20-ietf-poly1305
+  password: H12pAAJYL
+- name: '[US] 21-auuuu4 | FV-01 static #2 · 0a38ea'
+  type: ss
+  server: 108.181.133.138
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: H12pAAJYL
   udp: true
 - name: '[US] 03-nodesradar | United States 06 · 73292d'
   type: ss
@@ -171,15 +164,6 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: DGjtV63aPW3E
   udp: true
-- name: '[US] 21-auuuu4 | CAP-01 static #2 · 02b95b'
-  type: hysteria2
-  server: 74.208.55.79
-  port: 8445
-  password: capadm3ef1363f:1GdM6pA9CiqY35ffsN4UAn34
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: JGdHdB3KKnCG9sTv
 - type: anytls
   server: us014.fjolskylduoryggisverndar.com
   port: 443
@@ -227,6 +211,29 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
+- alterId: '0'
+  cipher: auto
+  name: '[US] 06-au1rxx | vmess · 23e7fc'
+  network: tcp
+  port: 1270
+  server: 79.110.54.186
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: '[US] 32-0xradikal | US | 0D8205 · 2265ed'
+  server: 45.43.206.161
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
 - name: '[US] 32-0xradikal | US | 1CDED2 · 480938'
   server: 45.43.206.107
   port: 1270
@@ -253,20 +260,6 @@ proxies:
   password: b652305a-0c63-4527-8cb3-0ea582076124
   skip-cert-verify: false
   sni: rs6.freeguard.org
-- name: '[US] 19-hulibuld | US | ss · 2b49b0'
-  server: 16.8.9.3
-  port: 8443
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: m13uRzJs5YfZXFkaPTuxYdI8Ee+4nvvg
-- name: '[US] 32-0xradikal | US | A65A86 · 2b49b0'
-  server: 16.8.9.3
-  port: 8443
-  type: ss
-  cipher: aes-256-gcm
-  password: m13uRzJs5YfZXFkaPTuxYdI8Ee+4nvvg
-  udp: true
 - name: '[US] 38-billow001 | US | E1C56F · 4f089d'
   type: vmess
   server: 79.110.53.2
@@ -277,12 +270,26 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
-- name: '[US] 32-0xradikal | US | 9E0E49 · 03e0f5'
-  server: 15.204.247.244
-  port: 443
+- cipher: aes-256-gcm
+  name: '[US] 06-au1rxx | shadowsocks · 228755'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 45.89.173.234
+  type: ss
+  udp: true
+- name: '[US] 11-f0rc3run | US · Las Vegas · Shadowsocks · | 048 · 228755'
+  type: ss
+  server: 45.89.173.234
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[US] 32-0xradikal | US | 95DD16 · 228755'
+  server: 45.89.173.234
+  port: 19999
   type: ss
   cipher: aes-256-gcm
-  password: pKEW8JPByTVTLtM
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - alterId: '0'
   cipher: auto
@@ -296,6 +303,22 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: '[US] 32-0xradikal | US | 9E0E49 · 03e0f5'
+  server: 15.204.247.244
+  port: 443
+  type: ss
+  cipher: aes-256-gcm
+  password: pKEW8JPByTVTLtM
+  udp: true
+- name: '[US] 21-auuuu4 | CAP-01 static #2 · 02b95b'
+  type: hysteria2
+  server: 74.208.55.79
+  port: 8445
+  password: capadm3ef1363f:1GdM6pA9CiqY35ffsN4UAn34
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: JGdHdB3KKnCG9sTv
 - name: '[US] 38-billow001 | US | E5AC5C · d8670e'
   type: vmess
   server: 45.43.192.87
@@ -306,14 +329,6 @@ proxies:
   tls: true
   servername: ''
   skip-cert-verify: true
-- password: b652305a-0c63-4527-8cb3-0ea582076124
-  port: 2443
-  server: 209.50.228.248
-  skip-cert-verify: false
-  sni: ma2.freeguard.org
-  tls: false
-  type: hysteria2
-  name: '[US] 17-anaer | Telegram = · 0a1990'
 - name: '[US] 11-f0rc3run | US · Tallahassee · Shadowsocks · | 060 · 8dcd92'
   type: ss
   server: 91.219.212.162
@@ -396,17 +411,6 @@ proxies:
   skip-cert-verify: false
   tls: true
   udp: true
-- name: '[US] 32-0xradikal | US | 906美国0 · 1278a2'
-  server: 45.43.206.132
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
 - name: '[US] 38-billow001 | US | 68C0美国 · d0f00a'
   type: vmess
   server: 185.242.5.122
@@ -457,17 +461,6 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: '[US] 32-0xradikal | US | 0D8205 · 2265ed'
-  server: 45.43.206.161
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
 - name: '[US] 32-0xradikal | US | C2104C · 73eabf'
   server: 45.43.206.168
   port: 11371
@@ -479,6 +472,42 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
+- alterId: '0'
+  cipher: auto
+  name: '[US] 06-au1rxx | vmess · 1751d8'
+  network: raw
+  port: 1270
+  server: 45.43.206.89
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: '0'
+  cipher: auto
+  name: '[US] 06-au1rxx | vmess · 1751d8 (2)'
+  network: raw
+  port: 1270
+  server: 45.43.206.89
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: '0'
+  cipher: auto
+  name: '[US] 06-au1rxx | vmess · 2f9399'
+  network: raw
+  port: 1270
+  server: 45.43.206.134
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - alterId: '0'
   cipher: auto
   name: '[US] 06-au1rxx | vmess · 9711f7'
@@ -542,25 +571,6 @@ proxies:
   server: 45.43.206.107
   servername: xmfhlpy.com
   skip-cert-verify: true
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: '[US] 31-ghafas | 353 · 78e77c'
-  type: hysteria2
-  server: 179.254.94.184
-  port: 8443
-  password: 0b396097d052915ef304b40d2bda6a2d
-  sni: 179.254.94.184
-  skip-cert-verify: true
-- alterId: '0'
-  cipher: auto
-  name: '[US] 06-au1rxx | vmess · 2bc17e'
-  network: tcp
-  port: 1270
-  server: 79.110.53.2
-  servername: xmfhlpy.com
-  skip-cert-verify: false
   tls: true
   type: vmess
   udp: true
