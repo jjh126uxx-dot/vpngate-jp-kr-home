@@ -25711,6 +25711,15 @@ proxies:
   server: 172.252.128.27
   type: ss
   udp: true
+- alterId: '0'
+  cipher: none
+  name: '[US] 06-au1rxx | vmess · 73723f'
+  network: tcp
+  port: 18000
+  server: 169.197.142.22
+  type: vmess
+  udp: true
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
 - name: '[US] 32-0xradikal | US | 236FCD · f078d9'
   server: 172.252.128.27
   port: 19999
@@ -27856,15 +27865,6 @@ proxies:
   tls: true
   alterId: '0'
   cipher: auto
-- alterId: '0'
-  cipher: none
-  name: '[US] 06-au1rxx | vmess · 73723f'
-  network: tcp
-  port: 18000
-  server: 169.197.142.22
-  type: vmess
-  udp: true
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
 - name: '[US] 38-billow001 | US | 4F30E9 · 976848'
   type: vmess
   server: 207.210.125.24
@@ -29376,6 +29376,21 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
+- name: '[US] 39-lanzm | US | 2ABC0C · f776dc'
+  server: 47.251.25.74
+  port: 443
+  type: vless
+  uuid: 18805ff3-b420-45de-af18-93be14024ae8
+  tls: true
+  udp: true
+  sni: www.amazon.com
+  servername: www.amazon.com
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  network: tcp
+  reality-opts:
+    public-key: H56cOJhw0xw76lDEpt7IuJJmVGemK6_CK34KtHwDMX8
+  cipher: auto
 - client-fingerprint: chrome
   flow: xtls-rprx-vision
   name: '[US] 06-au1rxx | vless · 28276b'
@@ -36916,19 +36931,6 @@ proxies:
   tls: true
   type: http
   name: '[US] 17-anaer | US - zhuhai.uk 02 · 622f11'
-- name: '[US] 31-ghafas | 89 · e48cec'
-  type: vmess
-  server: 129.146.77.248
-  port: 39495
-  uuid: f836c736-87fc-4fde-aabc-00857ecdff3e
-  alterId: '0'
-  cipher: auto
-  tls: false
-  network: ws
-  ws-opts:
-    path: /cctv13.m3u8
-    headers:
-      Host: 129.146.77.248
 - name: '[US] 32-0xradikal | US | 93F236 · a89531'
   server: 50.3.39.43
   port: 52014
@@ -38427,6 +38429,21 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[US] 32-0xradikal | US | 4美国9DF · d30b2d'
+  server: 169.197.141.219
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: random
   network: tcp
   cipher: auto
 - name: '[US] 07-passionsu-su | D hos[ ] · 8e68a9'
@@ -40176,21 +40193,6 @@ proxies:
   udp: true
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   cipher: auto
-- name: '[US] 32-0xradikal | US | 4美国9DF · d30b2d'
-  server: 169.197.141.219
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: random
-  network: tcp
-  cipher: auto
 - name: '[US] 32-0xradikal | US | 59EFD2 · bfca6d'
   server: 40.27.216.16
   port: 52014
@@ -40461,29 +40463,6 @@ proxies:
   udp: true
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   cipher: auto
-- name: '[US] 31-ghafas | 76 · ac5d15'
-  type: vmess
-  server: guanwang.awsno.com
-  port: 443
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  alterId: '0'
-  cipher: auto
-  tls: true
-  network: ws
-  ws-opts:
-    path: /hls/cctv5phd.m3u8
-- name: '[US] 32-0xradikal | US | 028A48 · ac5d15'
-  server: guanwang.awsno.com
-  port: 443
-  type: vmess
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  network: ws
-  ws-opts:
-    path: /hls/cctv5phd.m3u8
 - client-fingerprint: chrome
   flow: xtls-rprx-vision
   name: '[US] 06-au1rxx | vless · c055ad'
@@ -40655,22 +40634,22 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
-- type: vmess
-  name: '[US] 10-komeiji6 | 美国 | 非代理·原生 | 03 · 1a6480'
-  server: 188.114.99.137
+- name: '[US] 33-guo0914 | [VMess] 机场推荐:dafei.de 美国 15_IPV4 · f9a5c3'
+  server: 172.67.190.164
   port: 443
+  type: vmess
   uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  cipher: auto
   alterId: '0'
+  cipher: auto
   tls: true
+  skip-cert-verify: false
   servername: guanwang.awsno.com
-  sni: guanwang.awsno.com
-  client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /hls/cctv5phd.m3u8
     headers:
       Host: guanwang.awsno.com
+  udp: true
 - name: '[US] 12-nostalume | HYSTERIA · clashstair · fdad97'
   type: hysteria
   server: 137.175.82.43
@@ -40689,22 +40668,36 @@ proxies:
   port: 443
   tls: true
   skip-cert-verify: true
-- name: '[US] 33-guo0914 | [VMess] 机场推荐:dafei.de 美国 89_IPV4 · a17687'
-  server: 188.114.99.137
-  port: 443
+- name: '[US] 10-komeiji6 | 美国 | 非代理·原生 | 04 · 6d1a5a'
   type: vmess
+  server: 172.67.190.164
+  port: 443
   uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
   alterId: '0'
   cipher: auto
+  udp: true
   tls: true
-  skip-cert-verify: false
   servername: guanwang.awsno.com
   network: ws
   ws-opts:
     path: /hls/cctv5phd.m3u8
     headers:
       Host: guanwang.awsno.com
+- name: '[US] 32-0xradikal | US | 157557 · 6d1a5a'
+  server: 172.67.190.164
+  port: 443
+  type: vmess
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: '0'
+  cipher: auto
   udp: true
+  tls: true
+  servername: guanwang.awsno.com
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
 - client-fingerprint: chrome
   flow: xtls-rprx-vision
   name: '[US] 06-au1rxx | vless · cc7488'
@@ -40733,6 +40726,22 @@ proxies:
       Host: vmess.lbw666.dpdns.org
     path: /ws
   name: '[US] 17-anaer | 美国 371 · 1e53dc'
+- type: vmess
+  name: '[US] 10-komeiji6 | 美国 | 非代理·原生 | 03 · 1a6480'
+  server: 188.114.99.137
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  cipher: auto
+  alterId: '0'
+  tls: true
+  servername: guanwang.awsno.com
+  sni: guanwang.awsno.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
 - cipher: aes-256-gcm
   name: '[US] 06-au1rxx | shadowsocks · 4bb0b8'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -40874,6 +40883,22 @@ proxies:
   alpn:
   - h3
   auth-str: dongtaiwang.com
+- name: '[US] 33-guo0914 | [VMess] 机场推荐:dafei.de 美国 89_IPV4 · a17687'
+  server: 188.114.99.137
+  port: 443
+  type: vmess
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: guanwang.awsno.com
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+  udp: true
 - client-fingerprint: firefox
   flow: xtls-rprx-vision
   name: '[US] 06-au1rxx | vless · 5c5ff8'
@@ -40889,6 +40914,36 @@ proxies:
   udp: true
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   cipher: auto
+- client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  name: '[US] 06-au1rxx | vless · 633c19'
+  network: tcp
+  port: 52014
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  server: 45.86.49.16
+  servername: cloudflare.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  cipher: auto
+- client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  name: '[US] 06-au1rxx | vless · 633c19 (2)'
+  network: tcp
+  port: 52014
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  server: 45.86.49.16
+  servername: cloudflare.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  cipher: auto
 - name: '[US] 24-share-daily | US-HTTP-122 · dbbb0c'
   type: http
   server: 162.244.227.36
@@ -40896,52 +40951,6 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[US] 33-guo0914 | [VMess] 机场推荐:dafei.de 美国 15_IPV4 · f9a5c3'
-  server: 172.67.190.164
-  port: 443
-  type: vmess
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: false
-  servername: guanwang.awsno.com
-  network: ws
-  ws-opts:
-    path: /hls/cctv5phd.m3u8
-    headers:
-      Host: guanwang.awsno.com
-  udp: true
-- name: '[US] 10-komeiji6 | 美国 | 非代理·原生 | 04 · 6d1a5a'
-  type: vmess
-  server: 172.67.190.164
-  port: 443
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: guanwang.awsno.com
-  network: ws
-  ws-opts:
-    path: /hls/cctv5phd.m3u8
-    headers:
-      Host: guanwang.awsno.com
-- name: '[US] 32-0xradikal | US | 157557 · 6d1a5a'
-  server: 172.67.190.164
-  port: 443
-  type: vmess
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: guanwang.awsno.com
-  network: ws
-  ws-opts:
-    path: /hls/cctv5phd.m3u8
-    headers:
-      Host: guanwang.awsno.com
 - client-fingerprint: ios
   flow: xtls-rprx-vision
   name: '[US] 06-au1rxx | vless · 1a026e'
@@ -41133,21 +41142,6 @@ proxies:
   udp: true
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   cipher: auto
-- alterId: '0'
-  cipher: auto
-  client-fingerprint: firefox
-  name: '[US] 30-yy1588133 | U ukn · 46ed83'
-  network: ws
-  port: 443
-  server: 172.67.190.164
-  servername: guanwang.awsno.com
-  tls: true
-  type: vmess
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  ws-opts:
-    headers:
-      Host: guanwang.awsno.com
-    path: /hls/cctv5phd.m3u8
 - name: '[US] 32-0xradikal | US | 33EB41 · c3c03f'
   server: 50.3.39.25
   port: 52014
@@ -41163,6 +41157,19 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[US] 31-ghafas | 89 · e48cec'
+  type: vmess
+  server: 129.146.77.248
+  port: 39495
+  uuid: f836c736-87fc-4fde-aabc-00857ecdff3e
+  alterId: '0'
+  cipher: auto
+  tls: false
+  network: ws
+  ws-opts:
+    path: /cctv13.m3u8
+    headers:
+      Host: 129.146.77.248
 - name: '[US] 32-0xradikal | US | 609D2F · 90238f'
   server: 38.91.107.65
   port: 52014
@@ -41429,6 +41436,29 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   flow: xtls-rprx-vision
   cipher: auto
+- name: '[US] 31-ghafas | 76 · ac5d15'
+  type: vmess
+  server: guanwang.awsno.com
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: '0'
+  cipher: auto
+  tls: true
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+- name: '[US] 32-0xradikal | US | 028A48 · ac5d15'
+  server: guanwang.awsno.com
+  port: 443
+  type: vmess
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
 - name: '[US] 32-0xradikal | US | A1E329 · d24959'
   server: 5.161.18.186
   port: 443
@@ -42083,6 +42113,21 @@ proxies:
   type: hysteria
   up: 100Mbps
   protocol: udp
+- alterId: '0'
+  cipher: auto
+  client-fingerprint: firefox
+  name: '[US] 30-yy1588133 | U ukn · 46ed83'
+  network: ws
+  port: 443
+  server: 172.67.190.164
+  servername: guanwang.awsno.com
+  tls: true
+  type: vmess
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  ws-opts:
+    headers:
+      Host: guanwang.awsno.com
+    path: /hls/cctv5phd.m3u8
 - name: '[US] 12-nostalume | HYSTERIA · shaoyouvip · a5baa6'
   type: hysteria
   server: 204.202.24.20
@@ -42620,20 +42665,6 @@ proxies:
   tls: true
   skip-cert-verify: true
   udp: true
-- name: '[US] 31-ghafas | 92 · f1b2b6'
-  type: vmess
-  server: 172.64.80.1
-  port: 8443
-  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
-  alterId: '0'
-  cipher: auto
-  tls: true
-  network: ws
-  ws-opts:
-    path: /lMnsZUN4/
-    headers:
-      Host: v2ray1.dozapp.xyz
-  servername: v2ray1.dozapp.xyz
 - name: '[US] 32-0xradikal | US | 美国47美国 · 931873'
   server: 38.99.82.190
   port: 8443
@@ -42853,6 +42884,20 @@ proxies:
   udp: true
   uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
   cipher: auto
+- name: '[US] 31-ghafas | 92 · f1b2b6'
+  type: vmess
+  server: 172.64.80.1
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: '0'
+  cipher: auto
+  tls: true
+  network: ws
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+  servername: v2ray1.dozapp.xyz
 - name: '[US] 31-ghafas | 52 · 334dc7'
   type: vless
   server: 180.131.145.30
@@ -42955,6 +43000,20 @@ proxies:
   client-fingerprint: random
   network: tcp
   cipher: auto
+- name: '[US] 31-ghafas | 102 · 654c0c'
+  type: vmess
+  server: 172.64.155.209
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: '0'
+  cipher: auto
+  tls: true
+  network: ws
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+  servername: v2ray1.dozapp.xyz
 - alterId: '0'
   cipher: auto
   network: ws
@@ -43241,20 +43300,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
-- alterId: '0'
-  cipher: auto
-  network: ws
-  port: 8443
-  server: 104.21.57.84
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
-  ws-opts:
-    headers:
-      Host: v2ray1.dozapp.xyz
-    path: /lMnsZUN4/
-  name: '[US] 17-anaer | 美国 842 · a12268'
 - name: '[US] 32-0xradikal | US | CEBAF1 · 977a81'
   server: 169.150.221.193
   port: 19999
@@ -43366,14 +43411,6 @@ proxies:
   client-fingerprint: firefox
   network: tcp
   cipher: auto
-- name: '[US] 37-xifan001 | 个人 P8 | US - zhuhai.uk 07 · 01b0d7'
-  type: http
-  server: 50.184.176.222
-  port: 8090
-  tls: true
-  sni: 50.184.176.222
-  skip-cert-verify: true
-  udp: true
 - name: '[US] 31-ghafas | 156 · c7f9b7'
   type: trojan
   server: proxy.csctvawtfagent.com
@@ -43470,6 +43507,14 @@ proxies:
   udp: true
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   cipher: auto
+- name: '[US] 37-xifan001 | 个人 P8 | US - zhuhai.uk 07 · 01b0d7'
+  type: http
+  server: 50.184.176.222
+  port: 8090
+  tls: true
+  sni: 50.184.176.222
+  skip-cert-verify: true
+  udp: true
 - name: '[US] 32-0xradikal | US | DAFF23 · 00382d'
   server: 13.141.51.2
   port: 443
@@ -43864,20 +43909,6 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- alterId: '0'
-  cipher: auto
-  network: ws
-  port: 8443
-  server: 188.114.96.3
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
-  ws-opts:
-    headers:
-      Host: v2ray1.dozapp.xyz
-    path: /lMnsZUN4/
-  name: '[US] 17-anaer | 美国 022 · cda378'
 - name: '[US] 32-0xradikal | US | 322D4B · 88aef2'
   server: proxy.csctvawtfagent.com
   port: 443
@@ -43890,15 +43921,6 @@ proxies:
     path: /trojan-cf
     headers:
       Host: proxy.csctvawtfagent.com
-- name: '[US] 30-yy1588133 | D hos[ ] · 250d1c'
-  password: None
-  port: 8090
-  server: 209.148.53.153
-  skip-cert-verify: true
-  sni: 209.148.53.153
-  tls: true
-  type: http
-  username: 'null'
 - name: '[US] 32-0xradikal | US | AB5414 · 02a1e3'
   server: 104.21.94.139
   port: 2083
@@ -43968,6 +43990,20 @@ proxies:
     headers:
       Host: cf.meiqiu816.top
   cipher: auto
+- alterId: '0'
+  cipher: auto
+  network: ws
+  port: 8443
+  server: 188.114.96.3
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  ws-opts:
+    headers:
+      Host: v2ray1.dozapp.xyz
+    path: /lMnsZUN4/
+  name: '[US] 17-anaer | 美国 022 · cda378'
 - name: '[US] 12-nostalume | HYSTERIA · clashstair · 06e305'
   type: hysteria
   server: 38.6.222.132
@@ -43979,6 +44015,20 @@ proxies:
   alpn:
   - h3
   auth-str: dongtaiwang.com
+- alterId: '0'
+  cipher: auto
+  network: ws
+  port: 8443
+  server: 104.21.57.84
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  ws-opts:
+    headers:
+      Host: v2ray1.dozapp.xyz
+    path: /lMnsZUN4/
+  name: '[US] 17-anaer | 美国 842 · a12268'
 - alterId: '0'
   cipher: auto
   network: ws
@@ -44019,9 +44069,9 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: '[US] 31-ghafas | 102 · 654c0c'
+- name: '[US] 31-ghafas | 133 · 8ece46'
   type: vmess
-  server: 172.64.155.209
+  server: 172.67.161.144
   port: 8443
   uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
   alterId: '0'
@@ -44072,20 +44122,6 @@ proxies:
       Host: v2ray1.dozapp.xyz
     path: /lMnsZUN4/
   name: '[US] 17-anaer | 美国 857 · 2d45e0'
-- name: '[US] 31-ghafas | 133 · 8ece46'
-  type: vmess
-  server: 172.67.161.144
-  port: 8443
-  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
-  alterId: '0'
-  cipher: auto
-  tls: true
-  network: ws
-  ws-opts:
-    path: /lMnsZUN4/
-    headers:
-      Host: v2ray1.dozapp.xyz
-  servername: v2ray1.dozapp.xyz
 - name: '[US] 32-0xradikal | US | 0F1DC9 · 2f982d'
   server: 45.43.206.61
   port: 52014
@@ -44100,21 +44136,6 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: firefox
   network: tcp
-  cipher: auto
-- name: '[US] 39-lanzm | US | 2ABC0C · f776dc'
-  server: 47.251.25.74
-  port: 443
-  type: vless
-  uuid: 18805ff3-b420-45de-af18-93be14024ae8
-  tls: true
-  udp: true
-  sni: www.amazon.com
-  servername: www.amazon.com
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  network: tcp
-  reality-opts:
-    public-key: H56cOJhw0xw76lDEpt7IuJJmVGemK6_CK34KtHwDMX8
   cipher: auto
 - name: '[US] 01-source | 美国 01 高速 · ce70c6'
   type: anytls
@@ -62887,6 +62908,15 @@ proxies:
   type: vless
   uuid: 3f66a75b-bea0-4ff7-9f3e-292186dea758
   cipher: auto
+- name: '[US] 30-yy1588133 | D hos[ ] · 250d1c'
+  password: None
+  port: 8090
+  server: 209.148.53.153
+  skip-cert-verify: true
+  sni: 209.148.53.153
+  tls: true
+  type: http
+  username: 'null'
 - name: '[US] 30-yy1588133 | D hos[ ] · 28b5f2'
   port: 443
   server: 149.22.88.65
@@ -65811,6 +65841,13 @@ proxies:
     public-key: -qa2Za31RKcgj6UhFXJAycyZlgZv1MTk813TKCajSnU
     short-id: 757dc37bbfc27a79
   cipher: auto
+- name: '[US] 37-xifan001 | 个人 P8 | US 机房 / 104.36.250.217:443 · 945b15'
+  type: http
+  server: 104.36.250.217
+  port: 443
+  tls: true
+  skip-cert-verify: true
+  udp: true
 - name: '[US] 37-xifan001 | 个人 P8 | 个人 P55 · 8f2a60'
   port: 8090
   server: 98.101.229.212

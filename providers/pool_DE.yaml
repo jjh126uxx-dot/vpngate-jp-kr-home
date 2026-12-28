@@ -3713,6 +3713,12 @@ proxies:
   tls: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: '[DE] 31-ghafas | 120 · a370be'
+  type: hysteria2
+  server: 195.128.101.253
+  port: 2443
+  password: b652305a-0c63-4527-8cb3-0ea582076124
+  sni: ka2.freeguard.org
 - server: 144.31.217.127
   port: 443
   type: vless
@@ -7926,27 +7932,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[DE] 31-ghafas | 31 · 8d3d06'
-  type: vless
-  server: 57.129.41.216
-  port: 80
-  uuid: 18535741-e8b3-4b43-9348-785b55936751
-  network: ws
-  tls: false
-  ws-opts:
-    path: /vless/
-  cipher: auto
-- name: '[DE] 32-0xradikal | DE | 51BEA1 · 8d3d06'
-  server: 57.129.41.216
-  port: 80
-  type: vless
-  uuid: 18535741-e8b3-4b43-9348-785b55936751
-  udp: true
-  tls: false
-  network: ws
-  ws-opts:
-    path: /vless/
-  cipher: auto
 - name: '[DE] 32-0xradikal | DE | 7AAE55 · dda586'
   server: 82.153.62.179
   port: 52014
@@ -7961,17 +7946,6 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
   network: tcp
-  cipher: auto
-- name: '[DE] 39-lanzm | DE | 51BEA1 · 8d3d06'
-  server: 57.129.41.216
-  port: 80
-  type: vless
-  uuid: 18535741-e8b3-4b43-9348-785b55936751
-  tls: false
-  udp: true
-  network: ws
-  ws-opts:
-    path: /vless/
   cipher: auto
 - name: '[DE] 12-nostalume | VMESS · clashstair · 7825e4'
   type: vmess
@@ -8096,6 +8070,38 @@ proxies:
   tls: true
   servername: ''
   skip-cert-verify: true
+- name: '[DE] 31-ghafas | 31 · 8d3d06'
+  type: vless
+  server: 57.129.41.216
+  port: 80
+  uuid: 18535741-e8b3-4b43-9348-785b55936751
+  network: ws
+  tls: false
+  ws-opts:
+    path: /vless/
+  cipher: auto
+- name: '[DE] 32-0xradikal | DE | 51BEA1 · 8d3d06'
+  server: 57.129.41.216
+  port: 80
+  type: vless
+  uuid: 18535741-e8b3-4b43-9348-785b55936751
+  udp: true
+  tls: false
+  network: ws
+  ws-opts:
+    path: /vless/
+  cipher: auto
+- name: '[DE] 39-lanzm | DE | 51BEA1 · 8d3d06'
+  server: 57.129.41.216
+  port: 80
+  type: vless
+  uuid: 18535741-e8b3-4b43-9348-785b55936751
+  tls: false
+  udp: true
+  network: ws
+  ws-opts:
+    path: /vless/
+  cipher: auto
 - name: '[DE] 32-0xradikal | DE | 德国6284 · 344d98'
   server: 64.204.147.33
   port: 11371
@@ -8142,21 +8148,6 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: '[DE] 32-0xradikal | DE | 0942D5 · 81cc51'
-  server: 104.224.47.183
-  port: 443
-  type: vless
-  uuid: 67289a8d-0af5-40cb-84ba-8574bf65650e
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: mother-earth.fyi
-  reality-opts:
-    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
-    short-id: ''
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
 - name: '[DE] 32-0xradikal | DE | 101C11 · 1cadfc'
   server: 64.204.147.96
   port: 11371
@@ -8194,6 +8185,21 @@ proxies:
   cipher: auto
 - name: '[DE] 32-0xradikal | DE | FC3德国6 · e8c764'
   server: de-tube-03.wl-hub.stre4m.net
+  port: 443
+  type: vless
+  uuid: 67289a8d-0af5-40cb-84ba-8574bf65650e
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: mother-earth.fyi
+  reality-opts:
+    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
+    short-id: ''
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[DE] 32-0xradikal | DE | 0942D5 · 81cc51'
+  server: 104.224.47.183
   port: 443
   type: vless
   uuid: 67289a8d-0af5-40cb-84ba-8574bf65650e
@@ -9986,21 +9992,6 @@ proxies:
   port: 443
   tls: true
   skip-cert-verify: true
-- name: '[DE] 32-0xradikal | DE | 02A3F1 · 4448cf'
-  server: 196.196.148.187
-  port: 443
-  type: vless
-  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: 33999at.de22.hopnode.icu
-  reality-opts:
-    public-key: HTvcrX7gBbvxwZ_0Ok-P8fB_3tYJI_AxdnLi6qzpW2Q
-    short-id: 217d9020b82aa769
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
 - password: 'null'
   port: 443
   server: 213.109.163.119
@@ -10067,13 +10058,6 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[DE] 31-ghafas | 82 · 4d3286'
-  type: ss
-  server: 8.220.81.25
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  udp: true
 - name: '[DE] 31-ghafas | 德国 · c09740'
   type: vless
   server: c624e4g.de22.hopnode.icu
@@ -10087,6 +10071,44 @@ proxies:
   reality-opts:
     public-key: qZIL43kCkh-WichXervj5xEtf9lvA6b3h_QnEajANAg
     short-id: c65dcdc7948e0259
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[DE] 31-ghafas | 82 · 4d3286'
+  type: ss
+  server: 8.220.81.25
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+- name: '[DE] 32-0xradikal | DE | 02A3F1 · 4448cf'
+  server: 196.196.148.187
+  port: 443
+  type: vless
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: 33999at.de22.hopnode.icu
+  reality-opts:
+    public-key: HTvcrX7gBbvxwZ_0Ok-P8fB_3tYJI_AxdnLi6qzpW2Q
+    short-id: 217d9020b82aa769
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[DE] 31-ghafas | 46 · 4115b7'
+  type: vless
+  server: 104.17.129.181
+  port: 8443
+  uuid: 9955847f-fa71-4179-8123-1a30c275f51a
+  network: ws
+  tls: true
+  ws-opts:
+    path: /
+    headers:
+      Host: uk.safebridge.ir
+  servername: uk.safebridge.ir
+  alpn:
+  - http/1.1
   client-fingerprint: chrome
   cipher: auto
 - name: '[DE] 30-yy1588133 | 德国+ · e735c6'
@@ -10117,22 +10139,6 @@ proxies:
     public-key: HTvcrX7gBbvxwZ_0Ok-P8fB_3tYJI_AxdnLi6qzpW2Q
     short-id: 217d9020b82aa769
   flow: xtls-rprx-vision
-  cipher: auto
-- name: '[DE] 31-ghafas | 46 · 4115b7'
-  type: vless
-  server: 104.17.129.181
-  port: 8443
-  uuid: 9955847f-fa71-4179-8123-1a30c275f51a
-  network: ws
-  tls: true
-  ws-opts:
-    path: /
-    headers:
-      Host: uk.safebridge.ir
-  servername: uk.safebridge.ir
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
   cipher: auto
 - name: '[DE] 39-lanzm | 德国+ · ff777a'
   server: 196.196.148.187
@@ -13842,6 +13848,12 @@ proxies:
   network: tcp
   tls: false
   cipher: auto
+- name: '[DE] 31-ghafas | 150 · 34ae3a'
+  type: socks5
+  server: 157.90.113.23
+  port: 9052
+  username: Og
+  password: ''
 - name: '[DE] 31-ghafas | 151 · 300faf'
   type: socks5
   server: 91.109.47.96

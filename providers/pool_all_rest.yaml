@@ -116,13 +116,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🌐 04-haiwanai | 荷兰 01 · ada6bb
-  type: ss
-  server: 156.67.120.205
-  port: 51628
-  cipher: chacha20-ietf-poly1305
-  password: 29ZZXVa34x7sC48w9FKQ54UKHiJJGTVgKFppBRgviLrVCAYVVyKZdD3obbpjCyk31V5b2G2d7xzqmaPBFdcheCVB9UQ4ZghF
-  udp: true
 - name: 🌐 05-looomix | NL-SS-042 · 2550cb
   type: ss
   server: 136.176.200.18
@@ -790,21 +783,6 @@ proxies:
   cipher: auto
 - client-fingerprint: firefox
   flow: xtls-rprx-vision
-  name: 🌐 06-au1rxx | vless · 633c19
-  network: tcp
-  port: 52014
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  server: 45.86.49.16
-  servername: cloudflare.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  cipher: auto
-- client-fingerprint: firefox
-  flow: xtls-rprx-vision
   name: 🌐 06-au1rxx | vless · 9ee771
   network: tcp
   port: 52014
@@ -827,21 +805,6 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   server: 176.126.194.43
-  servername: cloudflare.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  cipher: auto
-- client-fingerprint: firefox
-  flow: xtls-rprx-vision
-  name: 🌐 06-au1rxx | vless · 633c19 (2)
-  network: tcp
-  port: 52014
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  server: 45.86.49.16
   servername: cloudflare.com
   tls: true
   type: vless
@@ -2793,22 +2756,6 @@ proxies:
   port: 19999
   server: 158.173.196.82
   type: ss
-- alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  name: '🌐 07-passionsu-su | [ermaozi] vless-SG-1... #1 · ec8107'
-  network: ws
-  port: 443
-  server: cu.877774.xyz
-  servername: xx.jimobenpao.com
-  tls: true
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts:
-    headers:
-      Host: xx.jimobenpao.com
-    path: /
-  cipher: auto
 - name: '🌐 07-passionsu-su | [ermaozi] #5 · 3ffb4f'
   password: d4ca9415f0eac7897472e1e5b86d2e96
   port: 443
@@ -2885,22 +2832,6 @@ proxies:
       Host: xx.jimobenpao.com
     path: /
   cipher: auto
-- alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  name: '🌐 07-passionsu-su | [ermaozi] vless-SG-1... #8 · 93c30c'
-  network: ws
-  port: 443
-  server: 162.159.153.209
-  servername: xx.jimobenpao.com
-  tls: true
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts:
-    headers:
-      Host: xx.jimobenpao.com
-    path: /
-  cipher: auto
 - name: 🌐 07-passionsu-su | [ermaozi] SE_speednode_0124 · 6bf971
   port: 8443
   server: 77.221.136.60
@@ -2938,12 +2869,6 @@ proxies:
       Host: xx.jimobenpao.com
     path: /
   cipher: auto
-- cipher: chacha20-ietf-poly1305
-  name: 🌐 07-passionsu-su | [ermaozi] ss-NL-1618... · ada6bb
-  password: 29ZZXVa34x7sC48w9FKQ54UKHiJJGTVgKFppBRgviLrVCAYVVyKZdD3obbpjCyk31V5b2G2d7xzqmaPBFdcheCVB9UQ4ZghF
-  port: 51628
-  server: 156.67.120.205
-  type: ss
 - name: 🌐 08-passionsu-su-2 | D hos[ ] · 2df495
   port: 443
   server: 172.64.69.89
@@ -3947,6 +3872,20 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
+- name: 🌐 12-nostalume | VLESS · au1rxx-v2ray · f361b6
+  type: vless
+  server: cf.0sm.com
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+  cipher: auto
 - name: 🌐 12-nostalume | VLESS · clashmeta · 523758
   type: vless
   server: aws21-d83b.ir-learn.com
@@ -4354,22 +4293,6 @@ proxies:
 - alpn:
   - http/1.1
   client-fingerprint: chrome
-  name: '🌐 14-peasoft | vless-SG-1... #2 · ec8107'
-  network: ws
-  port: 443
-  server: cu.877774.xyz
-  servername: xx.jimobenpao.com
-  tls: true
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts:
-    headers:
-      Host: xx.jimobenpao.com
-    path: /
-  cipher: auto
-- alpn:
-  - http/1.1
-  client-fingerprint: chrome
   name: '🌐 14-peasoft | vless-SG-1... #3 · ee488a'
   network: ws
   port: 443
@@ -4429,22 +4352,6 @@ proxies:
       Host: xx.jimobenpao.com
     path: /
   cipher: auto
-- alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  name: '🌐 14-peasoft | vless-SG-1... #9 · 93c30c'
-  network: ws
-  port: 443
-  server: 162.159.153.209
-  servername: xx.jimobenpao.com
-  tls: true
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts:
-    headers:
-      Host: xx.jimobenpao.com
-    path: /
-  cipher: auto
 - cipher: chacha20-ietf-poly1305
   name: 🌐 14-peasoft | ss-AL-1490... · 36e91a
   password: LNc9h/4NA9Q6ZHNeYHoT5X/fR9aoE9KQR1SWhVDHBog=
@@ -4480,12 +4387,6 @@ proxies:
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 158.173.196.73
-  type: ss
-- cipher: chacha20-ietf-poly1305
-  name: 🌐 14-peasoft | ss-NL-1618... · ada6bb
-  password: 29ZZXVa34x7sC48w9FKQ54UKHiJJGTVgKFppBRgviLrVCAYVVyKZdD3obbpjCyk31V5b2G2d7xzqmaPBFdcheCVB9UQ4ZghF
-  port: 51628
-  server: 156.67.120.205
   type: ss
 - cipher: aes-256-gcm
   name: '🌐 14-peasoft | ss-US-1626... #3 · c05e23'
@@ -4697,22 +4598,6 @@ proxies:
 - alpn:
   - http/1.1
   client-fingerprint: chrome
-  name: '🌐 16-ermaozi | vless-SG-1... #1 · ec8107'
-  network: ws
-  port: 443
-  server: cu.877774.xyz
-  servername: xx.jimobenpao.com
-  tls: true
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts:
-    headers:
-      Host: xx.jimobenpao.com
-    path: /
-  cipher: auto
-- alpn:
-  - http/1.1
-  client-fingerprint: chrome
   name: '🌐 16-ermaozi | vless-SG-1... #2 · ee488a'
   network: ws
   port: 443
@@ -4772,22 +4657,6 @@ proxies:
       Host: xx.jimobenpao.com
     path: /
   cipher: auto
-- alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  name: '🌐 16-ermaozi | vless-SG-1... #8 · 93c30c'
-  network: ws
-  port: 443
-  server: 162.159.153.209
-  servername: xx.jimobenpao.com
-  tls: true
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts:
-    headers:
-      Host: xx.jimobenpao.com
-    path: /
-  cipher: auto
 - cipher: chacha20-ietf-poly1305
   name: 🌐 16-ermaozi | ss-AL-1490... · 36e91a
   password: LNc9h/4NA9Q6ZHNeYHoT5X/fR9aoE9KQR1SWhVDHBog=
@@ -4824,12 +4693,6 @@ proxies:
   port: 19999
   server: 158.173.196.73
   type: ss
-- cipher: chacha20-ietf-poly1305
-  name: 🌐 16-ermaozi | ss-NL-1618... · ada6bb
-  password: 29ZZXVa34x7sC48w9FKQ54UKHiJJGTVgKFppBRgviLrVCAYVVyKZdD3obbpjCyk31V5b2G2d7xzqmaPBFdcheCVB9UQ4ZghF
-  port: 51628
-  server: 156.67.120.205
-  type: ss
 - cipher: aes-256-gcm
   name: '🌐 16-ermaozi | ss-US-1626... #4 · c05e23'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -4849,6 +4712,34 @@ proxies:
   skip-cert-verify: true
   tls: true
   type: http
+  udp: true
+- ip: 172.16.0.2/32
+  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
+  mtu: 1280
+  name: 🌐 16-ermaozi | CN_1 · cd6ddf
+  port: 8742
+  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  reserved:
+  - 0
+  - 0
+  - 0
+  server: 8.6.112.207
+  type: wireguard
+  udp: true
+- ip: 172.16.0.2/32
+  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
+  mtu: 1280
+  name: 🌐 16-ermaozi | CN_2 · 95285f
+  port: 928
+  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  reserved:
+  - 0
+  - 0
+  - 0
+  server: 8.6.112.23
+  type: wireguard
   udp: true
 - name: 🌐 16-ermaozi | SE_speednode_0124 · 6bf971
   port: 8443
@@ -6380,12 +6271,6 @@ proxies:
   server: 158.173.196.82
   type: ss
   name: 🌐 17-anaer | ss-MD-1626... · 365a6a
-- cipher: chacha20-ietf-poly1305
-  password: 29ZZXVa34x7sC48w9FKQ54UKHiJJGTVgKFppBRgviLrVCAYVVyKZdD3obbpjCyk31V5b2G2d7xzqmaPBFdcheCVB9UQ4ZghF
-  port: 51628
-  server: 156.67.120.205
-  type: ss
-  name: 🌐 17-anaer | ss-NL-1618... · ada6bb
 - alpn:
   - http/1.1
   client-fingerprint: chrome
@@ -6433,38 +6318,6 @@ proxies:
       Host: xx.jimobenpao.com
     path: /
   name: '🌐 17-anaer | vless-SG-1... #6 · ea9254'
-  cipher: auto
-- alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  network: ws
-  port: 443
-  server: 162.159.153.209
-  servername: xx.jimobenpao.com
-  tls: true
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts:
-    headers:
-      Host: xx.jimobenpao.com
-    path: /
-  name: '🌐 17-anaer | vless-SG-1... #7 · 93c30c'
-  cipher: auto
-- alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  network: ws
-  port: 443
-  server: cu.877774.xyz
-  servername: xx.jimobenpao.com
-  tls: true
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts:
-    headers:
-      Host: xx.jimobenpao.com
-    path: /
-  name: 🌐 17-anaer | vless-SG-1... · ec8107
   cipher: auto
 - alpn:
   - http/1.1
@@ -7179,22 +7032,6 @@ proxies:
 - alpn:
   - http/1.1
   client-fingerprint: chrome
-  name: '🌐 30-yy1588133 | vless-SG-1... #2 · ec8107'
-  network: ws
-  port: 443
-  server: cu.877774.xyz
-  servername: xx.jimobenpao.com
-  tls: true
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts:
-    headers:
-      Host: xx.jimobenpao.com
-    path: /
-  cipher: auto
-- alpn:
-  - http/1.1
-  client-fingerprint: chrome
   name: '🌐 30-yy1588133 | vless-SG-1... #6 · 1c78d3'
   network: ws
   port: 443
@@ -7229,22 +7066,6 @@ proxies:
   network: ws
   port: 443
   server: www.hltv.org
-  servername: xx.jimobenpao.com
-  tls: true
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts:
-    headers:
-      Host: xx.jimobenpao.com
-    path: /
-  cipher: auto
-- alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  name: '🌐 30-yy1588133 | vless-SG-1... #9 · 93c30c'
-  network: ws
-  port: 443
-  server: 162.159.153.209
   servername: xx.jimobenpao.com
   tls: true
   type: vless
@@ -7289,12 +7110,6 @@ proxies:
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 158.173.196.73
-  type: ss
-- cipher: chacha20-ietf-poly1305
-  name: 🌐 30-yy1588133 | ss-NL-1618... · ada6bb
-  password: 29ZZXVa34x7sC48w9FKQ54UKHiJJGTVgKFppBRgviLrVCAYVVyKZdD3obbpjCyk31V5b2G2d7xzqmaPBFdcheCVB9UQ4ZghF
-  port: 51628
-  server: 156.67.120.205
   type: ss
 - cipher: aes-256-gcm
   name: '🌐 30-yy1588133 | ss-US-1626... #3 · c05e23'
@@ -7383,6 +7198,34 @@ proxies:
   sni: promo.betust.net
   tls: false
   type: hysteria2
+- ip: 172.16.0.2/32
+  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
+  mtu: 1280
+  name: 🌐 30-yy1588133 | CN_1 · cd6ddf
+  port: 8742
+  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  reserved:
+  - 0
+  - 0
+  - 0
+  server: 8.6.112.207
+  type: wireguard
+  udp: true
+- ip: 172.16.0.2/32
+  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
+  mtu: 1280
+  name: 🌐 30-yy1588133 | CN_2 · 95285f
+  port: 928
+  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  reserved:
+  - 0
+  - 0
+  - 0
+  server: 8.6.112.23
+  type: wireguard
+  udp: true
 - name: 🌐 30-yy1588133 | 未知 VMESS-01 | free-nodes · fc2ca8
   server: 192.0.2.1
   port: 1
@@ -7434,22 +7277,6 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🌐 31-ghafas | 美国 · ee674a
-  type: vless
-  server: 188.114.99.0
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-  servername: xx.jimobenpao.com
-  alpn:
-  - http/1.1
-  client-fingerprint: unsafe
-  cipher: auto
 - name: 🌐 31-ghafas | 德国 · e4f1ed
   type: vless
   server: 109.176.202.7
@@ -7664,6 +7491,20 @@ proxies:
     path: /
     headers:
       Host: cdn.melodyshopone2.ir
+  cipher: auto
+- name: 🌐 31-ghafas | 拉脱维亚 · 085d0d
+  type: vless
+  server: 195.123.213.218
+  port: 443
+  uuid: d59ebc9b-7dbb-4794-a033-c6688b986d70
+  network: tcp
+  tls: true
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: yPYdZ8v0Sq9aIWHXPQHzmYPLCCJEc4AHFC5FJrNzKSw
+    short-id: 3893b2c91ed5b2e3
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
   cipher: auto
 - name: 🌐 31-ghafas | 爱沙尼亚 · ab0284
   type: vless
@@ -8133,12 +7974,6 @@ proxies:
   password: e42a38c4-4bea-42d6-90f1-3076e12f8c51
   sni: lsdg1.lansecs.top
   skip-cert-verify: true
-- name: 🌐 31-ghafas | 120 · a370be
-  type: hysteria2
-  server: 195.128.101.253
-  port: 2443
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  sni: ka2.freeguard.org
 - name: 🌐 31-ghafas | 35 · 8857d3
   type: hysteria2
   server: dir.cybsecguru.com
@@ -10912,13 +10747,6 @@ proxies:
   grpc-opts:
     grpc-service-name: api.v0e5d
   cipher: auto
-- name: 🌐 32-0xradikal | NL | 荷兰566D · ada6bb
-  server: 156.67.120.205
-  port: 51628
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: 29ZZXVa34x7sC48w9FKQ54UKHiJJGTVgKFppBRgviLrVCAYVVyKZdD3obbpjCyk31V5b2G2d7xzqmaPBFdcheCVB9UQ4ZghF
-  udp: true
 - name: 🌐 32-0xradikal | DE | C09160 · 200ac9
   server: 50.117.15.225
   port: 443
@@ -11482,13 +11310,6 @@ proxies:
     x-padding-bytes: 100-1000
   udp: true
   cipher: auto
-- name: 🌐 37-xifan001 | 个人 P8 | US 机房 / 104.36.250.217:443 · 945b15
-  type: http
-  server: 104.36.250.217
-  port: 443
-  tls: true
-  skip-cert-verify: true
-  udp: true
 - name: 🌐 37-xifan001 | 机房 P78 | DE_2/ · fb78c1
   port: 443
   server: 172.64.68.89
@@ -11906,22 +11727,6 @@ proxies:
       Host: xx.jimobenpao.com
     path: /
   cipher: auto
-- alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  name: '🌐 38-billow001 | vless-SG-1... #7 · 93c30c'
-  network: ws
-  port: 443
-  server: 162.159.153.209
-  servername: xx.jimobenpao.com
-  tls: true
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts:
-    headers:
-      Host: xx.jimobenpao.com
-    path: /
-  cipher: auto
 - alterId: '0'
   cipher: auto
   name: 🌐 38-billow001 | 墨西哥 | MEX · 9469c3
@@ -11940,22 +11745,6 @@ proxies:
   network: ws
   port: 443
   server: www.hltv.org
-  servername: xx.jimobenpao.com
-  tls: true
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  ws-opts:
-    headers:
-      Host: xx.jimobenpao.com
-    path: /
-  cipher: auto
-- alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  name: 🌐 38-billow001 | vless-SG-1... · ec8107
-  network: ws
-  port: 443
-  server: cu.877774.xyz
   servername: xx.jimobenpao.com
   tls: true
   type: vless
@@ -12566,6 +12355,16 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
+- ip: 172.16.0.2/32
+  ipv6: 2606:4700:110:8af2:447b:a9b9:b420:ebff/128
+  mtu: 1420
+  name: 🌐 38-billow001 | Other_1 · 90273e
+  port: 7559
+  private-key: eGpcqvonUvA7/m1lcaERbf2opGESbp375ieSliLc3WU=
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  server: 8.6.112.51
+  type: wireguard
+  udp: true
 - alterId: '0'
   cipher: auto
   name: 🌐 38-billow001 | 印尼 | IDN · 7f86fb
@@ -12946,13 +12745,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🌐 39-lanzm | 137 · ada6bb
-  server: 156.67.120.205
-  port: 51628
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: 29ZZXVa34x7sC48w9FKQ54UKHiJJGTVgKFppBRgviLrVCAYVVyKZdD3obbpjCyk31V5b2G2d7xzqmaPBFdcheCVB9UQ4ZghF
-  udp: true
 - name: 🌐 39-lanzm | 170 · c05e23
   server: 158.173.4.9
   port: 19999
@@ -13049,23 +12841,6 @@ proxies:
   servername: xx.jimobenpao.com
   skip-cert-verify: true
   client-fingerprint: chrome
-  network: ws
-  alpn:
-  - http/1.1
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-  cipher: auto
-- name: 🌐 39-lanzm | SG | B36110 · b49163
-  server: 104.21.83.94
-  port: 443
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  tls: true
-  udp: true
-  sni: xx.jimobenpao.com
-  servername: xx.jimobenpao.com
   network: ws
   alpn:
   - http/1.1
