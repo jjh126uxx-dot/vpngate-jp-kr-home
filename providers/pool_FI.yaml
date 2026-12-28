@@ -1,18 +1,124 @@
 proxies:
-- name: '[FI] 32-0xradikal | FI | 312903 · f0f689'
-  server: 31.76.30.224
-  port: 8010
+- name: '[FI] 32-0xradikal | FI | D149FC · 0d191d'
+  server: 185.212.149.7
+  port: 2053
+  type: vmess
+  uuid: aeb3c019-ae83-4677-af97-846baa787ad5
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: false
+  network: http
+  http-opts:
+    method: GET
+    path:
+    - /3x
+- name: '[FI] 13-snakem982 | 芬兰 | DEU 11 · 6be741'
+  server: r9.pythonmakemigreat.wiki
+  port: 8443
   type: vless
-  uuid: 43875cea-4940-4e9c-8362-b3858171968f
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  tls: true
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+  servername: stream.study.golangwikito.cfd
+  client-fingerprint: safari
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: stream.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  udp: true
+  cipher: auto
+- server: r9.pythonmakemigreat.wiki
+  port: 8443
+  type: vless
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
   udp: true
   tls: true
-  servername: fi1.detectivegame.world
+  servername: stream.study.golangwikito.cfd
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+    short-id: ''
+  client-fingerprint: safari
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: stream.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  name: '[FI] 28-hoooou | 芬兰03 | 机房 | 纯净度99.6% · 6be741'
+  cipher: auto
+- name: '[FI] 13-snakem982 | 芬兰 | DEU 8 · 6ce82b'
+  server: 45.88.182.244
+  port: 8443
+  type: vless
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  tls: true
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+  servername: stream.study.golangwikito.cfd
   client-fingerprint: firefox
   network: xhttp
   xhttp-opts:
-    path: /xh
-    host: fi1.detectivegame.world
-    mode: auto
+    path: /
+    host: stream.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  udp: true
+  cipher: auto
+- server: 45.88.182.244
+  port: 8443
+  type: vless
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  udp: true
+  tls: true
+  servername: stream.study.golangwikito.cfd
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+    short-id: ''
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: stream.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  name: '[FI] 28-hoooou | 芬兰02 | 机房 | 纯净度99.6% · 6ce82b'
+  cipher: auto
+- name: '[FI] 32-0xradikal | FI | 芬兰 FI 885250 · 6ce82b'
+  server: 45.88.182.244
+  port: 8443
+  type: vless
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  udp: true
+  tls: true
+  servername: stream.study.golangwikito.cfd
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+    short-id: ''
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: stream.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  cipher: auto
+- name: '[FI] 26-awesome-vpn | Finland/Helsinki [芬兰:barry-far/V2ray-confi · 6e26c3'
+  type: vless
+  server: 77.83.247.149
+  port: 443
+  uuid: 22ddd10f-c3c9-5f31-a315-1b8928b4a38c
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA
+    short-id: 1b430b2d
+  client-fingerprint: chrome
   cipher: auto
 - name: '[FI] 11-f0rc3run | FI · Helsinki · Shadowsocks · | 483 · 75287f'
   type: ss
@@ -379,20 +485,6 @@ proxies:
   alterId: '0'
   cipher: auto
   tls: false
-- name: '[FI] 31-ghafas | 芬兰 · 57c5e4'
-  type: vless
-  server: 164.5.225.111
-  port: 443
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
-  network: tcp
-  tls: true
-  servername: 6eceedt.tr2.safetunn.shop
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
-    short-id: 35743ad235e9b7aa
-  flow: xtls-rprx-vision
-  cipher: auto
 - name: '[FI] 31-ghafas | 芬兰 · 6c678b'
   type: vless
   server: ona.cryo-networks.com
@@ -610,24 +702,6 @@ proxies:
   reality-opts:
     public-key: tPQRefXOJunsTsqgywAqflGivA-7fjxLEXHCY37UgSI
     short-id: a1b2c3d4e5f6a7b8
-  cipher: auto
-- name: '[FI] 39-lanzm | FI | 8028FB · c9a52c'
-  server: cdn.dobrotogether.fun
-  port: 443
-  type: vless
-  uuid: 00000000-0000-0001-0000-000000000000
-  tls: true
-  udp: true
-  sni: cdn.dobrotogether.fun
-  servername: cdn.dobrotogether.fun
-  client-fingerprint: chrome
-  network: ws
-  alpn:
-  - http/1.1
-  ws-opts:
-    path: /session-ws
-    headers:
-      Host: cdn.dobrotogether.fun
   cipher: auto
 - name: '[FI] 39-lanzm | FI_1 · 5e3b19'
   server: r9.pythonmakemigreat.wiki

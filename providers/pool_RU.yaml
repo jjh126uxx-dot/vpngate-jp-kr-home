@@ -1,4 +1,29 @@
 proxies:
+- name: '[RU] 07-passionsu-su | [zhuhaiuk] RU - zhuhai.uk · 841a06'
+  type: http
+  server: 178.219.43.226
+  port: 443
+  tls: true
+  sni: 178.219.43.226
+  skip-cert-verify: true
+- name: '[RU] 39-lanzm | 俄罗斯 | 8028FB · c9a52c'
+  server: cdn.dobrotogether.fun
+  port: 443
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
+  tls: true
+  udp: true
+  sni: cdn.dobrotogether.fun
+  servername: cdn.dobrotogether.fun
+  client-fingerprint: chrome
+  network: ws
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /session-ws
+    headers:
+      Host: cdn.dobrotogether.fun
+  cipher: auto
 - name: '[RU] 32-0xradikal | 俄罗斯 | 8028FB · 56b96d'
   server: cdn.dobrotogether.fun
   port: 443
@@ -775,20 +800,6 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   cipher: auto
-- name: '[RU] 31-ghafas | 俄罗斯 · 8bb8fc'
-  type: vless
-  server: app-sh-1.worlds-aii-agents.com
-  port: 443
-  uuid: 2c6a3a26-6971-4011-8f09-3caa3338d775
-  network: tcp
-  tls: true
-  servername: assets-sh-1.worlds-aii-agents.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: dHi5I5cJwSA87A6dOgt5opttqpXudUDt1tg3JX98tE8
-    short-id: 546e8403f5ba85cc
-  flow: xtls-rprx-vision
-  cipher: auto
 - name: '[RU] 31-ghafas | 俄罗斯 · b9cad4'
   type: vless
   server: 161.104.106.226
@@ -894,16 +905,6 @@ proxies:
   reality-opts:
     public-key: qB_eMu3ZO_wGITnyIqJ7Kt39-h9oHFnHlQQEqA-r3VA
     short-id: 43dcff53849b81e6
-  cipher: auto
-- name: '[RU] 38-billow001 | 俄罗斯 009 · e8a624'
-  type: vmess
-  network: tcp
-  server: 185.164.175.114
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: '0'
   cipher: auto
 - name: '[RU] 38-billow001 | 俄罗斯 013 · f9175f'
   type: vmess
