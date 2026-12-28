@@ -2824,7 +2824,6 @@ proxy-groups:
 - name: 🇮🇹 意大利 · 自动选择
   type: url-test
   use:
-  - pool_top
   - pool_auto_IT
   interval: 86400
   timeout: 2500
@@ -2842,8 +2841,8 @@ proxy-groups:
   timeout: 2500
   lazy: true
   use:
-  - pool_top
   - pool_auto_IT
+  - pool_top
   - pool_IT
   - pool_all_rest
   filter: '^\[IT\]\ '
@@ -3488,6 +3487,7 @@ proxy-groups:
 - name: 🇺🇸 美国 · 自动选择
   type: url-test
   use:
+  - pool_top
   - pool_auto_US
   interval: 86400
   timeout: 2500
@@ -3505,8 +3505,8 @@ proxy-groups:
   timeout: 2500
   lazy: true
   use:
-  - pool_auto_US
   - pool_top
+  - pool_auto_US
   - pool_US
   - pool_all_rest
   filter: '^\[US\]\ '

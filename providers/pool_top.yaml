@@ -1,4 +1,18 @@
 proxies:
+- name: '[SG] 11-f0rc3run | SG · Singapore · Shadowsocks · | 623 · 58b3d8'
+  type: ss
+  server: 129.150.59.74
+  port: 14384
+  cipher: 2022-blake3-aes-256-gcm
+  password: sUR6Ny8Y6PSvHhl/DUxconwxg6VZyFdsdfaVCvEatJo=:7bTEhHgpErKiRjE1ega+H6pcpJsNLFB0CjQseujAHrA=
+  udp: true
+- name: '[SG] 19-hulibuld | SG | ss · 58b3d8'
+  server: 129.150.59.74
+  port: 14384
+  udp: true
+  type: ss
+  cipher: 2022-blake3-aes-256-gcm
+  password: sUR6Ny8Y6PSvHhl/DUxconwxg6VZyFdsdfaVCvEatJo=:7bTEhHgpErKiRjE1ega+H6pcpJsNLFB0CjQseujAHrA=
 - name: '[MY] 11-f0rc3run | MY · Kuala Lumpur · Vmess · | 787 · 8cc581'
   type: vmess
   server: 152.233.3.33
@@ -27,17 +41,6 @@ proxies:
   cipher: rc4-md5
   password: 14fFPrbezE3HDZzsMOr6
   udp: true
-- name: '[SG] 32-0xradikal | SG | C7EDDD · 606fd6'
-  server: 178.83.114.24
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
 - name: '[SG] 12-nostalume | SS · au1rxx-clash · 340de4'
   type: ss
   server: 128.1.186.73
@@ -95,16 +98,6 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[SG] 01-source | 新加坡 · 79f603'
-  type: anytls
-  server: gs.85s.me
-  port: 443
-  password: 794dc0dc-c736-422c-80ba-9f47e2856677
-  udp: true
-  skip-cert-verify: true
-  ech-opts:
-    enable: true
-    config: AEb+DQBCogAgACDhjhoq67zw/1K3V819qRokerr4iGkZySEUkwjmDH2jMAAIAAEAAQABAAMAD2VjaC5leGFtcGxlLmNvbQAA
 - name: '[ID] 09-zhuhaiuk | ID - zhuhai.uk 01 · d3df35'
   type: vless
   server: 168.110.215.172
@@ -117,20 +110,27 @@ proxies:
     headers:
       Host: 168.110.215.172
   cipher: auto
-- name: '[SG] 11-f0rc3run | SG · Singapore · Vmess · | 718 · 4ad732'
-  type: vmess
-  server: 178.83.114.33
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
+- name: '[MY] 29-hdyou | trojan-MY-... · 1b792f'
+  type: trojan
+  server: 47.250.84.25
+  port: 443
+  password: 5931134d1cde66bf83a54acdfebe7ab2
   udp: true
-  tls: true
-  servername: xmfhlpy.com
+  skip-cert-verify: true
 - name: '[SG] 38-billow001 | SG | 9C6BBE · e5a26c'
   type: vmess
   server: 178.83.114.114
   port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+- name: '[SG] 38-billow001 | SG | 9新加坡3新加坡 · 2292ef'
+  type: vmess
+  server: 178.83.114.44
+  port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
@@ -159,6 +159,31 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
+- cipher: aes-256-gcm
+  name: '[MY] 07-passionsu-su | [ermaozi] ss-MY-1625... · 74045c'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 152.233.3.33
+  type: ss
+- name: '[MY] 11-f0rc3run | MY · Kuala Lumpur · Shadowsocks · | 594 · 74045c'
+  type: ss
+  server: 152.233.3.33
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- cipher: aes-256-gcm
+  name: '[MY] 14-peasoft | ss-MY-1625... · 74045c'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 152.233.3.33
+  type: ss
+- cipher: aes-256-gcm
+  name: '[MY] 16-ermaozi | ss-MY-1625... · 74045c'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 152.233.3.33
+  type: ss
 - name: '[ID] 29-hdyou | 印尼 | IDN · c21eca'
   type: vless
   server: 168.110.215.172
@@ -237,37 +262,6 @@ proxies:
       Host: 168.110.215.172
     path: /
   cipher: auto
-- cipher: aes-256-gcm
-  name: '[MY] 07-passionsu-su | [ermaozi] ss-MY-1625... · 74045c'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 152.233.3.33
-  type: ss
-- name: '[MY] 11-f0rc3run | MY · Kuala Lumpur · Shadowsocks · | 594 · 74045c'
-  type: ss
-  server: 152.233.3.33
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- cipher: aes-256-gcm
-  name: '[MY] 14-peasoft | ss-MY-1625... · 74045c'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 152.233.3.33
-  type: ss
-- cipher: aes-256-gcm
-  name: '[MY] 16-ermaozi | ss-MY-1625... · 74045c'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 152.233.3.33
-  type: ss
-- cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 152.233.3.33
-  type: ss
-  name: '[MY] 17-anaer | ss- #3 · 74045c'
 - name: '[ID] 07-passionsu-su | D hos[ ] · ae3dc2'
   password: RRWtX6XP
   port: 62000
@@ -298,35 +292,83 @@ proxies:
   network: ws
   ws-opts:
     path: /111
-- name: '[HK] 11-f0rc3run | HK · Hong Kong · Shadowsocks · | 416 · 8e56e1'
-  type: ss
-  server: 151.247.44.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[HK] 01-source | 香港移动 01 · b81f17'
+  type: anytls
+  server: hkat.85s.me
+  port: 443
+  password: 794dc0dc-c736-422c-80ba-9f47e2856677
   udp: true
+  ech-opts:
+    enable: true
+    config: AEb+DQBCoQAgACD96pBGDMAAM4z1omsknsqwFvZWq5RpFpua/RkfnuOSBQAIAAEAAQABAAMAD2VjaC5leGFtcGxlLmNvbQAA
+- name: '[HK] 01-source | 香港移动 02 · b81f17'
+  type: anytls
+  server: hkat.85s.me
+  port: 443
+  password: 794dc0dc-c736-422c-80ba-9f47e2856677
+  udp: true
+  ech-opts:
+    enable: true
+    config: AEb+DQBCoQAgACD96pBGDMAAM4z1omsknsqwFvZWq5RpFpua/RkfnuOSBQAIAAEAAQABAAMAD2VjaC5leGFtcGxlLmNvbQAA
+- name: '[HK] 01-source | 香港移动 03 · b81f17'
+  type: anytls
+  server: hkat.85s.me
+  port: 443
+  password: 794dc0dc-c736-422c-80ba-9f47e2856677
+  udp: true
+  ech-opts:
+    enable: true
+    config: AEb+DQBCoQAgACD96pBGDMAAM4z1omsknsqwFvZWq5RpFpua/RkfnuOSBQAIAAEAAQABAAMAD2VjaC5leGFtcGxlLmNvbQAA
+- name: '[HK] 01-source | 香港移动 04 · b81f17'
+  type: anytls
+  server: hkat.85s.me
+  port: 443
+  password: 794dc0dc-c736-422c-80ba-9f47e2856677
+  udp: true
+  ech-opts:
+    enable: true
+    config: AEb+DQBCoQAgACD96pBGDMAAM4z1omsknsqwFvZWq5RpFpua/RkfnuOSBQAIAAEAAQABAAMAD2VjaC5leGFtcGxlLmNvbQAA
+- name: '[HK] 01-source | 香港移动 05 · b81f17'
+  type: anytls
+  server: hkat.85s.me
+  port: 443
+  password: 794dc0dc-c736-422c-80ba-9f47e2856677
+  udp: true
+  ech-opts:
+    enable: true
+    config: AEb+DQBCoQAgACD96pBGDMAAM4z1omsknsqwFvZWq5RpFpua/RkfnuOSBQAIAAEAAQABAAMAD2VjaC5leGFtcGxlLmNvbQAA
 - name: '[HK] 31-ghafas | 18 · 00d508'
   type: hysteria2
   server: 202.146.222.29
   port: 443
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
   skip-cert-verify: true
-- name: '[HK] 01-source | 香港 · eec9bf'
-  type: anytls
-  server: hkat2.85s.me
-  port: 443
-  password: 794dc0dc-c736-422c-80ba-9f47e2856677
+- name: '[HK] 04-haiwanai | 香港 01 · 9bdcb6'
+  type: ss
+  server: 151.247.44.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-  skip-cert-verify: true
-  ech-opts:
-    enable: true
-    config: AEb+DQBCpwAgACDnk/VKAhDYAo1xd2dH4gGx1kMlHtouosEv7AMsSIPNJQAIAAEAAQABAAMAD2VjaC5leGFtcGxlLmNvbQAA
-- name: '[ID] 07-passionsu-su | D hos[ ] · 502dc1'
-  password: KzL82W3E
-  port: 62000
-  server: 198.87.102.86
-  type: socks5
-  username: Q7rN4d2S
+- cipher: aes-256-gcm
+  name: '[HK] 07-passionsu-su | [ermaozi] ss-HK-1625... · 9bdcb6'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 151.247.44.9
+  type: ss
+- name: '[HK] 11-f0rc3run | HK · Hong Kong · Shadowsocks · | 485 · 9bdcb6'
+  type: ss
+  server: 151.247.44.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- cipher: aes-256-gcm
+  name: '[HK] 14-peasoft | ss-HK-1625... · 9bdcb6'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 151.247.44.9
+  type: ss
 - name: '[IN] 21-auuuu4 | CAP-01 static #2 · 63ac2b'
   type: hysteria2
   server: 194.61.31.126
@@ -336,65 +378,51 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: 4Aq0dfygV4UbmCmN
-- name: '[HK] 32-0xradikal | HK | 128F6A · f3633b'
-  server: 187.54.52.254
-  port: 15670
-  type: vless
-  uuid: 601cb3b6-a056-40cb-a8fe-90832111fca2
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: www.lovelive-anime.jp
-  reality-opts:
-    public-key: V-qxCxy3KTQMAPQiZm638mbZXVpxVw1VOCUDcvLdY3Q
-    short-id: d405e0cb146f67f2
-  client-fingerprint: firefox
-  network: tcp
-  cipher: auto
-- name: '[HK] 11-f0rc3run | HK · Hong Kong · Vmess · | 748 · d1e612'
-  type: vmess
-  server: 151.247.44.15
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: '[HK] 31-ghafas | 香港 · d1e612'
-  type: vmess
-  server: 151.247.44.15
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-- name: '[HK] 32-0xradikal | HK | 52B86F · d8a1e6'
-  server: 87.83.171.8
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[HK] 19-hulibuld | HK | vless · d0fe24'
-  server: 181.215.18.22
+- name: '[JP] 01-source | 日本 01 · 20d175'
+  type: anytls
+  server: jpat.85s.me
   port: 443
+  password: 794dc0dc-c736-422c-80ba-9f47e2856677
   udp: true
-  type: vless
-  uuid: b0f584cf-d5a1-41db-92a5-aa5b22b24bed
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.ubuntu.com
-  reality-opts:
-    public-key: nN-dapb9wZH7U5qxQ4PyJUnftMJO1KQK6pUqA_1feHE
-    short-id: fac2b6838ebd77f9
-  client-fingerprint: chrome
-  cipher: auto
+  ech-opts:
+    enable: true
+    config: AEb+DQBChgAgACDxmh8jHY+rEQxB2AFsaXaQNzr8iUoQWThrOtfbeyizMQAIAAEAAQABAAMAD2VjaC5leGFtcGxlLmNvbQAA
+- name: '[JP] 01-source | 日本 02 · 20d175'
+  type: anytls
+  server: jpat.85s.me
+  port: 443
+  password: 794dc0dc-c736-422c-80ba-9f47e2856677
+  udp: true
+  ech-opts:
+    enable: true
+    config: AEb+DQBChgAgACDxmh8jHY+rEQxB2AFsaXaQNzr8iUoQWThrOtfbeyizMQAIAAEAAQABAAMAD2VjaC5leGFtcGxlLmNvbQAA
+- name: '[JP] 01-source | 日本 03 · 20d175'
+  type: anytls
+  server: jpat.85s.me
+  port: 443
+  password: 794dc0dc-c736-422c-80ba-9f47e2856677
+  udp: true
+  ech-opts:
+    enable: true
+    config: AEb+DQBChgAgACDxmh8jHY+rEQxB2AFsaXaQNzr8iUoQWThrOtfbeyizMQAIAAEAAQABAAMAD2VjaC5leGFtcGxlLmNvbQAA
+- name: '[JP] 01-source | 日本 04 · 20d175'
+  type: anytls
+  server: jpat.85s.me
+  port: 443
+  password: 794dc0dc-c736-422c-80ba-9f47e2856677
+  udp: true
+  ech-opts:
+    enable: true
+    config: AEb+DQBChgAgACDxmh8jHY+rEQxB2AFsaXaQNzr8iUoQWThrOtfbeyizMQAIAAEAAQABAAMAD2VjaC5leGFtcGxlLmNvbQAA
+- name: '[JP] 01-source | 日本 05 · 20d175'
+  type: anytls
+  server: jpat.85s.me
+  port: 443
+  password: 794dc0dc-c736-422c-80ba-9f47e2856677
+  udp: true
+  ech-opts:
+    enable: true
+    config: AEb+DQBChgAgACDxmh8jHY+rEQxB2AFsaXaQNzr8iUoQWThrOtfbeyizMQAIAAEAAQABAAMAD2VjaC5leGFtcGxlLmNvbQAA
 - name: '[JP] 12-nostalume | HYSTERIA2 · au1rxx-clash · a308b1'
   type: hysteria2
   server: 129.225.181.46
@@ -402,29 +430,62 @@ proxies:
   skip-cert-verify: true
   sni: 129.225.181.46
   password: oracle_hy2_pass_2026
-- name: '[HK] 31-ghafas | 21 · 3ca521'
-  type: hysteria2
-  server: 202.146.222.54
+- name: '[JP] 01-source | 日本 06 · e53a10'
+  type: anytls
+  server: jpat2.85s.me
   port: 443
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: vpn-hk-004.fastervpn.world
-  skip-cert-verify: true
-- type: vless
-  name: '[HK] 36-yugezhang27 | 香港_youtube@资源分享师_157 · eb2e19'
-  server: 85.155.149.171
-  port: 443
-  uuid: 9285b55d-ad50-4908-a1ad-9be28427c462
-  flow: xtls-rprx-vision
+  password: 794dc0dc-c736-422c-80ba-9f47e2856677
   udp: true
-  tls: true
-  servername: www.ubuntu.com
-  sni: www.ubuntu.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: TA40HnnTC91oXccGREVMJzWD_eOUbD2ZNeCowk6oOh0
-    short-id: 131762b75bb6de0e
-  cipher: auto
+  ech-opts:
+    enable: true
+    config: AEb+DQBChgAgACDxmh8jHY+rEQxB2AFsaXaQNzr8iUoQWThrOtfbeyizMQAIAAEAAQABAAMAD2VjaC5leGFtcGxlLmNvbQAA
+- name: '[JP] 01-source | 日本 07 · e53a10'
+  type: anytls
+  server: jpat2.85s.me
+  port: 443
+  password: 794dc0dc-c736-422c-80ba-9f47e2856677
+  udp: true
+  ech-opts:
+    enable: true
+    config: AEb+DQBChgAgACDxmh8jHY+rEQxB2AFsaXaQNzr8iUoQWThrOtfbeyizMQAIAAEAAQABAAMAD2VjaC5leGFtcGxlLmNvbQAA
+- name: '[JP] 01-source | 日本 08 · e53a10'
+  type: anytls
+  server: jpat2.85s.me
+  port: 443
+  password: 794dc0dc-c736-422c-80ba-9f47e2856677
+  udp: true
+  ech-opts:
+    enable: true
+    config: AEb+DQBChgAgACDxmh8jHY+rEQxB2AFsaXaQNzr8iUoQWThrOtfbeyizMQAIAAEAAQABAAMAD2VjaC5leGFtcGxlLmNvbQAA
+- name: '[JP] 01-source | 日本 09 · e53a10'
+  type: anytls
+  server: jpat2.85s.me
+  port: 443
+  password: 794dc0dc-c736-422c-80ba-9f47e2856677
+  udp: true
+  ech-opts:
+    enable: true
+    config: AEb+DQBChgAgACDxmh8jHY+rEQxB2AFsaXaQNzr8iUoQWThrOtfbeyizMQAIAAEAAQABAAMAD2VjaC5leGFtcGxlLmNvbQAA
+- name: '[TH] 30-yy1588133 | D hos · 0c81cb'
+  password: YlRoWvE0dL_cUqS94wPeKnA4
+  port: 62000
+  server: 87.84.49.140
+  type: socks5
+  username: ks878449260d
+- name: '[TH] 34-mhmdxahmd | TH泰国 · 0c81cb'
+  type: socks5
+  server: 87.84.49.140
+  port: 62000
+  username: ks878449260d
+  password: YlRoWvE0dL_cUqS94wPeKnA4
+  udp: true
+- name: '[TH] 37-xifan001 | 机房 P78 | TH_1/ · 0c81cb'
+  password: YlRoWvE0dL_cUqS94wPeKnA4
+  port: 62000
+  server: 87.84.49.140
+  type: socks5
+  username: ks878449260d
+  udp: true
 - name: '[TH] 32-0xradikal | TH | 827305 · 52f389'
   server: 119.59.98.52
   port: 443
@@ -446,90 +507,37 @@ proxies:
   skip-cert-verify: true
   sni: speedtest.tinkoff.ru
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-- name: '[JP] 12-nostalume | HYSTERIA2 · au1rxx-clash · 662744'
-  type: hysteria2
-  server: 129.225.181.46
-  port: 8443
-  skip-cert-verify: true
-  sni: ''
-  password: oracle_hy2_pass_2026
-- name: '[TH] 39-lanzm | TH_speednode_0150 · 25580f'
-  server: 119.59.98.52
-  port: 443
-  type: vless
-  uuid: 64f1b1f0-6544-41c0-9ebf-c57997383b63
-  tls: true
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  servername: www.cloudflare.com
-  reality-opts:
-    public-key: bmQbCKcwi4TgSEPMOd9q0mcsvHc50R9NS3IHpHJyq3A
-    short-id: a6d88500078b6e0e
-  network: tcp
-  udp: true
-  sni: www.cloudflare.com
-  cipher: auto
-- name: '[TW] 31-ghafas | 11 · 8b6a10'
-  type: hysteria2
-  server: 160.187.100.109
-  port: 443
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  skip-cert-verify: true
-- name: '[TH] 39-lanzm | TH | 泰国18D9 · 2767c8'
-  server: 103.27.202.82
-  port: 443
-  type: vless
-  uuid: b44f9be6-c8e0-4cc9-8d5e-b63976d16e22
-  tls: true
-  udp: true
-  sni: www.ubuntu.com
-  servername: www.ubuntu.com
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  network: tcp
-  reality-opts:
-    public-key: TIr-8ozyw0MyUFRLDa24E7suZGRpATO3wLyHcH-avEw
-    short-id: 4cb9141a44121f49
-  cipher: auto
-- name: '[JP] 12-nostalume | HYSTERIA2 · clashmeta · b07454'
-  type: hysteria2
-  server: hy2.kipfel.dev
-  port: 33000
-  udp: true
-  servername: hy2.kipfel.dev
-  sni: hy2.kipfel.dev
-  skip-cert-verify: false
-  password: 21a94b87-449a-4542-8537-af5f97599d5b
-- name: '[TH] 07-passionsu-su | D hos · f5e7c6'
-  password: fAgE2jqK
+- name: '[TH] 07-passionsu-su | C hos · 23fab8'
+  password: zku3Z7LD
   port: 42000
-  server: 151.246.108.69
+  server: 151.246.90.253
   type: socks5
-  username: h87527jJ
-- name: '[TH] 12-nostalume | SOCKS5 · wzmwayne · f5e7c6'
+  username: q0LB0jjF
+- name: '[TH] 12-nostalume | SOCKS5 · wzmwayne · 23fab8'
   type: socks5
-  server: 151.246.108.69
+  server: 151.246.90.253
   port: 42000
-  username: h87527jJ
-  password: fAgE2jqK
-- name: '[TH] 30-yy1588133 | D hos · f5e7c6'
-  password: fAgE2jqK
+  username: q0LB0jjF
+  password: zku3Z7LD
+- name: '[TH] 30-yy1588133 | C hos · 23fab8'
+  password: zku3Z7LD
   port: 42000
-  server: 151.246.108.69
+  server: 151.246.90.253
   type: socks5
-  username: h87527jJ
-- name: '[JP] 18-jiedianshouce | node-022 · 65285b'
-  password: 21a94b87-449a-4542-8537-af5f97599d5b
-  port: 33000
-  server: hy2.kipfel.dev
-  skip-cert-verify: false
-  sni: ''
-  type: hysteria2
-- name: '[JP] 31-ghafas | 35 · 69ebd7'
-  type: hysteria2
-  server: hy2.kipfel.dev
-  port: 33000
-  password: 21a94b87-449a-4542-8537-af5f97599d5b
+  username: q0LB0jjF
+- name: '[TH] 37-xifan001 | 机房 P42 | TH - zhuhai.uk 03 · 23fab8'
+  type: socks5
+  server: 151.246.90.253
+  port: 42000
+  username: q0LB0jjF
+  password: zku3Z7LD
+  udp: true
+- name: '[ID] 07-passionsu-su | D hos · c6d93b'
+  password: APJ7RmY9
+  port: 62000
+  server: 202.155.99.119
+  type: socks5
+  username: gebHTLF6
 - name: '[TW] 19-hulibuld | TW | hysteria2 · 7cec8b'
   server: 160.187.100.109
   port: 443
@@ -538,59 +546,15 @@ proxies:
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
   skip-cert-verify: true
   sni: 'off'
-- name: '[TH] 37-xifan001 | 个人 P8 | TH_24/ /R002-260618 · a731b7'
-  password: Ksnervw2
-  port: 42000
-  server: 87.81.70.239
-  type: socks5
-  username: user2523
-  udp: true
-- name: '[TH] 37-xifan001 | 个人 P8 | TH - zhuhai.uk 02 · 51eefb'
-  type: socks5
-  server: 151.246.108.70
-  port: 42000
-  username: h87527jJ
-  password: fAgE2jqK
-  udp: true
-- name: '[JP] 05-looomix | SS-957 · 00cba8'
-  type: ss
-  server: 47.91.15.175
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: '[JP] 11-f0rc3run | JP · Tokyo · Shadowsocks · | 134 · 00cba8'
-  type: ss
-  server: 47.91.15.175
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: '[TW] 31-ghafas | 13 · 8cad47'
+- name: '[KR] 21-auuuu4 | CAP-01 static · 294f1d'
   type: hysteria2
-  server: vpn-tw-002.fastervpn.world
-  port: 443
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  server: 151.245.106.49
+  port: 8444
+  password: capadm82c81367:a6RtzN3JClM6BaqzRTqO7etq
+  sni: vpn.local
   skip-cert-verify: true
-- name: '[JP] 05-looomix | JP-SS-1160 · dc878c'
-  type: ss
-  server: 8.216.17.52
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- cipher: aes-256-gcm
-  name: '[JP] 14-peasoft | ss-JP-1625... #5 · dc878c'
-  password: '123456'
-  port: 5555
-  server: 8.216.17.52
-  type: ss
-- cipher: aes-256-gcm
-  name: '[JP] 16-ermaozi | ss-JP-1625... #6 · dc878c'
-  password: '123456'
-  port: 5555
-  server: 8.216.17.52
-  type: ss
+  obfs: salamander
+  obfs-password: Hpp7fuZbpiaWTVGR
 - name: '[IN] 31-ghafas | 印度 · 04270c'
   type: vmess
   server: 152.67.8.205
@@ -602,6 +566,30 @@ proxies:
   network: ws
   ws-opts:
     path: /
+- name: '[PH] 07-passionsu-su | D hos · 234a08'
+  password: jpmqsctc
+  port: 42000
+  server: 103.18.230.166
+  type: socks5
+  username: um3v8zkl
+- name: '[PH] 12-nostalume | SOCKS5 · wzmwayne · 234a08'
+  type: socks5
+  server: 103.18.230.166
+  port: 42000
+  username: um3v8zkl
+  password: jpmqsctc
+- name: '[PH] 30-yy1588133 | D hos · 234a08'
+  password: jpmqsctc
+  port: 42000
+  server: 103.18.230.166
+  type: socks5
+  username: um3v8zkl
+- name: '[TW] 31-ghafas | 11 · 8b6a10'
+  type: hysteria2
+  server: 160.187.100.109
+  port: 443
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  skip-cert-verify: true
 - type: vless
   name: '[TW] 36-yugezhang27 | 台湾_youtube@资源分享师_154 · 2619fb'
   server: 130.94.36.68
@@ -618,6 +606,20 @@ proxies:
     public-key: G45q_rRSLtVkkIbM8Uvgrzd1P0-vctdMIXH_--H93hs
     short-id: 5d8f27f6f68c50ed
   cipher: auto
+- name: '[KR] 11-f0rc3run | KR · Seoul · Shadowsocks · | 276 · 6dd7c3'
+  type: ss
+  server: 141.164.54.56
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[KR] 32-0xradikal | KR | 05EF78 · 6dd7c3'
+  server: 141.164.54.56
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 - name: '[KR] 31-ghafas | 12 · a074d7'
   type: hysteria2
   server: 193.122.106.29
@@ -642,6 +644,13 @@ proxies:
   skip-cert-verify: true
   sni: 127.0.0.1
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+- name: '[PH] 34-mhmdxahmd | 菲律宾 · 331fd3'
+  type: socks5
+  server: 103.18.230.167
+  port: 42000
+  username: upnti4lz
+  password: 1ivrel5u
+  udp: true
 - name: '[TW] 32-0xradikal | TW | 8D9A17 · 3fcf64'
   server: 130.94.36.68
   port: 443
@@ -657,211 +666,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[KR] 11-f0rc3run | KR · Seoul · Shadowsocks · | 290 · 91a14e'
-  type: ss
-  server: 141.164.37.134
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[KR] 32-0xradikal | KR | 024A12 · 91a14e'
-  server: 141.164.37.134
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[KR] 11-f0rc3run | KR · Seoul · Shadowsocks · | 276 · 6dd7c3'
-  type: ss
-  server: 141.164.54.56
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[KR] 31-ghafas | 韩国 · 5a169d'
-  type: ss
-  server: 141.164.34.105
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[KR] 32-0xradikal | KR | 05EF78 · 6dd7c3'
-  server: 141.164.54.56
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[KR] 32-0xradikal | KR | 9616D8 · 5a169d'
-  server: 141.164.34.105
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- type: vless
-  name: '[VN] 36-yugezhang27 | 越南_youtube@资源分享师_57 · 3852ae'
-  server: 146.196.67.231
-  port: 443
-  uuid: 1f0815cc-b9e7-4511-ad27-c01c73fcbf91
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: www.ubuntu.com
-  sni: www.ubuntu.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: xzoeT1M64Upr5hikGDMBSLOUDUYVt-GZjkMGb9_yNj0
-    short-id: 602f784758e1b5c1
-  cipher: auto
-- name: '[GB] 03-nodesradar | United Kingdom 24 · fdc64d'
-  type: ss
-  server: 66.163.117.245
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: n87cM0Lv7Y3T
-  udp: true
-- cipher: chacha20-ietf-poly1305
-  name: '[GB] 07-passionsu-su | [ermaozi] ss-GB-1625... #6 · fdc64d'
-  password: n87cM0Lv7Y3T
-  port: 443
-  server: 66.163.117.245
-  type: ss
-- name: '[GB] 11-f0rc3run | GB · London · Shadowsocks · | 599 · fdc64d'
-  type: ss
-  server: 66.163.117.245
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: n87cM0Lv7Y3T
-  udp: true
-- cipher: chacha20-ietf-poly1305
-  name: '[GB] 14-peasoft | ss-GB-1625... #6 · fdc64d'
-  password: n87cM0Lv7Y3T
-  port: 443
-  server: 66.163.117.245
-  type: ss
-- cipher: chacha20-ietf-poly1305
-  name: '[GB] 16-ermaozi | ss-GB-1625... #6 · fdc64d'
-  password: n87cM0Lv7Y3T
-  port: 443
-  server: 66.163.117.245
-  type: ss
-- cipher: chacha20-ietf-poly1305
-  password: n87cM0Lv7Y3T
-  port: 443
-  server: 66.163.117.245
-  type: ss
-  name: '[GB] 17-anaer | ss-GB-1625... #6 · fdc64d'
-- name: '[GB] 21-auuuu4 | FV-01 static · fdc64d'
-  type: ss
-  server: 66.163.117.245
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: n87cM0Lv7Y3T
-  udp: true
-- name: '[GB] 29-hdyou | ss-GB-1625... #6 · fdc64d'
-  type: ss
-  server: 66.163.117.245
-  port: 443
-  password: n87cM0Lv7Y3T
-  cipher: chacha20-ietf-poly1305
-  udp: true
-- cipher: chacha20-ietf-poly1305
-  name: '[GB] 30-yy1588133 | ss-GB-1625... #6 · fdc64d'
-  password: n87cM0Lv7Y3T
-  port: 443
-  server: 66.163.117.245
-  type: ss
-- cipher: chacha20-ietf-poly1305
-  name: '[GB] 38-billow001 | ss-GB-1625... #6 · fdc64d'
-  password: n87cM0Lv7Y3T
-  port: 443
-  server: 66.163.117.245
-  type: ss
-- name: '[KR] 32-0xradikal | KR | 95FAC7 · 9d20b2'
-  server: 158.247.239.153
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: random
-  network: tcp
-  cipher: auto
-- name: '[IN] 10-komeiji6 | 印度 | 非代理·广播 | 01 · 55dc7e'
-  server: 217.217.250.170
-  port: 443
-  type: vless
-  uuid: 0fcaa241-ef61-41a2-89b8-55e8e668ead8
-  tls: true
-  packet-encoding: xudp
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: wzyuVMzVnJzVqc-3JTjMNq_Rzpr4HnOTQmPofxuM_Ro
-    short-id: 79ce32eef8138ae8
-  servername: www.ubuntu.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-  cipher: auto
-- name: '[IN] 13-snakem982 | 印度 | IND · 55dc7e'
-  server: 217.217.250.170
-  port: 443
-  type: vless
-  uuid: 0fcaa241-ef61-41a2-89b8-55e8e668ead8
-  tls: true
-  packet-encoding: xudp
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: wzyuVMzVnJzVqc-3JTjMNq_Rzpr4HnOTQmPofxuM_Ro
-    short-id: 79ce32eef8138ae8
-  servername: www.ubuntu.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-  cipher: auto
-- name: '[TW] 14-peasoft | TW_1 · b0f386'
-  password: exaxgqkKkd0TAMrCxeonWg==
-  port: 1443
-  server: twmoon1-cdn-route.couldflare-cdn.com
-  skip-cert-verify: false
-  sni: twmoon1-cdn-route.couldflare-cdn.com
-  tls: true
-  type: http
-  username: mrwdfNTD8M79LCukCieldrqZWqs=
-- password: exaxgqkKkd0TAMrCxeonWg==
-  port: 1443
-  server: twmoon1-cdn-route.couldflare-cdn.com
-  skip-cert-verify: false
-  sni: twmoon1-cdn-route.couldflare-cdn.com
-  tls: true
-  type: http
-  username: mrwdfNTD8M79LCukCieldrqZWqs=
-  name: '[TW] 37-xifan001 | TW 个人 P8 | TW_3/ · b0f386'
-- name: '[PH] 07-passionsu-su | D hos · 234a08'
-  password: jpmqsctc
-  port: 42000
-  server: 103.18.230.166
-  type: socks5
-  username: um3v8zkl
-- name: '[PH] 12-nostalume | SOCKS5 · wzmwayne · 234a08'
-  type: socks5
-  server: 103.18.230.166
-  port: 42000
-  username: um3v8zkl
-  password: jpmqsctc
-- name: '[PH] 30-yy1588133 | D hos · 234a08'
-  password: jpmqsctc
-  port: 42000
-  server: 103.18.230.166
-  type: socks5
-  username: um3v8zkl
 - name: '[AU] 04-haiwanai | 澳大利亚 02 · 2ded26'
   type: ss
   server: 158.173.18.209
@@ -926,6 +730,223 @@ proxies:
   port: 19999
   server: 158.173.18.209
   type: ss
+- name: '[KR] 11-f0rc3run | KR · Seoul · Shadowsocks · | 290 · 91a14e'
+  type: ss
+  server: 141.164.37.134
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[KR] 32-0xradikal | KR | 024A12 · 91a14e'
+  server: 141.164.37.134
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- type: vless
+  name: '[VN] 36-yugezhang27 | 越南_youtube@资源分享师_57 · 3852ae'
+  server: 146.196.67.231
+  port: 443
+  uuid: 1f0815cc-b9e7-4511-ad27-c01c73fcbf91
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.ubuntu.com
+  sni: www.ubuntu.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: xzoeT1M64Upr5hikGDMBSLOUDUYVt-GZjkMGb9_yNj0
+    short-id: 602f784758e1b5c1
+  cipher: auto
+- name: '[GB] 03-nodesradar | United Kingdom 43 · 3096d3'
+  type: ss
+  server: 98.98.142.161
+  port: 8080
+  cipher: rc4-md5
+  password: 14fFPrbezE3HDZzsMOr6
+  udp: true
+- name: '[GB] 03-nodesradar | United Kingdom 24 · fdc64d'
+  type: ss
+  server: 66.163.117.245
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: n87cM0Lv7Y3T
+  udp: true
+- cipher: chacha20-ietf-poly1305
+  name: '[GB] 07-passionsu-su | [ermaozi] ss-GB-1625... #6 · fdc64d'
+  password: n87cM0Lv7Y3T
+  port: 443
+  server: 66.163.117.245
+  type: ss
+- name: '[GB] 11-f0rc3run | GB · London · Shadowsocks · | 599 · fdc64d'
+  type: ss
+  server: 66.163.117.245
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: n87cM0Lv7Y3T
+  udp: true
+- cipher: chacha20-ietf-poly1305
+  name: '[GB] 14-peasoft | ss-GB-1625... #6 · fdc64d'
+  password: n87cM0Lv7Y3T
+  port: 443
+  server: 66.163.117.245
+  type: ss
+- cipher: chacha20-ietf-poly1305
+  name: '[GB] 16-ermaozi | ss-GB-1625... #6 · fdc64d'
+  password: n87cM0Lv7Y3T
+  port: 443
+  server: 66.163.117.245
+  type: ss
+- cipher: chacha20-ietf-poly1305
+  password: n87cM0Lv7Y3T
+  port: 443
+  server: 66.163.117.245
+  type: ss
+  name: '[GB] 17-anaer | ss-GB-1625... #6 · fdc64d'
+- name: '[GB] 21-auuuu4 | FV-01 static · fdc64d'
+  type: ss
+  server: 66.163.117.245
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: n87cM0Lv7Y3T
+  udp: true
+- name: '[GB] 29-hdyou | ss-GB-1625... #6 · fdc64d'
+  type: ss
+  server: 66.163.117.245
+  port: 443
+  password: n87cM0Lv7Y3T
+  cipher: chacha20-ietf-poly1305
+  udp: true
+- cipher: chacha20-ietf-poly1305
+  name: '[GB] 30-yy1588133 | ss-GB-1625... #6 · fdc64d'
+  password: n87cM0Lv7Y3T
+  port: 443
+  server: 66.163.117.245
+  type: ss
+- name: '[TW] 31-ghafas | 13 · 8cad47'
+  type: hysteria2
+  server: vpn-tw-002.fastervpn.world
+  port: 443
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  skip-cert-verify: true
+- name: '[KR] 32-0xradikal | KR | 95FAC7 · 9d20b2'
+  server: 158.247.239.153
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: random
+  network: tcp
+  cipher: auto
+- cipher: rc4-md5
+  name: '[US] 06-au1rxx | shadowsocks · 303eb1'
+  password: 14fFPrbezE3HDZzsMOr6
+  port: 8080
+  server: 79.110.54.250
+  type: ss
+  udp: true
+- name: '[US] 31-ghafas | 311 · 303eb1'
+  type: ss
+  server: 79.110.54.250
+  port: 8080
+  cipher: rc4-md5
+  password: 14fFPrbezE3HDZzsMOr6
+  udp: true
+- name: '[US] 32-0xradikal | US | DBEC27 · df1cc4'
+  server: 49.51.39.148
+  port: 443
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: LCvps-199-168-136-193-bak8443
+  udp: true
+- name: '[IN] 10-komeiji6 | 印度 | 非代理·广播 | 01 · 55dc7e'
+  server: 217.217.250.170
+  port: 443
+  type: vless
+  uuid: 0fcaa241-ef61-41a2-89b8-55e8e668ead8
+  tls: true
+  packet-encoding: xudp
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: wzyuVMzVnJzVqc-3JTjMNq_Rzpr4HnOTQmPofxuM_Ro
+    short-id: 79ce32eef8138ae8
+  servername: www.ubuntu.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  cipher: auto
+- name: '[IN] 13-snakem982 | 印度 | IND · 55dc7e'
+  server: 217.217.250.170
+  port: 443
+  type: vless
+  uuid: 0fcaa241-ef61-41a2-89b8-55e8e668ead8
+  tls: true
+  packet-encoding: xudp
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: wzyuVMzVnJzVqc-3JTjMNq_Rzpr4HnOTQmPofxuM_Ro
+    short-id: 79ce32eef8138ae8
+  servername: www.ubuntu.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  cipher: auto
+- name: '[IN] 32-0xradikal | 印度 | 7FFA20 · 55dc7e'
+  server: 217.217.250.170
+  port: 443
+  type: vless
+  uuid: 0fcaa241-ef61-41a2-89b8-55e8e668ead8
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.ubuntu.com
+  reality-opts:
+    public-key: wzyuVMzVnJzVqc-3JTjMNq_Rzpr4HnOTQmPofxuM_Ro
+    short-id: 79ce32eef8138ae8
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[KR] 19-hulibuld | KR | vmess · 838ed1'
+  server: 129.154.61.196
+  port: 800
+  udp: true
+  type: vmess
+  uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
+  alterId: '0'
+  cipher: auto
+- name: '[KR] 38-billow001 | KR | 7E8798 · 838ed1'
+  type: vmess
+  server: 129.154.61.196
+  port: 800
+  uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
+  alterId: '0'
+  cipher: auto
+- name: '[TW] 14-peasoft | TW_1 · b0f386'
+  password: exaxgqkKkd0TAMrCxeonWg==
+  port: 1443
+  server: twmoon1-cdn-route.couldflare-cdn.com
+  skip-cert-verify: false
+  sni: twmoon1-cdn-route.couldflare-cdn.com
+  tls: true
+  type: http
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+- password: exaxgqkKkd0TAMrCxeonWg==
+  port: 1443
+  server: twmoon1-cdn-route.couldflare-cdn.com
+  skip-cert-verify: false
+  sni: twmoon1-cdn-route.couldflare-cdn.com
+  tls: true
+  type: http
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+  name: '[TW] 37-xifan001 | TW 个人 P8 | TW_3/ · b0f386'
 - name: '[KR] 32-0xradikal | KR | 93C4EA · 51aad7'
   server: 141.164.54.56
   port: 1270
@@ -937,6 +958,45 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
+- name: '[FR] 03-nodesradar | France 29 · 0e13e5'
+  type: hysteria2
+  server: 62.210.7.139
+  port: 60111
+  password: github.com/Alvin9999-newpac/fanqiang
+  sni: css.rbxcdn.com
+  skip-cert-verify: true
+- type: vless
+  name: '[IN] 36-yugezhang27 | 印度_youtube@资源分享师_229 · 0cbe2c'
+  server: 217.217.250.170
+  port: 443
+  uuid: 0fcaa241-ef61-41a2-89b8-55e8e668ead8
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.ubuntu.com
+  sni: www.ubuntu.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: wzyuVMzVnJzVqc-3JTjMNq_Rzpr4HnOTQmPofxuM_Ro
+    short-id: 79ce32eef8138ae8
+  cipher: auto
+- type: vless
+  name: '[IN] 36-yugezhang27 | 印度_youtube@资源分享师_24 · 0cbe2c'
+  server: 217.217.250.170
+  port: 443
+  uuid: 0fcaa241-ef61-41a2-89b8-55e8e668ead8
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.ubuntu.com
+  sni: www.ubuntu.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: wzyuVMzVnJzVqc-3JTjMNq_Rzpr4HnOTQmPofxuM_Ro
+    short-id: 79ce32eef8138ae8
+  cipher: auto
 - name: '[FR] 03-nodesradar | France 22 · 1f4cbf'
   type: hysteria2
   server: 62.210.7.139
@@ -944,57 +1004,6 @@ proxies:
   password: github.com/Alvin9999-newpac/fanqiang
   sni: 62.210.7.139
   skip-cert-verify: true
-- name: '[KR] 38-billow001 | KR | B757F6 · 066225'
-  type: vmess
-  server: 158.247.233.85
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-- name: '[NL] 03-nodesradar | Netherlands 04 · 2a93cb'
-  type: ss
-  server: 108.181.124.226
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: 6daLqV3AjUb3
-  udp: true
-- name: '[NL] 21-auuuu4 | FV-01 static · 2a93cb'
-  type: ss
-  server: 108.181.124.226
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: 6daLqV3AjUb3
-  udp: true
-- name: '[NL] 38-billow001 | NL-108.181.124.226-5769 · 2a93cb'
-  server: 108.181.124.226
-  port: 443
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: 6daLqV3AjUb3
-- name: '[NL] 03-nodesradar | Netherlands 57 · b3fe36'
-  type: hysteria2
-  server: 171.22.183.158
-  port: 42848
-  password: 04920673-035c-410d-94e4-5b1469d3fb6f
-  sni: 171.22.183.158
-- name: '[NL] 31-ghafas | 74 · b3fe36'
-  type: hysteria2
-  server: 171.22.183.158
-  port: 42848
-  password: 04920673-035c-410d-94e4-5b1469d3fb6f
-  sni: 171.22.183.158
-- name: '[IT] 21-auuuu4 | CAP-01 static · 6a5bb2'
-  type: hysteria2
-  server: 57.131.38.163
-  port: 8444
-  password: capadm7792ee98:F0N5vY8ihGmvjBd8hEKJcuEt
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: XeOkp8byYwmJn2rw
 - name: '[FR] 21-auuuu4 | CAP-01 static · 816db1'
   type: hysteria2
   server: 51.77.217.70
@@ -1013,65 +1022,6 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: HysteriaHowdy
-- name: '[IT] 03-nodesradar | Italy 16 · 36a47e'
-  type: ss
-  server: 57.131.27.21
-  port: 8388
-  cipher: aes-256-gcm
-  password: itzvpn@321
-  udp: true
-- name: '[IT] 04-haiwanai | 意大利 07 · 36a47e'
-  type: ss
-  server: 57.131.27.21
-  port: 8388
-  cipher: aes-256-gcm
-  password: itzvpn@321
-  udp: true
-- cipher: aes-256-gcm
-  name: '[IT] 07-passionsu-su | [ermaozi] ss-IT-1623... · 36a47e'
-  password: itzvpn@321
-  port: 8388
-  server: 57.131.27.21
-  type: ss
-- name: '[IT] 11-f0rc3run | IT · Milan · Shadowsocks · | 691 · 36a47e'
-  type: ss
-  server: 57.131.27.21
-  port: 8388
-  cipher: aes-256-gcm
-  password: itzvpn@321
-  udp: true
-- name: '[IT] 12-nostalume | SS · clashstair · 36a47e'
-  type: ss
-  server: 57.131.27.21
-  port: 8388
-  cipher: aes-256-gcm
-  udp: true
-  password: itzvpn@321
-- cipher: aes-256-gcm
-  name: '[IT] 14-peasoft | ss-IT-1623... · 36a47e'
-  password: itzvpn@321
-  port: 8388
-  server: 57.131.27.21
-  type: ss
-- cipher: aes-256-gcm
-  name: '[IT] 16-ermaozi | ss-IT-1623... · 36a47e'
-  password: itzvpn@321
-  port: 8388
-  server: 57.131.27.21
-  type: ss
-- cipher: aes-256-gcm
-  password: itzvpn@321
-  port: 8388
-  server: 57.131.27.21
-  type: ss
-  name: '[IT] 17-anaer | ss-IT-1623... · 36a47e'
-- name: '[IT] 29-hdyou | ss-IT-1623... · 36a47e'
-  type: ss
-  server: 57.131.27.21
-  port: 8388
-  password: itzvpn@321
-  cipher: aes-256-gcm
-  udp: true
 - name: '[VN] 13-snakem982 | 越南 | VNM · 193b72'
   server: 146.196.67.231
   port: 443
@@ -1109,13 +1059,6 @@ proxies:
   password: github.com/Alvin9999-newpac/fanqiang
   sni: google.com
   skip-cert-verify: true
-- name: '[PH] 34-mhmdxahmd | 菲律宾 · 331fd3'
-  type: socks5
-  server: 103.18.230.167
-  port: 42000
-  username: upnti4lz
-  password: 1ivrel5u
-  udp: true
 - name: '[FR] 31-ghafas | 62 · 06bd3b'
   type: hysteria2
   server: 62.210.124.146
@@ -1123,6 +1066,13 @@ proxies:
   password: dongtaiwang.com
   sni: www.microsoft.com
   skip-cert-verify: true
+- name: '[US] 12-nostalume | SS · au1rxx-clash · 615273'
+  type: ss
+  server: 107.155.57.11
+  port: 8080
+  cipher: rc4-md5
+  udp: true
+  password: 14fFPrbezE3HDZzsMOr6
 - name: '[NL] 07-passionsu-su | C hos[ ] · 5bb049'
   obfs: salamander
   obfs-password: wyoOcudctAvHXATWFq6_2dNYgOD3htWY
@@ -1173,6 +1123,25 @@ proxies:
   password: github.com/Alvin9999-newpac/fanqiang
   sni: bing.com
   skip-cert-verify: true
+- name: '[NL] 03-nodesradar | Netherlands 57 · b3fe36'
+  type: hysteria2
+  server: 171.22.183.158
+  port: 42848
+  password: 04920673-035c-410d-94e4-5b1469d3fb6f
+  sni: 171.22.183.158
+- name: '[NL] 31-ghafas | 74 · b3fe36'
+  type: hysteria2
+  server: 171.22.183.158
+  port: 42848
+  password: 04920673-035c-410d-94e4-5b1469d3fb6f
+  sni: 171.22.183.158
+- name: '[FR] 03-nodesradar | France 35 · 2436fe'
+  type: hysteria2
+  server: 62.210.7.139
+  port: 60111
+  password: github.com/Alvin9999-newpac/fanqiang
+  sni: t.me
+  skip-cert-verify: true
 - name: '[FR] 21-auuuu4 | CAP-01 static #4 · 4ca013'
   type: hysteria2
   server: 51.77.217.70
@@ -1182,6 +1151,22 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: f60kKHxrdcf8Ic4W
+- name: '[NL] 18-jiedianshouce | node-043 · 2ee30d'
+  server: 13.141.37.212
+  port: 443
+  type: vless
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  udp: true
+  tls: true
+  servername: 15b171g.nl7.h1clayd.click
+  reality-opts:
+    public-key: zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE
+    short-id: 50a749f0eccb628c
+  client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 5b79e8a94241
+  cipher: auto
 - name: '[VN] 32-0xradikal | VN | 越南68F9 · ac3a76'
   server: 150.95.109.109
   port: 2086
@@ -1191,6 +1176,31 @@ proxies:
   tls: false
   network: tcp
   cipher: auto
+- name: '[VN] 07-passionsu-su | B bus · 986518'
+  password: 480w0Yy4
+  port: 62000
+  server: 221.133.22.51
+  type: socks5
+  username: KUs4xRXd
+- name: '[VN] 12-nostalume | SOCKS5 · wzmwayne · 986518'
+  type: socks5
+  server: 221.133.22.51
+  port: 62000
+  username: KUs4xRXd
+  password: 480w0Yy4
+- name: '[VN] 30-yy1588133 | B bus · 986518'
+  password: 480w0Yy4
+  port: 62000
+  server: 221.133.22.51
+  type: socks5
+  username: KUs4xRXd
+- name: '[VN] 37-xifan001 | 个人 P8 | VN_4/ /R002-260618 · 986518'
+  password: 480w0Yy4
+  port: 62000
+  server: 221.133.22.51
+  type: socks5
+  username: KUs4xRXd
+  udp: true
 - name: '[FR] 21-auuuu4 | CAP-01 static #2 · 051eab'
   type: hysteria2
   server: 51.77.217.70
@@ -1200,6 +1210,23 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: f60kKHxrdcf8Ic4W
+- name: '[NL] 31-ghafas | 77 · dbf258'
+  type: hysteria2
+  server: 147.45.149.88
+  port: 8443
+  password: NL2026hy
+  sni: nl.nobelchat.ru
+  obfs: salamander
+  obfs-password: SalamanderNL2026
+- name: '[NL] 21-auuuu4 | CAP-01 static #2 · 2bca5e'
+  type: hysteria2
+  server: 51.15.16.68
+  port: 8446
+  password: capadmae6e0190:iZy3zLesAUKUNuQIN984xVCB
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: KdWwvcyQ63AKjTiH
 - type: socks5
   server: 103.184.113.84
   port: 62000
@@ -1212,42 +1239,13 @@ proxies:
   server: 103.184.113.84
   type: socks5
   username: qT46DZLv
-- name: '[VN] 37-xifan001 | 个人 P8 | VN 机房 / · b2c716'
-  type: socks5
-  server: 103.184.113.84
-  port: 62000
-  username: qT46DZLv
-  password: jHsK2gqs
+- cipher: rc4-md5
+  name: '[US] 06-au1rxx | shadowsocks · 55ab5a'
+  password: 14fFPrbezE3HDZzsMOr6
+  port: 8080
+  server: 107.151.182.253
+  type: ss
   udp: true
-- name: '[VN] 29-hdyou | vless-VN-1... · e3d5a0'
-  type: vless
-  server: 150.95.109.109
-  port: 2086
-  uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
-  udp: true
-  skip-cert-verify: true
-  cipher: auto
-- name: '[VN] 07-passionsu-su | [ermaozi] vless-VN-1... · c6212c'
-  port: 2086
-  server: 150.95.109.109
-  tls: false
-  type: vless
-  uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
-  cipher: auto
-- name: '[VN] 14-peasoft | vless-VN-1... · c6212c'
-  port: 2086
-  server: 150.95.109.109
-  tls: false
-  type: vless
-  uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
-  cipher: auto
-- name: '[FR] 03-nodesradar | France 35 · 2436fe'
-  type: hysteria2
-  server: 62.210.7.139
-  port: 60111
-  password: github.com/Alvin9999-newpac/fanqiang
-  sni: t.me
-  skip-cert-verify: true
 - name: '[OM] 32-0xradikal | OM | BFFDBF · ffa329'
   server: 38.54.116.85
   port: 443
@@ -1263,13 +1261,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[FR] 03-nodesradar | France 06 · a8536d'
-  type: hysteria2
-  server: 62.210.147.2
-  port: 43115
-  password: github.com/Alvin9999-newpac/fanqiang
-  sni: www.microsoft.com
-  skip-cert-verify: true
 - name: '[NZ] 04-haiwanai | 新西兰 01 · ce3e8c'
   type: ss
   server: 151.241.36.9
@@ -1335,6 +1326,26 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- name: '[IN] 39-lanzm | 印度 | 7FFA20 · e6b962'
+  server: 217.217.250.170
+  port: 443
+  type: vless
+  uuid: 0fcaa241-ef61-41a2-89b8-55e8e668ead8
+  tls: true
+  udp: true
+  sni: www.ubuntu.com
+  servername: www.ubuntu.com
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  network: tcp
+  ws-opts:
+    path: /
+    headers:
+      Host: www.ubuntu.com
+  reality-opts:
+    public-key: wzyuVMzVnJzVqc-3JTjMNq_Rzpr4HnOTQmPofxuM_Ro
+    short-id: 79ce32eef8138ae8
+  cipher: auto
 - name: '[TW] 37-xifan001 | TW 个人 P8 | TW - zhuhai.uk · e371ff'
   type: http
   server: tw4-cdn-route.couldflare-cdn.com
@@ -1344,3 +1355,12 @@ proxies:
   tls: true
   skip-cert-verify: true
   udp: true
+- name: '[IN] 21-auuuu4 | CAP-01 static #3 · 6dc4b8'
+  type: hysteria2
+  server: 194.61.31.126
+  port: 8445
+  password: capadmf1d2526a:kLv257VD0xaNnv8Zni55g7dC
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: 4Aq0dfygV4UbmCmN
