@@ -1,8 +1,15 @@
 proxies:
-- name: '[JP] 04-haiwanai | 日本 14 · 8667ae'
+- name: '[JP] 11-f0rc3run | JP · Tokyo · Shadowsocks · | 518 · 684346'
   type: ss
-  server: 8.216.18.189
+  server: 8.209.222.150
   port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: '[JP] 32-0xradikal | JP | 409BAE · 684346'
+  server: 8.209.222.150
+  port: 5555
+  type: ss
   cipher: aes-256-gcm
   password: '123456'
   udp: true
@@ -474,13 +481,6 @@ proxies:
   port: 5555
   server: 8.216.9.217
   type: ss
-- name: '[JP] 11-f0rc3run | JP · Tokyo · Shadowsocks · | 817 · 4d379d'
-  type: ss
-  server: 8.216.4.146
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
 - cipher: aes-256-gcm
   name: '[JP] 14-peasoft | ss-JP-1625... #15 · dcf715'
   password: '123456'
@@ -554,57 +554,6 @@ proxies:
   cipher: aes-256-gcm
   password: '123456'
   udp: true
-- name: '[JP] 04-haiwanai | 日本 09 · e23f6b'
-  type: ss
-  server: 8.216.9.42
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- cipher: aes-256-gcm
-  name: '[JP] 07-passionsu-su | [ermaozi] ss-JP-1625... #9 · e23f6b'
-  password: '123456'
-  port: 5555
-  server: 8.216.9.42
-  type: ss
-- name: '[JP] 11-f0rc3run | JP · Tokyo · Shadowsocks · | 138 · e23f6b'
-  type: ss
-  server: 8.216.9.42
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- cipher: aes-256-gcm
-  name: '[JP] 14-peasoft | ss-JP-1625... #8 · e23f6b'
-  password: '123456'
-  port: 5555
-  server: 8.216.9.42
-  type: ss
-- cipher: aes-256-gcm
-  name: '[JP] 16-ermaozi | ss-JP-1625... #9 · e23f6b'
-  password: '123456'
-  port: 5555
-  server: 8.216.9.42
-  type: ss
-- cipher: aes-256-gcm
-  password: '123456'
-  port: 5555
-  server: 8.216.9.42
-  type: ss
-  name: '[JP] 17-anaer | ss · e23f6b'
-- cipher: aes-256-gcm
-  name: '[JP] 30-yy1588133 | ss-JP-1625... #8 · e23f6b'
-  password: '123456'
-  port: 5555
-  server: 8.216.9.42
-  type: ss
-- name: '[JP] 39-lanzm | 116 · e23f6b'
-  server: 8.216.9.42
-  port: 5555
-  type: ss
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
 - name: '[JP] 05-looomix | JP-SS-118 · 286f88'
   type: ss
   server: 149.88.103.207
@@ -653,20 +602,20 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[JP] 11-f0rc3run | JP · Tokyo · Shadowsocks · | 518 · 684346'
-  type: ss
-  server: 8.209.222.150
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
+- name: '[JP] 19-hulibuld | JP | vless · 8fbdc5'
+  server: 116.206.93.33
+  port: 443
   udp: true
-- name: '[JP] 32-0xradikal | JP | 409BAE · 684346'
-  server: 8.209.222.150
-  port: 5555
-  type: ss
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
+  type: vless
+  uuid: 6860a77e-bade-46f9-a014-07a9d5403e1f
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.apple.com
+  reality-opts:
+    public-key: QoCCSRIMj631OMBMek7rWkL8MiZgHbhzjqwVObkLPwI
+    short-id: 9b395e284c122848
+  client-fingerprint: safari
+  cipher: auto
 - name: '[JP] 12-nostalume | VLESS · au1rxx-clash · e1c3a8'
   type: vless
   server: 38.207.136.179
@@ -734,17 +683,6 @@ proxies:
   cipher: aes-256-gcm
   password: '123456'
   udp: true
-- name: '[JP] 32-0xradikal | JP | 735日本7 · d2ea18'
-  server: 82.47.148.15
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
 - name: '[JP] 38-billow001 | JP | 97C064 · 8ee02a'
   type: vmess
   server: 82.47.148.35
@@ -794,6 +732,16 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
+- name: '[JP] 38-billow001 | JP | 735日本7 · ac3311'
+  type: vmess
+  server: 82.47.148.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
 - name: '[JP] 29-hdyou | JP_46 · 77b029'
   type: ss
   server: 82.47.148.9
@@ -807,6 +755,20 @@ proxies:
   cipher: aes-256-gcm
   password: '123456'
   udp: true
+- name: '[JP] 31-ghafas | 日本 · 1d7a91'
+  type: vless
+  server: 82.47.148.25
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: random
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  flow: xtls-rprx-vision
+  cipher: auto
 - name: '[JP] 31-ghafas | 日本 · bc256d'
   type: vless
   server: 82.47.148.34
@@ -1026,16 +988,17 @@ proxies:
   cipher: aes-256-gcm
   password: '123456'
   udp: true
-- name: '[JP] 38-billow001 | JP | D9876D · c9d7f5'
+- name: '[JP] 32-0xradikal | JP | 735日本7 · d2ea18'
+  server: 82.47.148.15
+  port: 11371
   type: vmess
-  server: 163.8.44.17
-  port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
+  udp: true
   tls: true
-  servername: ''
-  skip-cert-verify: true
+  servername: xmfhlpy.com
+  network: tcp
 - name: '[JP] 04-haiwanai | 日本 01 · d02898'
   type: ss
   server: 8.216.15.30
@@ -1124,6 +1087,35 @@ proxies:
   network: ws
   ws-opts:
     path: e0856508-d693-450a-a099-455091dc4f25-vm
+- name: '[JP] 31-ghafas | 日本 · 573cbb'
+  type: vless
+  server: 158.101.151.157
+  port: 443
+  uuid: 66171cbe-0b4b-4b24-99f6-d5a822f4dc9a
+  network: tcp
+  tls: true
+  servername: www.microsoft.com
+  reality-opts:
+    public-key: 99eQkMBHqOEKororOWKFlmH8M0o9VaVpV9w1vQIxhz8
+    short-id: 684c7531e599dec0
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[JP] 32-0xradikal | JP | AA31A8 · 573cbb'
+  server: 158.101.151.157
+  port: 443
+  type: vless
+  uuid: 66171cbe-0b4b-4b24-99f6-d5a822f4dc9a
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.microsoft.com
+  reality-opts:
+    public-key: 99eQkMBHqOEKororOWKFlmH8M0o9VaVpV9w1vQIxhz8
+    short-id: 684c7531e599dec0
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[JP] 38-billow001 | JP | 98A489 · fc3b33'
   type: vmess
   server: 161.33.20.255
@@ -1144,75 +1136,17 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
-- name: '[JP] 31-ghafas | 20 · 1fc03d'
+- name: '[JP] 32-0xradikal | JP | 44F403 · fe61f0'
+  server: 82.47.148.17
+  port: 1270
   type: vmess
-  server: 161.33.20.255
-  port: 8880
-  uuid: e0856508-d693-450a-a099-455091dc4f25
-  alterId: '0'
-  cipher: auto
-  tls: false
-  network: ws
-  ws-opts:
-    path: e0856508-d693-450a-a099-455091dc4f25-vm
-    headers:
-      Host: 161.33.20.255
-  servername: 161.33.20.255
-- name: '[JP] 31-ghafas | 日本 · 152a61'
-  type: vless
-  server: 82.47.148.16
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  servername: cloudflare.com
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  flow: xtls-rprx-vision
-  cipher: auto
-- name: '[JP] 32-0xradikal | JP | 20A0日本 · 152a61'
-  server: 82.47.148.16
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: firefox
-  network: tcp
-  cipher: auto
-- name: '[JP] 38-billow001 | JP | 735日本7 · ac3311'
-  type: vmess
-  server: 82.47.148.15
-  port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-- type: vless
-  name: '[JP] 36-yugezhang27 | 日本_youtube@资源分享师_156 · 40c52d'
-  server: 96.62.214.20
-  port: 443
-  uuid: de992a29-f171-457c-9ef3-ee6c74c55097
-  flow: xtls-rprx-vision
   udp: true
   tls: true
-  servername: www.ubuntu.com
-  sni: www.ubuntu.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: D2W-BzoDiBX29dF2xRIVPxke9RfMG2JH5RA1Q99MpiA
-    short-id: 4c9c63a5f4c30175
-  cipher: auto
+  servername: xmfhlpy.com
+  network: tcp
 - name: '[JP] 04-haiwanai | 日本 05 · c26783'
   type: ss
   server: 8.216.9.154
@@ -1337,6 +1271,22 @@ proxies:
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   name: '[JP] 17-anaer | 日本 063 · 815c33'
+- type: vless
+  name: '[JP] 36-yugezhang27 | 日本_youtube@资源分享师_156 · 40c52d'
+  server: 96.62.214.20
+  port: 443
+  uuid: de992a29-f171-457c-9ef3-ee6c74c55097
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.ubuntu.com
+  sni: www.ubuntu.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: D2W-BzoDiBX29dF2xRIVPxke9RfMG2JH5RA1Q99MpiA
+    short-id: 4c9c63a5f4c30175
+  cipher: auto
 - name: '[JP] 11-f0rc3run | JP · Tokyo · Vmess · | 301 · 3ca512'
   type: vmess
   server: 82.47.148.26
@@ -1475,6 +1425,16 @@ proxies:
   cipher: auto
   tls: true
   servername: xmfhlpy.com
+- name: '[JP] 38-billow001 | JP | D9876D · c9d7f5'
+  type: vmess
+  server: 163.8.44.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
 - name: '[JP] 11-f0rc3run | JP · Tokyo · Shadowsocks · | 535 · 39cd89'
   type: ss
   server: 8.209.236.2
@@ -1510,6 +1470,16 @@ proxies:
   network: ws
   ws-opts:
     path: /e0856508-d693-450a-a099-455091dc4f25-vm
+- name: '[JP] 30-yy1588133 | D mob[ ] · 572229'
+  password: ''
+  port: 443
+  server: fan.571589.xyz
+  skip-cert-verify: true
+  sni: fan.571589.xyz
+  tls: true
+  type: http
+  udp: true
+  username: ''
 - name: '[JP] 32-0xradikal | JP | C203E5 · c7c13c'
   server: 177.3.88.104
   port: 46977
@@ -1524,21 +1494,6 @@ proxies:
     short-id: ''
   client-fingerprint: chrome
   network: tcp
-  cipher: auto
-- name: '[JP] 12-nostalume | VLESS · au1rxx-clash · 51cf5c'
-  type: vless
-  server: 177.3.88.104
-  port: 46977
-  reality-opts:
-    public-key: RWTIBtxJhuppZnWJWtQqYNlAIwHGPJt5m52lLdMLBB0
-    short-id: ''
-  uuid: 5ace207a-c6e5-4d76-9341-c0726e628fe1
-  client-fingerprint: chrome
-  flow: xtls-rprx-vision
-  network: raw
-  servername: www.amazon.com
-  tls: true
-  udp: true
   cipher: auto
 - name: '[JP] 32-0xradikal | JP | A399D8 · ea2087'
   server: 116.206.93.33
@@ -1555,45 +1510,14 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[JP] 19-hulibuld | JP | vless · 8fbdc5'
-  server: 116.206.93.33
-  port: 443
-  udp: true
-  type: vless
-  uuid: 6860a77e-bade-46f9-a014-07a9d5403e1f
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.apple.com
-  reality-opts:
-    public-key: QoCCSRIMj631OMBMek7rWkL8MiZgHbhzjqwVObkLPwI
-    short-id: 9b395e284c122848
-  client-fingerprint: safari
-  cipher: auto
-- name: '[JP] 32-0xradikal | JP | 44F403 · fe61f0'
-  server: 82.47.148.17
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[JP] 31-ghafas | 日本 · 573cbb'
-  type: vless
-  server: 158.101.151.157
-  port: 443
-  uuid: 66171cbe-0b4b-4b24-99f6-d5a822f4dc9a
-  network: tcp
-  tls: true
-  servername: www.microsoft.com
-  reality-opts:
-    public-key: 99eQkMBHqOEKororOWKFlmH8M0o9VaVpV9w1vQIxhz8
-    short-id: 684c7531e599dec0
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  cipher: auto
+- name: '[JP] 31-ghafas | 41 · 007173'
+  type: hysteria2
+  server: 156.231.116.252
+  port: 10646
+  password: vn6ur865fuguzrhm
+  sni: 156.231.116.252
+  obfs: salamander
+  obfs-password: bstvav34c52yyiry
 - name: '[JP] 32-0xradikal | JP | 153791 · 87e109'
   server: 126.25.69.241
   port: 2082
@@ -1609,21 +1533,13 @@ proxies:
     path: /3b819471-cb38-41a8-ad11-81325bc16ee3-vm
     headers:
       Host: www.bing.com
-- name: '[JP] 32-0xradikal | JP | AA31A8 · 573cbb'
-  server: 158.101.151.157
-  port: 443
-  type: vless
-  uuid: 66171cbe-0b4b-4b24-99f6-d5a822f4dc9a
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: www.microsoft.com
-  reality-opts:
-    public-key: 99eQkMBHqOEKororOWKFlmH8M0o9VaVpV9w1vQIxhz8
-    short-id: 684c7531e599dec0
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
+- name: '[JP] 18-jiedianshouce | node-022 · 65285b'
+  password: 21a94b87-449a-4542-8537-af5f97599d5b
+  port: 33000
+  server: hy2.kipfel.dev
+  skip-cert-verify: false
+  sni: ''
+  type: hysteria2
 - name: '[JP] 01-source | 日本 01 · 20d175'
   type: anytls
   server: jpat.85s.me
@@ -1669,13 +1585,6 @@ proxies:
   ech-opts:
     enable: true
     config: AEb+DQBChgAgACDxmh8jHY+rEQxB2AFsaXaQNzr8iUoQWThrOtfbeyizMQAIAAEAAQABAAMAD2VjaC5leGFtcGxlLmNvbQAA
-- name: '[JP] 37-xifan001 | 机房 P78 | JP - zhuhai.uk · c5a158'
-  type: http
-  server: fan.571589.xyz
-  port: 443
-  tls: true
-  skip-cert-verify: true
-  udp: true
 - name: '[JP] 11-f0rc3run | JP · Tokyo · Vmess · | 348 · 299868'
   type: vmess
   server: 82.47.148.15
@@ -1695,20 +1604,6 @@ proxies:
   cipher: auto
   tls: true
   servername: xmfhlpy.com
-- name: '[JP] 31-ghafas | 日本 · 1d7a91'
-  type: vless
-  server: 82.47.148.25
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  servername: cloudflare.com
-  client-fingerprint: random
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  flow: xtls-rprx-vision
-  cipher: auto
 - name: '[JP] 19-hulibuld | JP | vmess · 5025c5'
   server: 161.33.20.255
   port: 8880
@@ -1753,6 +1648,28 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[JP] 24-share-daily | JP-HTTP-01 · 5ec662'
+  type: http
+  server: fan.587475.xyz
+  port: 443
+  udp: true
+  tls: true
+  sni: fan.587475.xyz
+  skip-cert-verify: false
+- name: '[JP] 31-ghafas | 20 · 1fc03d'
+  type: vmess
+  server: 161.33.20.255
+  port: 8880
+  uuid: e0856508-d693-450a-a099-455091dc4f25
+  alterId: '0'
+  cipher: auto
+  tls: false
+  network: ws
+  ws-opts:
+    path: e0856508-d693-450a-a099-455091dc4f25-vm
+    headers:
+      Host: 161.33.20.255
+  servername: 161.33.20.255
 - name: '[JP] 34-mhmdxahmd | JP日本 · 731662'
   type: socks5
   server: 101.36.104.239
@@ -1797,29 +1714,19 @@ proxies:
     short-id: 684c7531e599dec0
   client-fingerprint: chrome
   cipher: auto
-- name: '[JP] 30-yy1588133 | D mob[ ] · 572229'
-  password: ''
-  port: 443
-  server: fan.571589.xyz
-  skip-cert-verify: true
-  sni: fan.571589.xyz
-  tls: true
+- name: '[JP] 37-xifan001 | 机房 P78 | JP - zhuhai.uk · c5a158'
   type: http
+  server: fan.571589.xyz
+  port: 443
+  tls: true
+  skip-cert-verify: true
   udp: true
-  username: ''
-- port: 443
-  server: fan.571589.xyz
-  skip-cert-verify: true
-  sni: fan.571589.xyz
-  tls: true
-  type: http
-  name: '[JP] 17-anaer | JP - zhuhai.uk 02 · 39d96a'
-- name: '[JP] 07-passionsu-su | D mob[ ] · 0207d1'
-  port: 443
-  server: fan.571589.xyz
-  sni: fan.571589.xyz
-  tls: true
-  type: http
+- name: '[JP] 07-passionsu-su | [AutoMerge] JP_3 · 6a6491'
+  password: J5rM2xL9
+  port: 42000
+  server: 103.248.150.238
+  type: socks5
+  username: tB4vN7qP
 - name: '[JP] 11-f0rc3run | JP · Tokyo · Vmess · | 308 · 557ae2'
   type: vmess
   server: 82.47.148.35
@@ -1830,6 +1737,12 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
+- name: '[JP] 30-yy1588133 | D hos · 6a6491'
+  password: J5rM2xL9
+  port: 42000
+  server: 103.248.150.238
+  type: socks5
+  username: tB4vN7qP
 - name: '[JP] 31-ghafas | 日本 · d2a9df'
   type: vless
   server: 82.47.148.7
@@ -1844,18 +1757,6 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   flow: xtls-rprx-vision
   cipher: auto
-- name: '[JP] 07-passionsu-su | [AutoMerge] JP_3 · 6a6491'
-  password: J5rM2xL9
-  port: 42000
-  server: 103.248.150.238
-  type: socks5
-  username: tB4vN7qP
-- name: '[JP] 30-yy1588133 | D hos · 6a6491'
-  password: J5rM2xL9
-  port: 42000
-  server: 103.248.150.238
-  type: socks5
-  username: tB4vN7qP
 - name: '[JP] 11-f0rc3run | JP · Tokyo · Shadowsocks · | 147 · e89e13'
   type: ss
   server: 163.8.44.9
@@ -1896,20 +1797,13 @@ proxies:
     path: /3b819471-cb38-41a8-ad11-81325bc16ee3-vm
     headers:
       Host: www.bing.com
-- name: '[JP] 31-ghafas | 54 · d4de77'
-  type: vless
-  server: 104.21.0.1
-  port: 443
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
-  network: ws
+- port: 443
+  server: fan.571589.xyz
+  skip-cert-verify: true
+  sni: fan.571589.xyz
   tls: true
-  ws-opts:
-    path: /tyxyws
-    headers:
-      Host: jp3.yohototo.top
-  servername: jp3.yohototo.top
-  client-fingerprint: chrome
-  cipher: auto
+  type: http
+  name: '[JP] 17-anaer | JP - zhuhai.uk 02 · 39d96a'
 - name: '[JP] 37-xifan001 | 机房 P78 | JP 个人 / 14.137.237.91:443 · b575ef'
   type: http
   server: 14.137.237.91
@@ -1917,14 +1811,12 @@ proxies:
   tls: true
   skip-cert-verify: true
   udp: true
-- password: exaxgqkKkd0TAMrCxeonWg==
+- name: '[JP] 07-passionsu-su | D mob[ ] · 0207d1'
   port: 443
-  server: jpgmo102-cdn-route.couldflare-cdn.com
-  sni: jpgmo102-cdn-route.couldflare-cdn.com
+  server: fan.571589.xyz
+  sni: fan.571589.xyz
   tls: true
   type: http
-  username: mrwdfNTD8M79LCukCieldrqZWqs=
-  name: '[JP] 17-anaer | JP - zhuhai.uk · 1541c7'
 - name: '[JP] 12-nostalume | SOCKS5 · clashmeta · 7354d5'
   type: socks5
   server: 103.248.150.166
@@ -1933,6 +1825,27 @@ proxies:
   udp: true
   username: x0dM1dTw
   password: ZWCdC3C1
+- name: '[JP] 05-looomix | SS-1167 · 468d87'
+  type: ss
+  server: 8.216.5.89
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: '[JP] 11-f0rc3run | JP · Tokyo · Shadowsocks · | 557 · 468d87'
+  type: ss
+  server: 8.216.5.89
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: '[JP] 32-0xradikal | JP | 日本3日本6 · 468d87'
+  server: 8.216.5.89
+  port: 5555
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
 - name: '[JP] 07-passionsu-su | [ermaozi] JP_1 · 3c19fa'
   password: ZWCdC3C1
   port: 42000
@@ -1964,6 +1877,29 @@ proxies:
   server: 103.248.150.166
   type: socks5
   username: x0dM1dTw
+- name: '[JP] 12-nostalume | VLESS · au1rxx-clash · 51cf5c'
+  type: vless
+  server: 177.3.88.104
+  port: 46977
+  reality-opts:
+    public-key: RWTIBtxJhuppZnWJWtQqYNlAIwHGPJt5m52lLdMLBB0
+    short-id: ''
+  uuid: 5ace207a-c6e5-4d76-9341-c0726e628fe1
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  network: raw
+  servername: www.amazon.com
+  tls: true
+  udp: true
+  cipher: auto
+- password: exaxgqkKkd0TAMrCxeonWg==
+  port: 443
+  server: jpgmo102-cdn-route.couldflare-cdn.com
+  sni: jpgmo102-cdn-route.couldflare-cdn.com
+  tls: true
+  type: http
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+  name: '[JP] 17-anaer | JP - zhuhai.uk · 1541c7'
 - name: '[JP] 05-looomix | JP-SS-1169 · 49da90'
   type: ss
   server: 8.216.6.223
@@ -2047,14 +1983,6 @@ proxies:
   cipher: aes-256-gcm
   password: '123456'
   udp: true
-- name: '[JP] 24-share-daily | JP-HTTP-01 · 5ec662'
-  type: http
-  server: fan.587475.xyz
-  port: 443
-  udp: true
-  tls: true
-  sni: fan.587475.xyz
-  skip-cert-verify: false
 - name: '[JP] 07-passionsu-su | JP_1 · c826b2'
   port: 443
   server: 18.182.134.122
@@ -2143,56 +2071,6 @@ proxies:
   cipher: aes-256-gcm
   password: '123456'
   udp: true
-- cipher: aes-256-gcm
-  name: '[JP] 07-passionsu-su | [ermaozi] ss-JP-1625... #5 · d812f1'
-  password: '123456'
-  port: 5555
-  server: 8.216.14.14
-  type: ss
-- name: '[JP] 11-f0rc3run | JP · Tokyo · Shadowsocks · | 526 · d812f1'
-  type: ss
-  server: 8.216.14.14
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- cipher: aes-256-gcm
-  name: '[JP] 14-peasoft | ss-JP-1625... #4 · d812f1'
-  password: '123456'
-  port: 5555
-  server: 8.216.14.14
-  type: ss
-- cipher: aes-256-gcm
-  name: '[JP] 16-ermaozi | ss-JP-1625... #5 · d812f1'
-  password: '123456'
-  port: 5555
-  server: 8.216.14.14
-  type: ss
-- cipher: aes-256-gcm
-  password: '123456'
-  port: 5555
-  server: 8.216.14.14
-  type: ss
-  name: '[JP] 17-anaer | ss-JP-1625... #5 · d812f1'
-- cipher: aes-256-gcm
-  name: '[JP] 30-yy1588133 | ss-JP-1625... #4 · d812f1'
-  password: '123456'
-  port: 5555
-  server: 8.216.14.14
-  type: ss
-- cipher: aes-256-gcm
-  name: '[JP] 38-billow001 | ss-JP-1625... #4 · d812f1'
-  password: '123456'
-  port: 5555
-  server: 8.216.14.14
-  type: ss
-- name: '[JP] 39-lanzm | 112 · d812f1'
-  server: 8.216.14.14
-  port: 5555
-  type: ss
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
 - name: '[JP] 11-f0rc3run | JP · Tokyo · Shadowsocks · | 128 · 6ba4f1'
   type: ss
   server: 8.216.1.127
@@ -2242,6 +2120,35 @@ proxies:
   cipher: aes-256-gcm
   password: '123456'
   udp: true
+- name: '[JP] 31-ghafas | 日本 · 152a61'
+  type: vless
+  server: 82.47.148.16
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  flow: xtls-rprx-vision
+  cipher: auto
+- name: '[JP] 32-0xradikal | JP | 20A0日本 · 152a61'
+  server: 82.47.148.16
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: firefox
+  network: tcp
+  cipher: auto
 - name: '[JP] 07-passionsu-su | [AutoMerge] JP_2 | R002-260618 · 97b299'
   password: EGJDy5Kg
   port: 42000
@@ -2428,6 +2335,21 @@ proxies:
       Host: jp3.yohototo.top
   servername: jp3.yohototo.top
   cipher: auto
+- name: '[JP] 39-lanzm | JP | 4205D7 · 9e1cda'
+  server: 104.21.0.1
+  port: 443
+  type: vless
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  tls: true
+  udp: true
+  sni: jp3.yohototo.top
+  servername: jp3.yohototo.top
+  network: ws
+  ws-opts:
+    path: /tyxyws
+    headers:
+      Host: jp3.yohototo.top
+  cipher: auto
 - name: '[JP] 31-ghafas | 24 · 8e501f'
   type: vmess
   server: 168.138.43.75
@@ -2456,27 +2378,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[JP] 05-looomix | SS-1167 · 468d87'
-  type: ss
-  server: 8.216.5.89
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: '[JP] 11-f0rc3run | JP · Tokyo · Shadowsocks · | 557 · 468d87'
-  type: ss
-  server: 8.216.5.89
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: '[JP] 32-0xradikal | JP | 日本3日本6 · 468d87'
-  server: 8.216.5.89
-  port: 5555
-  type: ss
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
 - name: '[JP] 39-lanzm | JP | 6DA637 · c32bf3'
   server: 188.114.96.3
   port: 443
@@ -2509,21 +2410,71 @@ proxies:
     headers:
       Host: jp3.yohototo.top
   cipher: auto
-- name: '[JP] 39-lanzm | JP | 4205D7 · 9e1cda'
+- name: '[JP] 31-ghafas | 54 · d4de77'
+  type: vless
   server: 104.21.0.1
   port: 443
-  type: vless
   uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
-  tls: true
-  udp: true
-  sni: jp3.yohototo.top
-  servername: jp3.yohototo.top
   network: ws
+  tls: true
   ws-opts:
     path: /tyxyws
     headers:
       Host: jp3.yohototo.top
+  servername: jp3.yohototo.top
+  client-fingerprint: chrome
   cipher: auto
+- name: '[JP] 04-haiwanai | 日本 16 · 15504c'
+  type: ss
+  server: 47.74.18.249
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- cipher: aes-256-gcm
+  name: '[JP] 07-passionsu-su | [ermaozi] ss-JP-1625... #18 · 15504c'
+  password: '123456'
+  port: 5555
+  server: 47.74.18.249
+  type: ss
+- cipher: aes-256-gcm
+  name: '[JP] 14-peasoft | ss-JP-1625... #18 · 15504c'
+  password: '123456'
+  port: 5555
+  server: 47.74.18.249
+  type: ss
+- cipher: aes-256-gcm
+  name: '[JP] 16-ermaozi | ss-JP-1625... #18 · 15504c'
+  password: '123456'
+  port: 5555
+  server: 47.74.18.249
+  type: ss
+- cipher: aes-256-gcm
+  password: '123456'
+  port: 5555
+  server: 47.74.18.249
+  type: ss
+  name: '[JP] 17-anaer | ss-JP-1625... #17 · 15504c'
+- cipher: aes-256-gcm
+  name: '[JP] 30-yy1588133 | ss-JP-1625... #18 · 15504c'
+  password: '123456'
+  port: 5555
+  server: 47.74.18.249
+  type: ss
+- name: '[JP] 39-lanzm | 126 · 15504c'
+  server: 47.74.18.249
+  port: 5555
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: '[JP] 04-haiwanai | 日本 09 · e23f6b'
+  type: ss
+  server: 8.216.9.42
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
 - name: '[JP] 07-passionsu-su | [ermaozi] JP_speednode_0046 · d8f7b5'
   password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
   port: 20003
@@ -2532,6 +2483,12 @@ proxies:
   sni: hk.catxstar.com
   type: trojan
   udp: true
+- cipher: aes-256-gcm
+  name: '[JP] 07-passionsu-su | [ermaozi] ss-JP-1625... #9 · e23f6b'
+  password: '123456'
+  port: 5555
+  server: 8.216.9.42
+  type: ss
 - name: '[JP] 10-komeiji6 | 日本 | 非代理·广播 | 01 · 44a152'
   password: 0768f4c8-8aaa-4f69-aff7-dcc462b93320
   port: 31158
@@ -2541,6 +2498,13 @@ proxies:
 - name: '[JP] 11-f0rc3run | JP · Tokyo · Shadowsocks · | 126 · 77377e'
   type: ss
   server: 8.216.16.98
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: '[JP] 11-f0rc3run | JP · Tokyo · Shadowsocks · | 138 · e23f6b'
+  type: ss
+  server: 8.216.9.42
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
@@ -2558,6 +2522,13 @@ proxies:
   port: 80
   cipher: aes-256-gcm
   password: 3eOFeNssde7PYYMv
+  udp: true
+- name: '[JP] 11-f0rc3run | JP · Tokyo · Shadowsocks · | 817 · 4d379d'
+  type: ss
+  server: 8.216.4.146
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
   udp: true
 - name: '[JP] 11-f0rc3run | JP · Tokyo · Trojan · | 149 · 1e41ea'
   type: trojan
@@ -2728,6 +2699,12 @@ proxies:
   skip-cert-verify: true
   type: trojan
   udp: true
+- cipher: aes-256-gcm
+  name: '[JP] 14-peasoft | ss-JP-1625... #8 · e23f6b'
+  password: '123456'
+  port: 5555
+  server: 8.216.9.42
+  type: ss
 - name: '[JP] 15-ripaojiedian | 日本 · 44ad73'
   server: 139.162.91.235
   port: 443
@@ -2886,6 +2863,12 @@ proxies:
   skip-cert-verify: true
   type: trojan
   udp: true
+- cipher: aes-256-gcm
+  name: '[JP] 16-ermaozi | ss-JP-1625... #9 · e23f6b'
+  password: '123456'
+  port: 5555
+  server: 8.216.9.42
+  type: ss
 - name: '[JP] 16-ermaozi | 日本 | JPN 2 · 729dba'
   server: 107.148.1.49
   port: 443
@@ -2949,6 +2932,12 @@ proxies:
       Host: t1.620720.xyz
     path: /
   name: '[JP] 17-anaer | VMESS-日本>日本-日本解锁日本地区非自制剧-ChatGPT-YouTube-t · 1bd8ff'
+- cipher: aes-256-gcm
+  password: '123456'
+  port: 5555
+  server: 8.216.9.42
+  type: ss
+  name: '[JP] 17-anaer | ss · e23f6b'
 - alterId: '0'
   cipher: auto
   network: ws
@@ -4078,6 +4067,12 @@ proxies:
   type: vless
   uuid: a5d47cbf-5cc7-4054-a4af-9db90eb080f1
   cipher: auto
+- cipher: aes-256-gcm
+  name: '[JP] 30-yy1588133 | ss-JP-1625... #8 · e23f6b'
+  password: '123456'
+  port: 5555
+  server: 8.216.9.42
+  type: ss
 - name: '[JP] 30-yy1588133 | 日本 | JPN 2 · 729dba'
   server: 107.148.1.49
   port: 443
@@ -4618,6 +4613,13 @@ proxies:
   network: ws
   ws-opts:
     path: /vless
+- name: '[JP] 39-lanzm | 116 · e23f6b'
+  server: 8.216.9.42
+  port: 5555
+  type: ss
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
 - name: '[JP] 39-lanzm | 293 · 5db392'
   server: mk33hz8-g01.jp03-j7-vm0.entry.fr0528.art
   port: 21581

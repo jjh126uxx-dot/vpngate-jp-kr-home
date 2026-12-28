@@ -1,13 +1,14 @@
 proxies:
-- name: '[RU] 32-0xradikal | 俄罗斯 | D01626 · ab6a60'
+- type: vless
+  name: '[RU] 36-yugezhang27 | 俄罗斯_youtube@资源分享师_144 · 9f0d47'
   server: cdn.playremote.stream
   port: 443
-  type: vless
   uuid: 00000000-0000-0001-0000-000000000000
   udp: true
   tls: true
   servername: cdn.playremote.stream
-  client-fingerprint: chrome
+  sni: cdn.playremote.stream
+  skip-cert-verify: false
   network: ws
   ws-opts:
     path: /session-ws
@@ -29,23 +30,6 @@ proxies:
   alpn:
   - http/1.1
   client-fingerprint: chrome
-  cipher: auto
-- client-fingerprint: chrome
-  network: ws
-  port: 443
-  server: cdn.dobrotogether.fun
-  servername: cdn.dobrotogether.fun
-  skip-cert-verify: false
-  tfo: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: 00000000-0000-0001-0000-000000000000
-  ws-opts:
-    headers:
-      Host: cdn.dobrotogether.fun
-    path: /session-ws
-  name: '[RU] 17-anaer | 俄罗斯 020 · fc800c'
   cipher: auto
 - alpn:
   - http/1.1
@@ -79,6 +63,23 @@ proxies:
       Host: cdn.playremote.stream
     path: /session-ws
   cipher: auto
+- client-fingerprint: chrome
+  network: ws
+  port: 443
+  server: cdn.dobrotogether.fun
+  servername: cdn.dobrotogether.fun
+  skip-cert-verify: false
+  tfo: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: 00000000-0000-0001-0000-000000000000
+  ws-opts:
+    headers:
+      Host: cdn.dobrotogether.fun
+    path: /session-ws
+  name: '[RU] 17-anaer | 俄罗斯 020 · fc800c'
+  cipher: auto
 - name: '[RU] 32-0xradikal | 俄罗斯 | 8028FB · 56b96d'
   server: cdn.dobrotogether.fun
   port: 443
@@ -94,16 +95,15 @@ proxies:
     headers:
       Host: cdn.dobrotogether.fun
   cipher: auto
-- type: vless
-  name: '[RU] 36-yugezhang27 | 俄罗斯_youtube@资源分享师_144 · 9f0d47'
+- name: '[RU] 32-0xradikal | 俄罗斯 | D01626 · ab6a60'
   server: cdn.playremote.stream
   port: 443
+  type: vless
   uuid: 00000000-0000-0001-0000-000000000000
   udp: true
   tls: true
   servername: cdn.playremote.stream
-  sni: cdn.playremote.stream
-  skip-cert-verify: false
+  client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /session-ws
@@ -133,21 +133,6 @@ proxies:
   udp: true
   uuid: 669b15b9-a618-47a6-ab0b-6210767ba6fd
   name: '[RU] 17-anaer | 俄罗斯 001 · 913a93'
-  cipher: auto
-- client-fingerprint: firefox
-  network: xhttp
-  port: 443
-  server: 185.138.90.170
-  servername: pl1.efv.me
-  tls: true
-  type: vless
-  udp: true
-  uuid: 2a30e0a3-ec32-4524-b928-5a0d44da3b1e
-  xhttp-opts:
-    host: pl1.efv.me
-    mode: stream-one
-    path: /api/v2/upload/498aee2dc35eba90cf437ae8
-  name: '[RU] 17-anaer | 俄罗斯 001 · e859a9'
   cipher: auto
 - alterId: '0'
   cipher: auto
@@ -322,12 +307,32 @@ proxies:
 - alterId: '0'
   cipher: auto
   network: tcp
+  port: 1270
+  server: 185.164.175.26
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  name: '[RU] 17-anaer | 俄罗斯 014 · 9e77e2'
+- alterId: '0'
+  cipher: auto
+  network: tcp
   port: 22324
   server: 89.223.95.77
   skip-cert-verify: true
   type: vmess
   uuid: 04621bae-ab36-11ec-b909-0242ac120002
   name: '[RU] 17-anaer | 俄罗斯 017 · ce5f6b'
+- alterId: '0'
+  cipher: auto
+  network: tcp
+  port: 1270
+  server: 185.164.175.98
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  name: '[RU] 17-anaer | 俄罗斯 019 · f9175f'
 - client-fingerprint: chrome
   network: xhttp
   port: 443
@@ -896,6 +901,16 @@ proxies:
   network: tcp
   server: 185.164.175.114
   port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: '0'
+  cipher: auto
+- name: '[RU] 38-billow001 | 俄罗斯 013 · f9175f'
+  type: vmess
+  network: tcp
+  server: 185.164.175.98
+  port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
   tls: true

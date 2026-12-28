@@ -50,18 +50,6 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: 6yzcGxLalx0T
   udp: true
-- name: '[US] 31-ghafas | 384 · b8da0f'
-  type: tuic
-  server: 198.247.70.193
-  port: 33556
-  uuid: 4aa8b639-21ab-45df-acf3-1b9f9a605e35
-  password: alvin9999.com
-  udp: true
-  congestion-controller: cubic
-  sni: quick2.634570.xyz
-  skip-cert-verify: false
-  alpn:
-  - h3
 - name: '[US] 32-0xradikal | US | 9E0E49 · 03e0f5'
   server: 15.204.247.244
   port: 443
@@ -69,6 +57,18 @@ proxies:
   cipher: aes-256-gcm
   password: pKEW8JPByTVTLtM
   udp: true
+- alterId: '0'
+  cipher: auto
+  name: '[US] 06-au1rxx | vmess · 9ad749'
+  network: tcp
+  port: 1270
+  server: 45.43.206.152
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - name: '[US] 38-billow001 | US | EF09A0 · dd1324'
   type: vmess
   server: 45.43.206.26
@@ -128,18 +128,17 @@ proxies:
   tls: false
   type: hysteria2
   name: '[US] 17-anaer | Telegram = · 0a1990'
-- alterId: '0'
-  cipher: auto
-  name: '[US] 06-au1rxx | vmess · 7c2d07'
-  network: tcp
+- name: '[US] 32-0xradikal | US | A3B478 · 17021e'
+  server: 185.242.5.218
   port: 1270
-  server: 45.43.206.26
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
   type: vmess
-  udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
 - name: '[US] 31-ghafas | 350 · 4305fd'
   type: hysteria2
   server: 51.81.87.73
@@ -207,16 +206,6 @@ proxies:
   server: 45.43.206.153
   type: ss
   udp: true
-- name: '[US] 38-billow001 | US | 0D8205 · 9f12fb'
-  type: vmess
-  server: 45.43.206.161
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
 - name: '[US] 32-0xradikal | US | 9522DF · 0cd68c'
   server: 15.204.247.244
   port: 4444
@@ -252,13 +241,6 @@ proxies:
   cipher: aes-256-gcm
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[US] 32-0xradikal | US | D74F4B · ce374b'
-  server: 45.43.206.135
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - cipher: aes-256-gcm
   name: '[US] 06-au1rxx | shadowsocks · a5a349'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -316,22 +298,6 @@ proxies:
   cipher: aes-256-gcm
   udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[US] 32-0xradikal | US | 7C5E74 · 1ef5bd'
-  server: 0592efg.us8.h1clayd.click
-  port: 443
-  type: vless
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  udp: true
-  tls: true
-  servername: 0592efg.us8.h1clayd.click
-  reality-opts:
-    public-key: cO3wYHISTeorXcM8ffaDCDdqZ-olBQL-GyZqb-W7rTk
-    short-id: bd8f712209a9c283
-  client-fingerprint: edge
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 99f2107b03f8
-  cipher: auto
 - name: '[US] 32-0xradikal | US | 003954 · 996bf6'
   server: 45.43.206.141
   port: 11371
@@ -343,16 +309,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[US] 38-billow001 | US | 00E137 · bb0d28'
-  type: vmess
-  server: 45.43.206.60
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
 - cipher: aes-256-gcm
   name: '[US] 06-au1rxx | shadowsocks · b2195d'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -381,25 +337,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[US] 19-hulibuld | US | hysteria2 · 0efd11'
-  server: 209.50.228.248
-  port: 2443
-  udp: true
-  type: hysteria2
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  skip-cert-verify: false
-  sni: ma2.freeguard.org
-- name: '[US] 32-0xradikal | US | 3B7C66 · eb057f'
-  server: 45.43.206.53
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
 - name: '[US] 32-0xradikal | US | C2104C · 73eabf'
   server: 45.43.206.168
   port: 11371
@@ -436,20 +373,6 @@ proxies:
   port: 2443
   password: b652305a-0c63-4527-8cb3-0ea582076124
   sni: rs5.freeguard.org
-- name: '[US] 07-passionsu-su | [ermaozi] #4 · 0e4fc4'
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  port: 2443
-  server: 51.81.87.73
-  sni: rs6.freeguard.org
-  tls: false
-  type: hysteria2
-- name: '[US] 16-ermaozi | #4 · 0e4fc4'
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  port: 2443
-  server: 51.81.87.73
-  sni: rs6.freeguard.org
-  tls: false
-  type: hysteria2
 - name: '[US] 21-auuuu4 | FV-01 static #4 · f90a24'
   type: ss
   server: 38.99.82.34
@@ -457,13 +380,6 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: TyWIy6paiFUX
   udp: true
-- name: '[US] 30-yy1588133 | #4 · 0e4fc4'
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  port: 2443
-  server: 51.81.87.73
-  sni: rs6.freeguard.org
-  tls: false
-  type: hysteria2
 - name: '[US] 03-nodesradar | United States 29 · a6c126'
   type: ss
   server: 79.110.54.186
@@ -471,3 +387,130 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- cipher: aes-256-gcm
+  name: '[US] 06-au1rxx | shadowsocks · a6c126'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 79.110.54.186
+  type: ss
+  udp: true
+- name: '[US] 11-f0rc3run | US · Paradise Valley · Shadowsocks · | 054 · a6c126'
+  type: ss
+  server: 79.110.54.186
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[US] 32-0xradikal | US | 8F09F5 · 55d168'
+  server: 45.43.206.62
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- cipher: aes-256-gcm
+  name: '[US] 06-au1rxx | shadowsocks · bbaea0'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 45.43.206.162
+  type: ss
+  udp: true
+- name: '[US] 07-passionsu-su | [ermaozi] 美国 | USA #3 · f52226'
+  network: ws
+  port: 443
+  server: 152.67.255.223
+  tls: false
+  type: vless
+  udp: true
+  uuid: 21c3e20d-f0e2-4d6c-b489-bc8801686fed
+  ws-opts:
+    headers:
+      Host: 152.67.255.223
+    path: /
+  cipher: auto
+- name: '[US] 08-passionsu-su-2 | [ermaozi] 美国 | USA #3 · f52226'
+  network: ws
+  port: 443
+  server: 152.67.255.223
+  tls: false
+  type: vless
+  udp: true
+  uuid: 21c3e20d-f0e2-4d6c-b489-bc8801686fed
+  ws-opts:
+    headers:
+      Host: 152.67.255.223
+    path: /
+  cipher: auto
+- name: '[US] 11-f0rc3run | US · Los Angeles · Shadowsocks · | 058 · bbaea0'
+  type: ss
+  server: 45.43.206.162
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[US] 14-peasoft | vless-US-1... · f52226'
+  network: ws
+  port: 443
+  server: 152.67.255.223
+  tls: false
+  type: vless
+  uuid: 21c3e20d-f0e2-4d6c-b489-bc8801686fed
+  ws-opts:
+    headers:
+      Host: 152.67.255.223
+    path: /
+  cipher: auto
+- name: '[US] 16-ermaozi | 美国 | USA #3 · f52226'
+  network: ws
+  port: 443
+  server: 152.67.255.223
+  tls: false
+  type: vless
+  udp: true
+  uuid: 21c3e20d-f0e2-4d6c-b489-bc8801686fed
+  ws-opts:
+    headers:
+      Host: 152.67.255.223
+    path: /
+  cipher: auto
+- network: ws
+  port: 443
+  server: 152.67.255.223
+  tls: false
+  type: vless
+  udp: true
+  uuid: 21c3e20d-f0e2-4d6c-b489-bc8801686fed
+  ws-opts:
+    headers:
+      Host: 152.67.255.223
+    path: /
+  name: '[US] 17-anaer | 美国 | USA 3 · f52226'
+  cipher: auto
+- name: '[US] 30-yy1588133 | vless-US-1... · f52226'
+  network: ws
+  port: 443
+  server: 152.67.255.223
+  tls: false
+  type: vless
+  uuid: 21c3e20d-f0e2-4d6c-b489-bc8801686fed
+  ws-opts:
+    headers:
+      Host: 152.67.255.223
+    path: /
+  cipher: auto
+- name: '[US] 31-ghafas | 38 · f52226'
+  type: vless
+  server: 152.67.255.223
+  port: 443
+  uuid: 21c3e20d-f0e2-4d6c-b489-bc8801686fed
+  network: ws
+  tls: false
+  ws-opts:
+    path: /
+    headers:
+      Host: 152.67.255.223
+  cipher: auto

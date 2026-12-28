@@ -1,58 +1,18 @@
 proxies:
-- name: '[KR] 38-billow001 | KR | 3韩国2F0 · c29c4a'
-  type: vmess
-  server: 141.164.34.105
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[KR] 18-jiedianshouce | node-091 · e7591d'
-  server: 89.19.49.175
-  port: 443
-  type: vless
-  uuid: 7e2f2c84-98dc-46a5-a641-83bd90625bd2
+- name: '[KR] 32-0xradikal | KR | 6FE00B · 132036'
+  server: 158.247.239.153
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: www.ubuntu.com
-  reality-opts:
-    public-key: LXK0Tpr1hvjmn46-5LmXg3S_vcpmAZPmoi19jQK_7DE
-    short-id: f0b83ca39040cf62
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
-- name: '[KR] 32-0xradikal | KR | 07A735 · e7591d'
-  server: 89.19.49.175
-  port: 443
-  type: vless
-  uuid: 7e2f2c84-98dc-46a5-a641-83bd90625bd2
+- name: '[KR] 39-lanzm | KR | 6FE00B · 132036'
+  type: ss
+  server: 158.247.239.153
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: www.ubuntu.com
-  reality-opts:
-    public-key: LXK0Tpr1hvjmn46-5LmXg3S_vcpmAZPmoi19jQK_7DE
-    short-id: f0b83ca39040cf62
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
-- name: '[KR] 19-hulibuld | KR | vless · 26dce8'
-  server: 203.227.191.97
-  port: 443
-  udp: true
-  type: vless
-  uuid: a816c16c-e49c-4504-b57c-8b984ba79c65
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.apple.com
-  reality-opts:
-    public-key: Q_N-kqitydYrE6X3Z4luYHH2YFpE1aIK8sd9hcOP03w
-    short-id: 48a23b8e56c6a285
-  client-fingerprint: chrome
-  cipher: auto
 - name: '[KR] 25-shuaidaoya | KR²_1 | GPT | X | History · b41035'
   port: 1090
   server: 121.169.46.116
@@ -74,12 +34,6 @@ proxies:
   client-fingerprint: random
   network: tcp
   cipher: auto
-- name: '[KR] 37-xifan001 | 机房 P78 | KR - zhuhai.uk · dbd8e0'
-  type: socks5
-  server: 121.169.46.116
-  port: 1090
-  username: VDJjbE0wUWxNMFE2Og==
-  udp: true
 - name: '[KR] 07-passionsu-su | D hos · fc3cc7'
   port: 1080
   server: 183.106.215.208
@@ -101,6 +55,12 @@ proxies:
   server: 183.106.215.208
   type: socks5
   udp: true
+- name: '[KR] 37-xifan001 | 机房 P78 | KR - zhuhai.uk · dbd8e0'
+  type: socks5
+  server: 121.169.46.116
+  port: 1090
+  username: VDJjbE0wUWxNMFE2Og==
+  udp: true
 - name: '[KR] 32-0xradikal | KR | D688D6 · e6e5bb'
   server: 203.227.191.97
   port: 443
@@ -115,6 +75,27 @@ proxies:
     short-id: 48a23b8e56c6a285
   client-fingerprint: chrome
   network: tcp
+  cipher: auto
+- name: '[KR] 19-hulibuld | KR | vless · 0ef9c5'
+  server: 152.69.226.63
+  port: 25555
+  udp: true
+  type: vless
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+  network: ws
+  ws-opts:
+    path: /
+  cipher: auto
+- name: '[KR] 04-haiwanai | 韩国 01 · 5376a0'
+  type: vless
+  server: 152.69.226.63
+  port: 25555
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+    headers: {}
   cipher: auto
 - name: '[KR] 07-passionsu-su | [ermaozi] 韩国 | KOR 2 · 34d907'
   server: 43.200.1.210
