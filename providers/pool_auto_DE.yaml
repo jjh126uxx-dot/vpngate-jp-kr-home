@@ -22,6 +22,20 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: 20d0c39f4d08c6c36d7cfb6a5eb67b15
   udp: true
+- name: '[DE] 12-nostalume | ANYTLS · wzmwayne · 7b1cd1'
+  type: anytls
+  server: de004.fjolskylduoryggisverndar.com
+  port: 443
+  skip-cert-verify: true
+  udp: true
+  password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
+- name: '[DE] 30-yy1588133 | C hos[ ] · 7b1cd1'
+  password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
+  port: 443
+  server: de004.fjolskylduoryggisverndar.com
+  skip-cert-verify: true
+  type: anytls
+  udp: true
 - name: '[DE] 21-auuuu4 | CAP-01 static #4 · 28211d'
   type: hysteria2
   server: 89.163.239.238
@@ -44,20 +58,6 @@ proxies:
   port: 443
   cipher: 2022-blake3-chacha20-poly1305
   password: d78ZZDzoD3lHQzMloZE54HJ1l/No4tW7X3takohthhM=
-  udp: true
-- name: '[DE] 12-nostalume | ANYTLS · wzmwayne · 7b1cd1'
-  type: anytls
-  server: de004.fjolskylduoryggisverndar.com
-  port: 443
-  skip-cert-verify: true
-  udp: true
-  password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
-- name: '[DE] 30-yy1588133 | C hos[ ] · 7b1cd1'
-  password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
-  port: 443
-  server: de004.fjolskylduoryggisverndar.com
-  skip-cert-verify: true
-  type: anytls
   udp: true
 - name: '[DE] 21-auuuu4 | CAP-01 static · 4a8f39'
   type: hysteria2
@@ -148,18 +148,63 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[DE] 31-ghafas | 德国 · f91ded'
-  type: vless
-  server: 179.254.166.3
-  port: 443
-  uuid: 1c8a8bf6-f6a6-40a4-a573-4db5010b2bd2
-  network: grpc
-  tls: true
-  grpc-opts:
-    grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
-  servername: graphregion.cleanfoodshop.org
-  client-fingerprint: firefox
-  cipher: auto
+- cipher: aes-256-gcm
+  name: '[DE] 07-passionsu-su | [ermaozi] ss-DE-1626... · 4d49a5'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 95.177.109.35
+  type: ss
+- cipher: aes-256-gcm
+  name: '[DE] 14-peasoft | ss-DE-1626... · 4d49a5'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 95.177.109.35
+  type: ss
+- cipher: aes-256-gcm
+  name: '[DE] 16-ermaozi | ss-DE-1626... · 4d49a5'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 95.177.109.35
+  type: ss
+- cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 95.177.109.35
+  type: ss
+  name: '[DE] 17-anaer | ss-DE-1626... · 4d49a5'
+- name: '[DE] 29-hdyou | ss-DE-1626... · 4d49a5'
+  type: ss
+  server: 95.177.109.35
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+- cipher: aes-256-gcm
+  name: '[DE] 30-yy1588133 | ss-DE-1626... · 4d49a5'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 95.177.109.35
+  type: ss
+- name: '[DE] 31-ghafas | 91 · 4d49a5'
+  type: ss
+  server: 95.177.109.35
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- cipher: aes-256-gcm
+  name: '[DE] 38-billow001 | ss-DE-1626... · 4d49a5'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 95.177.109.35
+  type: ss
+- name: '[DE] 39-lanzm | 45 · 4d49a5'
+  server: 95.177.109.35
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 - type: ss
   name: '[DE] 36-yugezhang27 | 德国_youtube@资源分享师_204 · 63c48e'
   server: 82.153.62.181
@@ -169,16 +214,6 @@ proxies:
   udp: true
   tls: false
   skip-cert-verify: false
-- name: '[DE] 03-nodesradar | Germany 035 · d7af7d'
-  type: vmess
-  server: 95.177.109.36
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
 - name: '[DE] 32-0xradikal | DE | 德国9789 · ec6491'
   server: 82.153.62.178
   port: 11371
@@ -252,15 +287,17 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[DE] 31-ghafas | 26 · 76535e'
+  type: vmess
+  server: 82.153.62.80
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
 - name: '[DE] 32-0xradikal | DE | 0德国8B0 · 4c37a6'
   server: 151.242.31.189
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[DE] 32-0xradikal | DE | 71525E · e26e2a'
-  server: 57.129.76.106
   port: 19999
   type: ss
   cipher: aes-256-gcm
@@ -405,48 +442,3 @@ proxies:
   cipher: 2022-blake3-chacha20-poly1305
   password: EalApfkejGYGh5E3O7q2GFj3XYAmtIr7SJCY6OfTWIE=
   udp: true
-- name: '[DE] 03-nodesradar | Germany 040 · a19808'
-  type: ss
-  server: 82.153.62.36
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[DE] 07-passionsu-su | DE-82.153.62.36-0241 · a19808'
-  server: 82.153.62.36
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[DE] 11-f0rc3run | DE · Frankfurt am Main · Shadowsocks · | 3 · a19808'
-  type: ss
-  server: 82.153.62.36
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[DE] 29-hdyou | 德国 · a19808'
-  type: ss
-  server: 82.153.62.36
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-- name: '[DE] 30-yy1588133 | DE-82.153.62.36-0241 · a19808'
-  server: 82.153.62.36
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[DE] 32-0xradikal | DE | 0722D8 · a19808'
-  server: 82.153.62.36
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[DE] 38-billow001 | 德国 · a19808'
-  server: 82.153.62.36
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=

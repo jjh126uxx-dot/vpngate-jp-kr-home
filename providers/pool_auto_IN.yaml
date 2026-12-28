@@ -1,33 +1,19 @@
 proxies:
-- name: '[IN] 21-auuuu4 | CAP-01 static #2 · 63ac2b'
-  type: hysteria2
-  server: 194.61.31.126
-  port: 8444
-  password: capadmf1d2526a:kLv257VD0xaNnv8Zni55g7dC
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: 4Aq0dfygV4UbmCmN
-- name: '[IN] 21-auuuu4 | CAP-01 static · c6b1e9'
-  type: hysteria2
-  server: 194.61.31.126
-  port: 8446
-  password: capadmf1d2526a:kLv257VD0xaNnv8Zni55g7dC
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: 4Aq0dfygV4UbmCmN
-- name: '[IN] 31-ghafas | 印度 · 04270c'
-  type: vmess
-  server: 152.67.8.205
-  port: 80
-  uuid: 9db4c708-aef8-4359-821b-38e47990be0d
-  alterId: '0'
+- name: '[IN] 32-0xradikal | 印度 | 7FFA20 · 55dc7e'
+  server: 217.217.250.170
+  port: 443
+  type: vless
+  uuid: 0fcaa241-ef61-41a2-89b8-55e8e668ead8
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.ubuntu.com
+  reality-opts:
+    public-key: wzyuVMzVnJzVqc-3JTjMNq_Rzpr4HnOTQmPofxuM_Ro
+    short-id: 79ce32eef8138ae8
+  client-fingerprint: chrome
+  network: tcp
   cipher: auto
-  tls: false
-  network: ws
-  ws-opts:
-    path: /
 - type: vless
   name: '[IN] 36-yugezhang27 | 印度_youtube@资源分享师_229 · 0cbe2c'
   server: 217.217.250.170
@@ -60,15 +46,13 @@ proxies:
     public-key: wzyuVMzVnJzVqc-3JTjMNq_Rzpr4HnOTQmPofxuM_Ro
     short-id: 79ce32eef8138ae8
   cipher: auto
-- name: '[IN] 21-auuuu4 | CAP-01 static #3 · 6dc4b8'
-  type: hysteria2
-  server: 194.61.31.126
-  port: 8445
-  password: capadmf1d2526a:kLv257VD0xaNnv8Zni55g7dC
-  sni: vpn.local
+- name: '[IN] 24-share-daily | IN-HTTP-01 · acf65d'
+  type: http
+  server: 129.154.248.18
+  port: 443
+  udp: true
+  tls: true
   skip-cert-verify: true
-  obfs: salamander
-  obfs-password: 4Aq0dfygV4UbmCmN
 - name: '[IN] 39-lanzm | 印度 | 7FFA20 · e6b962'
   server: 217.217.250.170
   port: 443
@@ -89,13 +73,15 @@ proxies:
     public-key: wzyuVMzVnJzVqc-3JTjMNq_Rzpr4HnOTQmPofxuM_Ro
     short-id: 79ce32eef8138ae8
   cipher: auto
-- name: '[IN] 24-share-daily | IN-HTTP-01 · acf65d'
-  type: http
-  server: 129.154.248.18
-  port: 443
-  udp: true
-  tls: true
+- name: '[IN] 21-auuuu4 | CAP-01 static #3 · 6dc4b8'
+  type: hysteria2
+  server: 194.61.31.126
+  port: 8445
+  password: capadmf1d2526a:kLv257VD0xaNnv8Zni55g7dC
+  sni: vpn.local
   skip-cert-verify: true
+  obfs: salamander
+  obfs-password: 4Aq0dfygV4UbmCmN
 - type: vless
   name: '[IN] 36-yugezhang27 | 印度_youtube@资源分享师_170 · 85ab89'
   server: 107.181.139.171
@@ -142,63 +128,16 @@ proxies:
     short-id: 83877c9bc8b1934e
   skip-cert-verify: false
   cipher: auto
-- name: '[IN] 10-komeiji6 | 印度 | 非代理·广播 | 01 · 55dc7e'
-  server: 217.217.250.170
-  port: 443
-  type: vless
-  uuid: 0fcaa241-ef61-41a2-89b8-55e8e668ead8
-  tls: true
-  packet-encoding: xudp
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: wzyuVMzVnJzVqc-3JTjMNq_Rzpr4HnOTQmPofxuM_Ro
-    short-id: 79ce32eef8138ae8
-  servername: www.ubuntu.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-  cipher: auto
-- name: '[IN] 13-snakem982 | 印度 | IND · 55dc7e'
-  server: 217.217.250.170
-  port: 443
-  type: vless
-  uuid: 0fcaa241-ef61-41a2-89b8-55e8e668ead8
-  tls: true
-  packet-encoding: xudp
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: wzyuVMzVnJzVqc-3JTjMNq_Rzpr4HnOTQmPofxuM_Ro
-    short-id: 79ce32eef8138ae8
-  servername: www.ubuntu.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-  cipher: auto
-- name: '[IN] 32-0xradikal | 印度 | 7FFA20 · 55dc7e'
-  server: 217.217.250.170
-  port: 443
-  type: vless
-  uuid: 0fcaa241-ef61-41a2-89b8-55e8e668ead8
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: www.ubuntu.com
-  reality-opts:
-    public-key: wzyuVMzVnJzVqc-3JTjMNq_Rzpr4HnOTQmPofxuM_Ro
-    short-id: 79ce32eef8138ae8
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
-- name: '[IN] 37-xifan001 | 个人 P8 | IN 个人 · d627af'
+- name: '[IN] 37-xifan001 | 个人 P8 | IN 个人 · 56e47c'
   type: http
-  server: 161.248.64.25
+  server: 161.248.65.133
   port: 443
   tls: true
   skip-cert-verify: true
   udp: true
-- name: '[IN] 37-xifan001 | 个人 P8 | IN 个人 · 56e47c'
+- name: '[IN] 37-xifan001 | 个人 P8 | IN 个人 · d627af'
   type: http
-  server: 161.248.65.133
+  server: 161.248.64.25
   port: 443
   tls: true
   skip-cert-verify: true

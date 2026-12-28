@@ -42,6 +42,17 @@ proxy-providers:
       interval: 0
       timeout: 2500
       lazy: true
+  pool_auto_TW:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_TW.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://www.gstatic.com/generate_204
+      interval: 0
+      timeout: 2500
+      lazy: true
   pool_TW:
     type: http
     url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_TW.yaml
@@ -1891,6 +1902,7 @@ proxy-groups:
   - pool_top
   - pool_auto_CN
   - pool_CN
+  - pool_auto_TW
   - pool_TW
   - pool_auto_HK
   - pool_HK
@@ -2097,6 +2109,7 @@ proxy-groups:
   type: url-test
   use:
   - pool_top
+  - pool_auto_TW
   interval: 86400
   timeout: 2500
   tolerance: 0
@@ -2114,6 +2127,7 @@ proxy-groups:
   lazy: true
   use:
   - pool_top
+  - pool_auto_TW
   - pool_TW
   - pool_all_rest
   filter: '^\[TW\]\ '
@@ -2371,6 +2385,7 @@ proxy-groups:
 - name: 🇮🇳 印度 · 自动选择
   type: url-test
   use:
+  - pool_top
   - pool_auto_IN
   interval: 86400
   timeout: 2500
@@ -2388,8 +2403,8 @@ proxy-groups:
   timeout: 2500
   lazy: true
   use:
-  - pool_auto_IN
   - pool_top
+  - pool_auto_IN
   - pool_IN
   - pool_all_rest
   filter: '^\[IN\]\ '
@@ -3473,7 +3488,6 @@ proxy-groups:
 - name: 🇺🇸 美国 · 自动选择
   type: url-test
   use:
-  - pool_top
   - pool_auto_US
   interval: 86400
   timeout: 2500
@@ -3491,8 +3505,8 @@ proxy-groups:
   timeout: 2500
   lazy: true
   use:
-  - pool_top
   - pool_auto_US
+  - pool_top
   - pool_US
   - pool_all_rest
   filter: '^\[US\]\ '

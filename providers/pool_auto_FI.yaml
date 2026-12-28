@@ -13,6 +13,29 @@ proxies:
     method: GET
     path:
     - /3x
+- name: '[FI] 21-auuuu4 | CAP-01 static #3 · 56a139'
+  type: hysteria2
+  server: 95.216.27.15
+  port: 8445
+  password: capadm258b1ab7:8RdoQaU08L9NVHgURjbzIxER
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: DWDmNNRqwYLowEfP
+- name: '[FI] 32-0xradikal | FI | 3A94C7 · 6995fa'
+  server: 185.212.149.7
+  port: 52080
+  type: vmess
+  uuid: ec3c8b97-f308-4fee-aa16-95e2c7595acd
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: false
+  network: http
+  http-opts:
+    method: GET
+    path:
+    - /3x
 - name: '[FI] 32-0xradikal | FI | 6337D2 · d785eb'
   server: 107.149.35.9
   port: 19999
@@ -41,33 +64,10 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[FI] 32-0xradikal | FI | 3A94C7 · 6995fa'
-  server: 185.212.149.7
-  port: 52080
-  type: vmess
-  uuid: ec3c8b97-f308-4fee-aa16-95e2c7595acd
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: false
-  network: http
-  http-opts:
-    method: GET
-    path:
-    - /3x
 - name: '[FI] 21-auuuu4 | CAP-01 static #2 · d4ba12'
   type: hysteria2
   server: 95.216.27.15
   port: 8444
-  password: capadm258b1ab7:8RdoQaU08L9NVHgURjbzIxER
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: DWDmNNRqwYLowEfP
-- name: '[FI] 21-auuuu4 | CAP-01 static #3 · 56a139'
-  type: hysteria2
-  server: 95.216.27.15
-  port: 8445
   password: capadm258b1ab7:8RdoQaU08L9NVHgURjbzIxER
   sni: vpn.local
   skip-cert-verify: true
@@ -142,6 +142,27 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
+- name: '[FI] 32-0xradikal | FI | F9芬兰10 · ab4353'
+  server: 107.149.35.17
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[FI] 38-billow001 | FI | 0230芬兰 · f85056'
+  type: vmess
+  server: 107.149.35.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
 - name: '[FI] 31-ghafas | 芬兰 · 8da36c'
   type: vless
   server: 77.83.247.149
@@ -171,17 +192,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[FI] 32-0xradikal | FI | F9芬兰10 · ab4353'
-  server: 107.149.35.17
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
 - alterId: '0'
   cipher: auto
   network: tcp
@@ -282,16 +292,21 @@ proxies:
   cipher: auto
   tls: true
   servername: xmfhlpy.com
-- name: '[FI] 38-billow001 | FI | 0230芬兰 · f85056'
-  type: vmess
-  server: 107.149.35.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
+- name: '[FI] 32-0xradikal | FI | 312903 · f0f689'
+  server: 31.76.30.224
+  port: 8010
+  type: vless
+  uuid: 43875cea-4940-4e9c-8362-b3858171968f
+  udp: true
   tls: true
-  servername: ''
-  skip-cert-verify: true
+  servername: fi1.detectivegame.world
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /xh
+    host: fi1.detectivegame.world
+    mode: auto
+  cipher: auto
 - name: '[FI] 32-0xradikal | FI | 87BDDA · 9ddedc'
   server: 31.77.248.223
   port: 8443
@@ -306,6 +321,158 @@ proxies:
     path: /connect
     host: fi1.relaysurf.icu
     mode: packet-up
+  cipher: auto
+- name: '[FI] 13-snakem982 | 芬兰 | DEU 8 · 6ce82b'
+  server: 45.88.182.244
+  port: 8443
+  type: vless
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  tls: true
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+  servername: stream.study.golangwikito.cfd
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: stream.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  udp: true
+  cipher: auto
+- server: 45.88.182.244
+  port: 8443
+  type: vless
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  udp: true
+  tls: true
+  servername: stream.study.golangwikito.cfd
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+    short-id: ''
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: stream.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  name: '[FI] 28-hoooou | 芬兰02 | 机房 | 纯净度99.6% · 6ce82b'
+  cipher: auto
+- name: '[FI] 32-0xradikal | FI | 芬兰 FI 885250 · 6ce82b'
+  server: 45.88.182.244
+  port: 8443
+  type: vless
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  udp: true
+  tls: true
+  servername: stream.study.golangwikito.cfd
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+    short-id: ''
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: stream.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  cipher: auto
+- name: '[FI] 32-0xradikal | FI | 1DD7B6 · 612b9e'
+  server: 65.109.219.49
+  port: 443
+  type: vless
+  uuid: fc27b8cf-e2d4-4e72-a6bb-b87c73476257
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.ubuntu.com
+  reality-opts:
+    public-key: 5jZHFhjZlqvsukF_WDvL5JRukrPOyqQb144NbPJdjV4
+    short-id: e0a9a29791b649a4
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[FI] 13-snakem982 | 芬兰 | DEU 11 · 6be741'
+  server: r9.pythonmakemigreat.wiki
+  port: 8443
+  type: vless
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  tls: true
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+  servername: stream.study.golangwikito.cfd
+  client-fingerprint: safari
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: stream.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  udp: true
+  cipher: auto
+- server: r9.pythonmakemigreat.wiki
+  port: 8443
+  type: vless
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  udp: true
+  tls: true
+  servername: stream.study.golangwikito.cfd
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+    short-id: ''
+  client-fingerprint: safari
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: stream.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  name: '[FI] 28-hoooou | 芬兰03 | 机房 | 纯净度99.6% · 6be741'
+  cipher: auto
+- name: '[FI] 32-0xradikal | FI | 23887A · 1c1711'
+  server: 107.149.35.7
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[FI] 21-auuuu4 | CAP-01 static #4 · ec8ee0'
+  type: vless
+  server: 95.216.27.15
+  port: 2054
+  uuid: 8ba0939a-dbbd-4820-9d0e-acf91aae7203
+  network: tcp
+  tls: true
+  servername: www.google.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: Tkkg6_NdththGNMt1e0fPoXL7Fp4N2EvZQST4yarBCM
+    short-id: abc0f18b2c98bc7e
+  skip-cert-verify: false
+  cipher: auto
+- name: '[FI] 32-0xradikal | 芬兰 | FE9D95 · 969c20'
+  server: 94.183.234.245
+  port: 443
+  type: vless
+  uuid: 5de0c218-0138-45d8-94d2-c2c3f37a1a6d
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.bing.com
+  reality-opts:
+    public-key: tfFzmbVByvoZxxIEUiHMv22_k0-nQz00L0XjU0bd_Fc
+    short-id: 7f1e29593aa94ad1
+  client-fingerprint: qq
+  network: tcp
   cipher: auto
 - name: '[FI] 03-nodesradar | Finland 01 · de2b0d'
   type: ss
@@ -385,170 +552,3 @@ proxies:
   cipher: aes-256-gcm
   password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
   udp: true
-- name: '[FI] 32-0xradikal | FI | 312903 · f0f689'
-  server: 31.76.30.224
-  port: 8010
-  type: vless
-  uuid: 43875cea-4940-4e9c-8362-b3858171968f
-  udp: true
-  tls: true
-  servername: fi1.detectivegame.world
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /xh
-    host: fi1.detectivegame.world
-    mode: auto
-  cipher: auto
-- name: '[FI] 13-snakem982 | 芬兰 | DEU 8 · 6ce82b'
-  server: 45.88.182.244
-  port: 8443
-  type: vless
-  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
-  tls: true
-  reality-opts:
-    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
-  servername: stream.study.golangwikito.cfd
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: stream.study.golangwikito.cfd
-    mode: packet-up
-    x-padding-bytes: 100-500
-  udp: true
-  cipher: auto
-- server: 45.88.182.244
-  port: 8443
-  type: vless
-  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
-  udp: true
-  tls: true
-  servername: stream.study.golangwikito.cfd
-  reality-opts:
-    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
-    short-id: ''
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: stream.study.golangwikito.cfd
-    mode: packet-up
-    x-padding-bytes: 100-500
-  name: '[FI] 28-hoooou | 芬兰02 | 机房 | 纯净度99.6% · 6ce82b'
-  cipher: auto
-- name: '[FI] 32-0xradikal | FI | 芬兰 FI 885250 · 6ce82b'
-  server: 45.88.182.244
-  port: 8443
-  type: vless
-  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
-  udp: true
-  tls: true
-  servername: stream.study.golangwikito.cfd
-  reality-opts:
-    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
-    short-id: ''
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: stream.study.golangwikito.cfd
-    mode: packet-up
-    x-padding-bytes: 100-500
-  cipher: auto
-- name: '[FI] 13-snakem982 | 芬兰 | DEU 11 · 6be741'
-  server: r9.pythonmakemigreat.wiki
-  port: 8443
-  type: vless
-  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
-  tls: true
-  reality-opts:
-    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
-  servername: stream.study.golangwikito.cfd
-  client-fingerprint: safari
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: stream.study.golangwikito.cfd
-    mode: packet-up
-    x-padding-bytes: 100-500
-  udp: true
-  cipher: auto
-- server: r9.pythonmakemigreat.wiki
-  port: 8443
-  type: vless
-  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
-  udp: true
-  tls: true
-  servername: stream.study.golangwikito.cfd
-  reality-opts:
-    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
-    short-id: ''
-  client-fingerprint: safari
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: stream.study.golangwikito.cfd
-    mode: packet-up
-    x-padding-bytes: 100-500
-  name: '[FI] 28-hoooou | 芬兰03 | 机房 | 纯净度99.6% · 6be741'
-  cipher: auto
-- name: '[FI] 32-0xradikal | FI | 23887A · 1c1711'
-  server: 107.149.35.7
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
-- name: '[FI] 21-auuuu4 | CAP-01 static #4 · ec8ee0'
-  type: vless
-  server: 95.216.27.15
-  port: 2054
-  uuid: 8ba0939a-dbbd-4820-9d0e-acf91aae7203
-  network: tcp
-  tls: true
-  servername: www.google.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: Tkkg6_NdththGNMt1e0fPoXL7Fp4N2EvZQST4yarBCM
-    short-id: abc0f18b2c98bc7e
-  skip-cert-verify: false
-  cipher: auto
-- name: '[FI] 32-0xradikal | FI | 1DD7B6 · 612b9e'
-  server: 65.109.219.49
-  port: 443
-  type: vless
-  uuid: fc27b8cf-e2d4-4e72-a6bb-b87c73476257
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: www.ubuntu.com
-  reality-opts:
-    public-key: 5jZHFhjZlqvsukF_WDvL5JRukrPOyqQb144NbPJdjV4
-    short-id: e0a9a29791b649a4
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
-- name: '[FI] 32-0xradikal | 芬兰 | FE9D95 · 969c20'
-  server: 94.183.234.245
-  port: 443
-  type: vless
-  uuid: 5de0c218-0138-45d8-94d2-c2c3f37a1a6d
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: www.bing.com
-  reality-opts:
-    public-key: tfFzmbVByvoZxxIEUiHMv22_k0-nQz00L0XjU0bd_Fc
-    short-id: 7f1e29593aa94ad1
-  client-fingerprint: qq
-  network: tcp
-  cipher: auto

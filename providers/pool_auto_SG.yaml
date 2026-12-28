@@ -1,14 +1,25 @@
 proxies:
-- name: '[SG] 38-billow001 | SG | 9C6BBE · e5a26c'
-  type: vmess
-  server: 178.83.114.114
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
+- name: '[SG] 12-nostalume | VLESS · wzmwayne · 503478'
+  type: vless
+  server: 158.178.233.216
+  port: 443
+  uuid: 1b03a5f0-46c7-4e33-a019-6412935d58ef
+  network: ws
+  udp: true
   cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
+- network: ws
+  port: 443
+  server: 158.178.233.216
+  tls: false
+  type: vless
+  udp: true
+  uuid: 1b03a5f0-46c7-4e33-a019-6412935d58ef
+  ws-opts:
+    headers:
+      Host: 158.178.233.216
+    path: /
+  name: '[SG] 17-anaer | 新加坡 | SGP #2 · d4d60f'
+  cipher: auto
 - name: '[SG] 38-billow001 | SG | 2140F3 · 644721'
   type: vmess
   server: 178.83.114.24
@@ -59,6 +70,49 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
+- name: '[SG] 12-nostalume | TROJAN · au1rxx-clash · 703677'
+  type: trojan
+  server: 45.135.228.80
+  port: 443
+  skip-cert-verify: false
+  sni: faithful-lemming.otter826.click
+  udp: true
+  password: UX82473651
+- name: '[SG] 39-lanzm | 新加坡_speednode_0158 · 28be1c'
+  server: 91.124.168.8
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[SG] 39-lanzm | 新加坡_speednode_0156 · 514cdd'
+  server: 91.124.168.17
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[SG] 32-0xradikal | SG | 625C8A · 944430'
+  server: 15.235.212.184
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
 - name: '[SG] 38-billow001 | SG | A36678 · b7a011'
   type: vmess
   server: 178.83.114.15
@@ -153,6 +207,17 @@ proxies:
     headers:
       Host: 217.142.185.237
   cipher: auto
+- name: '[SG] 32-0xradikal | SG | C83新加坡5 · 45f442'
+  server: 149.88.106.67
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
 - name: '[SG] 11-f0rc3run | SG · Singapore · Vmess · | 735 · 180a89'
   type: vmess
   server: 178.83.114.35
@@ -173,6 +238,18 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
+- name: '[SG] 07-passionsu-su | [roosterkid] [ ] vless-SG (3) · f885aa'
+  type: vless
+  server: 213.35.126.38
+  port: 443
+  uuid: 9744a73b-359d-4524-818d-0935f015692c
+  encryption: none
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 213.35.126.38
+  cipher: auto
 - name: '[SG] 11-f0rc3run | SG · Singapore · Vmess · | 750 · 01e1bd'
   type: vmess
   server: 178.83.114.69
@@ -183,27 +260,21 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- alterId: '0'
-  cipher: auto
-  name: '[SG] 38-billow001 | 新加坡 | SGP · 23b855'
-  port: 1270
-  server: 91.124.168.8
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
+- name: '[SG] 39-lanzm | 190 · e30143'
+  server: 91.124.168.6
+  port: 11371
   type: vmess
-  udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: '[SG] 12-nostalume | SS · au1rxx-clash · 340de4'
-  type: ss
-  server: 128.1.186.73
-  port: 8080
-  cipher: rc4-md5
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
   udp: true
-  password: 14fFPrbezE3HDZzsMOr6
-- name: '[SG] 32-0xradikal | SG | FEBC1F · 931369'
-  server: 149.88.106.68
-  port: 1270
+  sni: xmfhlpy.com
+- name: '[SG] 32-0xradikal | SG | CFF170 · 7a20c2'
+  server: 149.88.106.70
+  port: 11371
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
@@ -222,18 +293,16 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[SG] 39-lanzm | 新加坡_speednode_0157 · 96870c'
-  server: 91.124.168.15
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: false
-  servername: xmfhlpy.com
+- name: '[SG] 19-hulibuld | SG | vless · 8ece97'
+  server: 158.178.233.216
+  port: 443
   udp: true
-  sni: xmfhlpy.com
+  type: vless
+  uuid: 1b03a5f0-46c7-4e33-a019-6412935d58ef
+  network: ws
+  ws-opts:
+    path: /
+  cipher: auto
 - name: '[SG] 11-f0rc3run | SG · Singapore · Vmess · | 717 · c7a5c7'
   type: vmess
   server: 178.83.114.107
@@ -242,6 +311,15 @@ proxies:
   alterId: '0'
   cipher: auto
   udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[SG] 31-ghafas | 新加坡 · be698e'
+  type: vmess
+  server: 158.173.142.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
   tls: true
   servername: xmfhlpy.com
 - name: '[SG] 32-0xradikal | SG | 6316FD · 41c3da'
@@ -295,27 +373,6 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[SG] 19-hulibuld | SG | vless · 8ece97'
-  server: 158.178.233.216
-  port: 443
-  udp: true
-  type: vless
-  uuid: 1b03a5f0-46c7-4e33-a019-6412935d58ef
-  network: ws
-  ws-opts:
-    path: /
-  cipher: auto
-- name: '[SG] 32-0xradikal | SG | E63D62 · 6dd38b'
-  server: 91.124.168.17
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
 - name: '[SG] 11-f0rc3run | SG · Singapore · Vmess · | 721 · 2df17c'
   type: vmess
   server: 149.88.107.51
@@ -346,38 +403,6 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[SG] 12-nostalume | TROJAN · au1rxx-clash · 703677'
-  type: trojan
-  server: 45.135.228.80
-  port: 443
-  skip-cert-verify: false
-  sni: faithful-lemming.otter826.click
-  udp: true
-  password: UX82473651
-- name: '[SG] 39-lanzm | 190 · e30143'
-  server: 91.124.168.6
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
-  sni: xmfhlpy.com
-- name: '[SG] 39-lanzm | 新加坡_speednode_0158 · 28be1c'
-  server: 91.124.168.8
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: false
-  servername: xmfhlpy.com
-  udp: true
-  sni: xmfhlpy.com
 - name: '[SG] 04-haiwanai | 新加坡 02 · 41d95f'
   type: ss
   server: 149.88.107.74
@@ -391,19 +416,6 @@ proxies:
   port: 19999
   server: 149.88.107.74
   type: ss
-- name: '[SG] 10-komeiji6 | 新加坡 | 非代理·广播 | 01 · 4abb10'
-  server: 213.35.126.38
-  port: 443
-  type: vless
-  uuid: 9744a73b-359d-4524-818d-0935f015692c
-  tls: false
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: 213.35.126.38
-  udp: true
-  cipher: auto
 - name: '[SG] 11-f0rc3run | SG · Singapore · Shadowsocks · | 411 · 41d95f'
   type: ss
   server: 149.88.107.74
@@ -423,38 +435,12 @@ proxies:
   port: 19999
   server: 149.88.107.74
   type: ss
-- name: '[SG] 16-ermaozi | 新加坡 | SGP 2 · 4abb10'
-  server: 213.35.126.38
-  port: 443
-  type: vless
-  uuid: 9744a73b-359d-4524-818d-0935f015692c
-  tls: false
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: 213.35.126.38
-  udp: true
-  cipher: auto
 - cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 149.88.107.74
   type: ss
   name: '[SG] 17-anaer | ss-SG-1615... #1 · 41d95f'
-- name: '[SG] 23-sunmiao4458 | 新加坡 | SGP 2 · 4abb10'
-  server: 213.35.126.38
-  port: 443
-  type: vless
-  uuid: 9744a73b-359d-4524-818d-0935f015692c
-  tls: false
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: 213.35.126.38
-  udp: true
-  cipher: auto
 - name: '[SG] 29-hdyou | ss- #10 · 41d95f'
   type: ss
   server: 149.88.107.74
@@ -462,37 +448,34 @@ proxies:
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   cipher: aes-256-gcm
   udp: true
+- name: '[SG] 29-hdyou | 新加坡 · a46efd'
+  type: vmess
+  server: 149.88.23.202
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  cipher: auto
+  alterId: '0'
+  skip-cert-verify: true
+  network: tcp
+  h2-opts: {}
+  http-opts: {}
 - cipher: aes-256-gcm
   name: '[SG] 30-yy1588133 | ss-SG-1615... #1 · 41d95f'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 149.88.107.74
   type: ss
-- name: '[SG] 30-yy1588133 | 新加坡 | SGP 2 · 4abb10'
-  server: 213.35.126.38
-  port: 443
-  type: vless
-  uuid: 9744a73b-359d-4524-818d-0935f015692c
-  tls: false
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: 213.35.126.38
+- name: '[SG] 32-0xradikal | SG | FEBC1F · 931369'
+  server: 149.88.106.68
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
   udp: true
-  cipher: auto
-- name: '[SG] 31-ghafas | 新加坡 · 4abb10'
-  type: vless
-  server: 213.35.126.38
-  port: 443
-  uuid: 9744a73b-359d-4524-818d-0935f015692c
-  network: ws
-  tls: false
-  ws-opts:
-    path: /
-    headers:
-      Host: 213.35.126.38
-  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
 - cipher: aes-256-gcm
   name: '[SG] 38-billow001 | ss-SG-1615... #1 · 41d95f'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -516,6 +499,16 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
+- alterId: '0'
+  cipher: auto
+  network: tcp
+  port: 1270
+  server: 158.173.142.8
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  name: '[SG] 17-anaer | 新加坡 001 · 29e1c9'
 - name: '[SG] 32-0xradikal | SG | FC8A36 · 8053eb'
   server: 158.173.142.8
   port: 1270

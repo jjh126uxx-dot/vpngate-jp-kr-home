@@ -120,21 +120,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[ZA] 32-0xradikal | ZA | EBA772 · 6298cb'
-  server: 217.217.207.16
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: firefox
-  network: tcp
-  cipher: auto
 - name: '[ZA] 32-0xradikal | ZA | 6478D4 · 3b5c1c'
   server: 102.209.116.7
   port: 52014
@@ -150,16 +135,21 @@ proxies:
   client-fingerprint: random
   network: tcp
   cipher: auto
-- alterId: '0'
-  cipher: auto
-  network: tcp
-  port: 1270
-  server: 217.217.207.8
-  skip-cert-verify: true
+- name: '[ZA] 32-0xradikal | ZA | EBA772 · 6298cb'
+  server: 217.217.207.16
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
   tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  name: '[ZA] 17-anaer | 南非 003 · 143a63'
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: firefox
+  network: tcp
+  cipher: auto
 - name: '[ZA] 32-0xradikal | ZA | D80655 · 56f205'
   server: 217.217.207.8
   port: 1270
@@ -171,6 +161,16 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
+- alterId: '0'
+  cipher: auto
+  network: tcp
+  port: 1270
+  server: 217.217.207.8
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  name: '[ZA] 17-anaer | 南非 003 · 143a63'
 - name: '[ZA] 32-0xradikal | ZA | 南非69D2 · 97ef1b'
   server: 217.217.207.17
   port: 1270
