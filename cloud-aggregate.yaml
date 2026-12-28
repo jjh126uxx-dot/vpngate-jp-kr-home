@@ -2559,7 +2559,6 @@ proxy-groups:
 - name: 🇳🇿 新西兰 · 自动选择
   type: url-test
   use:
-  - pool_top
   - pool_auto_NZ
   interval: 86400
   timeout: 2500
@@ -2577,8 +2576,8 @@ proxy-groups:
   timeout: 2500
   lazy: true
   use:
-  - pool_top
   - pool_auto_NZ
+  - pool_top
   - pool_NZ
   - pool_all_rest
   filter: '^\[NZ\]\ '
@@ -3472,6 +3471,7 @@ proxy-groups:
 - name: 🇺🇸 美国 · 自动选择
   type: url-test
   use:
+  - pool_top
   - pool_auto_US
   interval: 86400
   timeout: 2500
@@ -3489,8 +3489,8 @@ proxy-groups:
   timeout: 2500
   lazy: true
   use:
-  - pool_auto_US
   - pool_top
+  - pool_auto_US
   - pool_US
   - pool_all_rest
   filter: '^\[US\]\ '
@@ -4403,17 +4403,12 @@ proxy-groups:
   - pool_res
   filter: '^🏠\ \[ES\]\ '
 - name: 🏠 墨西哥 · 自动选择
-  type: url-test
-  use:
-  - pool_res_auto
-  interval: 86400
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
   timeout: 2500
-  tolerance: 0
-  max-failed-times: 100
   lazy: true
-  empty-fallback: REJECT
-  filter: '^🏠\ \[MX\]\ '
-  hidden: true
 - name: 🏠 墨西哥
   type: select
   proxies:

@@ -1,30 +1,4 @@
 proxies:
-- name: '[DE] 13-snakem982 | 德国 | DEU · a373e2'
-  server: c2a3fcg.de27.hopnode.icu
-  port: 443
-  type: vless
-  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
-  tls: true
-  reality-opts:
-    public-key: l9xUk5kMSafuW-cA6mn1lGqS4cgIL58RP-zv90C3j1s
-    short-id: 54a479e84023e8c0
-  servername: c2a3fcg.de27.hopnode.icu
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-mode: gun
-    grpc-service-name: 7b9452553f64
-  udp: true
-  cipher: auto
-- name: '[DE] 21-auuuu4 | CAP-01 static #5 · 521a49'
-  type: hysteria2
-  server: 89.163.239.238
-  port: 8445
-  password: capadm541bb988:fWmRfOcUWJW7wS1SGhbAI1wv
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: 3EVwb0oCVHdstdqF
 - type: vless
   name: '[DE] 36-yugezhang27 | 德国_youtube@资源分享师_175 · 490c7a'
   server: c2a3fcg.de27.hopnode.icu
@@ -73,6 +47,13 @@ proxies:
   grpc-opts:
     grpc-service-name: 7b9452553f64
   cipher: auto
+- name: '[DE] 31-ghafas | 19 · f548f8'
+  type: ss
+  server: 34.246.183.234
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: d78ZZDzoD3lHQzMloZE54HJ1l/No4tW7X3takohthhM=
+  udp: true
 - client-fingerprint: firefox
   grpc-opts:
     grpc-service-name: 7b9452553f64
@@ -114,6 +95,13 @@ proxies:
   type: vless
   uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
   cipher: auto
+- name: '[DE] 31-ghafas | 德国 · ae49a4'
+  type: ss
+  server: 34.245.145.19
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: mSWFe+EQZHV6hoiALEeGn/8fA3LWPy/3KbOAgLZYy10=
+  udp: true
 - name: '[DE] 03-nodesradar | Germany 073 · 88b785'
   type: ss
   server: 64.204.147.126
@@ -141,38 +129,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- alterId: '0'
-  cipher: auto
-  network: tcp
-  port: 1270
-  server: 82.153.62.189
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  name: '[DE] 17-anaer | 德国 081 · 27697b'
-- name: '[DE] 24-share-daily | 德国-VMESS-02 · 6dfc5e'
-  type: vmess
-  server: 82.153.62.44
-  port: 1270
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-  alterId: '0'
-  cipher: auto
-- name: '[DE] 32-0xradikal | DE | 70德国7B · 6dfc5e'
-  server: 82.153.62.44
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
 - name: '[DE] 07-passionsu-su | DE-151.242.31.45-5044 · 7d81a5'
   server: 151.242.31.45
   port: 19999
@@ -198,6 +154,16 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[DE] 38-billow001 | 德国 | A4DDDD · 04716d'
+  type: vmess
+  server: 82.153.62.189
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
 - name: '[DE] 38-billow001 | 德国 · 7d81a5'
   server: 151.242.31.45
   port: 19999
@@ -239,13 +205,6 @@ proxies:
 - name: '[DE] 03-nodesradar | Germany 002 · 463223'
   type: ss
   server: 193.108.118.102
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[DE] 03-nodesradar | Germany 067 · f1ea9b'
-  type: ss
-  server: 95.177.109.34
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -423,15 +382,47 @@ proxies:
   udp: true
   tls: false
   skip-cert-verify: false
-- name: '[DE] 07-passionsu-su | DE-151.242.31.108-5027 · 2e4f9f'
-  server: 151.242.31.108
-  port: 19999
+- name: '[DE] 38-billow001 | 德国 | B61B55 · 0eedfd'
+  type: vmess
+  server: 82.153.62.33
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- alterId: '0'
+  cipher: auto
+  network: tcp
+  port: 11371
+  server: 82.153.62.151
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  name: '[DE] 17-anaer | 德国 047 · e865eb'
+- name: '[DE] 38-billow001 | 德国 017 · 67404e'
+  type: vmess
+  network: tcp
+  server: 193.108.117.61
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: '0'
+  cipher: auto
+- name: '[DE] 03-nodesradar | Germany 003 · cf5b38'
   type: ss
+  server: 64.204.147.27
+  port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[DE] 29-hdyou | 德国 · 2e4f9f'
+  udp: true
+- name: '[DE] 03-nodesradar | Germany 067 · f1ea9b'
   type: ss
-  server: 151.242.31.108
+  server: 95.177.109.34
   port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true

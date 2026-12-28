@@ -1,31 +1,4 @@
 proxies:
-- name: '[KR] 19-hulibuld | KR | vless · 1a4080'
-  server: 89.19.49.175
-  port: 443
-  udp: true
-  type: vless
-  uuid: 7e2f2c84-98dc-46a5-a641-83bd90625bd2
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.ubuntu.com
-  reality-opts:
-    public-key: LXK0Tpr1hvjmn46-5LmXg3S_vcpmAZPmoi19jQK_7DE
-    short-id: f0b83ca39040cf62
-  client-fingerprint: chrome
-  cipher: auto
-- name: '[KR] 31-ghafas | 韩国 · 8aba73'
-  type: vmess
-  server: 132.145.80.230
-  port: 80
-  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
-  alterId: '0'
-  cipher: auto
-  tls: false
-  network: ws
-  ws-opts:
-    path: /cctv13.m3u8
-    headers:
-      Host: kr02.a0a.xyz
 - name: '[KR] 18-jiedianshouce | node-091 · e7591d'
   server: 89.19.49.175
   port: 443
@@ -56,6 +29,16 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[KR] 38-billow001 | KR | 3韩国2F0 · c29c4a'
+  type: vmess
+  server: 141.164.34.105
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
 - name: '[KR] 19-hulibuld | KR | vless · 26dce8'
   server: 203.227.191.97
   port: 443
@@ -754,6 +737,19 @@ proxies:
   alterId: '0'
   cipher: auto
   tls: false
+- name: '[KR] 31-ghafas | 韩国 · 8aba73'
+  type: vmess
+  server: 132.145.80.230
+  port: 80
+  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
+  alterId: '0'
+  cipher: auto
+  tls: false
+  network: ws
+  ws-opts:
+    path: /cctv13.m3u8
+    headers:
+      Host: kr02.a0a.xyz
 - name: '[KR] 31-ghafas | 韩国 · ab6cb5'
   type: trojan
   server: 43.200.1.210
