@@ -76,28 +76,6 @@ proxies:
   servername: xmfhlpy.com
   udp: true
   sni: xmfhlpy.com
-- name: '[NO] 32-0xradikal | NO | A25388 · d8d012'
-  server: 82.40.51.15
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[NO] 32-0xradikal | NO | 挪威770C · 0a1ad2'
-  server: 84.75.165.17
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
 - name: '[NO] 32-0xradikal | NO | 28AEF7 · 5fbc2a'
   server: 82.40.51.6
   port: 11371
@@ -129,6 +107,16 @@ proxies:
   tls: true
   alterId: '0'
   cipher: auto
+- name: '[NO] 38-billow001 | NO | F47551 · 08f1a8'
+  type: vmess
+  server: 84.75.165.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
 - name: '[NO] 11-f0rc3run | NO · Oslo · Vmess · | 803 · 8a9184'
   type: vmess
   server: 84.75.165.6
@@ -169,16 +157,17 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[NO] 38-billow001 | NO | D10B7E · f8110b'
+- name: '[NO] 32-0xradikal | NO | 挪威770C · 0a1ad2'
+  server: 84.75.165.17
+  port: 1270
   type: vmess
-  server: 84.75.165.6
-  port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
+  udp: true
   tls: true
   servername: xmfhlpy.com
-  skip-cert-verify: true
+  network: tcp
 - alterId: '0'
   cipher: auto
   network: tcp
@@ -221,39 +210,19 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[NO] 38-billow001 | NO | 8A26B1 · e9fbee'
-  type: vmess
+- name: '[NO] 32-0xradikal | NO | A25388 · d8d012'
   server: 82.40.51.15
   port: 11371
+  type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- alterId: '0'
-  cipher: auto
-  name: '[NO] 38-billow001 | 挪威 | NOR · c3594b'
-  port: 1270
-  server: 84.75.165.26
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
   udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: '[NO] 38-billow001 | NO | F47551 · 08f1a8'
-  type: vmess
-  server: 84.75.165.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
   tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[NO] 32-0xradikal | NO | F6挪威7E · 8526f6'
-  server: 84.75.165.7
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[NO] 32-0xradikal | NO | 70CB42 · 312d13'
+  server: 82.40.51.16
   port: 52014
   type: vless
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
@@ -277,3 +246,18 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
+- name: '[NO] 32-0xradikal | NO | 01EF5C · 59ff51'
+  server: 82.40.51.7
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto

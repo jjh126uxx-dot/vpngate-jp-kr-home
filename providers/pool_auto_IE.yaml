@@ -81,16 +81,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[IE] 38-billow001 | IE | 6802F0 · 572b16'
-  type: vmess
-  server: 149.34.243.244
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
 - name: '[IE] 38-billow001 | 爱尔兰 063 · 83b5db'
   type: vmess
   network: tcp
@@ -112,13 +102,18 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[IE] 38-billow001 | IE | B08EAD · 502e37'
-  type: vmess
-  server: 151.245.149.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
+- name: '[IE] 32-0xradikal | IE | 37F7A3 · 62c4ac'
+  server: 151.245.149.16
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
   tls: true
-  servername: ''
-  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: random
+  network: tcp
+  cipher: auto

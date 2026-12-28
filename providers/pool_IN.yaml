@@ -1,36 +1,31 @@
 proxies:
-- type: vless
-  name: '[IN] 36-yugezhang27 | 印度_youtube@资源分享师_170 · 85ab89'
-  server: 107.181.139.171
-  port: 443
-  uuid: 78ea4c6f-83ea-4140-889f-5e37287c8325
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: www.ubuntu.com
-  sni: www.ubuntu.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: bYWQEASj7rrUvsNWYzY_J50yc1RaafLYKKHHK8rhJy4
-    short-id: 11b0a75d9423e3c6
+- name: '[IN] 11-f0rc3run | IN · Mumbai · Vmess · | 848 · 48c1c7'
+  type: vmess
+  server: 152.67.8.205
+  port: 80
+  uuid: 9db4c708-aef8-4359-821b-38e47990be0d
+  alterId: '0'
   cipher: auto
-- type: vless
-  name: '[IN] 36-yugezhang27 | 印度_youtube@资源分享师_53 · 85ab89'
-  server: 107.181.139.171
-  port: 443
-  uuid: 78ea4c6f-83ea-4140-889f-5e37287c8325
-  flow: xtls-rprx-vision
   udp: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 152.67.8.205
+- name: '[IN] 37-xifan001 | 个人 P8 | IN 个人 · 56e47c'
+  type: http
+  server: 161.248.65.133
+  port: 443
   tls: true
-  servername: www.ubuntu.com
-  sni: www.ubuntu.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: bYWQEASj7rrUvsNWYzY_J50yc1RaafLYKKHHK8rhJy4
-    short-id: 11b0a75d9423e3c6
-  cipher: auto
+  skip-cert-verify: true
+  udp: true
+- name: '[IN] 37-xifan001 | 个人 P8 | IN 个人 · d627af'
+  type: http
+  server: 161.248.64.25
+  port: 443
+  tls: true
+  skip-cert-verify: true
+  udp: true
 - name: '[IN] 10-komeiji6 | 印度 | 非代理·广播 | 02 · 886a21'
   password: 0768f4c8-8aaa-4f69-aff7-dcc462b93320
   port: 31159

@@ -1,4 +1,22 @@
 proxies:
+- name: '[TR] 32-0xradikal | TR | D9C9A6 · 5f8524'
+  server: tr.subscriptionservice.ir
+  port: 8443
+  type: vless
+  uuid: 839ec4a3-d6aa-464c-87d2-026a645b8fda
+  udp: true
+  tls: false
+  encryption: mlkem768x25519plus.native.0rtt.i-mCIgozdUXjdnvwa_1h7C1tM-A4lq45e1XfJTCQawk
+  servername: play.googleapis.com
+  network: http
+  http-opts:
+    method: GET
+    path:
+    - /
+    headers:
+      Host:
+      - play.googleapis.com
+  cipher: auto
 - name: '[TR] 03-nodesradar | Turkey 02 · 3d160e'
   type: ss
   server: 168.222.66.18
@@ -134,6 +152,21 @@ proxies:
   network: tcp
 - name: '[TR] 32-0xradikal | TR | 3ADE4B · bd79c3'
   server: 168.222.66.16
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[TR] 32-0xradikal | TR | 206E7A · 656684'
+  server: 168.222.66.7
   port: 52014
   type: vless
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
@@ -323,6 +356,26 @@ proxies:
   sni: 6eceedt.tr2.safetunn.shop
   skip-cert-verify: false
   client-fingerprint: firefox
+  reality-opts:
+    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
+    short-id: 35743ad235e9b7aa
+  cipher: auto
+- name: '[TR] 39-lanzm | 土耳其+ · 4e469b'
+  server: 164.5.225.111
+  port: 443
+  type: vless
+  uuid: 45e66283-51ea-4184-8104-bef27b73b989
+  tls: true
+  udp: true
+  sni: 6eceedt.tr2.safetunn.shop
+  servername: 6eceedt.tr2.safetunn.shop
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  network: tcp
+  ws-opts:
+    path: /
+    headers:
+      Host: 6eceedt.tr2.safetunn.shop
   reality-opts:
     public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
     short-id: 35743ad235e9b7aa

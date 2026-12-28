@@ -83,26 +83,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[AU] 38-billow001 | AU | 83D0D7 · f74a56'
-  type: vmess
-  server: 158.173.18.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[AU] 38-billow001 | AU | 1559DD · 4cccb5'
-  type: vmess
-  server: 158.173.18.208
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
 - name: '[AU] 32-0xradikal | AU | 06EF3E · b698ad'
   server: 158.173.18.8
   port: 1270
@@ -114,6 +94,21 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
+- name: '[AU] 32-0xradikal | AU | 4D86F4 · 846780'
+  server: 51.161.204.242
+  port: 443
+  type: vless
+  uuid: 3c778768-d511-4221-8be3-3eba45640e9e
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: l0I4SmPtUDyjp1PAeSxBJ5qr9vubCOl9w3b-eDI4x24
+    short-id: d432fe14bbdc17f6
+  client-fingerprint: firefox
+  network: tcp
+  cipher: auto
 - name: '[AU] 32-0xradikal | AU | 05154B · 5f58b6'
   server: 158.173.18.208
   port: 1270
@@ -125,6 +120,19 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
+- name: '[AU] 29-hdyou | 澳大利亚 | AUS #1 · a39383'
+  type: vless
+  server: 203.57.51.177
+  port: 8443
+  uuid: cc6d1712-d08a-4462-b468-772f3aa772d9
+  udp: true
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 203.57.51.177
+  cipher: auto
 - name: '[AU] 07-passionsu-su | vless-AU-1... · 921f8e'
   network: ws
   port: 8443
@@ -207,19 +215,6 @@ proxies:
   uuid: cc6d1712-d08a-4462-b468-772f3aa772d9
   network: ws
   tls: false
-  ws-opts:
-    path: /
-    headers:
-      Host: 203.57.51.177
-  cipher: auto
-- name: '[AU] 29-hdyou | 澳大利亚 | AUS #1 · a39383'
-  type: vless
-  server: 203.57.51.177
-  port: 8443
-  uuid: cc6d1712-d08a-4462-b468-772f3aa772d9
-  udp: true
-  skip-cert-verify: true
-  network: ws
   ws-opts:
     path: /
     headers:

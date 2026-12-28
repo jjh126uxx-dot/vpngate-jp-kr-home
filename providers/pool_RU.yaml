@@ -1,11 +1,4 @@
 proxies:
-- name: '[RU] 07-passionsu-su | [zhuhaiuk] RU - zhuhai.uk · 841a06'
-  type: http
-  server: 178.219.43.226
-  port: 443
-  tls: true
-  sni: 178.219.43.226
-  skip-cert-verify: true
 - name: '[RU] 32-0xradikal | 俄罗斯 | 8028FB · 56b96d'
   server: cdn.dobrotogether.fun
   port: 443
@@ -30,6 +23,22 @@ proxies:
   tls: true
   servername: cdn.playremote.stream
   client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /session-ws
+    headers:
+      Host: cdn.playremote.stream
+  cipher: auto
+- type: vless
+  name: '[RU] 36-yugezhang27 | 俄罗斯_youtube@资源分享师_144 · 9f0d47'
+  server: cdn.playremote.stream
+  port: 443
+  uuid: 00000000-0000-0001-0000-000000000000
+  udp: true
+  tls: true
+  servername: cdn.playremote.stream
+  sni: cdn.playremote.stream
+  skip-cert-verify: false
   network: ws
   ws-opts:
     path: /session-ws
@@ -840,22 +849,6 @@ proxies:
     short-id: 16895459a2c7768d
   servername: wa.sfasti.ru
   client-fingerprint: firefox
-  cipher: auto
-- type: vless
-  name: '[RU] 36-yugezhang27 | 俄罗斯_youtube@资源分享师_144 · 9f0d47'
-  server: cdn.playremote.stream
-  port: 443
-  uuid: 00000000-0000-0001-0000-000000000000
-  udp: true
-  tls: true
-  servername: cdn.playremote.stream
-  sni: cdn.playremote.stream
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /session-ws
-    headers:
-      Host: cdn.playremote.stream
   cipher: auto
 - type: vless
   name: '[RU] 36-yugezhang27 | 俄罗斯_youtube@资源分享师_145 · 9da78a'
