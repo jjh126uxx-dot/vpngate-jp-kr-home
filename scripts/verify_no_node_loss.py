@@ -46,7 +46,12 @@ def conn_sig(n: dict) -> str:
     )
 
 
-def audit_cloud_yaml(cloud_doc: dict, source_docs: list[tuple[dict, dict, str]]) -> dict:
+def audit_cloud_yaml(
+    cloud_doc: dict,
+    source_docs: list[tuple[dict, dict, str]],
+    *,
+    audit_rows: dict[str, dict] | None = None,
+) -> dict:
     assert "proxies" in cloud_doc and isinstance(cloud_doc["proxies"], list), "cloud yaml missing `proxies`"
     if cloud_doc["proxies"]:
         top_proxies = cloud_doc["proxies"]
@@ -140,8 +145,18 @@ def audit_cloud_yaml(cloud_doc: dict, source_docs: list[tuple[dict, dict, str]])
         })
 
     groups = {g["name"]: g for g in cloud_doc.get("proxy-groups") or []}
+    if audit_rows is None:
+        # Standalone CLI/workflow audits also receive the same paired evidence
+        # as the builder.  Independent callers with synthetic or partial rows
+        # must pass them explicitly so this gate cannot silently trust a
+        # different generation or an empty global set.
+        audit_rows = bca.load_audit_rows()
+    trusted_names = {
+        node["name"] for node in top_proxies
+        if bca.verified_auto_country(audit_rows.get(bca.build.node_key(bca.clean_base_node(node))))
+    }
     if top_proxies is cloud_doc["proxies"]:
-        bca.validate_cloud_layout(cloud_doc)
+        bca.validate_cloud_layout(cloud_doc, auto_trusted_names=trusted_names)
     else:
         # Transport-only URL fields are validated separately.  The original
         # strict country/auto invariants still run against fetched payloads.
@@ -179,7 +194,7 @@ def audit_cloud_yaml(cloud_doc: dict, source_docs: list[tuple[dict, dict, str]])
                 group["use"] = []
             inline_groups.append(group)
         inline["proxy-groups"] = inline_groups
-        bca.validate_cloud_layout(inline)
+        bca.validate_cloud_layout(inline, auto_trusted_names=trusted_names)
 
     raw_text = yaml.safe_dump(cloud_doc, allow_unicode=True)
     for bad in (("spin" + "plus"),):

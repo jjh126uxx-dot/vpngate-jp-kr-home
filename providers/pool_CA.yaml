@@ -1,18 +1,55 @@
 proxies:
-- name: '[CA] 05-looomix | CA-SS-770 · 0301fd'
+- name: '[CA] 21-auuuu4 | CAP-01 static #3 · e0b5ad'
+  type: hysteria2
+  server: 66.70.179.198
+  port: 8445
+  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: KCxd7iT2uwrrWvLM
+- name: '[CA] 21-auuuu4 | CAP-01 static #2 · e0e0cc'
+  type: hysteria2
+  server: 66.70.179.198
+  port: 8447
+  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: KCxd7iT2uwrrWvLM
+- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 075 · b7e7f4'
   type: ss
-  server: 38.111.114.86
+  server: 178.93.212.135
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[CA] 12-nostalume | SS · au1rxx-clash · 0301fd'
+- name: '[CA] 29-hdyou | 加拿大 · b7e7f4'
   type: ss
-  server: 38.111.114.86
+  server: 178.93.212.135
   port: 19999
-  cipher: aes-256-gcm
-  udp: true
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+- name: '[CA] 32-0xradikal | CA | 21加拿大18 · b7e7f4'
+  server: 178.93.212.135
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 38-billow001 | 加拿大 · b7e7f4'
+  server: 178.93.212.135
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[CA] 39-lanzm | 1350 · b7e7f4'
+  server: 178.93.212.135
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 - name: '[CA] 38-billow001 | CA | 125076 · 074210'
   type: vmess
   server: 178.93.212.215
@@ -23,145 +60,42 @@ proxies:
   tls: true
   servername: ''
   skip-cert-verify: true
-- name: '[CA] 29-hdyou | 加拿大 · fcd14f'
+- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 092 · 61a38d'
   type: vmess
-  server: 134.195.196.211
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  cipher: auto
-  alterId: '0'
-  skip-cert-verify: true
-  network: tcp
-  h2-opts: {}
-  http-opts: {}
-- name: '[CA] 38-billow001 | CA | E631A2 · 1b6154'
-  type: vmess
-  server: 178.93.212.161
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[CA] 38-billow001 | CA | 92100D · 18b6ce'
-  type: vmess
-  server: 178.93.212.159
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[CA] 38-billow001 | CA | EAEBF4 · 8c406c'
-  type: vmess
-  server: 178.93.212.78
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[CA] 32-0xradikal | CA | 30C528 · 8bc66f'
-  server: 178.93.212.35
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[CA] 38-billow001 | CA | 20FAC2 · a6a86c'
-  type: vmess
-  server: 178.93.212.168
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 107 · b2ebee'
-  type: vmess
-  server: 178.93.212.44
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: '[CA] 12-nostalume | VMESS · au1rxx-clash · a81cb3'
-  type: vmess
-  server: 134.195.196.211
+  server: 23.162.200.198
   port: 18000
   uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
   alterId: '0'
   cipher: auto
-  network: tcp
   udp: true
-- alterId: '0'
-  cipher: auto
-  network: tcp
-  port: 18000
-  server: 134.195.196.211
-  type: vmess
-  udp: true
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  name: '[CA] 17-anaer | 加拿大 289 · a81cb3'
-- name: '[CA] 38-billow001 | 加拿大 283 · a81cb3'
-  type: vmess
-  network: tcp
-  server: 134.195.196.211
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  udp: true
-  alterId: '0'
-  cipher: auto
-- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 111 · 8a26f7'
+- name: '[CA] 38-billow001 | CA | 加拿大5145 · e2a2a3'
   type: vmess
   server: 178.93.212.8
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 089 · 9aa163'
+  type: vmess
+  server: 134.195.196.211
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  udp: true
+- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 101 · 655146'
+  type: vmess
+  server: 178.93.212.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[CA] 38-billow001 | 加拿大 013 · 961aaa'
-  type: vmess
-  network: tcp
-  server: 178.93.212.96
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: '0'
-  cipher: auto
-- name: '[CA] 05-looomix | CA-SS-468 · 368c35'
-  type: ss
-  server: 178.93.212.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- cipher: aes-256-gcm
-  name: '[CA] 07-passionsu-su | [ermaozi] ss-CA-1626... · 368c35'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 178.93.212.18
-  type: ss
-- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 067 · 368c35'
-  type: ss
-  server: 178.93.212.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - cipher: aes-256-gcm
   name: '[CA] 14-peasoft | ss-CA-1626... · 368c35'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -193,13 +127,6 @@ proxies:
   port: 19999
   server: 178.93.212.18
   type: ss
-- name: '[CA] 31-ghafas | 47 · 368c35'
-  type: ss
-  server: 178.93.212.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - name: '[CA] 32-0xradikal | CA | 671AA1 · 368c35'
   server: 178.93.212.18
   port: 19999
@@ -213,75 +140,15 @@ proxies:
   port: 19999
   server: 178.93.212.18
   type: ss
-- name: '[CA] 39-lanzm | 20 · 368c35'
+- name: '[CA] 39-lanzm | 314 · 368c35'
   server: 178.93.212.18
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[CA] 07-passionsu-su | CA-178.93.212.90-0188 · 456f42'
-  server: 178.93.212.90
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 085 · 456f42'
-  type: ss
-  server: 178.93.212.90
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 29-hdyou | 加拿大 · 456f42'
-  type: ss
-  server: 178.93.212.90
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-- name: '[CA] 30-yy1588133 | CA-178.93.212.90-0188 · 456f42'
-  server: 178.93.212.90
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 32-0xradikal | CA | 759507 · 456f42'
-  server: 178.93.212.90
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 32-0xradikal | CA | 7B3D71 · e7c723'
-  server: 178.93.212.15
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[CA] 38-billow001 | 加拿大 · 456f42'
-  server: 178.93.212.90
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 32-0xradikal | CA | F465C2 · a1a035'
-  server: 178.93.212.42
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[CA] 32-0xradikal | CA | 2DD7CE · df5740'
-  server: 178.93.212.89
+- name: '[CA] 32-0xradikal | CA | BBEBD0 · 389a41'
+  server: 178.93.212.98
   port: 1270
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -291,9 +158,80 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[CA] 38-billow001 | CA | 02D161 · f19f36'
+- name: '[CA] 32-0xradikal | CA | 08C82B · e49693'
+  server: 178.93.212.33
+  port: 11371
   type: vmess
-  server: 178.93.212.123
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 05-looomix | CA-SS-432 · 89c14a'
+  type: ss
+  server: 178.93.212.225
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 077 · 89c14a'
+  type: ss
+  server: 178.93.212.225
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 29-hdyou | 加拿大 · 89c14a'
+  type: ss
+  server: 178.93.212.225
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+- name: '[CA] 32-0xradikal | CA | 30C528 · 8bc66f'
+  server: 178.93.212.35
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 32-0xradikal | CA | 7B0531 · b97cce'
+  server: 178.93.212.8
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 32-0xradikal | CA | B6E061 · 89c14a'
+  server: 178.93.212.225
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 32-0xradikal | CA | DDC038 · f6de40'
+  server: 178.93.212.222
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 38-billow001 | CA | E79778 · 1130be'
+  type: vmess
+  server: 178.93.212.213
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
@@ -301,14 +239,185 @@ proxies:
   tls: true
   servername: ''
   skip-cert-verify: true
-- name: '[CA] 04-haiwanai | 加拿大 06 · 516a61'
+- name: '[CA] 38-billow001 | 加拿大 · 89c14a'
+  server: 178.93.212.225
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[CA] 39-lanzm | 501 · 89c14a'
+  server: 178.93.212.225
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 03-nodesradar | Canada 06 · aced38'
+  type: ss
+  server: 178.93.212.99
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 05-looomix | CA-SS-436 · eff802'
+  type: ss
+  server: 178.93.212.45
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 05-looomix | SS-441 · aced38'
+  type: ss
+  server: 178.93.212.99
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 068 · eff802'
+  type: ss
+  server: 178.93.212.45
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 086 · aced38'
+  type: ss
+  server: 178.93.212.99
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 29-hdyou | 加拿大 · aced38'
+  type: ss
+  server: 178.93.212.99
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+- name: '[CA] 29-hdyou | 加拿大 · eff802'
+  type: ss
+  server: 178.93.212.45
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+- name: '[CA] 32-0xradikal | CA | 8FB476 · eff802'
+  server: 178.93.212.45
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 32-0xradikal | CA | 92587A · aced38'
+  server: 178.93.212.99
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 38-billow001 | 加拿大 · aced38'
+  server: 178.93.212.99
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[CA] 38-billow001 | 加拿大 · eff802'
+  server: 178.93.212.45
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[CA] 39-lanzm | 155 · aced38'
+  server: 178.93.212.99
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 39-lanzm | 1985 · eff802'
+  server: 178.93.212.45
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 04-haiwanai | 加拿大 01 · 14a0e7'
+  type: ss
+  server: 178.93.212.153
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 05-looomix | CA-SS-426 · 14a0e7'
+  type: ss
+  server: 178.93.212.153
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- cipher: aes-256-gcm
+  name: '[CA] 07-passionsu-su | [ermaozi] ss-CA-1625... #3 · 14a0e7'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.212.153
+  type: ss
+- cipher: aes-256-gcm
+  name: '[CA] 14-peasoft | ss-CA-1625... #4 · 14a0e7'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.212.153
+  type: ss
+- cipher: aes-256-gcm
+  name: '[CA] 16-ermaozi | ss-CA-1625... #4 · 14a0e7'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.212.153
+  type: ss
+- cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.212.153
+  type: ss
+  name: '[CA] 17-anaer | ss-CA-1625... #4 · 14a0e7'
+- name: '[CA] 29-hdyou | ss-CA-1625... #4 · 14a0e7'
+  type: ss
+  server: 178.93.212.153
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+- cipher: aes-256-gcm
+  name: '[CA] 30-yy1588133 | ss-CA-1625... #4 · 14a0e7'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.212.153
+  type: ss
+- name: '[CA] 32-0xradikal | CA | 1C036B · 14a0e7'
+  server: 178.93.212.153
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- cipher: aes-256-gcm
+  name: '[CA] 38-billow001 | ss-CA-1625... #4 · 14a0e7'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.212.153
+  type: ss
+- name: '[CA] 39-lanzm | 743 · 14a0e7'
+  server: 178.93.212.153
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 03-nodesradar | Canada 04 · 516a61'
   type: ss
   server: 178.93.212.27
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[CA] 05-looomix | CA-SS-476 · 516a61'
+- name: '[CA] 05-looomix | CA-SS-434 · 516a61'
   type: ss
   server: 178.93.212.27
   port: 19999
@@ -359,41 +468,15 @@ proxies:
   port: 19999
   server: 178.93.212.27
   type: ss
-- cipher: aes-256-gcm
-  name: '[CA] 38-billow001 | ss-CA-1625... #1 · 516a61'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 178.93.212.27
-  type: ss
-- name: '[CA] 39-lanzm | 23 · 516a61'
+- name: '[CA] 32-0xradikal | CA | 67E74B · 516a61'
   server: 178.93.212.27
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[CA] 12-nostalume | VMESS · au1rxx-clash · b3bb95'
-  type: vmess
-  server: 23.162.200.198
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  udp: true
-- name: '[CA] 32-0xradikal | CA | BBEBD0 · 389a41'
-  server: 178.93.212.98
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[CA] 32-0xradikal | CA | BFCAEB · 0de38c'
-  server: 178.93.212.186
+- name: '[CA] 32-0xradikal | CA | 9047DA · d704a5'
+  server: 178.93.212.141
   port: 11371
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -403,357 +486,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 098 · 7b435f'
-  type: vmess
-  server: 178.93.212.186
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: '[CA] 05-looomix | CA-SS-481 · 047a02'
-  type: ss
-  server: 178.93.212.81
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 07-passionsu-su | CA-178.93.212.81-0194 · 047a02'
-  server: 178.93.212.81
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 084 · 047a02'
-  type: ss
-  server: 178.93.212.81
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 29-hdyou | 加拿大 · 047a02'
-  type: ss
-  server: 178.93.212.81
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-- name: '[CA] 30-yy1588133 | CA-178.93.212.81-0194 · 047a02'
-  server: 178.93.212.81
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 32-0xradikal | CA | 4F06D4 · f6de40'
-  server: 178.93.212.222
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[CA] 32-0xradikal | CA | AFC7CE · 047a02'
-  server: 178.93.212.81
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 32-0xradikal | CA | 加拿大1D16 · 89136b'
-  server: 178.93.212.116
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[CA] 38-billow001 | 加拿大 · 047a02'
-  server: 178.93.212.81
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 05-looomix | CA-SS-474 · 89c14a'
-  type: ss
-  server: 178.93.212.225
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 07-passionsu-su | CA-178.93.212.225-0193 · 89c14a'
-  server: 178.93.212.225
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 077 · 89c14a'
-  type: ss
-  server: 178.93.212.225
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 29-hdyou | 加拿大 · 89c14a'
-  type: ss
-  server: 178.93.212.225
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-- name: '[CA] 30-yy1588133 | CA-178.93.212.225-0193 · 89c14a'
-  server: 178.93.212.225
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 32-0xradikal | CA | B6E061 · 89c14a'
-  server: 178.93.212.225
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 38-billow001 | CA | 2C3657 · ce086c'
-  type: vmess
-  server: 178.93.212.60
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[CA] 38-billow001 | CA | 7B3D71 · 014fde'
-  type: vmess
-  server: 178.93.212.15
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-- name: '[CA] 38-billow001 | 加拿大 · 89c14a'
-  server: 178.93.212.225
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 03-nodesradar | Canada 03 · 455c5d'
-  type: ss
-  server: 178.93.212.162
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 07-passionsu-su | CA-178.93.212.162-0169 · 455c5d'
-  server: 178.93.212.162
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 081 · 455c5d'
-  type: ss
-  server: 178.93.212.162
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 29-hdyou | 加拿大 · 455c5d'
-  type: ss
-  server: 178.93.212.162
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-- name: '[CA] 30-yy1588133 | CA-178.93.212.162-0169 · 455c5d'
-  server: 178.93.212.162
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 32-0xradikal | CA | 562AC1 · 455c5d'
-  server: 178.93.212.162
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 32-0xradikal | CA | 6D09E9 · 6c64c9'
-  server: 178.93.212.78
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[CA] 38-billow001 | CA | 92FF0F · ca898e'
-  type: vmess
-  server: 178.93.212.224
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[CA] 38-billow001 | CA | AB0C75 · 17ccfd'
-  type: vmess
-  server: 178.93.212.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[CA] 38-billow001 | 加拿大 · 455c5d'
-  server: 178.93.212.162
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 12-nostalume | VMESS · ts-sf-clash · 0ca776'
-  type: vmess
-  server: 178.93.212.222
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  network: tcp
-- name: '[CA] 38-billow001 | 加拿大 012 · 581f1a'
-  type: vmess
-  network: tcp
-  server: 178.93.212.206
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: '0'
-  cipher: auto
-- name: '[CA] 32-0xradikal | CA | 4BDD4D · c7d953'
-  server: 178.93.212.62
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[CA] 05-looomix | CA-SS-467 · 782f5c'
-  type: ss
-  server: 178.93.212.171
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 07-passionsu-su | CA-178.93.212.171-0258 · 782f5c'
-  server: 178.93.212.171
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 082 · 782f5c'
-  type: ss
-  server: 178.93.212.171
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 29-hdyou | 加拿大 · 782f5c'
-  type: ss
-  server: 178.93.212.171
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-- name: '[CA] 30-yy1588133 | CA-178.93.212.171-0258 · 782f5c'
-  server: 178.93.212.171
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 32-0xradikal | CA | 0A1F72 · ac130d'
-  server: 178.93.212.71
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[CA] 32-0xradikal | CA | 594728 · 50f034'
-  server: 178.93.212.152
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[CA] 38-billow001 | 加拿大 · 782f5c'
-  server: 178.93.212.171
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- type: vmess
-  name: '[CA] 23-sunmiao4458 | CA加拿大 · 54e866'
-  server: 178.93.212.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  cipher: auto
-  alterId: '0'
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  sni: xmfhlpy.com
-  skip-cert-verify: false
-- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 102 · 6c0aa0'
-  type: vmess
-  server: 178.93.212.233
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: '[CA] 38-billow001 | CA | B8884C · 464352'
-  type: vmess
-  server: 178.93.212.80
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[CA] 38-billow001 | CA | 3145C6 · ae9c93'
-  type: vmess
-  server: 178.93.212.233
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
 - name: '[CA] 38-billow001 | CA | 5C4F59 · a265c8'
   type: vmess
   server: 178.93.212.179
@@ -774,9 +506,22 @@ proxies:
   tls: true
   servername: ''
   skip-cert-verify: true
-- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 108 · 36f98b'
+- cipher: aes-256-gcm
+  name: '[CA] 38-billow001 | ss-CA-1625... #1 · 516a61'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.212.27
+  type: ss
+- name: '[CA] 39-lanzm | 2274 · 516a61'
+  server: 178.93.212.27
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 098 · 7b435f'
   type: vmess
-  server: 178.93.212.222
+  server: 178.93.212.186
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
@@ -784,6 +529,152 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
+- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 113 · 40b1c4'
+  type: vmess
+  server: 178.93.212.123
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[CA] 38-billow001 | CA | 3ADBBD · 69f5e7'
+  type: vmess
+  server: 178.93.212.143
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- name: '[CA] 12-nostalume | VMESS · radikal · ee7ac4'
+  type: vmess
+  server: 134.195.196.211
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  servername: guanwang.awsno.com
+- name: '[CA] 32-0xradikal | CA | 970F8F · 15f55b'
+  server: 178.93.212.80
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 38-billow001 | CA | C54722 · e856c0'
+  type: vmess
+  server: 178.93.212.150
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- name: '[CA] 05-looomix | SS-430 · 72c344'
+  type: ss
+  server: 178.93.212.207
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 072 · 72c344'
+  type: ss
+  server: 178.93.212.207
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 29-hdyou | 加拿大 · 72c344'
+  type: ss
+  server: 178.93.212.207
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+- name: '[CA] 32-0xradikal | CA | 2F8BEE · 72c344'
+  server: 178.93.212.207
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 38-billow001 | CA | B4D366 · e5b0a1'
+  type: vmess
+  server: 178.93.212.105
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- name: '[CA] 38-billow001 | 加拿大 · 72c344'
+  server: 178.93.212.207
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[CA] 39-lanzm | 1208 · 72c344'
+  server: 178.93.212.207
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 29-hdyou | 加拿大 · d84812'
+  type: vmess
+  server: 178.93.212.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  cipher: auto
+  alterId: '0'
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+- name: '[CA] 32-0xradikal | CA | 0加拿大88D · e3771a'
+  server: 178.93.212.231
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 38-billow001 | CA | F3AADA · a2a665'
+  type: vmess
+  server: 178.93.212.44
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+- name: '[CA] 12-nostalume | VMESS · clashmeta · ad603c'
+  type: vmess
+  server: 23.162.200.198
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  skip-cert-verify: false
+  tls: false
+  udp: true
+  xudp: true
+  packet-encoding: xudp
+  servername: /?telegram---@pirozi_argap---@pirozi_argap---@pirozi_argap---@pirozi_argap
 - name: '[CA] 38-billow001 | CA | BC6A49 · 4f2781'
   type: vmess
   server: 178.93.212.42
@@ -794,26 +685,450 @@ proxies:
   tls: true
   servername: ''
   skip-cert-verify: true
-- name: '[CA] 03-nodesradar | Canada 02 · 59a2fa'
+- name: '[CA] 32-0xradikal | CA | F00FD8 · 8878a4'
+  server: 178.93.212.24
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 38-billow001 | CA | E631A2 · 1b6154'
+  type: vmess
+  server: 178.93.212.161
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- name: '[CA] 32-0xradikal | CA | 7B3D71 · e7c723'
+  server: 178.93.212.15
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 32-0xradikal | CA | F16FAF · a48eed'
+  server: 178.93.212.125
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 32-0xradikal | CA | F3AADA · 5adb2c'
+  server: 178.93.212.44
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 38-billow001 | CA | B8884C · 464352'
+  type: vmess
+  server: 178.93.212.80
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- name: '[CA] 03-nodesradar | Canada 03 · 455c5d'
+  type: ss
+  server: 178.93.212.162
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 081 · 455c5d'
+  type: ss
+  server: 178.93.212.162
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 111 · 8a26f7'
+  type: vmess
+  server: 178.93.212.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[CA] 29-hdyou | 加拿大 · 455c5d'
+  type: ss
+  server: 178.93.212.162
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+- name: '[CA] 32-0xradikal | CA | 562AC1 · 455c5d'
+  server: 178.93.212.162
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 32-0xradikal | CA | 5C4F59 · b27b04'
+  server: 178.93.212.179
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 32-0xradikal | CA | 加拿大1D16 · 89136b'
+  server: 178.93.212.116
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 38-billow001 | CA | 482644 · 21d05a'
+  type: vmess
+  server: 178.93.212.197
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+- name: '[CA] 38-billow001 | vmess · 4ecd4e'
+  type: vmess
+  server: 178.93.212.222
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+- name: '[CA] 38-billow001 | 加拿大 · 455c5d'
+  server: 178.93.212.162
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[CA] 39-lanzm | 661 · 455c5d'
+  server: 178.93.212.162
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 100 · 195ce1'
+  type: vmess
+  server: 178.93.212.105
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[CA] 12-nostalume | VMESS · au1rxx-clash · a81cb3'
+  type: vmess
+  server: 134.195.196.211
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  udp: true
+- alterId: '0'
+  cipher: auto
+  network: tcp
+  port: 18000
+  server: 134.195.196.211
+  type: vmess
+  udp: true
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  name: '[CA] 17-anaer | 加拿大 289 · a81cb3'
+- name: '[CA] 32-0xradikal | CA | D3F0F3 · 92a97d'
+  server: 178.93.212.143
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 38-billow001 | 加拿大 283 · a81cb3'
+  type: vmess
+  network: tcp
+  server: 134.195.196.211
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  udp: true
+  alterId: '0'
+  cipher: auto
+- name: '[CA] 04-haiwanai | 加拿大 05 · 2f3846'
+  type: ss
+  server: 178.93.212.72
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 05-looomix | CA-SS-438 · 2f3846'
+  type: ss
+  server: 178.93.212.72
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- cipher: aes-256-gcm
+  name: '[CA] 07-passionsu-su | [ermaozi] ss-CA-1625... #4 · 2f3846'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.212.72
+  type: ss
+- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 079 · 2f3846'
+  type: ss
+  server: 178.93.212.72
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 099 · 25ca40'
+  type: vmess
+  server: 178.93.212.78
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- cipher: aes-256-gcm
+  name: '[CA] 14-peasoft | ss-CA-1625... #5 · 2f3846'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.212.72
+  type: ss
+- cipher: aes-256-gcm
+  name: '[CA] 16-ermaozi | ss-CA-1625... #5 · 2f3846'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.212.72
+  type: ss
+- cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.212.72
+  type: ss
+  name: '[CA] 17-anaer | ss-CA-1625... #5 · 2f3846'
+- name: '[CA] 29-hdyou | ss-CA-1625... #5 · 2f3846'
+  type: ss
+  server: 178.93.212.72
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+- cipher: aes-256-gcm
+  name: '[CA] 30-yy1588133 | ss-CA-1625... #5 · 2f3846'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.212.72
+  type: ss
+- name: '[CA] 32-0xradikal | CA | 959A26 · 2f3846'
+  server: 178.93.212.72
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 38-billow001 | CA | AB0C75 · 17ccfd'
+  type: vmess
+  server: 178.93.212.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- cipher: aes-256-gcm
+  name: '[CA] 38-billow001 | ss-CA-1625... #5 · 2f3846'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.212.72
+  type: ss
+- name: '[CA] 39-lanzm | 1595 · 2f3846'
+  server: 178.93.212.72
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 103 · d21f47'
+  type: vmess
+  server: 178.93.212.60
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 108 · 36f98b'
+  type: vmess
+  server: 178.93.212.222
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[CA] 32-0xradikal | CA | D9F61F · 870752'
+  server: 178.93.212.105
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 38-billow001 | CA | 4C2057 · 9759de'
+  type: vmess
+  server: 178.93.212.132
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 109 · 35eec7'
+  type: vmess
+  server: 178.93.212.33
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[CA] 29-hdyou | 加拿大 · fcd14f'
+  type: vmess
+  server: 134.195.196.211
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  cipher: auto
+  alterId: '0'
+  skip-cert-verify: true
+  network: tcp
+  h2-opts: {}
+  http-opts: {}
+- name: '[CA] 32-0xradikal | CA | 3D913F · 74eeda'
+  server: 178.93.212.69
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 32-0xradikal | CA | BFCAEB · 0de38c'
+  server: 178.93.212.186
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 38-billow001 | CA | 82D4EF · 902507'
+  type: vmess
+  server: 178.93.212.116
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 107 · b2ebee'
+  type: vmess
+  server: 178.93.212.44
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[CA] 32-0xradikal | CA | CEA2FA · 830df1'
+  server: 178.93.212.170
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 38-billow001 | CA | 197ECD · d7ebd5'
+  type: vmess
+  server: 178.93.212.134
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- name: '[CA] 38-billow001 | CA | EAEBF4 · 8c406c'
+  type: vmess
+  server: 178.93.212.78
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- name: '[CA] 05-looomix | SS-431 · 59a2fa'
   type: ss
   server: 178.93.212.216
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[CA] 05-looomix | SS-473 · 59a2fa'
-  type: ss
-  server: 178.93.212.216
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 07-passionsu-su | CA-178.93.212.216-0202 · 59a2fa'
-  server: 178.93.212.216
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 076 · 59a2fa'
   type: ss
   server: 178.93.212.216
@@ -821,10 +1136,10 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 112 · 79970f'
+- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 104 · 8ba497'
   type: vmess
-  server: 178.93.212.96
-  port: 11371
+  server: 178.93.212.170
+  port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
@@ -837,28 +1152,327 @@ proxies:
   port: 19999
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   cipher: aes-256-gcm
-- name: '[CA] 30-yy1588133 | CA-178.93.212.216-0202 · 59a2fa'
+- name: '[CA] 32-0xradikal | CA | C4加拿大80 · 59a2fa'
   server: 178.93.212.216
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 - name: '[CA] 38-billow001 | 加拿大 · 59a2fa'
   server: 178.93.212.216
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 100 · 195ce1'
+- name: '[CA] 39-lanzm | 2060 · 59a2fa'
+  server: 178.93.212.216
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 38-billow001 | CA | 20FAC2 · a6a86c'
   type: vmess
-  server: 178.93.212.105
+  server: 178.93.212.168
   port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- name: '[CA] 38-billow001 | CA | 7B3D71 · 014fde'
+  type: vmess
+  server: 178.93.212.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+- name: '[CA] 38-billow001 | CA | 8F7F3B · 75f3d8'
+  type: vmess
+  server: 178.93.212.98
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- name: '[CA] 38-billow001 | CA | 9FB60E · 774fd9'
+  type: vmess
+  server: 178.93.212.24
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- name: '[CA] 38-billow001 | CA | B42005 · 8552a5'
+  type: vmess
+  server: 178.93.212.195
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- name: '[CA] 32-0xradikal | CA | 25F5加拿大 · 98b918'
+  server: 178.93.212.132
+  port: 11371
+  type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
   udp: true
   tls: true
   servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 12-nostalume | VMESS · clashmeta · 6d268e'
+  type: vmess
+  server: 134.195.196.211
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  skip-cert-verify: false
+  tls: false
+  udp: true
+  xudp: true
+  packet-encoding: xudp
+- name: '[CA] 38-billow001 | CA | 40FFF2 · 56da7a'
+  type: vmess
+  server: 178.93.212.87
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+- name: '[CA] 04-haiwanai | 加拿大 06 · c84256'
+  type: ss
+  server: 178.93.212.117
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 05-looomix | CA-SS-423 · c84256'
+  type: ss
+  server: 178.93.212.117
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- cipher: aes-256-gcm
+  name: '[CA] 07-passionsu-su | [ermaozi] ss- #5 · c84256'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.212.117
+  type: ss
+- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 070 · c84256'
+  type: ss
+  server: 178.93.212.117
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 106 · 479ec7'
+  type: vmess
+  server: 178.93.212.197
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- cipher: aes-256-gcm
+  name: '[CA] 14-peasoft | ss-CA-1625... #3 · c84256'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.212.117
+  type: ss
+- cipher: aes-256-gcm
+  name: '[CA] 16-ermaozi | ss-CA-1625... #3 · c84256'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.212.117
+  type: ss
+- cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.212.117
+  type: ss
+  name: '[CA] 17-anaer | ss-CA-1625... #3 · c84256'
+- name: '[CA] 29-hdyou | ss-CA-1625... #3 · c84256'
+  type: ss
+  server: 178.93.212.117
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+- cipher: aes-256-gcm
+  name: '[CA] 30-yy1588133 | ss-CA-1625... #3 · c84256'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.212.117
+  type: ss
+- name: '[CA] 32-0xradikal | CA | AFCE44 · c84256'
+  server: 178.93.212.117
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 38-billow001 | CA | 2C782A · 2b6dc3'
+  type: vmess
+  server: 178.93.212.125
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- cipher: aes-256-gcm
+  name: '[CA] 38-billow001 | ss-CA-1625... #3 · c84256'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.212.117
+  type: ss
+- name: '[CA] 39-lanzm | 100 · c84256'
+  server: 178.93.212.117
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 03-nodesradar | Canada 02 · a63d45'
+  type: ss
+  server: 178.93.212.234
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 05-looomix | CA-SS-433 · a63d45'
+  type: ss
+  server: 178.93.212.234
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 083 · a63d45'
+  type: ss
+  server: 178.93.212.234
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 29-hdyou | 加拿大 · a63d45'
+  type: ss
+  server: 178.93.212.234
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+- name: '[CA] 32-0xradikal | CA | 137D10 · a63d45'
+  server: 178.93.212.234
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 38-billow001 | 加拿大 · a63d45'
+  server: 178.93.212.234
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[CA] 39-lanzm | 1484 · a63d45'
+  server: 178.93.212.234
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 12-nostalume | VMESS · ts-sf-clash · 0ca776'
+  type: vmess
+  server: 178.93.212.222
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  network: tcp
+- name: '[CA] 32-0xradikal | CA | 4BDD4D · c7d953'
+  server: 178.93.212.62
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 32-0xradikal | CA | 0A1F72 · ac130d'
+  server: 178.93.212.71
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 38-billow001 | CA | 0E8758 · 334f7c'
+  type: vmess
+  server: 178.93.212.188
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- name: '[CA] 38-billow001 | CA | 2C3657 · ce086c'
+  type: vmess
+  server: 178.93.212.60
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- name: '[CA] 38-billow001 | CA | 3145C6 · ae9c93'
+  type: vmess
+  server: 178.93.212.233
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- name: '[CA] 38-billow001 | CA | 6F2029 · 5fdb49'
+  type: vmess
+  server: 178.93.212.35
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
 - name: '[CA] 38-billow001 | vmess#2 · faff0f'
   type: vmess
   server: 178.93.212.170
@@ -869,9 +1483,9 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
-- name: '[CA] 38-billow001 | CA | ADA40F · 1dd961'
+- name: '[CA] 38-billow001 | CA | DFE68B · 7c3586'
   type: vmess
-  server: 178.93.212.204
+  server: 178.93.212.114
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
@@ -879,9 +1493,202 @@ proxies:
   tls: true
   servername: ''
   skip-cert-verify: true
-- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 113 · 40b1c4'
+- name: '[CA] 31-ghafas | 280 · e222f0'
+  type: vmess
+  server: 134.195.196.211
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  tls: false
+- name: '[CA] 32-0xradikal | CA | 7FA9DD · f9b3f9'
+  server: 178.93.212.107
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 38-billow001 | CA | C156FB · 97bcd3'
+  type: vmess
+  server: 178.93.212.51
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 090 · 4aa427'
+  type: ss
+  server: 178.93.212.180
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 29-hdyou | 加拿大 · 4aa427'
+  type: ss
+  server: 178.93.212.180
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+- name: '[CA] 32-0xradikal | CA | C1B212 · 4aa427'
+  server: 178.93.212.180
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 38-billow001 | CA | 0BC9DF · 52bc5a'
+  type: vmess
+  server: 178.93.212.107
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- name: '[CA] 38-billow001 | 加拿大 · 4aa427'
+  server: 178.93.212.180
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[CA] 39-lanzm | 1499 · 4aa427'
+  server: 178.93.212.180
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 38-billow001 | CA | 400B03 · 16c02d'
+  type: vmess
+  server: 178.93.212.62
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- name: '[CA] 12-nostalume | VMESS · radikal · b3c3d6'
+  type: vmess
+  server: 178.93.212.87
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: '[CA] 32-0xradikal | CA | 50E5DC · b3c3d6'
+  server: 178.93.212.87
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 38-billow001 | CA | F88A0D · 202beb'
+  type: vmess
+  server: 178.93.212.71
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- name: '[CA] 05-looomix | SS-439 · 047a02'
+  type: ss
+  server: 178.93.212.81
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 084 · 047a02'
+  type: ss
+  server: 178.93.212.81
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 102 · 6c0aa0'
+  type: vmess
+  server: 178.93.212.233
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[CA] 29-hdyou | 加拿大 · 047a02'
+  type: ss
+  server: 178.93.212.81
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+- name: '[CA] 32-0xradikal | CA | AFC7CE · 047a02'
+  server: 178.93.212.81
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 38-billow001 | CA | 02D161 · f19f36'
   type: vmess
   server: 178.93.212.123
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- name: '[CA] 38-billow001 | 加拿大 · 047a02'
+  server: 178.93.212.81
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[CA] 39-lanzm | 1061 · 047a02'
+  server: 178.93.212.81
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 38-billow001 | CA | F366加拿大 · 3d5d51'
+  type: vmess
+  server: 178.93.212.33
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+- name: '[CA] 38-billow001 | CA | 92100D · 18b6ce'
+  type: vmess
+  server: 178.93.212.159
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 110 · c9644f'
+  type: vmess
+  server: 178.93.212.87
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
@@ -889,115 +1696,25 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[CA] 05-looomix | CA-SS-471 · 4c2e14'
-  type: ss
-  server: 178.93.212.198
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- cipher: aes-256-gcm
-  name: '[CA] 07-passionsu-su | [ermaozi] ss-CA-1625... #2 · 4c2e14'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 178.93.212.198
-  type: ss
-- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 091 · 4c2e14'
-  type: ss
-  server: 178.93.212.198
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- cipher: aes-256-gcm
-  name: '[CA] 14-peasoft | ss-CA-1625... #2 · 4c2e14'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 178.93.212.198
-  type: ss
-- cipher: aes-256-gcm
-  name: '[CA] 16-ermaozi | ss-CA-1625... #2 · 4c2e14'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 178.93.212.198
-  type: ss
-- cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 178.93.212.198
-  type: ss
-  name: '[CA] 17-anaer | ss-CA-1625... #2 · 4c2e14'
-- name: '[CA] 29-hdyou | ss-CA-1625... #2 · 4c2e14'
-  type: ss
-  server: 178.93.212.198
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  udp: true
-- cipher: aes-256-gcm
-  name: '[CA] 30-yy1588133 | ss-CA-1625... #2 · 4c2e14'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 178.93.212.198
-  type: ss
-- cipher: aes-256-gcm
-  name: '[CA] 37-xifan001 | 机房 P42 | 加拿大 / CAN #2 · 4c2e14'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 178.93.212.198
-  type: ss
-  udp: true
-- cipher: aes-256-gcm
-  name: '[CA] 38-billow001 | ss-CA-1625... #2 · 4c2e14'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 178.93.212.198
-  type: ss
-- name: '[CA] 39-lanzm | 24 · 4c2e14'
-  server: 178.93.212.198
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 38-billow001 | CA | 4C2057 · 9759de'
-  type: vmess
-  server: 178.93.212.132
+- name: '[CA] 32-0xradikal | CA | F15E3B · 032cf0'
+  server: 178.93.212.204
   port: 11371
+  type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
+  udp: true
   tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[CA] 38-billow001 | CA | EAA472 · ab8307'
-  type: vmess
-  server: 178.93.212.141
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[CA] 38-billow001 | CA | E79778 · 1130be'
-  type: vmess
-  server: 178.93.212.213
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[CA] 04-haiwanai | 加拿大 05 · 0ff7d0'
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 04-haiwanai | 加拿大 07 · 0ff7d0'
   type: ss
   server: 178.93.212.63
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[CA] 05-looomix | CA-SS-479 · 0ff7d0'
+- name: '[CA] 05-looomix | CA-SS-437 · 0ff7d0'
   type: ss
   server: 178.93.212.63
   port: 19999
@@ -1005,7 +1722,7 @@ proxies:
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - cipher: aes-256-gcm
-  name: '[CA] 07-passionsu-su | [ermaozi] ss-CA-1626... #1 · 0ff7d0'
+  name: '[CA] 07-passionsu-su | [ermaozi] ss- #4 · 0ff7d0'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 178.93.212.63
@@ -1048,13 +1765,6 @@ proxies:
   port: 19999
   server: 178.93.212.63
   type: ss
-- name: '[CA] 31-ghafas | 45 · 0ff7d0'
-  type: ss
-  server: 178.93.212.63
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - name: '[CA] 32-0xradikal | CA | 2AB955 · 0ff7d0'
   server: 178.93.212.63
   port: 19999
@@ -1075,797 +1785,13 @@ proxies:
   port: 19999
   server: 178.93.212.63
   type: ss
-- name: '[CA] 39-lanzm | 21 · 0ff7d0'
+- name: '[CA] 39-lanzm | 453 · 0ff7d0'
   server: 178.93.212.63
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[CA] 38-billow001 | CA | 61309C · b9c99f'
-  type: vmess
-  server: 178.93.212.177
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[CA] 05-looomix | CA-SS-482 · aced38'
-  type: ss
-  server: 178.93.212.99
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 07-passionsu-su | CA-178.93.212.99-5100 · aced38'
-  server: 178.93.212.99
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 086 · aced38'
-  type: ss
-  server: 178.93.212.99
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 29-hdyou | 加拿大 · aced38'
-  type: ss
-  server: 178.93.212.99
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-- name: '[CA] 30-yy1588133 | CA-178.93.212.99-5100 · aced38'
-  server: 178.93.212.99
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 32-0xradikal | CA | 92587A · aced38'
-  server: 178.93.212.99
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 38-billow001 | CA | 8F7F3B · 75f3d8'
-  type: vmess
-  server: 178.93.212.98
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[CA] 38-billow001 | 加拿大 · aced38'
-  server: 178.93.212.99
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 080 · 9aa163'
-  type: vmess
-  server: 134.195.196.211
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: '0'
-  cipher: auto
-  udp: true
-- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 089 · 9aa163'
-  type: vmess
-  server: 134.195.196.211
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: '0'
-  cipher: auto
-  udp: true
-- name: '[CA] 29-hdyou | 加拿大 · d84812'
-  type: vmess
-  server: 178.93.212.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  cipher: auto
-  alterId: '0'
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-- name: '[CA] 32-0xradikal | CA | F4AAB0 · 79b410'
-  server: 178.93.212.96
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[CA] 38-billow001 | CA | 4E3B1B · 6d98b6'
-  type: vmess
-  server: 178.93.212.89
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[CA] 05-looomix | CA-SS-478 · eff802'
-  type: ss
-  server: 178.93.212.45
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 07-passionsu-su | CA-178.93.212.45-0210 · eff802'
-  server: 178.93.212.45
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 068 · eff802'
-  type: ss
-  server: 178.93.212.45
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 29-hdyou | 加拿大 · eff802'
-  type: ss
-  server: 178.93.212.45
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-- name: '[CA] 30-yy1588133 | CA-178.93.212.45-0210 · eff802'
-  server: 178.93.212.45
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 32-0xradikal | CA | 8FB476 · eff802'
-  server: 178.93.212.45
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 38-billow001 | 加拿大 · eff802'
-  server: 178.93.212.45
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 106 · 479ec7'
-  type: vmess
-  server: 178.93.212.197
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: '[CA] 21-auuuu4 | CAP-01 static #3 · e15fb5'
-  type: hysteria2
-  server: 66.70.179.198
-  port: 8446
-  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: KCxd7iT2uwrrWvLM
-- name: '[CA] 38-billow001 | CA | F366加拿大 · 3d5d51'
-  type: vmess
-  server: 178.93.212.33
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-- name: '[CA] 38-billow001 | CA | 加拿大5145 · e2a2a3'
-  type: vmess
-  server: 178.93.212.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[CA] 32-0xradikal | CA | 6F7505 · 3d26bb'
-  server: 178.93.212.161
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[CA] 04-haiwanai | 加拿大 03 · 14a0e7'
-  type: ss
-  server: 178.93.212.153
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 05-looomix | CA-SS-466 · 14a0e7'
-  type: ss
-  server: 178.93.212.153
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- cipher: aes-256-gcm
-  name: '[CA] 07-passionsu-su | [ermaozi] ss- #2 · 14a0e7'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 178.93.212.153
-  type: ss
-- cipher: aes-256-gcm
-  name: '[CA] 14-peasoft | ss- #2 · 14a0e7'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 178.93.212.153
-  type: ss
-- cipher: aes-256-gcm
-  name: '[CA] 16-ermaozi | ss- #2 · 14a0e7'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 178.93.212.153
-  type: ss
-- cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 178.93.212.153
-  type: ss
-  name: '[CA] 17-anaer | ss-CA-1625... #4 · 14a0e7'
-- name: '[CA] 29-hdyou | ss- #2 · 14a0e7'
-  type: ss
-  server: 178.93.212.153
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  udp: true
-- cipher: aes-256-gcm
-  name: '[CA] 30-yy1588133 | ss- #2 · 14a0e7'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 178.93.212.153
-  type: ss
-- name: '[CA] 32-0xradikal | CA | 1C036B · 14a0e7'
-  server: 178.93.212.153
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 38-billow001 | CA | DFE68B · 7c3586'
-  type: vmess
-  server: 178.93.212.114
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- cipher: aes-256-gcm
-  name: '[CA] 38-billow001 | ss-CA-1625... #4 · 14a0e7'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 178.93.212.153
-  type: ss
-- name: '[CA] 39-lanzm | 26 · 14a0e7'
-  server: 178.93.212.153
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 32-0xradikal | CA | 3D913F · 74eeda'
-  server: 178.93.212.69
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[CA] 05-looomix | CA-SS-211 · 70fcfd'
-  type: ss
-  server: 158.173.16.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 07-passionsu-su | CA-158.173.16.9-4916 · 70fcfd'
-  server: 158.173.16.9
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 119 · 70fcfd'
-  type: ss
-  server: 158.173.16.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 29-hdyou | 加拿大 · 70fcfd'
-  type: ss
-  server: 158.173.16.9
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-- name: '[CA] 30-yy1588133 | CA-158.173.16.9-4916 · 70fcfd'
-  server: 158.173.16.9
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 32-0xradikal | CA | 84326F · 70fcfd'
-  server: 158.173.16.9
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 38-billow001 | CA | C54722 · e856c0'
-  type: vmess
-  server: 178.93.212.150
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[CA] 38-billow001 | 加拿大 · 70fcfd'
-  server: 158.173.16.9
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 12-nostalume | VMESS · au1rxx-v2ray · 032cf0'
-  type: vmess
-  server: 178.93.212.204
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: '[CA] 05-looomix | CA-SS-475 · a63d45'
-  type: ss
-  server: 178.93.212.234
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 07-passionsu-su | CA-178.93.212.234-0159 · a63d45'
-  server: 178.93.212.234
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 083 · a63d45'
-  type: ss
-  server: 178.93.212.234
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 29-hdyou | 加拿大 · a63d45'
-  type: ss
-  server: 178.93.212.234
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-- name: '[CA] 30-yy1588133 | CA-178.93.212.234-0159 · a63d45'
-  server: 178.93.212.234
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 38-billow001 | 加拿大 · a63d45'
-  server: 178.93.212.234
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 38-billow001 | CA | 0F7BDF · 84cbdb'
-  type: vmess
-  server: 178.93.212.152
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[CA] 38-billow001 | CA | 6F2029 · 5fdb49'
-  type: vmess
-  server: 178.93.212.35
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[CA] 12-nostalume | VMESS · ts-sf-clash · 1b5df4'
-  type: vmess
-  server: 178.93.212.170
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  network: tcp
-- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 104 · 8ba497'
-  type: vmess
-  server: 178.93.212.170
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: '[CA] 04-haiwanai | 加拿大 04 · 2f3846'
-  type: ss
-  server: 178.93.212.72
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 05-looomix | CA-SS-480 · 2f3846'
-  type: ss
-  server: 178.93.212.72
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- cipher: aes-256-gcm
-  name: '[CA] 07-passionsu-su | [ermaozi] ss-CA-1625... #4 · 2f3846'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 178.93.212.72
-  type: ss
-- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 079 · 2f3846'
-  type: ss
-  server: 178.93.212.72
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- cipher: aes-256-gcm
-  name: '[CA] 14-peasoft | ss-CA-1625... #4 · 2f3846'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 178.93.212.72
-  type: ss
-- cipher: aes-256-gcm
-  name: '[CA] 16-ermaozi | ss-CA-1625... #4 · 2f3846'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 178.93.212.72
-  type: ss
-- cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 178.93.212.72
-  type: ss
-  name: '[CA] 17-anaer | ss-CA-1625... #5 · 2f3846'
-- name: '[CA] 29-hdyou | ss-CA-1625... #4 · 2f3846'
-  type: ss
-  server: 178.93.212.72
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  udp: true
-- cipher: aes-256-gcm
-  name: '[CA] 30-yy1588133 | ss-CA-1625... #4 · 2f3846'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 178.93.212.72
-  type: ss
-- name: '[CA] 31-ghafas | 46 · 2f3846'
-  type: ss
-  server: 178.93.212.72
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 32-0xradikal | CA | 959A26 · 2f3846'
-  server: 178.93.212.72
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- cipher: aes-256-gcm
-  name: '[CA] 38-billow001 | ss-CA-1625... #5 · 2f3846'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 178.93.212.72
-  type: ss
-- name: '[CA] 39-lanzm | 27 · 2f3846'
-  server: 178.93.212.72
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 12-nostalume | VMESS · clashmeta · ad603c'
-  type: vmess
-  server: 23.162.200.198
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  skip-cert-verify: false
-  tls: false
-  udp: true
-  xudp: true
-  packet-encoding: xudp
-  servername: /?telegram---@pirozi_argap---@pirozi_argap---@pirozi_argap---@pirozi_argap
-- name: '[CA] 21-auuuu4 | CAP-01 static · e0e0cc'
-  type: hysteria2
-  server: 66.70.179.198
-  port: 8447
-  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: KCxd7iT2uwrrWvLM
-- name: '[CA] 38-billow001 | CA | 400B03 · 16c02d'
-  type: vmess
-  server: 178.93.212.62
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[CA] 38-billow001 | CA | 40FFF2 · 56da7a'
-  type: vmess
-  server: 178.93.212.87
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-- name: '[CA] 38-billow001 | CA | 3ADBBD · 69f5e7'
-  type: vmess
-  server: 178.93.212.143
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[CA] 38-billow001 | CA | C156FB · 97bcd3'
-  type: vmess
-  server: 178.93.212.51
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[CA] 05-looomix | CA-SS-464 · 402828'
-  type: ss
-  server: 178.93.212.126
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 07-passionsu-su | CA-178.93.212.126-5116 · 402828'
-  server: 178.93.212.126
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 087 · 402828'
-  type: ss
-  server: 178.93.212.126
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 29-hdyou | 加拿大 · 402828'
-  type: ss
-  server: 178.93.212.126
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-- name: '[CA] 30-yy1588133 | CA-178.93.212.126-5116 · 402828'
-  server: 178.93.212.126
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 38-billow001 | 加拿大 · 402828'
-  server: 178.93.212.126
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 32-0xradikal | CA | 970F8F · 15f55b'
-  server: 178.93.212.80
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[CA] 38-billow001 | CA | B4D366 · e5b0a1'
-  type: vmess
-  server: 178.93.212.105
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[CA] 38-billow001 | CA | 0BC9DF · 52bc5a'
-  type: vmess
-  server: 178.93.212.107
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 110 · c9644f'
-  type: vmess
-  server: 178.93.212.87
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 105 · 28dcf2'
-  type: vmess
-  server: 178.93.212.179
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: '[CA] 31-ghafas | 13 · e222f0'
-  type: vmess
-  server: 134.195.196.211
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: '0'
-  cipher: auto
-  tls: false
-- name: '[CA] 38-billow001 | CA | 0E8758 · 334f7c'
-  type: vmess
-  server: 178.93.212.188
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[CA] 12-nostalume | VMESS · radikal · b3c3d6'
-  type: vmess
-  server: 178.93.212.87
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: '[CA] 32-0xradikal | CA | 50E5DC · b3c3d6'
-  server: 178.93.212.87
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[CA] 38-billow001 | CA | F88A0D · 202beb'
-  type: vmess
-  server: 178.93.212.71
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[CA] 38-billow001 | CA | 482644 · 21d05a'
-  type: vmess
-  server: 178.93.212.197
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-- name: '[CA] 03-nodesradar | Canada 01 · cd1e68'
-  type: ss
-  server: 178.93.212.108
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 05-looomix | CA-SS-462 · cd1e68'
-  type: ss
-  server: 178.93.212.108
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 07-passionsu-su | CA-178.93.212.108-0182 · cd1e68'
-  server: 178.93.212.108
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 069 · cd1e68'
-  type: ss
-  server: 178.93.212.108
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 29-hdyou | 加拿大 · cd1e68'
-  type: ss
-  server: 178.93.212.108
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-- name: '[CA] 30-yy1588133 | CA-178.93.212.108-0182 · cd1e68'
-  server: 178.93.212.108
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 38-billow001 | 加拿大 · cd1e68'
-  server: 178.93.212.108
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: '[CA] 32-0xradikal | CA | F6B9F9 · 6bf4a9'
   server: 178.93.212.150
   port: 11371
@@ -1877,40 +1803,52 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[CA] 07-passionsu-su | CA-178.93.212.135-0196 · b7e7f4'
-  server: 178.93.212.135
-  port: 19999
+- name: '[CA] 38-billow001 | CA | 61309C · b9c99f'
+  type: vmess
+  server: 178.93.212.177
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 088 · ae2b97'
   type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 075 · b7e7f4'
-  type: ss
-  server: 178.93.212.135
+  server: 178.93.212.144
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[CA] 29-hdyou | 加拿大 · b7e7f4'
+- name: '[CA] 29-hdyou | 加拿大 · ae2b97'
   type: ss
-  server: 178.93.212.135
+  server: 178.93.212.144
   port: 19999
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   cipher: aes-256-gcm
-- name: '[CA] 30-yy1588133 | CA-178.93.212.135-0196 · b7e7f4'
-  server: 178.93.212.135
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 38-billow001 | 加拿大 · b7e7f4'
-  server: 178.93.212.135
+- name: '[CA] 32-0xradikal | CA | 1CCE56 · ae2b97'
+  server: 178.93.212.144
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 38-billow001 | CA | 82D4EF · 902507'
+  udp: true
+- name: '[CA] 38-billow001 | 加拿大 · ae2b97'
+  server: 178.93.212.144
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[CA] 39-lanzm | 2107 · ae2b97'
+  server: 178.93.212.144
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 38-billow001 | CA | 92FF0F · ca898e'
   type: vmess
-  server: 178.93.212.116
+  server: 178.93.212.224
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
@@ -1918,59 +1856,16 @@ proxies:
   tls: true
   servername: ''
   skip-cert-verify: true
-- name: '[CA] 38-billow001 | CA | 197ECD · d7ebd5'
+- name: '[CA] 38-billow001 | CA | EAA472 · ab8307'
   type: vmess
-  server: 178.93.212.134
-  port: 1270
+  server: 178.93.212.141
+  port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
   tls: true
   servername: ''
   skip-cert-verify: true
-- name: '[CA] 32-0xradikal | CA | 0CAFA8 · 0973ca'
-  server: 178.93.212.61
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: firefox
-  network: tcp
-  cipher: auto
-- name: '[CA] 32-0xradikal | CA | 89加拿大7F · df818f'
-  server: 178.93.212.16
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: random
-  network: tcp
-  cipher: auto
-- name: '[CA] 05-looomix | CA-SS-470 · cf5bc7'
-  type: ss
-  server: 178.93.212.189
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 07-passionsu-su | CA-178.93.212.189-0192 · cf5bc7'
-  server: 178.93.212.189
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 071 · cf5bc7'
   type: ss
   server: 178.93.212.189
@@ -1984,51 +1879,259 @@ proxies:
   port: 19999
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   cipher: aes-256-gcm
-- name: '[CA] 30-yy1588133 | CA-178.93.212.189-0192 · cf5bc7'
+- name: '[CA] 32-0xradikal | CA | 9加拿大4EA · cf5bc7'
   server: 178.93.212.189
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 38-billow001 | CA | 4E3B1B · 6d98b6'
+  type: vmess
+  server: 178.93.212.89
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
 - name: '[CA] 38-billow001 | 加拿大 · cf5bc7'
   server: 178.93.212.189
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 32-0xradikal | CA | 43E6加拿大 · 927eb9'
-  server: 178.93.212.7
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+- name: '[CA] 39-lanzm | 1467 · cf5bc7'
+  server: 178.93.212.189
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
-- name: '[CA] 32-0xradikal | CA | 4D1692 · f88897'
-  server: 178.93.212.70
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: random
-  network: tcp
-  cipher: auto
-- name: '[CA] 38-billow001 | CA | B42005 · 8552a5'
+- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 105 · 28dcf2'
   type: vmess
-  server: 178.93.212.195
+  server: 178.93.212.179
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- type: vmess
+  name: '[CA] 23-sunmiao4458 | CA加拿大 · 54e866'
+  server: 178.93.212.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  cipher: auto
+  alterId: '0'
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: false
+- name: '[CA] 05-looomix | CA-SS-427 · 782f5c'
+  type: ss
+  server: 178.93.212.171
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 082 · 782f5c'
+  type: ss
+  server: 178.93.212.171
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 29-hdyou | 加拿大 · 782f5c'
+  type: ss
+  server: 178.93.212.171
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+- name: '[CA] 32-0xradikal | CA | 90933A · 782f5c'
+  server: 178.93.212.171
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 38-billow001 | 加拿大 · 782f5c'
+  server: 178.93.212.171
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[CA] 39-lanzm | 1136 · 782f5c'
+  server: 178.93.212.171
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 03-nodesradar | Canada 05 · 70fcfd'
+  type: ss
+  server: 158.173.16.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 05-looomix | CA-SS-175 · 70fcfd'
+  type: ss
+  server: 158.173.16.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 119 · 70fcfd'
+  type: ss
+  server: 158.173.16.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 29-hdyou | 加拿大 · 70fcfd'
+  type: ss
+  server: 158.173.16.9
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+- name: '[CA] 32-0xradikal | CA | 84326F · 70fcfd'
+  server: 158.173.16.9
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 38-billow001 | 加拿大 · 70fcfd'
+  server: 158.173.16.9
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[CA] 39-lanzm | 1012 · 70fcfd'
+  server: 158.173.16.9
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 04-haiwanai | 加拿大 03 · 6f613c'
+  type: ss
+  server: 178.93.212.36
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 05-looomix | CA-SS-435 · 6f613c'
+  type: ss
+  server: 178.93.212.36
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- cipher: aes-256-gcm
+  name: '[CA] 07-passionsu-su | [ermaozi] ss-CA-1625... · 6f613c'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.212.36
+  type: ss
+- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 073 · 6f613c'
+  type: ss
+  server: 178.93.212.36
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- cipher: aes-256-gcm
+  name: '[CA] 14-peasoft | ss-CA-1625... · 6f613c'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.212.36
+  type: ss
+- cipher: aes-256-gcm
+  name: '[CA] 16-ermaozi | ss-CA-1625... · 6f613c'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.212.36
+  type: ss
+- cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.212.36
+  type: ss
+  name: '[CA] 17-anaer | ss-CA-1625... · 6f613c'
+- name: '[CA] 29-hdyou | ss-CA-1625... · 6f613c'
+  type: ss
+  server: 178.93.212.36
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+- cipher: aes-256-gcm
+  name: '[CA] 30-yy1588133 | ss-CA-1625... · 6f613c'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.212.36
+  type: ss
+- name: '[CA] 32-0xradikal | CA | 3FA4E2 · 61e054'
+  server: 178.93.212.6
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 32-0xradikal | CA | E0A66B · 6f613c'
+  server: 178.93.212.36
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- cipher: aes-256-gcm
+  name: '[CA] 38-billow001 | ss-CA-1625... · 6f613c'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.212.36
+  type: ss
+- name: '[CA] 39-lanzm | 2040 · 6f613c'
+  server: 178.93.212.36
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 32-0xradikal | CA | B22BC6 · 1cb7aa'
+  server: 178.93.212.233
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 32-0xradikal | CA | 6D09E9 · 6c64c9'
+  server: 178.93.212.78
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 38-billow001 | CA | ADA40F · 1dd961'
+  type: vmess
+  server: 178.93.212.204
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
@@ -2036,6 +2139,125 @@ proxies:
   tls: true
   servername: ''
   skip-cert-verify: true
+- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 069 · cd1e68'
+  type: ss
+  server: 178.93.212.108
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 29-hdyou | 加拿大 · cd1e68'
+  type: ss
+  server: 178.93.212.108
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+- name: '[CA] 32-0xradikal | CA | 259670 · cd1e68'
+  server: 178.93.212.108
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 38-billow001 | 加拿大 · cd1e68'
+  server: 178.93.212.108
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[CA] 39-lanzm | 1331 · cd1e68'
+  server: 178.93.212.108
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 32-0xradikal | CA | 1C6E94 · 027329'
+  server: 178.93.212.213
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 32-0xradikal | CA | F4AAB0 · 79b410'
+  server: 178.93.212.96
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 32-0xradikal | CA | 594728 · 50f034'
+  server: 178.93.212.152
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 12-nostalume | VMESS · ts-sf-v2ray · 6ddd10'
+  type: vmess
+  server: 178.93.212.224
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: '[CA] 32-0xradikal | CA | B59A81 · 6ddd10'
+  server: 178.93.212.224
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 112 · 79970f'
+  type: vmess
+  server: 178.93.212.96
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[CA] 32-0xradikal | CA | DB00B3 · 1cd8e9'
+  server: 178.93.212.114
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 32-0xradikal | CA | F465C2 · a1a035'
+  server: 178.93.212.42
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
 - name: '[CA] 32-0xradikal | CA | 9A065B · 05efb6'
   server: 178.93.212.151
   port: 52014
@@ -2048,277 +2270,10 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[CA] 32-0xradikal | CA | 50DBDF · 6f3e8f'
-  server: 178.93.212.214
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: random
-  network: tcp
-  cipher: auto
-- name: '[CA] 12-nostalume | VMESS · au1rxx-v2ray · 1b729e'
-  type: vmess
-  server: 134.195.196.211
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  servername: '@proxyvpn11'
-- name: '[CA] 21-auuuu4 | CAP-01 static #4 · 8a25bc'
-  type: vless
-  server: 66.70.179.198
-  port: 2053
-  uuid: ac456b61-b608-4975-bf35-b5ae9b006e3b
-  network: tcp
-  tls: true
-  servername: www.google.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: M4KMy1H25lBtgDaONRFg-p9bdDieF8a_8EruTljF5yU
-    short-id: d9706edfd06bbdd1
-  skip-cert-verify: false
-  cipher: auto
-- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 099 · 25ca40'
-  type: vmess
-  server: 178.93.212.78
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: '[CA] 12-nostalume | VLESS · au1rxx-clash · 5aeebc'
-  type: vless
-  server: 178.93.212.43
-  port: 52014
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  client-fingerprint: firefox
-  flow: xtls-rprx-vision
-  network: tcp
-  servername: cloudflare.com
-  tls: true
-  udp: true
-  cipher: auto
-- name: '[CA] 38-billow001 | CA | 9FB60E · 774fd9'
-  type: vmess
-  server: 178.93.212.24
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[CA] 38-billow001 | CA | 2C782A · 2b6dc3'
-  type: vmess
-  server: 178.93.212.125
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[CA] 32-0xradikal | CA | 6B4A4A · 20d548'
-  server: 178.93.212.43
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
-- name: '[CA] 19-hulibuld | 加拿大 | vless · e214ed'
-  server: 209.200.246.148
-  port: 443
-  udp: true
-  type: vless
-  uuid: ca52e2b6-fb9f-4dac-b6dc-49da9923f251
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.cloudflare.com
-  alpn:
-  - h2
-  - http/1.1
-  reality-opts:
-    public-key: uTmb-ytXsx8p0fkBz7A76SHpWk7_oVutIA4LGTE8BQk
-    short-id: f98843107912e782
-  client-fingerprint: chrome
-  cipher: auto
-- name: '[CA] 32-0xradikal | CA | 86D46A · b8068c'
-  server: 178.93.212.223
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: random
-  network: tcp
-  cipher: auto
-- name: '[CA] 32-0xradikal | CA | DD7B4B · b9ed00'
-  server: 178.93.212.79
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: random
-  network: tcp
-  cipher: auto
-- name: '[CA] 32-0xradikal | CA | F6A14E · dc131d'
-  server: 178.93.212.97
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: firefox
-  network: tcp
-  cipher: auto
-- name: '[CA] 38-billow001 | CA | F3AADA · a2a665'
-  type: vmess
-  server: 178.93.212.44
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-- name: '[CA] 07-passionsu-su | [ermaozi] 加拿大 | CAN · 1e1b03'
-  server: 185.206.170.102
-  port: 443
-  type: vless
-  uuid: da0c11c7-d837-4727-a018-ee7ae38be7bd
-  tls: true
-  packet-encoding: xudp
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: dKE4kAMr8YkxL_kSwgzLKu0QGU8C8iPrfgb09zRhfg8
-    short-id: bf073f62c1c2f9d3
-  servername: www.ubuntu.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-  cipher: auto
-- name: '[CA] 16-ermaozi | 加拿大 | CAN · 1e1b03'
-  server: 185.206.170.102
-  port: 443
-  type: vless
-  uuid: da0c11c7-d837-4727-a018-ee7ae38be7bd
-  tls: true
-  packet-encoding: xudp
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: dKE4kAMr8YkxL_kSwgzLKu0QGU8C8iPrfgb09zRhfg8
-    short-id: bf073f62c1c2f9d3
-  servername: www.ubuntu.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-  cipher: auto
-- name: '[CA] 23-sunmiao4458 | 加拿大 | CAN · 1e1b03'
-  server: 185.206.170.102
-  port: 443
-  type: vless
-  uuid: da0c11c7-d837-4727-a018-ee7ae38be7bd
-  tls: true
-  packet-encoding: xudp
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: dKE4kAMr8YkxL_kSwgzLKu0QGU8C8iPrfgb09zRhfg8
-    short-id: bf073f62c1c2f9d3
-  servername: www.ubuntu.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-  cipher: auto
-- name: '[CA] 30-yy1588133 | 加拿大 | CAN · 1e1b03'
-  server: 185.206.170.102
-  port: 443
-  type: vless
-  uuid: da0c11c7-d837-4727-a018-ee7ae38be7bd
-  tls: true
-  packet-encoding: xudp
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: dKE4kAMr8YkxL_kSwgzLKu0QGU8C8iPrfgb09zRhfg8
-    short-id: bf073f62c1c2f9d3
-  servername: www.ubuntu.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-  cipher: auto
-- name: '[CA] 32-0xradikal | CA | F1CB11 · 1e1b03'
-  server: 185.206.170.102
-  port: 443
-  type: vless
-  uuid: da0c11c7-d837-4727-a018-ee7ae38be7bd
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: www.ubuntu.com
-  reality-opts:
-    public-key: dKE4kAMr8YkxL_kSwgzLKu0QGU8C8iPrfgb09zRhfg8
-    short-id: bf073f62c1c2f9d3
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
-- name: '[CA] 21-auuuu4 | CAP-01 static #2 · e0b5ad'
-  type: hysteria2
-  server: 66.70.179.198
-  port: 8445
-  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: KCxd7iT2uwrrWvLM
-- name: '[CA] 38-billow001 | vmess · 4ecd4e'
-  type: vmess
-  server: 178.93.212.222
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
 - name: '[CA] 38-billow001 | CA | 1加拿大43B · 3ff28f'
   type: vmess
   server: 178.93.212.186
@@ -2329,43 +2284,49 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
-- name: '[CA] 31-ghafas | 14 · 429deb'
+- name: '[CA] 32-0xradikal | CA | 557A3F · 4f03c4'
+  server: 178.93.212.215
+  port: 1270
   type: vmess
-  server: 23.162.200.198
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
-  tls: false
-- name: '[CA] 32-0xradikal | CA | 924C80 · 5c5710'
-  server: 178.93.212.88
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
   tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
+  servername: xmfhlpy.com
   network: tcp
+- name: '[CA] 32-0xradikal | CA | 90BAC1 · 0ab13b'
+  server: 178.93.212.159
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
   cipher: auto
-- name: '[CA] 05-looomix | CA-SS-965 · c748b1'
-  type: ss
-  server: 51.222.200.165
-  port: 5000
-  cipher: aes-256-gcm
-  password: Y6R9pAtvxxzmGC
   udp: true
-- name: '[CA] 32-0xradikal | CA | 004741 · c748b1'
-  server: 51.222.200.165
-  port: 5000
-  type: ss
-  cipher: aes-256-gcm
-  password: Y6R9pAtvxxzmGC
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 38-billow001 | CA | 0F7BDF · 84cbdb'
+  type: vmess
+  server: 178.93.212.152
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- name: '[CA] 32-0xradikal | CA | 2DD7CE · df5740'
+  server: 178.93.212.89
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
   udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
 - name: '[CA] 37-xifan001 | 机房 P42 | 加拿大 / CAN 3 · 6488a8'
   server: 178.93.212.196
   port: 52014
@@ -2381,22 +2342,214 @@ proxies:
   network: tcp
   udp: true
   cipher: auto
-- name: '[CA] 12-nostalume | VLESS · clashstair · 423634'
-  type: vless
-  server: 178.93.212.214
+- name: '[CA] 32-0xradikal | CA | 6B4A4A · 20d548'
+  server: 178.93.212.43
   port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[CA] 32-0xradikal | CA | B7CAE3 · 3f7099'
+  server: 178.93.212.123
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 32-0xradikal | CA | 0527F6 · 17bfec'
+  server: 178.93.212.197
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 24-share-daily | CA-HTTP-10 · 6f8cc1'
+  type: http
+  server: 198.44.157.27
+  port: 9443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[CA] 32-0xradikal | CA | F1CB11 · 1e1b03'
+  server: 185.206.170.102
+  port: 443
+  type: vless
+  uuid: da0c11c7-d837-4727-a018-ee7ae38be7bd
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.ubuntu.com
+  reality-opts:
+    public-key: dKE4kAMr8YkxL_kSwgzLKu0QGU8C8iPrfgb09zRhfg8
+    short-id: bf073f62c1c2f9d3
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[CA] 32-0xradikal | CA | 3B145D · 2db18a'
+  server: 178.93.212.168
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 32-0xradikal | CA | 87A6C6 · 2fdc4d'
+  server: 178.93.212.134
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 24-share-daily | CA-HTTP-25 · 94b593'
+  type: http
+  server: 206.223.161.47
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[CA] 24-share-daily | CA-HTTP-26 · 94b593'
+  type: http
+  server: 206.223.161.47
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[CA] 24-share-daily | CA-HTTP-17 · fd5b34'
+  type: http
+  server: 149.88.98.81
+  port: 9443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  password: None
+- name: '[CA] 24-share-daily | CA-HTTP-03 · 71b149'
+  type: http
+  server: 206.223.183.13
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[CA] 24-share-daily | CA-HTTP-20 · 71b149'
+  type: http
+  server: 206.223.183.13
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[CA] 24-share-daily | CA-HTTP-11 · 89f027'
+  type: http
+  server: 206.223.183.16
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[CA] 24-share-daily | CA-HTTP-19 · 89f027'
+  type: http
+  server: 206.223.183.16
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[CA] 21-auuuu4 | CAP-01 static #4 · 8a25bc'
+  type: vless
+  server: 66.70.179.198
+  port: 2053
+  uuid: ac456b61-b608-4975-bf35-b5ae9b006e3b
+  network: tcp
+  tls: true
+  servername: www.google.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: M4KMy1H25lBtgDaONRFg-p9bdDieF8a_8EruTljF5yU
+    short-id: d9706edfd06bbdd1
+  skip-cert-verify: false
+  cipher: auto
+- name: '[CA] 38-billow001 | 加拿大 013 · 961aaa'
+  type: vmess
+  network: tcp
+  server: 178.93.212.96
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: '0'
+  cipher: auto
+- name: '[CA] 24-share-daily | CA-HTTP-01 · 0b8baf'
+  type: http
+  server: 206.223.183.21
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[CA] 24-share-daily | CA-HTTP-02 · 0b8baf'
+  type: http
+  server: 206.223.183.21
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[CA] 32-0xradikal | CA | 43E6加拿大 · 927eb9'
+  server: 178.93.212.7
+  port: 52014
+  type: vless
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
-  flow: xtls-rprx-vision
-  packet-encoding: xudp
   tls: true
-  client-fingerprint: random
+  flow: xtls-rprx-vision
   servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
   cipher: auto
-- name: '[CA] 07-passionsu-su | [ermaozi] CA_speednode_0001 · f831eb'
+- name: '[CA] 38-billow001 | 加拿大 006 · bdde3c'
+  type: vmess
+  network: tcp
+  server: 178.93.212.231
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: '0'
+  cipher: auto
+- name: '[CA] 38-billow001 | 加拿大 012 · 581f1a'
+  type: vmess
+  network: tcp
+  server: 178.93.212.206
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: '0'
+  cipher: auto
+- name: '[CA] 07-passionsu-su | D hos[ ] · f831eb'
   port: 443
   server: 142.44.210.129
   skip-cert-verify: true
@@ -2424,14 +2577,13 @@ proxies:
   type: http
   udp: true
   name: '[CA] 17-anaer | CA_speednode_0001 · f831eb'
-- name: '[CA] 24-share-daily | CA-HTTP-18 · f831eb'
+- name: '[CA] 22-longyang1233 | Node-2 · f831eb'
   type: http
   server: 142.44.210.129
   port: 443
-  udp: true
   tls: true
   skip-cert-verify: true
-- name: '[CA] 30-yy1588133 | CA_speednode_0001 · f831eb'
+- name: '[CA] 30-yy1588133 | D hos[ ] · f831eb'
   port: 443
   server: 142.44.210.129
   skip-cert-verify: true
@@ -2445,34 +2597,13 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[CA] 32-0xradikal | CA | 31AC44 · ff1af7'
-  server: 209.200.246.148
-  port: 443
-  type: vless
-  uuid: ca52e2b6-fb9f-4dac-b6dc-49da9923f251
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: www.cloudflare.com
-  reality-opts:
-    public-key: uTmb-ytXsx8p0fkBz7A76SHpWk7_oVutIA4LGTE8BQk
-    short-id: f98843107912e782
-  client-fingerprint: firefox
-  network: tcp
-  cipher: auto
-- name: '[CA] 05-looomix | CA-SS-964 · 9894ed'
+- name: '[CA] 05-looomix | CA-SS-901 · 9894ed'
   type: ss
   server: 51.222.12.127
   port: 445
   cipher: aes-256-gcm
   password: zDNVedRFPQexG9v
   udp: true
-- cipher: aes-256-gcm
-  name: '[CA] 07-passionsu-su | [ermaozi] ss-CA-1538... · 9894ed'
-  password: zDNVedRFPQexG9v
-  port: 445
-  server: 51.222.12.127
-  type: ss
 - name: '[CA] 11-f0rc3run | CA · Beauharnois · Shadowsocks · | 114 · 9894ed'
   type: ss
   server: 51.222.12.127
@@ -2498,13 +2629,6 @@ proxies:
   server: 51.222.12.127
   type: ss
   name: '[CA] 17-anaer | ss-CA-1538... · 9894ed'
-- name: '[CA] 29-hdyou | ss-CA-1538... · 9894ed'
-  type: ss
-  server: 51.222.12.127
-  port: 445
-  password: zDNVedRFPQexG9v
-  cipher: aes-256-gcm
-  udp: true
 - cipher: aes-256-gcm
   name: '[CA] 30-yy1588133 | ss-CA-1538... · 9894ed'
   password: zDNVedRFPQexG9v
@@ -2517,26 +2641,1541 @@ proxies:
   port: 445
   server: 51.222.12.127
   type: ss
-- name: '[CA] 39-lanzm | 28 · 9894ed'
+- name: '[CA] 39-lanzm | 1719 · 9894ed'
   server: 51.222.12.127
   port: 445
   type: ss
   cipher: aes-256-gcm
   password: zDNVedRFPQexG9v
   udp: true
-- name: '[CA] 05-looomix | CA-SS-966 · 06ec64'
+- name: '[CA] 04-haiwanai | 加拿大 09 · a70ef6'
+  type: ss
+  server: 51.79.85.185
+  port: 8118
+  cipher: aes-256-gcm
+  password: cdBIDV42DCwnfIN
+  udp: true
+- name: '[CA] 12-nostalume | VLESS · shaoyouvip · 3a7fd3'
+  type: vless
+  server: 89.207.179.114
+  port: 837
+  uuid: d8b42cd5-b149-4356-9e61-444444444444
+  network: tcp
+  udp: true
+  xudp: true
+  packet-encoding: xudp
+  cipher: auto
+- name: '[CA] 12-nostalume | VLESS · shaoyouvip · 3a7fd3 (2)'
+  type: vless
+  server: 89.207.179.114
+  port: 837
+  uuid: d8b42cd5-b149-4356-9e61-444444444444
+  udp: true
+  network: tcp
+  cipher: auto
+- name: '[CA] 12-nostalume | VLESS · shaoyouvip · 687d7d'
+  type: vless
+  server: 187.55.33.19
+  port: 837
+  uuid: d8b42cd5-b149-4356-9e61-444444444444
+  udp: true
+  network: tcp
+  cipher: auto
+- name: '[CA] 12-nostalume | VLESS · shaoyouvip · c99da5'
+  type: vless
+  server: 187.55.33.19
+  port: 824
+  uuid: d8b42cd5-b149-4356-9e61-111111111111
+  udp: true
+  network: tcp
+  cipher: auto
+- name: '[CA] 12-nostalume | VLESS · shaoyouvip · cde1bb'
+  type: vless
+  server: 187.55.33.19
+  port: 825
+  uuid: d8b42cd5-b149-4356-9e61-111111111111
+  udp: true
+  network: tcp
+  cipher: auto
+- cipher: aes-256-gcm
+  name: '[CA] 14-peasoft | ss-CA-1559... · a70ef6'
+  password: cdBIDV42DCwnfIN
+  port: 8118
+  server: 51.79.85.185
+  type: ss
+- name: '[CA] 16-ermaozi | CA_2 · 93403b'
+  port: 837
+  server: 187.55.33.19
+  type: vless
+  uuid: d8b42cd5-b149-4356-9e61-444444444444
+  cipher: auto
+- name: '[CA] 16-ermaozi | CA_3 · ddc81b'
+  port: 824
+  server: 187.55.33.19
+  type: vless
+  uuid: d8b42cd5-b149-4356-9e61-111111111111
+  cipher: auto
+- name: '[CA] 16-ermaozi | CA_4 · ab061c'
+  port: 825
+  server: 187.55.33.19
+  type: vless
+  uuid: d8b42cd5-b149-4356-9e61-111111111111
+  cipher: auto
+- cipher: aes-256-gcm
+  name: '[CA] 16-ermaozi | ss-CA-1559... · a70ef6'
+  password: cdBIDV42DCwnfIN
+  port: 8118
+  server: 51.79.85.185
+  type: ss
+- name: '[CA] 19-hulibuld | CA | vless · 8ace07'
+  server: 98.142.251.115
+  port: 443
+  udp: true
+  type: vless
+  uuid: 2beff321-b4f8-43f9-ad90-a78833749406
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.ubuntu.com
+  reality-opts:
+    public-key: ZvC8yC7lAmp7WPwUhcy6LLauM8O-gMmUpBh6kJQO8QA
+    short-id: f7f234377cf6af72
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[CA] 26-awesome-vpn | Canada/Montreal [加拿大] · 132276'
+  type: vless
+  server: aws21-d83b.ir-learn.com
+  port: 443
+  uuid: f08dd7d5-13d4-4bfa-9796-248feb4d1796
+  udp: true
+  tls: true
+  servername: aws21-d83b.ir-learn.com
+  network: ws
+  ws-opts:
+    path: /Cpanel/Api/Logs/key=42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2
+    headers:
+      Host: aws21-d83b.ir-learn.com
+  cipher: auto
+- alpn:
+  - ''
+  alterId: '0'
+  cipher: auto
+  name: '[CA] 30-yy1588133 | CA_1 · aa0a16'
+  network: ws
+  port: 443
+  server: florida-secret-amazing-roll.trycloudflare.com
+  servername: florida-secret-amazing-roll.trycloudflare.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 430a785b-5eaf-42a8-83c0-7f08aa42639a
+  ws-opts:
+    headers:
+      Host: florida-secret-amazing-roll.trycloudflare.com
+    path: /430a785b-5eaf-42a8-83c0-7f08aa42639a-vm
+  xudp: true
+- cipher: aes-256-gcm
+  name: '[CA] 30-yy1588133 | ss-CA-1559... · a70ef6'
+  password: cdBIDV42DCwnfIN
+  port: 8118
+  server: 51.79.85.185
+  type: ss
+- name: '[CA] 31-ghafas | 1072 · 3f932e'
+  type: ss
+  server: 158.69.122.231
+  port: 80
+  cipher: chacha20-ietf-poly1305
+  password: xkud5hn
+  udp: true
+- name: '[CA] 31-ghafas | 312 · 1559c5'
+  type: vmess
+  server: 23.162.200.198
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  tls: false
+  servername: guanwang.awsno.com
+- name: '[CA] 31-ghafas | 491 · f56fb4'
+  type: vmess
+  server: 23.227.38.40
+  port: 443
+  uuid: 17b2a313-37a0-4945-a8e4-e63375506b4a
+  alterId: '0'
+  cipher: auto
+  tls: true
+  network: ws
+  ws-opts:
+    path: /A2DJOPFT
+    headers:
+      Host: lg10.cfcdn1.xyz
+- name: '[CA] 31-ghafas | 993 · 7a1fd5'
+  type: ss
+  server: 198.100.154.175
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: 3h3hb2gptqz6suyt
+  udp: true
+- name: '[CA] 32-0xradikal | CA | 05C918 · 4b0f5e'
+  server: 178.93.212.206
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 32-0xradikal | CA | 0CAFA8 · e7bc69'
+  server: 178.93.212.61
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[CA] 32-0xradikal | CA | 2C8A0F · ead933'
+  server: 31.59.156.106
+  port: 443
+  type: vless
+  uuid: 9acefc01-f649-42f8-a09e-9d62414f140b
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: ymkipbwgft.blog-forme.ru
+  reality-opts:
+    public-key: b15pb55AsGFYbBMo_XIiMj0fLSTJ5q6uqEKIJrJPtSU
+    short-id: 444728f30f5a36b2
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[CA] 32-0xradikal | CA | 2E62E9 · 07f751'
+  server: 79.141.167.137
+  port: 443
+  type: vless
+  uuid: f04d31ee-b6f8-41e3-9465-d91d5713f68d
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.ubuntu.com
+  reality-opts:
+    public-key: IB0cimaWIrzQla0Lz2jPyQQkoSx7d99kU5TxMroOqVg
+    short-id: 52b943d92ae0740f
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[CA] 32-0xradikal | CA | 31AC44 · c7a0d5'
+  server: 209.200.246.148
+  port: 443
+  type: vless
+  uuid: ca52e2b6-fb9f-4dac-b6dc-49da9923f251
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: uTmb-ytXsx8p0fkBz7A76SHpWk7_oVutIA4LGTE8BQk
+    short-id: f98843107912e782
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[CA] 32-0xradikal | CA | 32911F · 73b409'
+  server: 178.93.212.232
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[CA] 32-0xradikal | CA | 362950 · 7388db'
+  server: 178.93.212.187
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[CA] 32-0xradikal | CA | 371439 · d83151'
+  server: aws21-d83b.ir-learn.com
+  port: 443
+  type: vless
+  uuid: f08dd7d5-13d4-4bfa-9796-248feb4d1796
+  udp: true
+  tls: true
+  servername: aws21-d83b.ir-learn.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /Cpanel/Api/Logs/key=42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2
+    headers:
+      Host: aws21-d83b.ir-learn.com
+  cipher: auto
+- name: '[CA] 32-0xradikal | CA | 3E46加拿大 · 9b683e'
+  server: 66.154.101.91
+  port: 2083
+  type: vmess
+  uuid: e0b310f1-df35-4b2a-8953-0e49e661ecb8
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: false
+  network: tcp
+- name: '[CA] 32-0xradikal | CA | 4184A0 · 8a1504'
+  server: 178.93.212.25
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[CA] 32-0xradikal | CA | 4D1692 · 89ddb4'
+  server: 178.93.212.70
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[CA] 32-0xradikal | CA | 4FE55F · 52b71f'
+  server: 178.93.212.195
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 32-0xradikal | CA | 50DBDF · 5d37e1'
+  server: 178.93.212.214
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[CA] 32-0xradikal | CA | 5E738A · d63a0a'
+  server: 178.93.212.169
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[CA] 32-0xradikal | CA | 60FBE5 · 0abc78'
+  server: 178.93.212.124
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[CA] 32-0xradikal | CA | 66181D · 23c81a'
+  server: 178.93.212.106
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[CA] 32-0xradikal | CA | 72F581 · 537248'
+  server: 178.93.212.34
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[CA] 32-0xradikal | CA | 86D46A · 2497be'
+  server: 178.93.212.223
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[CA] 32-0xradikal | CA | 99008B · ffb7f7'
+  server: 178.93.212.52
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[CA] 32-0xradikal | CA | A217A0 · 7a455a'
+  server: 178.93.212.115
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[CA] 32-0xradikal | CA | B0999D · ccd376'
+  server: 178.93.212.188
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 32-0xradikal | CA | C40393 · 787c50'
+  server: 178.93.212.177
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 32-0xradikal | CA | C43加拿大1 · 583647'
+  server: 178.93.212.16
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[CA] 32-0xradikal | CA | C65989 · 65752c'
+  server: 178.93.212.51
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 32-0xradikal | CA | D227D5 · c0e403'
+  server: 178.93.212.196
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[CA] 32-0xradikal | CA | D36E1A · b282a8'
+  server: 178.93.212.79
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[CA] 32-0xradikal | CA | E12562 · a00cd1'
+  server: 178.93.212.133
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[CA] 32-0xradikal | CA | E15DC6 · 48820f'
+  server: 66.70.179.198
+  port: 2053
+  type: vless
+  uuid: ac456b61-b608-4975-bf35-b5ae9b006e3b
+  udp: true
+  tls: true
+  servername: www.google.com
+  reality-opts:
+    public-key: M4KMy1H25lBtgDaONRFg-p9bdDieF8a_8EruTljF5yU
+    short-id: d9706edfd06bbdd1
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[CA] 32-0xradikal | CA | E17E04 · a70ef6'
+  server: 51.79.85.185
+  port: 8118
+  type: ss
+  cipher: aes-256-gcm
+  password: cdBIDV42DCwnfIN
+  udp: true
+- name: '[CA] 32-0xradikal | CA | E36AA6 · ced70e'
+  server: 178.93.212.205
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[CA] 32-0xradikal | CA | EBA446 · 0d4d44'
+  server: 178.93.212.142
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[CA] 32-0xradikal | CA | F14EEC · d059c6'
+  server: 178.93.212.178
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[CA] 32-0xradikal | CA | F6A14E · 445528'
+  server: 178.93.212.97
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[CA] 32-0xradikal | CA | FF2F55 · 5054eb'
+  server: 155.94.135.176
+  port: 443
+  type: vless
+  uuid: 08c66d85-3958-48f7-9292-b09585e21774
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.blokker.nl
+  reality-opts:
+    public-key: tXT4qv4t7mKzWav_8e7eQdw9qhvoePARvGtvwDiiux4
+    short-id: 99b8d353e73e0b27
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[CA] 39-lanzm | 101 · b711e9'
+  server: 178.93.212.107
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 1035 · 313644'
+  server: 38.114.120.242
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 1041 · 812563'
+  server: 134.195.196.211
+  port: 18000
+  type: vmess
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  tls: false
+  skip-cert-verify: false
+  servername: /?telegram---planb_net---planb_net---planb_net---planb_net
+  udp: true
+  sni: /?telegram---planb_net---planb_net---planb_net---planb_net
+- name: '[CA] 39-lanzm | 1048 · f97d5b'
+  server: 178.93.212.80
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  udp: true
+- name: '[CA] 39-lanzm | 1066 · 3a7d58'
+  server: 134.195.196.211
+  port: 18000
+  type: vmess
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  tls: false
+  skip-cert-verify: false
+  servername: avgobeat.org
+  udp: true
+  sni: avgobeat.org
+- name: '[CA] 39-lanzm | 1159 · e347a5'
+  server: 23.162.200.198
+  port: 18000
+  type: vmess
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  tls: false
+  skip-cert-verify: false
+  servername: /?telegram---@pirozi_argap---@pirozi_argap---@pirozi_argap---@pirozi_argap
+  udp: true
+  sni: /?telegram---@pirozi_argap---@pirozi_argap---@pirozi_argap---@pirozi_argap
+- name: '[CA] 39-lanzm | 120 · 995016'
+  server: 178.93.212.134
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 1211 · f07226'
+  server: 134.195.196.211
+  port: 18000
+  type: vmess
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  tls: false
+  skip-cert-verify: false
+  servername: learn.healthcarejobshubenhancemedicalprofessionalskillstoday.com
+  udp: true
+  sni: learn.healthcarejobshubenhancemedicalprofessionalskillstoday.com
+- name: '[CA] 39-lanzm | 1242 · 8eacec'
+  server: 134.195.196.211
+  port: 18000
+  type: vmess
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  tls: false
+  skip-cert-verify: false
+  servername: '@proxyvpn11'
+  udp: true
+  sni: '@proxyvpn11'
+- name: '[CA] 39-lanzm | 1256 · 37301e'
+  server: 178.93.212.51
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 1304 · f7f12e'
+  server: 178.93.212.60
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 1312 · bec58f'
+  server: 23.162.200.198
+  port: 18000
+  type: vmess
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  tls: false
+  skip-cert-verify: false
+  servername: /?telegram---planb_net---planb_net---planb_net---planb_net
+  udp: true
+  sni: /?telegram---planb_net---planb_net---planb_net---planb_net
+- name: '[CA] 39-lanzm | 1313 · 9deff7'
+  server: 23.162.200.198
+  port: 18000
+  type: vmess
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  tls: false
+  skip-cert-verify: false
+  udp: true
+- name: '[CA] 39-lanzm | 136 · 2316b2'
+  server: 178.93.212.24
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 138 · f5c966'
+  server: 178.93.212.98
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 1392 · 158b3b'
+  server: 134.195.196.211
+  port: 18000
+  type: vmess
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  tls: false
+  skip-cert-verify: false
+  servername: guanwang.awsno.com
+  udp: true
+  sni: guanwang.awsno.com
+- name: '[CA] 39-lanzm | 143 · e60b2f'
+  server: 178.93.212.116
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 1437 · 8058ce'
+  server: 178.93.212.213
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 1449 · e2ecd8'
+  server: 178.93.212.114
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 146 · be33ef'
+  server: 134.195.196.211
+  port: 18000
+  type: vmess
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  tls: false
+  skip-cert-verify: false
+  servername: /?telegram---mehrosaboran
+  udp: true
+  sni: /?telegram---mehrosaboran
+- name: '[CA] 39-lanzm | 1487 · 905668'
+  server: 23.162.200.198
+  port: 18000
+  type: vmess
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  tls: false
+  skip-cert-verify: false
+  servername: guanwang.awsno.com
+  udp: true
+  sni: guanwang.awsno.com
+- name: '[CA] 39-lanzm | 1573 · 6cda28'
+  server: 23.162.200.198
+  port: 18000
+  type: vmess
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  tls: false
+  skip-cert-verify: false
+  servername: avgobeat.org
+  udp: true
+  sni: avgobeat.org
+- name: '[CA] 39-lanzm | 1578 · aa07cf'
+  server: 134.195.196.211
+  port: 18000
+  type: vmess
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  tls: false
+  skip-cert-verify: false
+  udp: true
+- name: '[CA] 39-lanzm | 1627 · 0191fb'
+  server: 134.195.196.211
+  port: 18000
+  type: vmess
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  tls: false
+  skip-cert-verify: false
+  servername: 134.195.196.211
+  udp: true
+  sni: 134.195.196.211
+- name: '[CA] 39-lanzm | 163 · c0a90f'
+  server: 178.93.212.168
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 1659 · 84dd29'
+  server: 178.93.212.215
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 168 · fb256e'
+  server: 178.93.212.231
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 1720 · 87363a'
+  server: 178.93.212.152
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 1765 · f36050'
+  server: 178.93.212.132
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 178 · 980302'
+  server: 178.93.212.78
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 179 · d31202'
+  server: 178.93.212.80
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 1798 · d0500c'
+  server: 178.93.212.42
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 189 · c658b0'
+  server: 178.93.212.62
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 1981 · dae387'
+  server: 178.93.212.204
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 2087 · eecab2'
+  server: 134.195.196.211
+  port: 18000
+  type: vmess
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  tls: false
+  skip-cert-verify: false
+  servername: courses.explorecreativejobsandenhanceyourcareerportfolio.com
+  udp: true
+  sni: courses.explorecreativejobsandenhanceyourcareerportfolio.com
+- name: '[CA] 39-lanzm | 209 · 856b7c'
+  server: 178.93.212.141
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 2112 · 9aa3f8'
+  server: 23.162.200.198
+  port: 18000
+  type: vmess
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  tls: false
+  skip-cert-verify: false
+  servername: learn.healthcarejobshubenhancemedicalprofessionalskillstoday.com
+  udp: true
+  sni: learn.healthcarejobshubenhancemedicalprofessionalskillstoday.com
+- name: '[CA] 39-lanzm | 2177 · cc89d6'
+  server: 178.93.212.150
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 2261 · 85d514'
+  server: 178.93.212.132
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  udp: true
+- name: '[CA] 39-lanzm | 246 · 5c9558'
+  server: 178.93.212.143
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 280 · e0b2f3'
+  server: 178.93.212.206
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 281 · 3be6bf'
+  server: 178.93.212.177
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 325 · 64db97'
+  server: 178.93.212.51
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  udp: true
+- name: '[CA] 39-lanzm | 355 · 3edd85'
+  server: 134.195.196.211
+  port: 18000
+  type: vmess
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  tls: false
+  skip-cert-verify: false
+  servername: '@VPNine1'
+  udp: true
+  sni: '@VPNine1'
+- name: '[CA] 39-lanzm | 358 · eb5a57'
+  server: 178.93.212.69
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 367 · 0e314a'
+  server: 178.93.212.6
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 368 · 194c1e'
+  server: 178.93.212.179
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 369 · 3c1a2e'
+  server: 178.93.212.170
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 401 · 107dd5'
+  server: 178.93.212.8
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 448 · 645d89'
+  server: 178.93.212.105
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 486 · 4e2b03'
+  server: 178.93.212.71
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 53 · 2702d9'
+  server: 178.93.212.96
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 555 · fd593e'
+  server: 178.93.212.233
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 58 · cf6149'
+  server: 178.93.212.222
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 617 · ed5d46'
+  server: 178.93.212.224
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 644 · 231a47'
+  server: 178.93.212.188
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 650 · f08801'
+  server: 178.93.212.116
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  udp: true
+- name: '[CA] 39-lanzm | 67 · 078d69'
+  server: 23.162.200.198
+  port: 18000
+  type: vmess
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  tls: false
+  skip-cert-verify: false
+  servername: 23.162.200.198
+  udp: true
+  sni: 23.162.200.198
+- name: '[CA] 39-lanzm | 682 · 6e582c'
+  server: 134.195.196.211
+  port: 18000
+  type: vmess
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  tls: false
+  skip-cert-verify: false
+  servername: /?telegram---safewebsbot
+  udp: true
+  sni: /?telegram---safewebsbot
+- name: '[CA] 39-lanzm | 709 · 009280'
+  server: 178.93.212.123
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 735 · 1dc532'
+  server: 178.93.212.197
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 738 · 917f59'
+  server: 178.93.212.161
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 770 · 17a03d'
+  server: 178.93.212.98
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  udp: true
+- name: '[CA] 39-lanzm | 773 · 101dee'
+  server: 178.93.212.125
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 783 · e579d7'
+  server: 178.93.212.195
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 807 · 6f74b0'
+  server: 178.93.212.33
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 85 · 275888'
+  server: 23.162.200.198
+  port: 18000
+  type: vmess
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  tls: false
+  skip-cert-verify: false
+  servername: /?telegram---npv_ir---npv_ir---npv_ir---npv_ir---npv_ir---npv_ir---npv_ir
+  udp: true
+  sni: /?telegram---npv_ir---npv_ir---npv_ir---npv_ir---npv_ir---npv_ir---npv_ir
+- name: '[CA] 39-lanzm | 931 · b07390'
+  server: 178.93.212.159
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 94 · 43c86f'
+  server: 178.93.212.186
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 969 · d0a201'
+  server: 178.93.212.89
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[CA] 39-lanzm | 977 · 1e6227'
+  server: 134.195.196.211
+  port: 18000
+  type: vmess
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  tls: false
+  skip-cert-verify: false
+  servername: /?telegram---evay_vpn---evay_vpn---evay_vpn---evay_vpn
+  udp: true
+  sni: /?telegram---evay_vpn---evay_vpn---evay_vpn---evay_vpn
+- name: '[CA] 39-lanzm | CA | 31AC44 · 38b360'
+  server: 209.200.246.148
+  port: 443
+  type: vless
+  uuid: ca52e2b6-fb9f-4dac-b6dc-49da9923f251
+  tls: true
+  udp: true
+  sni: www.cloudflare.com
+  servername: www.cloudflare.com
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  network: tcp
+  packet-encoding: xudp
+  reality-opts:
+    public-key: uTmb-ytXsx8p0fkBz7A76SHpWk7_oVutIA4LGTE8BQk
+    short-id: f98843107912e782
+  cipher: auto
+- name: '[CA] 05-looomix | CA-SS-903 · 06ec64'
   type: ss
   server: 51.79.49.116
   port: 8882
   cipher: aes-256-gcm
   password: kDWvXYZoTBcGkC4
   udp: true
-- name: '[CA] 10-komeiji6 | 加拿大 | 非代理·广播 | 01 · a43da7'
-  password: 0768f4c8-8aaa-4f69-aff7-dcc462b93320
-  port: 31161
-  server: bgp3.abyssvpn.com
-  skip-cert-verify: true
-  type: hysteria2
+- name: '[CA] 05-looomix | SS-501 · 1a881d'
+  type: ss
+  server: 198.100.154.175
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: 9dtksxhydjbjkg0w
+  udp: true
 - name: '[CA] 11-f0rc3run | CA · Montreal · Shadowsocks · | 116 · 06ec64'
   type: ss
   server: 51.79.49.116
@@ -2559,6 +4198,34 @@ proxies:
     path: /430a785b-5eaf-42a8-83c0-7f08aa42639a-vm
     headers:
       Host: proud-serves-broadband-covering.trycloudflare.com
+- name: '[CA] 12-nostalume | VLESS · clashnode · 0e60b6'
+  type: vless
+  server: 155.138.156.13
+  port: 8443
+  uuid: 75689fde-9424-4005-aece-5718bb202b8a
+  network: ws
+  tls: true
+  servername: lfk45ky1.zibayeman.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: lfk45ky1.zibayeman.com
+  cipher: auto
+- name: '[CA] 12-nostalume | VLESS · clashnode · 114e49'
+  type: vless
+  server: lfk45ky1.zibayeman.com
+  port: 8443
+  uuid: 75689fde-9424-4005-aece-5718bb202b8a
+  network: ws
+  tls: true
+  servername: lfk45ky1.zibayeman.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: lfk45ky1.zibayeman.com
+  cipher: auto
 - cipher: chacha20-ietf-poly1305
   password: ARgvGZywA+gacgGV26Bvmu05+wZmRW/j+AdU+Z8Bt44=
   port: 990
@@ -3008,61 +4675,24 @@ proxies:
     path: /
   name: '[CA] 17-anaer | 加拿大 | CAN #1 · f56ce6'
   cipher: auto
-- type: vless
-  name: '[CA] 23-sunmiao4458 | CA加拿大丨 (14) · 4d9dde'
-  server: 104.21.70.21
-  port: 8080
-  uuid: a8b1d666-d3ba-4b17-90c4-ba7514c74f78
-  udp: true
-  tls: false
-  servername: xstack.mahanfixe.workers.dev
-  sni: xstack.mahanfixe.workers.dev
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /xiron
-    headers:
-      Host: xstack.mahanfixe.workers.dev
-  cipher: auto
-- name: '[CA] 24-share-daily | CA-HTTP-01 · 060e6f'
-  type: http
-  server: 181.215.52.40
-  port: 443
-  udp: true
-  tls: true
-  skip-cert-verify: true
-- name: '[CA] 24-share-daily | CA-HTTP-02 · cc1ea0'
-  type: http
-  server: 181.215.52.40
-  port: 9443
-  udp: true
-  tls: true
-  skip-cert-verify: true
-- name: '[CA] 24-share-daily | CA-HTTP-03 · cc1ea0'
-  type: http
-  server: 181.215.52.40
-  port: 9443
-  udp: true
-  tls: true
-  skip-cert-verify: true
-- name: '[CA] 24-share-daily | CA-HTTP-04 · fd817e'
-  type: http
-  server: 181.215.52.11
-  port: 9443
-  udp: true
-  tls: true
-  skip-cert-verify: true
-- name: '[CA] 24-share-daily | CA-HTTP-05 · b7de89'
+- name: '[CA] 24-share-daily | CA-HTTP-04 · b7de89'
   type: http
   server: 181.215.52.11
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[CA] 24-share-daily | CA-HTTP-06 · 3a3228'
+- name: '[CA] 24-share-daily | CA-HTTP-05 · 3a3228'
   type: http
   server: 181.215.52.6
   port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[CA] 24-share-daily | CA-HTTP-06 · 6d5567'
+  type: http
+  server: 181.215.52.101
+  port: 9443
   udp: true
   tls: true
   skip-cert-verify: true
@@ -3073,72 +4703,86 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[CA] 24-share-daily | CA-HTTP-08 · fd817e'
-  type: http
-  server: 181.215.52.11
-  port: 9443
-  udp: true
-  tls: true
-  skip-cert-verify: true
-- name: '[CA] 24-share-daily | CA-HTTP-09 · 6d5567'
+- name: '[CA] 24-share-daily | CA-HTTP-08 · d12015'
   type: http
   server: 181.215.52.101
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[CA] 24-share-daily | CA-HTTP-09 · 3a3228'
+  type: http
+  server: 181.215.52.6
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[CA] 24-share-daily | CA-HTTP-12 · cc1ea0'
+  type: http
+  server: 181.215.52.40
   port: 9443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[CA] 24-share-daily | CA-HTTP-10 · 4330b2'
+- name: '[CA] 24-share-daily | CA-HTTP-13 · cc1ea0'
+  type: http
+  server: 181.215.52.40
+  port: 9443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[CA] 24-share-daily | CA-HTTP-14 · 4330b2'
   type: http
   server: 181.215.52.16
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[CA] 24-share-daily | CA-HTTP-11 · c02ed2'
+- name: '[CA] 24-share-daily | CA-HTTP-15 · fd817e'
+  type: http
+  server: 181.215.52.11
+  port: 9443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[CA] 24-share-daily | CA-HTTP-16 · c02ed2'
   type: http
   server: 181.215.52.6
   port: 9443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[CA] 24-share-daily | CA-HTTP-12 · d12015'
-  type: http
-  server: 181.215.52.101
-  port: 443
-  udp: true
-  tls: true
-  skip-cert-verify: true
-- name: '[CA] 24-share-daily | CA-HTTP-13 · 4330b2'
+- name: '[CA] 24-share-daily | CA-HTTP-18 · 4330b2'
   type: http
   server: 181.215.52.16
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[CA] 24-share-daily | CA-HTTP-14 · 6d5567'
-  type: http
-  server: 181.215.52.101
-  port: 9443
-  udp: true
-  tls: true
-  skip-cert-verify: true
-- name: '[CA] 24-share-daily | CA-HTTP-15 · b7de89'
+- name: '[CA] 24-share-daily | CA-HTTP-21 · b7de89'
   type: http
   server: 181.215.52.11
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[CA] 24-share-daily | CA-HTTP-16 · 3a3228'
+- name: '[CA] 24-share-daily | CA-HTTP-22 · c02ed2'
   type: http
   server: 181.215.52.6
+  port: 9443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[CA] 24-share-daily | CA-HTTP-23 · 0a4adb'
+  type: http
+  server: 23.169.224.34
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[CA] 24-share-daily | CA-HTTP-17 · c02ed2'
+- name: '[CA] 24-share-daily | CA-HTTP-24 · fd817e'
   type: http
-  server: 181.215.52.6
+  server: 181.215.52.11
   port: 9443
   udp: true
   tls: true
@@ -3149,472 +4793,32 @@ proxies:
   port: 443
   server: 35.182.226.121
   type: ss
-- name: '[CA] 31-ghafas | 10 · 5e3381'
-  type: vless
-  server: 188.114.97.6
-  port: 443
-  uuid: 26168a04-a91c-48fc-b8d0-3ba5a4e719c4
-  network: ws
-  tls: true
-  ws-opts:
-    path: /vl/17NBgz64AfwQ4Dd6qdNR?ed=2560
-    headers:
-      Host: 2yijonkovdic86iq5ebnd1moqqf.yyuz0mhr4awg8vw-wwycuu4.workers.dev
-  servername: 2yijonkovdic86iq5ebnd1moqqf.yyuz0mhr4awg8vw-wwycuu4.workers.dev
-  alpn:
-  - http/1.1
-  cipher: auto
-- name: '[CA] 31-ghafas | 11 · 12890e'
-  type: vless
-  server: 151.101.2.219
-  port: 80
-  uuid: cabbfe13-038b-4dbb-9c45-5079c829abfa
-  network: ws
-  tls: false
-  ws-opts:
-    path: /
-    headers:
-      Host: max-gb1.global.ssl.fastly.net
-  cipher: auto
-- name: '[CA] 31-ghafas | 15 · b13adc'
-  type: vmess
-  server: 188.114.96.145
-  port: 80
-  uuid: 43dcdce1-3cea-4193-bc8d-90b92071d779
-  alterId: '0'
-  cipher: auto
-  tls: false
-  network: ws
-  ws-opts:
-    path: /?BIA_TELEGRAM@AZARBAYJAB1_AZARBAYJAB1_AZARBAYJAB1_AZARBAYJAB1
-    headers:
-      Host: tr1-smart.adelping.com
-- name: '[CA] 31-ghafas | 16 · 92a457'
-  type: vmess
-  server: 188.114.96.2
-  port: 443
-  uuid: 80be2deb-3b27-4775-9bd1-7f2a2b9c261b
-  alterId: '0'
-  cipher: auto
-  tls: true
-  network: ws
-  ws-opts:
-    path: /truth
-    headers:
-      Host: www.windowsmsidownloads.com
-- name: '[CA] 31-ghafas | 17 · 1988a1'
-  type: vmess
-  server: 198.41.203.5
-  port: 443
-  uuid: 4612618c-24cd-4379-9924-cfdf3d61fa5a
-  alterId: '0'
-  cipher: auto
-  tls: true
-  network: ws
-  ws-opts:
-    path: /IYKLD53M
-  servername: opfr1.v2rayfree1.xyz
-- name: '[CA] 31-ghafas | 18 · 784710'
-  type: vmess
-  server: 188.114.96.1
-  port: 443
-  uuid: 80be2deb-3b27-4775-9bd1-7f2a2b9c261b
-  alterId: '0'
-  cipher: auto
-  tls: true
-  network: ws
-  ws-opts:
-    path: /truth
-    headers:
-      Host: www.windowsmsidownloads.com
-  servername: www.windowsmsidownloads.com
-- name: '[CA] 31-ghafas | 19 · d1b960'
-  type: vmess
-  server: saas.sin.fan
-  port: 80
-  uuid: 08d8a02f-115b-484b-8055-14983e4add13
-  alterId: '0'
-  cipher: auto
-  tls: false
-  network: ws
-  ws-opts:
-    path: 08d8a02f-115b-484b-8055-14983e4add13-vm
-    headers:
-      Host: cf5.634193.xyz
-- name: '[CA] 31-ghafas | 20 · bba27a'
-  type: vmess
-  server: 188.114.97.1
-  port: 443
-  uuid: ba1116e2-8c2f-4e3d-8e50-c954360cf970
-  alterId: '0'
-  cipher: auto
-  tls: true
-  network: ws
-  ws-opts:
-    path: /truth
-    headers:
-      Host: www.windowssearchtools.com
-  servername: www.windowssearchtools.com
-- name: '[CA] 31-ghafas | 21 · 043eb5'
-  type: vmess
-  server: 198.41.203.6
-  port: 443
-  uuid: 2b214122-1906-428a-bbb7-a039cbb7cd5c
-  alterId: '0'
-  cipher: auto
-  tls: true
-  network: ws
-  ws-opts:
-    path: /9JZFDTKE
-    headers:
-      Host: fr1.trump2023.org
-- name: '[CA] 31-ghafas | 22 · 0b312e'
-  type: vmess
-  server: 162.159.36.103
-  port: 2095
-  uuid: 417d27fb-cb93-3bd8-9bf7-71cd91319821
-  alterId: '0'
-  cipher: auto
-  tls: false
-  network: ws
-  ws-opts:
-    path: /hgcefomn
-- name: '[CA] 31-ghafas | 24 · 2eebea'
-  type: trojan
-  server: 188.114.98.0
-  port: 443
-  password: humanity
-  sni: www.creationlong.org
-  udp: true
-  network: ws
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.creationlong.org
-- name: '[CA] 31-ghafas | 25 · 3db26f'
-  type: trojan
-  server: 2606:4700:4408::ac40:9bd1
-  port: 443
-  password: SvCfTrojanbcdd0a945ddc
-  sni: proxy.csctvawtfagent.com
-  udp: true
-  network: ws
-  ws-opts:
-    path: /trojan-cf
-    headers:
-      Host: proxy.csctvawtfagent.com
-  client-fingerprint: chrome
-- name: '[CA] 31-ghafas | 26 · f964e4'
-  type: trojan
-  server: 188.114.97.6
-  port: 443
-  password: mitivpn
-  sni: mitivpn.sddde.ssddl.globddal.fassdtdly.cow.mitivpn.site
-  udp: true
-  network: ws
-  ws-opts:
-    path: https://chatgpt.com
-  client-fingerprint: chrome
-- name: '[CA] 31-ghafas | 27 · 404997'
-  type: trojan
-  server: 216.152.147.79
-  port: 443
-  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
-  sni: blog.connectingpeoplewithgreatjobs.com
-  udp: true
-- name: '[CA] 31-ghafas | 28 · 27b78c'
-  type: trojan
-  server: 188.114.96.7
-  port: 443
-  password: Telegram_healer_config
-  sni: 188.114.96.7
-  udp: true
-- name: '[CA] 31-ghafas | 29 · c067eb'
-  type: trojan
-  server: 188.114.96.1
-  port: 2083
-  password: nzrc4ma4087c1ukr
-  sni: dl2.rahetejarat.com
-  udp: true
-  client-fingerprint: chrome
-- name: '[CA] 31-ghafas | 30 · 482311'
-  type: trojan
-  server: 188.114.96.5
-  port: 2083
-  password: nzrc4ma4087c1ukr
-  sni: dl2.rahetejarat.com
-  udp: true
-  client-fingerprint: chrome
-- name: '[CA] 31-ghafas | 31 · 5777b0'
-  type: trojan
-  server: 162.159.1.37
-  port: 443
-  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
-  sni: ChAnNeL-tElEgRaM.sUrFBoArDv2rAy-221.WoRkErS.DeV
-  udp: true
-  network: ws
-  ws-opts:
-    path: /sherasheba.com/6b777a91
-    headers:
-      Host: ChAnNeL-tElEgRaM.sUrFBoArDv2rAy-221.WoRkErS.DeV
-  client-fingerprint: chrome
-- name: '[CA] 31-ghafas | 32 · b49034'
-  type: trojan
-  server: 188.114.96.3
-  port: 443
-  password: Telegram_healer_config
-  sni: 188.114.96.3
-  udp: true
-- name: '[CA] 31-ghafas | 33 · 5b8fa6'
-  type: trojan
-  server: 188.114.96.4
-  port: 2083
-  password: nzrc4ma4087c1ukr
-  sni: dl2.rahetejarat.com
-  udp: true
-  client-fingerprint: chrome
-- name: '[CA] 31-ghafas | 34 · f550d5'
-  type: trojan
-  server: 162.159.1.105
-  port: 443
-  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
-  sni: ChAnNeL-tElEgRaM.sUrFBoArDv2rAy-221.WoRkErS.DeV
-  udp: true
-  network: ws
-  ws-opts:
-    path: /sherasheba.com/6b777a91
-    headers:
-      Host: ChAnNeL-tElEgRaM.sUrFBoArDv2rAy-221.WoRkErS.DeV
-  client-fingerprint: chrome
-- name: '[CA] 31-ghafas | 35 · e668bf'
-  type: trojan
-  server: 162.159.1.30
-  port: 443
-  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
-  sni: ChAnNeL-tElEgRaM.sUrFBoArDv2rAy-221.WoRkErS.DeV
-  udp: true
-  network: ws
-  ws-opts:
-    path: /sherasheba.com/6b777a91
-    headers:
-      Host: ChAnNeL-tElEgRaM.sUrFBoArDv2rAy-221.WoRkErS.DeV
-  client-fingerprint: chrome
-- name: '[CA] 31-ghafas | 36 · f03782'
-  type: trojan
-  server: 162.159.1.94
-  port: 443
-  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
-  sni: ChAnNeL-tElEgRaM.sUrFBoArDv2rAy-221.WoRkErS.DeV
-  udp: true
-  network: ws
-  ws-opts:
-    path: /sherasheba.com/6b777a91
-    headers:
-      Host: ChAnNeL-tElEgRaM.sUrFBoArDv2rAy-221.WoRkErS.DeV
-  client-fingerprint: chrome
-- name: '[CA] 31-ghafas | 37 · aaa18e'
-  type: trojan
-  server: 162.159.1.39
-  port: 443
-  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
-  sni: ChAnNeL-tElEgRaM.sUrFBoArDv2rAy-221.WoRkErS.DeV
-  udp: true
-  network: ws
-  ws-opts:
-    path: /sherasheba.com/6b777a91
-    headers:
-      Host: ChAnNeL-tElEgRaM.sUrFBoArDv2rAy-221.WoRkErS.DeV
-  client-fingerprint: chrome
-- name: '[CA] 31-ghafas | 38 · 451d17'
-  type: trojan
-  server: 162.159.1.49
-  port: 443
-  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
-  sni: ChAnNeL-tElEgRaM.sUrFBoArDv2rAy-221.WoRkErS.DeV
-  udp: true
-  network: ws
-  ws-opts:
-    path: /sherasheba.com/6b777a91
-    headers:
-      Host: ChAnNeL-tElEgRaM.sUrFBoArDv2rAy-221.WoRkErS.DeV
-  client-fingerprint: chrome
-- name: '[CA] 31-ghafas | 39 · ad204a'
-  type: trojan
-  server: 108.162.194.134
-  port: 443
-  password: humanity
-  sni: www.pleadcourt.org
-  udp: true
-  network: ws
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.pleadcourt.org
-- name: '[CA] 31-ghafas | 40 · 4f15e5'
-  type: trojan
-  server: 51.222.86.136
-  port: 443
-  password: 5a9b6170-3b8d-11ee-ac67-1239d0255272
-  sni: linkirani.ir
-  udp: true
-- name: '[CA] 31-ghafas | 41 · 17574a'
-  type: trojan
-  server: 188.114.97.3
-  port: 443
-  password: Telegram_healer_config
-  sni: 188.114.97.3
-  udp: true
-- name: '[CA] 31-ghafas | 42 · 48b3ec'
-  type: trojan
-  server: 188.114.97.7
-  port: 443
-  password: humanity
-  sni: www.ignitelimit.com
-  udp: true
-  network: ws
-  ws-opts:
-    path: /assignment
-- name: '[CA] 31-ghafas | 43 · 1e72c2'
-  type: trojan
-  server: 198.41.223.96
-  port: 443
-  password: humanity
-  sni: 198.41.223.96
-  udp: true
-- name: '[CA] 31-ghafas | 44 · 7fcc9b'
-  type: trojan
-  server: 188.114.97.5
-  port: 443
-  password: humanity
-  sni: www.pleadcourt.org
-  udp: true
-  network: ws
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.pleadcourt.org
-  client-fingerprint: unsafe
-- name: '[CA] 31-ghafas | 48 · 1a881d'
+- name: '[CA] 31-ghafas | 1021 · 15009b'
   type: ss
-  server: 198.100.154.175
-  port: 8080
+  server: 108.181.118.10
+  port: 8388
   cipher: chacha20-ietf-poly1305
-  password: 9dtksxhydjbjkg0w
+  password: G5p6ww4o67HB
   udp: true
-- name: '[CA] 31-ghafas | 49 · 6875d8'
+- name: '[CA] 31-ghafas | 1340 · 6875d8'
   type: hysteria2
   server: ptserv.accuratenetworkchecker.ir
   port: 36896
   password: AstroVPN_official
   sni: lms22.gelzaro.ir
-- name: '[CA] 31-ghafas | 50 · cca207'
+- name: '[CA] 31-ghafas | 1342 · cca207'
   type: hysteria2
   server: vpn-ca-002.fastervpn.world
   port: 443
   password: qQe1z5kU8kN6SlKnDt9Ru3Qp
   skip-cert-verify: true
-- name: '[CA] 31-ghafas | 51 · 7dbd92'
+- name: '[CA] 31-ghafas | 1469 · 7dbd92'
   type: socks5
   server: disp.oxylabs.io
   port: 8001
   username: dXNlci1kaXNwXzdiZmNlMWU1OkVseXNpYTIwMDA5PQ
   password: ''
-- name: '[CA] 31-ghafas | 加拿大 · 2ece39'
-  type: vless
-  server: 173.245.49.24
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  ws-opts:
-    path: '%2F'
-    headers:
-      Host: xx.jimobenpao.com
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  cipher: auto
-- name: '[CA] 31-ghafas | 加拿大 · 4bc87b'
-  type: vless
-  server: 188.114.97.171
-  port: 443
-  uuid: 35323594-9ee2-4f06-ae14-3148b6950621
-  network: ws
-  tls: true
-  ws-opts:
-    path: /
-    headers:
-      Host: ooao14004.74gwenneth.workers.dev
-  servername: ooao14004.74gwenneth.workers.dev
-  cipher: auto
-- name: '[CA] 31-ghafas | 加拿大 · 82055b'
-  type: vless
-  server: 188.114.97.6
-  port: 2096
-  uuid: e9fb98e3-28bd-4ee4-962f-195c4f6354a0
-  network: grpc
-  tls: true
-  grpc-opts:
-    grpc-service-name: parstoday.com.iribnews.ir.donya-e-eqtesad.com.alef.ir.donya-e-eqtesad.com.iribnews.ir.farsnews.ir
-  servername: eARlY-maTErIAl37F06AQWD6.SaMsUNGovENS.iR
-  cipher: auto
-- name: '[CA] 31-ghafas | 加拿大 · 930a2f'
-  type: vless
-  server: 2606:4700:4408::ac40:9bd1
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-  servername: xx.jimobenpao.com
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  cipher: auto
-- name: '[CA] 31-ghafas | 加拿大 · 9c2ecc'
-  type: vless
-  server: 188.114.97.6
-  port: 2095
-  uuid: 371dd7e4-c3ff-42de-aebc-0ab3bc62fb2d
-  network: ws
-  tls: false
-  ws-opts:
-    path: /?ed=2048
-    headers:
-      Host: daRk-CHOICEzJa8lf7vEO.SPORTLANd.cOmPany.
-  cipher: auto
-- name: '[CA] 31-ghafas | 加拿大 · c6dd4c'
-  type: vless
-  server: 188.114.98.0
-  port: 443
-  uuid: 70756c73-0000-4000-8000-650000000000
-  network: ws
-  tls: true
-  ws-opts:
-    path: /pulse
-    headers:
-      Host: parsa-panel-u48we.wotic15356.workers.dev
-  servername: parsa-panel-u48we.wotic15356.workers.dev
-  alpn:
-  - http/1.1
-  client-fingerprint: unsafe
-  cipher: auto
-- name: '[CA] 31-ghafas | 加拿大 · e45fd2'
-  type: vless
-  server: 66.70.179.198
-  port: 2053
-  uuid: 54e63e71-e69e-4955-ad51-20b8dcb23587
-  network: tcp
-  tls: true
-  servername: www.google.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: M4KMy1H25lBtgDaONRFg-p9bdDieF8a_8EruTljF5yU
-    short-id: d9706edfd06bbdd1
-  cipher: auto
-- name: '[CA] 31-ghafas | 加拿大 · f5d8a4'
+- name: '[CA] 31-ghafas | 24 · f5d8a4'
   type: vless
   server: aws48-a255.ir-learn.com
   port: 443
@@ -3628,218 +4832,59 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   cipher: auto
-- name: '[CA] 31-ghafas | 加拿大 · fc2f6b'
+- name: '[CA] 31-ghafas | 47 · e45fd2'
   type: vless
-  server: 188.114.97.6
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-  servername: site.check-looks.space
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  cipher: auto
-- name: '[CA] 32-0xradikal | CA | 2C8A0F · d3f08b'
-  server: 31.59.156.106
-  port: 443
-  type: vless
-  uuid: 9acefc01-f649-42f8-a09e-9d62414f140b
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: ymkipbwgft.blog-forme.ru
-  reality-opts:
-    public-key: b15pb55AsGFYbBMo_XIiMj0fLSTJ5q6uqEKIJrJPtSU
-    short-id: 444728f30f5a36b2
-  client-fingerprint: firefox
-  network: tcp
-  cipher: auto
-- name: '[CA] 32-0xradikal | CA | 4A1D09 · 276363'
-  server: 201.24.206.6
+  server: 66.70.179.198
   port: 2053
-  type: vless
-  uuid: 517f7ccd-1324-4215-b358-4c2a413c6878
-  udp: true
+  uuid: 54e63e71-e69e-4955-ad51-20b8dcb23587
+  network: tcp
   tls: true
-  servername: ca-adapt.static-s3.org
+  servername: www.google.com
+  client-fingerprint: chrome
   reality-opts:
-    public-key: _uKpv8xGKKbFWcW_oX6FZRTmIX2oFg8lXIGNvb_64kQ
-    short-id: 1b0934b03f828bba
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /api
-    host: ca-adapt.static-s3.org
-    mode: auto
+    public-key: M4KMy1H25lBtgDaONRFg-p9bdDieF8a_8EruTljF5yU
+    short-id: d9706edfd06bbdd1
   cipher: auto
-- name: '[CA] 32-0xradikal | CA | 4E97E6 · d4099e'
-  server: 16.54.172.77
+- name: '[CA] 31-ghafas | 555 · 404997'
+  type: trojan
+  server: 216.152.147.79
   port: 443
-  type: vless
-  uuid: e1332474-ccd2-4d25-a847-a9f5a8ee9b15
+  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
+  sni: blog.connectingpeoplewithgreatjobs.com
   udp: true
-  tls: true
-  servername: aws30-0e86.ir-learn.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /Cpanel/Api/Logs/key=0vfolshpw45gh4kzp3y6ptrtvy6bbc8lpt7u1ougrib4t6iu7psrl2qv5kmvfa62
-    headers:
-      Host: aws30-0e86.ir-learn.com
-  cipher: auto
-- name: '[CA] 32-0xradikal | CA | 91F095 · 6f3a7a'
-  server: 15.175.80.35
+- name: '[CA] 31-ghafas | 646 · 4f15e5'
+  type: trojan
+  server: 51.222.86.136
   port: 443
-  type: vless
-  uuid: 7ef2cdb8-c2c2-48d3-aa4a-614eb0b02d72
+  password: 5a9b6170-3b8d-11ee-ac67-1239d0255272
+  sni: linkirani.ir
   udp: true
-  tls: true
-  servername: aws75-bc96.ir-learn.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /Cpanel/Api/Logs/key=foex3y6v75h90k6t2m7swvtgs29gu2ujk7vyr18sj26qj3oyx1vb8qyx58bw9yu6
-    headers:
-      Host: aws75-bc96.ir-learn.com
-  cipher: auto
-- name: '[CA] 32-0xradikal | CA | 97035D · 1434dc'
-  server: 16.54.198.13
-  port: 443
-  type: vless
-  uuid: 96ef3729-5154-4be4-a050-92e7f1d7088e
-  udp: true
-  tls: true
-  servername: aws48-a255.ir-learn.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /Cpanel/Api/Logs/key=r8324wmvfdr2r5jzl5sd0dhxwu19h6dlpdw3xztiay6crnxjsblm2wo6bhhryulu
-    headers:
-      Host: aws48-a255.ir-learn.com
-  cipher: auto
-- name: '[CA] 32-0xradikal | CA | BEBFBB · 06ec64'
-  server: 51.79.49.116
-  port: 8882
+- name: '[CA] 31-ghafas | 851 · 6f48d0'
   type: ss
-  cipher: aes-256-gcm
-  password: kDWvXYZoTBcGkC4
+  server: 54.39.96.233
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: 2cvhpvdg4x7mvbps
   udp: true
-- name: '[CA] 32-0xradikal | CA | C8A8F0 · 5b8453'
-  server: 201.24.206.5
-  port: 2053
-  type: vless
-  uuid: 517f7ccd-1324-4215-b358-4c2a413c6878
-  udp: true
-  tls: true
-  servername: ca-adapt.static-s3.org
-  reality-opts:
-    public-key: Abu3F12PPEaHlEV7-ZZGARI-cknZSs8_liuJYm2lWgU
-    short-id: 16121153649aff69
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /api
-    host: ca-adapt.static-s3.org
-    mode: auto
+- name: '[CA] 32-0xradikal | CA | 874860 · f09e52'
+  server: 134.195.196.211
+  port: 18000
+  type: vmess
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
   cipher: auto
-- name: '[CA] 32-0xradikal | CA | D956DC · 114e49'
-  server: lfk45ky1.zibayeman.com
-  port: 8443
-  type: vless
-  uuid: 75689fde-9424-4005-aece-5718bb202b8a
   udp: true
-  tls: true
-  servername: lfk45ky1.zibayeman.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: lfk45ky1.zibayeman.com
-  cipher: auto
-- name: '[CA] 32-0xradikal | CA | F97A64 · 8e07c1'
-  server: 16.52.223.57
-  port: 443
-  type: vless
-  uuid: 117a1ac9-67ed-4857-afe0-b71e36df2e1c
-  udp: true
-  tls: true
-  servername: aws12-4383.ir-learn.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /Cpanel/Api/Logs/key=sw7wa5hd23h6tpdg5zyyjhz29te2p1kubcufs7bati9w26sxmad21onibouzqu39
-    headers:
-      Host: aws12-4383.ir-learn.com
-  cipher: auto
-- name: '[CA] 32-0xradikal | CA | 加拿大 CA 加拿大113F · 6862d5'
-  server: 170.168.18.112
-  port: 8455
-  type: vless
-  uuid: 517f7ccd-1324-4215-b358-4c2a413c6878
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: ca-adapt.static-s3.org
-  reality-opts:
-    public-key: Abu3F12PPEaHlEV7-ZZGARI-cknZSs8_liuJYm2lWgU
-    short-id: 16121153649aff69
-  client-fingerprint: firefox
+  tls: false
+  servername: 134.195.196.211
   network: tcp
+- name: '[CA] 32-0xradikal | CA | F9CAF7 · 5535b5'
+  server: 23.162.200.198
+  port: 18000
+  type: vmess
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
   cipher: auto
-- name: '[CA] 39-lanzm | CA | 31AC44 · 180eef'
-  server: 209.200.246.148
-  port: 443
-  type: vless
-  uuid: ca52e2b6-fb9f-4dac-b6dc-49da9923f251
-  tls: true
   udp: true
-  sni: www.cloudflare.com
-  servername: www.cloudflare.com
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
+  tls: false
+  servername: guanwang.awsno.com
   network: tcp
-  packet-encoding: xudp
-  reality-opts:
-    public-key: uTmb-ytXsx8p0fkBz7A76SHpWk7_oVutIA4LGTE8BQk
-    short-id: f98843107912e782
-  cipher: auto
-- name: '[CA] 39-lanzm | CA | 4A1D09 · 7160dc'
-  server: 201.24.206.6
-  port: 2053
-  type: vless
-  uuid: 517f7ccd-1324-4215-b358-4c2a413c6878
-  tls: true
-  udp: true
-  sni: ca-adapt.static-s3.org
-  servername: ca-adapt.static-s3.org
-  client-fingerprint: firefox
-  network: xhttp
-  ws-opts:
-    path: /api
-  reality-opts:
-    public-key: _uKpv8xGKKbFWcW_oX6FZRTmIX2oFg8lXIGNvb_64kQ
-    short-id: 1b0934b03f828bba
-  cipher: auto
-- name: '[CA] 39-lanzm | CA | C8A8F0 · 6d80f1'
-  server: 201.24.206.5
-  port: 2053
-  type: vless
-  uuid: 517f7ccd-1324-4215-b358-4c2a413c6878
-  tls: true
-  udp: true
-  sni: ca-adapt.static-s3.org
-  servername: ca-adapt.static-s3.org
-  client-fingerprint: firefox
-  network: xhttp
-  ws-opts:
-    path: /api
-  reality-opts:
-    public-key: Abu3F12PPEaHlEV7-ZZGARI-cknZSs8_liuJYm2lWgU
-    short-id: 16121153649aff69
-  cipher: auto

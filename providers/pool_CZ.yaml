@@ -1,4 +1,24 @@
 proxies:
+- name: '[CZ] 07-passionsu-su | [roosterkid] [ ] vless · af6a0a'
+  type: vless
+  server: arubcheck2.footballfantasyforum.com
+  port: 8443
+  uuid: 01446051-b2fc-4f3d-a85c-7c211e6d5da9
+  encryption: none
+  tls: true
+  servername: arubcheck2.footballfantasyforum.com
+  skip-cert-verify: true
+  cipher: auto
+- name: '[CZ] 29-hdyou | vless-CZ-1... · af6a0a'
+  type: vless
+  server: arubcheck2.footballfantasyforum.com
+  port: 8443
+  uuid: 01446051-b2fc-4f3d-a85c-7c211e6d5da9
+  udp: true
+  tls: true
+  servername: arubcheck2.footballfantasyforum.com
+  skip-cert-verify: true
+  cipher: auto
 - name: '[CZ] 32-0xradikal | CZ | 9178E7 · 82573f'
   server: 91.146.124.16
   port: 52014
@@ -11,6 +31,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
   client-fingerprint: chrome
   network: tcp
   cipher: auto
@@ -36,120 +57,158 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[CZ] 29-hdyou | 捷克 | CZE · af6a0a'
+- name: '[CZ] 31-ghafas | 45 · adf6e9'
   type: vless
   server: arubcheck2.footballfantasyforum.com
   port: 8443
   uuid: 01446051-b2fc-4f3d-a85c-7c211e6d5da9
-  udp: true
+  network: tcp
   tls: true
   servername: arubcheck2.footballfantasyforum.com
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[CZ] 32-0xradikal | CZ | 43EEC0 · cc5380'
+  server: 91.146.124.8
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CZ] 24-share-daily | CZ-HTTP-03 · 7361d8'
+  type: http
+  server: 185.216.35.130
+  port: 443
+  udp: true
+  tls: true
   skip-cert-verify: true
-  cipher: auto
-- alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  name: '[CZ] 07-passionsu-su | 捷克 | CZE · adf6e9'
+  password: None
+- client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  name: '[CZ] 07-passionsu-su | C hos[ ] · 1f0cf1'
   network: tcp
-  port: 8443
-  server: arubcheck2.footballfantasyforum.com
-  servername: arubcheck2.footballfantasyforum.com
+  port: 443
+  reality-opts:
+    public-key: AYWmPXv5wk39DJWgeWDYrgcDRahsirUaLmyVYGS_qTY
+    short-id: 2c15383bd35ced09
+  server: 46.28.70.173
+  servername: www.ubuntu.com
+  skip-cert-verify: true
   tls: true
   type: vless
-  udp: true
-  uuid: 01446051-b2fc-4f3d-a85c-7c211e6d5da9
+  uuid: 2a32bb23-ba3c-4c61-a6ae-0a13bea2e347
   cipher: auto
-- name: '[CZ] 10-komeiji6 | 捷克 | 非代理·原生 | 01 · adf6e9'
-  server: arubcheck2.footballfantasyforum.com
-  port: 8443
-  type: vless
-  uuid: 01446051-b2fc-4f3d-a85c-7c211e6d5da9
-  tls: true
-  alpn:
-  - h2
-  - http/1.1
-  servername: arubcheck2.footballfantasyforum.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-  cipher: auto
-- name: '[CZ] 13-snakem982 | 捷克 | CZE · adf6e9'
-  server: arubcheck2.footballfantasyforum.com
-  port: 8443
-  type: vless
-  uuid: 01446051-b2fc-4f3d-a85c-7c211e6d5da9
-  tls: true
-  alpn:
-  - h2
-  - http/1.1
-  servername: arubcheck2.footballfantasyforum.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-  cipher: auto
-- alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  name: '[CZ] 14-peasoft | 捷克 | CZE · adf6e9'
-  network: tcp
-  port: 8443
-  server: arubcheck2.footballfantasyforum.com
-  servername: arubcheck2.footballfantasyforum.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 01446051-b2fc-4f3d-a85c-7c211e6d5da9
-  cipher: auto
-- alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  name: '[CZ] 30-yy1588133 | 捷克 | CZE · adf6e9'
-  network: tcp
-  port: 8443
-  server: arubcheck2.footballfantasyforum.com
-  servername: arubcheck2.footballfantasyforum.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 01446051-b2fc-4f3d-a85c-7c211e6d5da9
-  cipher: auto
-- name: '[CZ] 32-0xradikal | CZ | 069004 · e8bf3c'
-  server: arubcheck2.footballfantasyforum.com
-  port: 8443
-  type: vless
-  uuid: 01446051-b2fc-4f3d-a85c-7c211e6d5da9
-  udp: true
-  tls: true
-  servername: arubcheck2.footballfantasyforum.com
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
-- name: '[CZ] 24-share-daily | CZ-VLESS-01 · f852c9'
-  type: vless
-  server: arubcheck2.footballfantasyforum.com
-  port: 8443
-  udp: true
-  uuid: 01446051-b2fc-4f3d-a85c-7c211e6d5da9
-  network: tcp
-  tls: true
-  servername: arubcheck2.footballfantasyforum.com
-  client-fingerprint: chrome
-  host: arubcheck2.footballfantasyforum.com
-  cipher: auto
-- name: '[CZ] 07-passionsu-su | CZ_1 · a76e45'
+- name: '[CZ] 07-passionsu-su | D hos[ ] · 899f43'
+  password: ''
   port: 443
   server: 185.216.35.66
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
-- name: '[CZ] 07-passionsu-su | CZ_2 · c556c1'
+  username: ''
+- name: '[CZ] 12-nostalume | VLESS · shaoyouvip · a0e302'
+  type: vless
+  server: 130.49.11.4
+  port: 8443
+  reality-opts:
+    public-key: skXBkyphBIt0TWVM0R5U3U-8UG0cuW00ONkaQpJ-OxU
+    short-id: ''
+  uuid: b9f79ce7-4e4e-9cb2-9e91-b72fbc347f7c
+  client-fingerprint: firefox
+  grpc-opts:
+    grpc-service-name: TunService
+  network: grpc
+  tls: true
+  udp: true
+  xudp: true
+  packet-encoding: xudp
+  servername: download.nvidia.com
+  cipher: auto
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  name: '[CZ] 14-peasoft | vless-CZ-1... · 5b7513'
+  port: 8443
+  server: arubcheck2.footballfantasyforum.com
+  servername: arubcheck2.footballfantasyforum.com
+  tls: true
+  type: vless
+  uuid: 01446051-b2fc-4f3d-a85c-7c211e6d5da9
+  cipher: auto
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  name: '[CZ] 16-ermaozi | vless-CZ-1... · 5b7513'
+  port: 8443
+  server: arubcheck2.footballfantasyforum.com
+  servername: arubcheck2.footballfantasyforum.com
+  tls: true
+  type: vless
+  uuid: 01446051-b2fc-4f3d-a85c-7c211e6d5da9
+  cipher: auto
+- client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  name: '[CZ] 30-yy1588133 | C hos[ ] · 1f0cf1'
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: AYWmPXv5wk39DJWgeWDYrgcDRahsirUaLmyVYGS_qTY
+    short-id: 2c15383bd35ced09
+  server: 46.28.70.173
+  servername: www.ubuntu.com
+  skip-cert-verify: true
+  tls: true
+  type: vless
+  uuid: 2a32bb23-ba3c-4c61-a6ae-0a13bea2e347
+  cipher: auto
+- name: '[CZ] 30-yy1588133 | D hos[ ] · 899f43'
+  password: ''
+  port: 443
+  server: 185.216.35.66
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: ''
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  name: '[CZ] 30-yy1588133 | vless-CZ-1... · 5b7513'
+  port: 8443
+  server: arubcheck2.footballfantasyforum.com
+  servername: arubcheck2.footballfantasyforum.com
+  tls: true
+  type: vless
+  uuid: 01446051-b2fc-4f3d-a85c-7c211e6d5da9
+  cipher: auto
+- name: '[CZ] 31-ghafas | 221 · 84198f'
+  type: vless
+  server: 81.2.237.88
+  port: 8443
+  uuid: 01446051-b2fc-4f3d-a85c-7c211e6d5da9
+  network: tcp
+  tls: true
+  servername: arubcheck2.footballfantasyforum.com
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[CZ] 07-passionsu-su | [ermaozi] CZ_2 · c556c1'
   password: None
   port: 9443
   server: 152.233.16.174
@@ -157,6 +216,22 @@ proxies:
   tls: true
   type: http
   udp: true
+- type: vless
+  name: '[CZ] 10-komeiji6 | 捷克 | 非代理·广播 | 01 · a53266'
+  server: 46.28.70.173
+  port: 443
+  uuid: 2a32bb23-ba3c-4c61-a6ae-0a13bea2e347
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.ubuntu.com
+  sni: www.ubuntu.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: AYWmPXv5wk39DJWgeWDYrgcDRahsirUaLmyVYGS_qTY
+    short-id: 2c15383bd35ced09
+  cipher: auto
 - name: '[CZ] 14-peasoft | CZ_1 · a76e45'
   port: 443
   server: 185.216.35.66
@@ -164,10 +239,9 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[CZ] 14-peasoft | CZ_2 · c556c1'
-  password: None
-  port: 9443
-  server: 152.233.16.174
+- name: '[CZ] 16-ermaozi | CZ_1 · a76e45'
+  port: 443
+  server: 185.216.35.66
   skip-cert-verify: true
   tls: true
   type: http
@@ -309,7 +383,58 @@ proxies:
       Host: aicoo6du.com
     path: /ws
   name: '[CZ] 17-anaer | 捷克 012 · 86a088'
-- name: '[CZ] 30-yy1588133 | C hos[ ] · c556c1'
+- name: '[CZ] 20-kooker | CZ_1 · a76e45'
+  port: 443
+  server: 185.216.35.66
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: '[CZ] 24-share-daily | CZ-HTTP-01 · a76e45'
+  type: http
+  server: 185.216.35.66
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[CZ] 24-share-daily | CZ-HTTP-02 · 194e23'
+  type: http
+  server: 185.216.35.130
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[CZ] 24-share-daily | CZ-HTTP-04 · a76e45'
+  type: http
+  server: 185.216.35.66
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[CZ] 24-share-daily | CZ-HTTP-05 · c556c1'
+  type: http
+  server: 152.233.16.174
+  port: 9443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  password: None
+- server: 46.28.70.173
+  port: 443
+  type: vless
+  uuid: 2a32bb23-ba3c-4c61-a6ae-0a13bea2e347
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.ubuntu.com
+  reality-opts:
+    public-key: AYWmPXv5wk39DJWgeWDYrgcDRahsirUaLmyVYGS_qTY
+    short-id: 2c15383bd35ced09
+  client-fingerprint: chrome
+  network: tcp
+  name: '[CZ] 28-hoooou | 捷克01 | 机房 | 纯净度100.0% · eed5c1'
+  cipher: auto
+- name: '[CZ] 30-yy1588133 | CZ_2 · c556c1'
   password: None
   port: 9443
   server: 152.233.16.174
@@ -317,99 +442,10 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[CZ] 30-yy1588133 | D hos[ ] · a76e45'
-  port: 443
-  server: 185.216.35.66
-  skip-cert-verify: true
-  tls: true
-  type: http
+- name: '[CZ] 31-ghafas | 818 · 41b3f3'
+  type: ss
+  server: 194.87.233.93
+  port: 46190
+  cipher: chacha20-ietf-poly1305
+  password: 2Ef8X21WALqK7H6N8A78j5WYtzZ999PP8rF8DaLsb5LLyDLQpf5dGVAjdA3mj1wudigKXTt5heYU9jmaBbfxXBJJAqhPHkxe
   udp: true
-- name: '[CZ] 31-ghafas | 捷克 · 0ef334'
-  type: vless
-  server: 46.8.113.72
-  port: 25812
-  uuid: 1e8ba274-ed2a-4374-bab9-e0f4372af9a7
-  network: grpc
-  tls: true
-  grpc-opts:
-    grpc-service-name: jetcz23b433908d6
-  servername: jetv.jetstoreapp.ru
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: fZ44FiFINtaDHbv2gyj2WE_SgVQh4Y8hjpxQZxq2rxI
-    short-id: cef9befe30aa0fce
-  cipher: auto
-- name: '[CZ] 32-0xradikal | CZ | 2451A9 · 3a228b'
-  server: 212.102.38.25
-  port: 443
-  type: vless
-  uuid: b34a52cb-cd52-49a8-9362-b8e97c151d49
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: udemy.com
-  reality-opts:
-    public-key: 23cb4W9THzBKsrECsLh-A_FcKZfkAtUONoDze8-GnQE
-    short-id: e90360ec7cc61b20
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
-- type: vless
-  name: '[CZ] 36-yugezhang27 | 捷克_youtube@资源分享师_107 · cba421'
-  server: 87.232.116.187
-  port: 443
-  uuid: 645710cd-317d-420b-bb07-db6620cc65d0
-  udp: true
-  tls: true
-  servername: cobalt-spark.cdn.cachefleet.com
-  sni: cobalt-spark.cdn.cachefleet.com
-  skip-cert-verify: false
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 67h2o3erm0t9imsj
-  cipher: auto
-- type: vless
-  name: '[CZ] 36-yugezhang27 | 捷克_youtube@资源分享师_160 · a53266'
-  server: 46.28.70.173
-  port: 443
-  uuid: 2a32bb23-ba3c-4c61-a6ae-0a13bea2e347
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: www.ubuntu.com
-  sni: www.ubuntu.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: AYWmPXv5wk39DJWgeWDYrgcDRahsirUaLmyVYGS_qTY
-    short-id: 2c15383bd35ced09
-  cipher: auto
-- type: vless
-  name: '[CZ] 36-yugezhang27 | 捷克_youtube@资源分享师_176 · 0c4e0c'
-  server: arubcheck2.footballfantasyforum.com
-  port: 8443
-  uuid: 01446051-b2fc-4f3d-a85c-7c211e6d5da9
-  udp: true
-  tls: true
-  servername: arubcheck2.footballfantasyforum.com
-  sni: arubcheck2.footballfantasyforum.com
-  skip-cert-verify: false
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  cipher: auto
-- type: vless
-  name: '[CZ] 36-yugezhang27 | 捷克_youtube@资源分享师_37 · f86950'
-  server: 87.232.116.50
-  port: 443
-  uuid: 645710cd-317d-420b-bb07-db6620cc65d0
-  udp: true
-  tls: true
-  servername: 7sc8q8kwlv0z9d5h.cdn.cachefleet.com
-  sni: 7sc8q8kwlv0z9d5h.cdn.cachefleet.com
-  skip-cert-verify: false
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 67h2o3erm0t9imsj
-  cipher: auto

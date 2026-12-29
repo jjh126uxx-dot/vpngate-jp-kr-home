@@ -1,4 +1,25 @@
 proxies:
+- name: '[NO] 03-nodesradar | Norway 02 · fa12b6'
+  type: ss
+  server: 217.79.117.20
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[NO] 11-f0rc3run | NO · Oslo · Shadowsocks · | 584 · fa12b6'
+  type: ss
+  server: 217.79.117.20
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[NO] 39-lanzm | 886 · fa12b6'
+  server: 217.79.117.20
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 - name: '[NO] 11-f0rc3run | NO · Oslo · Vmess · | 815 · 01d09a'
   type: vmess
   server: 84.75.165.17
@@ -9,18 +30,47 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[NO] 39-lanzm | 挪威_speednode_0002 · c6e684'
-  server: 84.75.165.26
+- alterId: '0'
+  cipher: auto
+  network: tcp
   port: 1270
+  server: 217.79.117.20
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  name: '[NO] 17-anaer | 挪威 088 · 03deed'
+- name: '[NO] 38-billow001 | 挪威 079 · 03deed'
+  type: vmess
+  network: tcp
+  server: 217.79.117.20
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: '0'
+  cipher: auto
+- name: '[NO] 32-0xradikal | NO | DF0536 · 2eaa91'
+  server: 84.75.165.24
+  port: 11371
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
-  tls: true
-  skip-cert-verify: false
-  servername: xmfhlpy.com
   udp: true
-  sni: xmfhlpy.com
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[NO] 11-f0rc3run | NO · Oslo · Vmess · | 796 · dc0ccf'
+  type: vmess
+  server: 84.75.165.24
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
 - name: '[NO] 32-0xradikal | NO | 挪威770C · 0a1ad2'
   server: 84.75.165.17
   port: 1270
@@ -72,16 +122,6 @@ proxies:
   tls: true
   alterId: '0'
   cipher: auto
-- name: '[NO] 11-f0rc3run | NO · Oslo · Vmess · | 803 · 8a9184'
-  type: vmess
-  server: 84.75.165.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
 - name: '[NO] 11-f0rc3run | NO · Oslo · Vmess · | 798 · 0c52bc'
   type: vmess
   server: 82.40.51.6
@@ -92,24 +132,9 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[NO] 32-0xradikal | NO | 70CB42 · 312d13'
-  server: 82.40.51.16
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: random
-  network: tcp
-  cipher: auto
-- name: '[NO] 11-f0rc3run | NO · Oslo · Vmess · | 796 · dc0ccf'
+- name: '[NO] 11-f0rc3run | NO · Oslo · Vmess · | 803 · 8a9184'
   type: vmess
-  server: 84.75.165.24
+  server: 84.75.165.6
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
@@ -128,37 +153,3 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- alterId: '0'
-  cipher: auto
-  network: tcp
-  port: 1270
-  server: 217.79.117.20
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  name: '[NO] 17-anaer | 挪威 088 · 03deed'
-- name: '[NO] 38-billow001 | 挪威 079 · 03deed'
-  type: vmess
-  network: tcp
-  server: 217.79.117.20
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: '0'
-  cipher: auto
-- name: '[NO] 03-nodesradar | Norway 02 · fa12b6'
-  type: ss
-  server: 217.79.117.20
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[NO] 11-f0rc3run | NO · Oslo · Shadowsocks · | 584 · fa12b6'
-  type: ss
-  server: 217.79.117.20
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true

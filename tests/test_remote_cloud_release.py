@@ -67,6 +67,52 @@ class RemoteCloudReleaseTests(unittest.TestCase):
         self.assertEqual({n["name"] for n in reconstructed["proxy-providers"]["pool_top"]["payload"]},
                          {n["name"] for n in full["proxy-providers"]["pool_top"]["payload"]})
 
+    def test_unowned_manual_provider_has_complete_disabled_health_contract(self):
+        full = sample_release()
+        full["proxies"].append({
+            "name": "🌐 unclassified manual", "type": "ss", "server": "192.0.2.88",
+            "port": 443, "cipher": "aes-128-gcm", "password": "manual",
+        })
+        shell, payloads = remote.remote_provider_documents(full)
+        rest = shell["proxy-providers"][remote.REST_PROVIDER]
+        self.assertEqual(rest["health-check"], {
+            "enable": False, "url": "https://cp.cloudflare.com/generate_204",
+            "expected-status": "204", "interval": 0, "timeout": 5000, "lazy": False,
+        })
+        self.assertEqual(payloads[remote.REST_PROVIDER]["proxies"][0]["name"], "🌐 unclassified manual")
+        remote.validate_remote_cloud_layout(shell, payloads)
+        reconstructed = remote.shell_with_provider_payloads(shell, payloads)
+        def stable_rows(cc, ip, rtt):
+            now = __import__("time").time()
+            observations = {
+                url: {"alive": True, "country": cc, "exit_ip": ip, "rtt_ms": rtt, "checked_at": now}
+                for url in ("http://ip-api.com/json/", "https://api.ip.sb/geoip")
+            }
+            return advance_stability(
+                evidence_row(observations, now - 120, "test"),
+                evidence_row(observations, now, "test"),
+            )
+        evidence_nodes = [
+            node for node in full["proxies"]
+            if node["name"] != "🌐 unclassified manual"
+        ]
+        rows = {
+            base.node_key(bca.clean_base_node(node)): stable_rows(
+                "JP" if node["name"].startswith("[JP] ") else "SG",
+                f"198.51.100.{index}", 10 + index,
+            )
+            for index, node in enumerate(evidence_nodes, start=1)
+        }
+        source_full = dict(full)
+        source_full["proxies"] = [
+            node for node in full["proxies"]
+            if node["name"] != "🌐 unclassified manual"
+        ]
+        report = nnl.audit_cloud_yaml(
+            reconstructed, [({"key": "test"}, source_full, "test")], audit_rows=rows,
+        )
+        self.assertTrue(report["ok"])
+
     def test_provider_round_trip_preserves_password_and_node_dict(self):
         full = sample_release()
         node = full["proxies"][0]
@@ -133,6 +179,7 @@ class RemoteCloudReleaseTests(unittest.TestCase):
 
         full = sample_release()
         shell, payloads = remote.remote_provider_documents(full)
+        shell.pop("auto-health-refresh-contract", None)
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "cloud-aggregate.yaml"
             path.write_text(yaml.safe_dump(shell, allow_unicode=True), encoding="utf-8")
@@ -145,6 +192,24 @@ class RemoteCloudReleaseTests(unittest.TestCase):
         self.assertEqual(restored, {
             node["name"]: bca.clean_base_node(node) for node in full["proxies"]
         })
+
+    def test_health_generation_marker_avoids_legacy_remote_probe_overlay(self):
+        import tempfile
+        from unittest.mock import patch
+
+        full = sample_release()
+        shell, payloads = remote.remote_provider_documents(full)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "cloud-aggregate.yaml"
+            path.write_text(yaml.safe_dump(shell, allow_unicode=True), encoding="utf-8")
+            previous_path = Path(bca.__file__).resolve().parent.parent / "cloud-aggregate.yaml"
+            with patch.object(remote, "load_remote_provider_documents") as loader, \
+                    patch.object(Path, "exists", autospec=True) as exists, \
+                    patch.object(Path, "read_text", autospec=True, return_value=path.read_text(encoding="utf-8")):
+                exists.side_effect = lambda path_obj: path_obj == previous_path
+                restored = bca.root_live_nodes()
+        loader.assert_not_called()
+        self.assertEqual(restored, {})
 
 
 if __name__ == "__main__":

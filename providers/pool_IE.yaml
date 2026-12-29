@@ -1,7 +1,38 @@
 proxies:
+- name: '[IE] 38-billow001 | IE | D34406 · 0db82b'
+  type: vmess
+  server: 151.245.149.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
 - name: '[IE] 38-billow001 | IE | 6802F0 · 572b16'
   type: vmess
   server: 149.34.243.244
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- name: '[IE] 32-0xradikal | IE | 4DD814 · 361567'
+  server: 151.245.149.8
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[IE] 38-billow001 | IE | B08EAD · 502e37'
+  type: vmess
+  server: 151.245.149.17
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
@@ -21,30 +52,10 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[IE] 32-0xradikal | IE | 4DD814 · 361567'
-  server: 151.245.149.8
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[IE] 38-billow001 | IE | D34406 · 0db82b'
-  type: vmess
-  server: 151.245.149.15
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
 - name: '[IE] 32-0xradikal | IE | 68B0D5 · fcc678'
   server: 149.33.28.231
   port: 443
@@ -57,20 +68,141 @@ proxies:
   reality-opts:
     public-key: eySQ9gQm-PivYVMlgvYkU46HSN4wBIGlbaEjh9RI9TU
     short-id: 6a6680c01e3f601a
+    support-x25519mlkem768: true
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[IE] 38-billow001 | IE | B08EAD · 502e37'
+- name: '[IE] 24-share-daily | IE-HTTP-03 · e40ae7'
+  type: http
+  server: 149.88.96.1
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[IE] 24-share-daily | IE-HTTP-04 · e40ae7'
+  type: http
+  server: 149.88.96.1
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[IE] 38-billow001 | 爱尔兰 063 · 83b5db'
   type: vmess
+  network: tcp
+  server: 151.245.149.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: '0'
+  cipher: auto
+- name: '[IE] 32-0xradikal | IE | 931A6A · a469ba'
   server: 151.245.149.17
   port: 1270
+  type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
+  udp: true
   tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[IE] 32-0xradikal | IE | 37F7A3 · 62c4ac'
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[IE] 26-awesome-vpn | Ireland/Dublin [爱尔兰:Pawdroid/Free-servers] · 0f86db'
+  type: ss
+  server: 52.31.255.135
+  port: 443
+  password: N1nfdDhh6qR5gkgv/z+AB0rU2t3zkKDM2vSWQ2kK4aU=
+  cipher: 2022-blake3-chacha20-poly1305
+  udp: true
+- name: '[IE] 26-awesome-vpn | Ireland/Dublin [爱尔兰:SoliSpirit/v2ray-confi · 120a5b'
+  type: ss
+  server: 3.250.129.76
+  port: 443
+  password: WpKc4SE5TBuat1T8P+CXXyU9a8hDii+6LzyvoSt1x4M=
+  cipher: 2022-blake3-chacha20-poly1305
+  udp: true
+- name: '[IE] 26-awesome-vpn | Ireland/Dublin [爱尔兰:SoliSpirit/v2ray-confi · 4bdcb4'
+  type: ss
+  server: 34.243.27.88
+  port: 443
+  password: b30VZLo90J6k5yvdNrJEWuMEWLx7BieBt304aI9mTyo=
+  cipher: 2022-blake3-chacha20-poly1305
+  udp: true
+- name: '[IE] 26-awesome-vpn | Ireland/Dublin [爱尔兰:SoliSpirit/v2ray-confi · cb75c2'
+  type: ss
+  server: 54.76.32.111
+  port: 443
+  password: KtRD2LIwyIZlklcLECcDOoyyI7fD5yhjMfwjyBa7WRo=
+  cipher: 2022-blake3-chacha20-poly1305
+  udp: true
+- name: '[IE] 26-awesome-vpn | Ireland/Dublin [爱尔兰:barry-far/V2ray-config · a7d811'
+  type: ss
+  server: 34.241.106.94
+  port: 443
+  password: X3BKGcxUgHYKThDsyocjD2kSDROVnl2/RH69/uzLH58=
+  cipher: 2022-blake3-chacha20-poly1305
+  udp: true
+- name: '[IE] 30-yy1588133 | IE-146.70.48.53-0432 · f8c795'
+  server: 146.70.48.53
+  port: 50168
+  type: ss
+  cipher: aes-256-gcm
+  password: WCuz7yrfZSCQQXSNrtGPz2HT
+- name: '[IE] 30-yy1588133 | vless-IE-1... · 8a8195'
+  port: 443
+  server: 52.210.159.34
+  tls: false
+  type: vless
+  uuid: 9dd9257b-60a9-4f6d-82e8-a24674aa1f86
+  ws-opts:
+    path: /Cpanel/Api/Logs/key=s6878jcbfkaf2q39dlkwta071mrl6pbbxw5hb2oaq6h7g804vabf3w64ztw4y8vg
+  cipher: auto
+- name: '[IE] 31-ghafas | 206 · 0bcc46'
+  type: vless
+  server: 63.33.112.153
+  port: 443
+  uuid: 3ef6bee2-dfba-4f2f-8248-885178ac17e4
+  network: ws
+  tls: true
+  ws-opts:
+    path: /Cpanel/Api/Logs/key=5kap2udvc1mknx3k3idr8b2qftfu9tt4yf34tfjwj1ywglwzftk3r3yotu1sstbv
+  servername: aws95-03d6.ir-learn.com
+  cipher: auto
+- name: '[IE] 31-ghafas | 258 · 6214ec'
+  type: vless
+  server: aws32-6220.ir-learn.com
+  port: 443
+  uuid: b2c1eb5d-8c0e-4fbe-8949-d45e86a096a4
+  network: ws
+  tls: true
+  ws-opts:
+    path: /Cpanel/Api/Logs/key=qstd2vqyg3ew8fkjtcpvdgsz7l7ssxcygfom0hc9czrke0f0t5j1w45tr9a56rol
+  servername: aws32-6220.ir-learn.com
+  alpn:
+  - http/1.1
+  cipher: auto
+- name: '[IE] 31-ghafas | 75 · 4fc91d'
+  type: vless
+  server: aws23-5f99.ir-learn.com
+  port: 443
+  uuid: 8ebb90ec-bc3e-4a67-b230-040cb9fd2229
+  network: ws
+  tls: true
+  ws-opts:
+    path: /Cpanel/Api/Logs/key=zeycbuposcufu3uki6vctw6uicg7idwpngkik274sbbbs2jbrfsxp5mg3kp4txzu
+  servername: aws23-5f99.ir-learn.com
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[IE] 31-ghafas | 870 · 16fa91'
+  type: ss
+  server: 34.245.63.105
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: pdcY5xUeRbF7hKHtjqZFLrSrT6gNauY3th5y2xL2jIo=
+  udp: true
+- name: '[IE] 32-0xradikal | IE | 22046B · af4222'
   server: 151.245.149.16
   port: 52014
   type: vless
@@ -82,27 +214,44 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: random
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[IE] 14-peasoft | vless-IE-1... · 7444de'
+- name: '[IE] 32-0xradikal | IE | F04332 · e28d26'
+  server: 34.255.236.200
   port: 443
-  server: aws32-6220.ir-learn.com
-  tls: false
   type: vless
-  uuid: b2c1eb5d-8c0e-4fbe-8949-d45e86a096a4
+  uuid: 8ebb90ec-bc3e-4a67-b230-040cb9fd2229
+  udp: true
+  tls: true
+  servername: aws23-5f99.ir-learn.com
+  client-fingerprint: chrome
+  network: ws
   ws-opts:
-    path: /Cpanel/Api/Logs/key=qstd2vqyg3ew8fkjtcpvdgsz7l7ssxcygfom0hc9czrke0f0t5j1w45tr9a56rol
+    path: /Cpanel/Api/Logs/key=zeycbuposcufu3uki6vctw6uicg7idwpngkik274sbbbs2jbrfsxp5mg3kp4txzu
+    headers:
+      Host: aws23-5f99.ir-learn.com
   cipher: auto
-- name: '[IE] 16-ermaozi | vless-IE-1... · 7444de'
-  port: 443
-  server: aws32-6220.ir-learn.com
-  tls: false
-  type: vless
-  uuid: b2c1eb5d-8c0e-4fbe-8949-d45e86a096a4
-  ws-opts:
-    path: /Cpanel/Api/Logs/key=qstd2vqyg3ew8fkjtcpvdgsz7l7ssxcygfom0hc9czrke0f0t5j1w45tr9a56rol
+- name: '[IE] 39-lanzm | 1708 · 858fd5'
+  server: 151.245.149.17
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
   cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
+- name: '[IE] 39-lanzm | 809 · 90180a'
+  server: 151.245.149.9
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 - encryption: none
   network: tcp
   packet-encoding: xudp
@@ -154,21 +303,21 @@ proxies:
   uuid: 91ae0ee9-8e0e-40fa-a641-8521d822ebfc
   name: '[IE] 17-anaer | 爱尔兰 005 · 503ec7'
   cipher: auto
-- name: '[IE] 26-awesome-vpn | Ireland/Dublin [爱尔兰:SoliSpirit/v2ray-confi · 2b413f'
-  type: ss
-  server: 54.247.204.119
+- name: '[IE] 24-share-daily | IE-HTTP-01 · 7e65ff'
+  type: http
+  server: 149.88.96.12
   port: 443
-  password: HD5Ymi7yE8XPpG1WXEEyZyy/jLCQeVdwpNfCWbKN7rU=
-  cipher: 2022-blake3-chacha20-poly1305
   udp: true
-- name: '[IE] 26-awesome-vpn | Ireland/Dublin [爱尔兰] · e9d51d'
-  type: ss
-  server: 3.252.124.215
+  tls: true
+  skip-cert-verify: true
+- name: '[IE] 24-share-daily | IE-HTTP-02 · 7e65ff'
+  type: http
+  server: 149.88.96.12
   port: 443
-  password: a032LgNyaZc3DlJDZDVI3a8E91kS8M815CYFv1Z+lJM=
-  cipher: 2022-blake3-chacha20-poly1305
   udp: true
-- name: '[IE] 30-yy1588133 | vless-IE-1... · 7444de'
+  tls: true
+  skip-cert-verify: true
+- name: '[IE] 30-yy1588133 | vless-IE-1... #1 · 7444de'
   port: 443
   server: aws32-6220.ir-learn.com
   tls: false
@@ -177,161 +326,28 @@ proxies:
   ws-opts:
     path: /Cpanel/Api/Logs/key=qstd2vqyg3ew8fkjtcpvdgsz7l7ssxcygfom0hc9czrke0f0t5j1w45tr9a56rol
   cipher: auto
-- name: '[IE] 31-ghafas | 10 · d072f9'
-  type: ss
-  server: 54.195.167.96
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: v97Hz5ediHp2BrJcq5Vknn10Xw6w/Lz/q7xQ3+/mCj8=
-  udp: true
-- name: '[IE] 31-ghafas | 11 · 20a1f6'
-  type: ss
-  server: 34.244.181.74
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: vVa973vgk9WS+wcjL7DujT0DBtTelUl6hUJLjX3Noe8=
-  udp: true
-- name: '[IE] 31-ghafas | 12 · 2d2325'
-  type: ss
-  server: 34.250.4.112
-  port: 443
-  cipher: aes-256-cfb
-  password: amazonskr05
-  udp: true
-- name: '[IE] 31-ghafas | 13 · bb0c2a'
-  type: ss
-  server: 108.130.109.144
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: x1WCLDGbNF+B51OKTuk3f3QXMUrMp3egH/0RIhX95Po=
-  udp: true
-- name: '[IE] 31-ghafas | 14 · 326d92'
-  type: ss
-  server: 52.210.202.126
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: CeLsZTwU9g3o5OHYInnajirtuKbr63ZW0bmBVscHn6g=
-  udp: true
-- name: '[IE] 31-ghafas | 15 · 70a497'
-  type: ss
-  server: 3.253.38.129
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 66oGOgf8zxDKsARlppaE0UkSane1gZBdd8CsLIZtzdg=
-  udp: true
-- name: '[IE] 31-ghafas | 16 · 3786af'
-  type: ss
-  server: 34.242.86.74
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: y9RqGlm3DxwvmFxl+wmbCcCkxdN6gnFU7RNd02+u3rs=
-  udp: true
-- name: '[IE] 31-ghafas | 17 · e45a78'
-  type: ss
-  server: 108.132.9.181
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: yRGJhwkMAih3lc4UqrPrEx5tLx6FGGHRXyvQy3Vc+PM=
-  udp: true
-- name: '[IE] 31-ghafas | 18 · 7bd958'
-  type: ss
-  server: 54.154.83.249
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 3kh4/J3OM5B0V03ZIW0j930uHcP5HwXLrJgtc0YhW5Y=
-  udp: true
-- name: '[IE] 31-ghafas | 19 · f548f8'
-  type: ss
-  server: 34.246.183.234
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: d78ZZDzoD3lHQzMloZE54HJ1l/No4tW7X3takohthhM=
-  udp: true
-- name: '[IE] 31-ghafas | 20 · 89137d'
-  type: ss
-  server: 176.34.158.52
-  port: 443
-  cipher: aes-256-cfb
-  password: amazonskr05
-  udp: true
-- name: '[IE] 31-ghafas | 21 · c79da3'
-  type: ss
-  server: 34.244.105.146
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: hzzRrUZ0gLRoVNgAJnDqrf4cV6mYHJWNkQv7Uq1+r4k=
-  udp: true
-- name: '[IE] 31-ghafas | 23 · 28c651'
-  type: ss
-  server: 3.250.223.202
-  port: 443
-  cipher: aes-256-cfb
-  password: amazonskr05
-  udp: true
-- name: '[IE] 31-ghafas | 24 · 767cb7'
-  type: ss
-  server: 3.249.244.164
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: qWcVh+s610eCMD7YNTnWDRVdJKebSRBDVGgEicu7uZM=
-  udp: true
-- name: '[IE] 31-ghafas | 25 · 8b7671'
+- name: '[IE] 31-ghafas | 1023 · 8b7671'
   type: ss
   server: 34.244.10.23
   port: 443
   cipher: 2022-blake3-chacha20-poly1305
   password: pG9V1fBa4IXE8JUWINXOhl+uNu1iWmos6aZTNaKBY7g=
   udp: true
-- name: '[IE] 31-ghafas | 26 · 8c348e'
+- name: '[IE] 31-ghafas | 1025 · 89137d'
   type: ss
-  server: 108.130.99.113
+  server: 176.34.158.52
   port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: I93wFuJExzHqGU4ITlMnP2hBDGdPKfbySEzIc8bW2qY=
+  cipher: aes-256-cfb
+  password: amazonskr05
   udp: true
-- name: '[IE] 31-ghafas | 爱尔兰 · 1f383d'
-  type: vless
-  server: aws14-9484.ir-learn.com
-  port: 443
-  uuid: 50a6b5fc-c9f5-47f3-a419-d5f130afc5d9
-  network: ws
-  tls: true
-  ws-opts:
-    path: /Cpanel/Api/Logs/key=y9vfh21uzkfvkfxtlfcss1mluazir9oayifp75107obquqkjrtf9zgz3m4h97dji
-  servername: aws14-9484.ir-learn.com
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  cipher: auto
-- name: '[IE] 31-ghafas | 爱尔兰 · 24d1df'
+- name: '[IE] 31-ghafas | 1050 · 28c651'
   type: ss
-  server: 34.240.116.173
+  server: 3.250.223.202
   port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: rHj7jjvR9W20WRbKwzi2Bv0mk7yk2Dsj07lmCUIGM6M=
+  cipher: aes-256-cfb
+  password: amazonskr05
   udp: true
-- name: '[IE] 31-ghafas | 爱尔兰 · 53c66d'
-  type: ss
-  server: 34.254.181.47
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: hybBW4Fw1GRThdekWTD3aPrrgno41Ivj6k+cjQTy8aA=
-  udp: true
-- name: '[IE] 31-ghafas | 爱尔兰 · 66284e'
-  type: vless
-  server: aws32-6220.ir-learn.com
-  port: 443
-  uuid: b2c1eb5d-8c0e-4fbe-8949-d45e86a096a4
-  network: ws
-  tls: true
-  ws-opts:
-    path: /Cpanel/Api/Logs/key=qstd2vqyg3ew8fkjtcpvdgsz7l7ssxcygfom0hc9czrke0f0t5j1w45tr9a56rol
-  servername: aws32-6220.ir-learn.com
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  cipher: auto
-- name: '[IE] 31-ghafas | 爱尔兰 · 685766'
+- name: '[IE] 31-ghafas | 180 · 685766'
   type: vless
   server: aws50-3e74.ir-learn.com
   port: 443
@@ -345,7 +361,7 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   cipher: auto
-- name: '[IE] 31-ghafas | 爱尔兰 · a796b0'
+- name: '[IE] 31-ghafas | 235 · a796b0'
   type: vless
   server: 52.210.159.34
   port: 443
@@ -359,77 +375,31 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   cipher: auto
-- name: '[IE] 31-ghafas | 爱尔兰 · bc5a1d'
+- name: '[IE] 31-ghafas | 816 · 53c66d'
   type: ss
-  server: 108.129.170.145
+  server: 34.254.181.47
   port: 443
   cipher: 2022-blake3-chacha20-poly1305
-  password: wZz7goSzOWaLvfTMtXcfkCmsXpRJA60yl6Reo8UzKMo=
+  password: hybBW4Fw1GRThdekWTD3aPrrgno41Ivj6k+cjQTy8aA=
   udp: true
-- name: '[IE] 31-ghafas | 爱尔兰 · d74a71'
+- name: '[IE] 31-ghafas | 820 · d576b3'
   type: ss
-  server: 108.130.104.205
+  server: 34.245.4.98
   port: 443
   cipher: 2022-blake3-chacha20-poly1305
-  password: ufONg4qs89aj76HMnmuSy80e6dtvpQl0SRpSAClRbig=
+  password: eYVaRH8KR/s2bDqLmIaXu4M90/yeGpVBI4Q/zFGOvsg=
   udp: true
-- name: '[IE] 32-0xradikal | IE | 6F1298 · eb9e85'
-  server: aws32-6220.ir-learn.com
+- name: '[IE] 31-ghafas | 869 · 6d8d80'
+  type: ss
+  server: 52.215.204.80
   port: 443
-  type: vless
-  uuid: b2c1eb5d-8c0e-4fbe-8949-d45e86a096a4
+  cipher: 2022-blake3-chacha20-poly1305
+  password: QZ3CXqhkg4R9gPFkT/NRXEJOBR3UgF9y/o0ZYZH3ul0=
   udp: true
-  tls: true
-  servername: aws32-6220.ir-learn.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /Cpanel/Api/Logs/key=qstd2vqyg3ew8fkjtcpvdgsz7l7ssxcygfom0hc9czrke0f0t5j1w45tr9a56rol
-    headers:
-      Host: aws32-6220.ir-learn.com
-  cipher: auto
-- name: '[IE] 32-0xradikal | IE | 8D5DDE · fd8599'
-  server: 52.210.159.34
+- name: '[IE] 31-ghafas | 871 · 2d2325'
+  type: ss
+  server: 34.250.4.112
   port: 443
-  type: vless
-  uuid: 9dd9257b-60a9-4f6d-82e8-a24674aa1f86
+  cipher: aes-256-cfb
+  password: amazonskr05
   udp: true
-  tls: true
-  servername: aws77-6ead.ir-learn.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /Cpanel/Api/Logs/key=s6878jcbfkaf2q39dlkwta071mrl6pbbxw5hb2oaq6h7g804vabf3w64ztw4y8vg
-    headers:
-      Host: aws77-6ead.ir-learn.com
-  cipher: auto
-- name: '[IE] 32-0xradikal | IE | A4692C · bdc8f6'
-  server: 54.77.118.105
-  port: 443
-  type: vless
-  uuid: 23edfcca-b804-4fbf-a284-f54ca645192c
-  udp: true
-  tls: true
-  servername: aws50-3e74.ir-learn.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /Cpanel/Api/Logs/key=pk3lsvv98szjmzteqek4smpkdb6eghc3t74daurnxvxymmwud6aktlnsaictobai
-    headers:
-      Host: aws50-3e74.ir-learn.com
-  cipher: auto
-- name: '[IE] 32-0xradikal | IE | FC7A8C · b3e11e'
-  server: 3.248.159.87
-  port: 443
-  type: vless
-  uuid: 50a6b5fc-c9f5-47f3-a419-d5f130afc5d9
-  udp: true
-  tls: true
-  servername: aws14-9484.ir-learn.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /Cpanel/Api/Logs/key=y9vfh21uzkfvkfxtlfcss1mluazir9oayifp75107obquqkjrtf9zgz3m4h97dji
-    headers:
-      Host: aws14-9484.ir-learn.com
-  cipher: auto

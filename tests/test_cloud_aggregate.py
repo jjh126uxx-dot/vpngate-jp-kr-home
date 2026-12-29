@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 import unittest
+from pathlib import Path
+import json
+import yaml
 import build_cloud_aggregate as bca
 from exit_consensus import advance_stability, evidence_row, stable_consensus_country
 
@@ -34,6 +37,18 @@ def disputed_row(a="SG", b="MY", ip="198.51.100.1", age=0):
     return evidence_row(observations, NOW - age, "test")
 
 class CloudAggregateTests(unittest.TestCase):
+    def test_new_remote_shell_has_explicit_health_generation_marker(self):
+        root = Path(__file__).resolve().parent.parent
+        node = {"name": "🇸🇬 新加坡 A", "type": "ss", "server": "203.0.113.1",
+                "port": 443, "cipher": "aes-256-gcm", "password": "a"}
+        rows = {bca.build.node_key(bca.clean_base_node(node)): dual_row("SG", "198.51.100.1", 10)}
+        cfg = bca.build_from_documents([({"key": "test", "label": "test"}, {"proxies": [node]}, "test")], rows)
+        self.assertEqual(cfg.get("auto-health-refresh-contract"), bca.AUTO_HEALTH_REFRESH_CONTRACT)
+        from remote_cloud_release import remote_provider_documents
+        shell, _payloads = remote_provider_documents(cfg)
+        self.assertEqual(shell.get("auto-health-refresh-contract"), bca.AUTO_HEALTH_REFRESH_CONTRACT)
+        self.assertEqual(shell["proxies"], [])
+
     def test_unreachable_private_source_uses_node_only_last_good_cache(self):
         import tempfile
         from pathlib import Path
@@ -186,7 +201,7 @@ class CloudAggregateTests(unittest.TestCase):
         self.assertTrue(groups["🇯🇵 日本 · 自动选择"]["lazy"] is True)
         self.assertTrue(groups["🚀 自动选择"]["lazy"] is True)
         self.assertGreaterEqual(cfg.get("memory-limit", 0), 1_000_000_000)
-    def test_zero_storm_url_test_and_flat_auto_pools(self):
+    def test_bounded_refresh_url_test_and_flat_auto_pools(self):
         # Build enough ordinary nodes across JP/HK/US so pools exist
         nodes = []
         for i in range(30):
@@ -208,7 +223,7 @@ class CloudAggregateTests(unittest.TestCase):
                 self.assertEqual(g.get("url"), bca.TEST_URL, g["name"])
                 self.assertNotIn("proxies", g, g["name"])
                 self.assertTrue(g.get("use"))
-                self.assertGreaterEqual(g["interval"], 86400)
+                self.assertEqual(g["interval"], 300)
                 self.assertEqual(g["tolerance"], 0)
                 self.assertGreater(g["timeout"], 0)
                 self.assertLessEqual(g["timeout"], bca.PROBE_TIMEOUT_MS)
@@ -230,10 +245,12 @@ class CloudAggregateTests(unittest.TestCase):
             for item in pdef["payload"]:
                 self.assertNotIn(item["name"], seen)
                 seen.add(item["name"])
+            pname = next(name for name, item in providers.items() if item is pdef)
+            is_auto = pname == "pool_top" or pname.startswith("pool_auto_") or pname == "pool_res_auto"
             hc = pdef.get("health-check")
             if hc is not None:
-                self.assertFalse(hc.get("enable", True))
-                self.assertEqual(int(hc.get("interval") or 0), 0)
+                self.assertEqual(hc.get("enable"), is_auto)
+                self.assertEqual(int(hc.get("interval") or 0), 300 if is_auto else 0)
                 self.assertLessEqual(int(hc.get("timeout") or 0), bca.PROBE_TIMEOUT_MS)
         # 4. Every ordinary node with a country appears in its country visible selector (0 loss)
         all_vis = []
@@ -243,7 +260,7 @@ class CloudAggregateTests(unittest.TestCase):
                 all_vis.extend(g["proxies"][1:])
         self.assertEqual(len(all_vis), 60)
         self.assertEqual(set(all_vis), {n["name"] for n in cfg["proxies"]})
-    def test_cn_auto_probe_url_and_no_startup_sweep_contract(self):
+    def test_cn_auto_probe_url_and_bounded_refresh_contract(self):
         nodes = [
             {"name": "🇸🇬 新加坡A", "type": "ss", "server": "203.0.113.201", "port": 8388, "cipher": "aes-256-gcm", "password": "a"},
             {"name": "🇸🇬 新加坡B", "type": "ss", "server": "203.0.113.202", "port": 8388, "cipher": "aes-256-gcm", "password": "b"},
@@ -258,20 +275,23 @@ class CloudAggregateTests(unittest.TestCase):
         self.assertEqual(cfg["test-url"], bca.TEST_URL)
         self.assertEqual(bca.TEST_URL, "https://cp.cloudflare.com/generate_204")
         self.assertEqual(bca.PROBE_TIMEOUT_MS, 5000)
-        self.assertGreaterEqual(bca.INTERVAL, 86400)
+        self.assertEqual(bca.INTERVAL, 300)
         for group in cfg["proxy-groups"]:
             if group["type"] != "url-test":
                 continue
             self.assertEqual(group.get("url"), bca.TEST_URL, group["name"])
             self.assertEqual(group.get("expected-status"), bca.EXPECTED_STATUS)
-            self.assertGreaterEqual(group.get("interval"), 86400, group["name"])
+            self.assertEqual(group.get("interval"), 300, group["name"])
             self.assertEqual(group.get("timeout"), 5000, group["name"])
             self.assertFalse(group.get("proxies"), group["name"])
-        for provider in cfg["proxy-providers"].values():
+        for pname, provider in cfg["proxy-providers"].items():
             check = provider["health-check"]
             self.assertEqual(check["url"], bca.TEST_URL)
-            self.assertFalse(check["enable"])
-            self.assertEqual(check["interval"], 0)
+            is_auto = pname == "pool_top" or pname.startswith("pool_auto_") or pname == "pool_res_auto"
+            self.assertEqual(check["enable"], is_auto)
+            self.assertEqual(check["expected-status"], "204")
+            self.assertEqual(check["interval"], 300 if is_auto else 0)
+            self.assertFalse(check["lazy"])
     def test_release_evidence_snapshot_cannot_cross_expiry_boundary(self):
         nodes = [
             {"name": "🇸🇬 新加坡A", "type": "ss", "server": "203.0.113.201", "port": 8388, "cipher": "aes-256-gcm", "password": "a"},
@@ -572,7 +592,6 @@ class CloudAggregateTests(unittest.TestCase):
             old = dual_row("SG", age=100)
             new = disputed_row("SG", "MY", age=0)
             bca.merge_audit_cache(cache, {key: old}, {key: new})
-            import json
             saved = json.loads(cache.read_text(encoding="utf-8"))
             self.assertEqual(saved[key]["country_status"], "disagreement")
             self.assertEqual(bca.verified_auto_country(saved[key]), "")

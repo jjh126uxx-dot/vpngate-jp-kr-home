@@ -1,14 +1,22 @@
 proxies:
-- name: '[PE] 38-billow001 | PE | 9AFD98 · 9728d0'
-  type: vmess
+- name: '[PE] 05-looomix | SS-1045 · e81fd3'
+  type: ss
+  server: 79.127.176.65
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[PE] 32-0xradikal | PE | 9095AC · c276d1'
   server: 82.47.13.17
   port: 1270
+  type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
+  udp: true
   tls: true
-  servername: ''
-  skip-cert-verify: true
+  servername: xmfhlpy.com
+  network: tcp
 - name: '[PE] 38-billow001 | PE | DCF176 · 66e556'
   type: vmess
   server: 82.47.13.15
@@ -19,7 +27,17 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
-- name: '[PE] 32-0xradikal | PE | E23AB9 · 84577c'
+- name: '[PE] 38-billow001 | PE | 9AFD98 · 9728d0'
+  type: vmess
+  server: 82.47.13.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- name: '[PE] 32-0xradikal | PE | E23AB9 · 9d7833'
   server: 82.47.13.7
   port: 52014
   type: vless
@@ -31,6 +49,37 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: random
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[PE] 32-0xradikal | PE | 秘鲁13FC · 080222'
+  server: 82.47.13.16
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[PE] 24-share-daily | PE-HTTP-01 · 33dfa7'
+  type: http
+  server: 95.173.223.78
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[PE] 24-share-daily | PE-HTTP-02 · 33dfa7'
+  type: http
+  server: 95.173.223.78
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true

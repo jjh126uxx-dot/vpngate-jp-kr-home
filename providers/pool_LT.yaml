@@ -1,11 +1,92 @@
 proxies:
-- name: '[LT] 03-nodesradar | Lithuania 02 · 9d30fe'
+- name: '[LT] 03-nodesradar | Lithuania 01 · 914259'
   type: ss
   server: 195.238.126.20
-  port: 9068
+  port: 9045
   cipher: aes-256-cfb
-  password: mwgRg9hRq3b4Qnwb
+  password: Lp27rqyJq72bZsqX
   udp: true
+- name: '[LT] 03-nodesradar | Lithuania 03 · e62076'
+  type: ss
+  server: 195.238.126.20
+  port: 9002
+  cipher: aes-256-cfb
+  password: b8KkNDjEd5QqFyRm
+  udp: true
+- name: '[LT] 03-nodesradar | Lithuania 02 · b6357f'
+  type: ss
+  server: 195.238.126.20
+  port: 9012
+  cipher: aes-256-cfb
+  password: xaupMUvhptwxdDUg
+  udp: true
+- name: '[LT] 13-snakem982 | 立陶宛 | LTU · acb18e'
+  server: 196.240.6.128
+  port: 443
+  type: vless
+  uuid: bc28780a-98a3-409f-9343-70bf2260f31e
+  tls: true
+  alpn:
+  - h2
+  servername: bc28780a.ferrin.uk
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /fi
+    host: bc28780a.ferrin.uk
+    mode: stream-one
+  udp: true
+  cipher: auto
+- alpn:
+  - h2
+  client-fingerprint: firefox
+  name: '[LT] 14-peasoft | 立陶宛 | LTU #1 · acb18e'
+  network: xhttp
+  port: 443
+  server: 196.240.6.128
+  servername: bc28780a.ferrin.uk
+  tls: true
+  type: vless
+  udp: true
+  uuid: bc28780a-98a3-409f-9343-70bf2260f31e
+  xhttp-opts:
+    host: bc28780a.ferrin.uk
+    mode: stream-one
+    path: /fi
+  cipher: auto
+- name: '[LT] 23-sunmiao4458 | 立陶宛 | LTU · acb18e'
+  server: 196.240.6.128
+  port: 443
+  type: vless
+  uuid: bc28780a-98a3-409f-9343-70bf2260f31e
+  tls: true
+  alpn:
+  - h2
+  servername: bc28780a.ferrin.uk
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /fi
+    host: bc28780a.ferrin.uk
+    mode: stream-one
+  udp: true
+  cipher: auto
+- name: '[LT] 32-0xradikal | LT | 085403 · 82b558'
+  server: 87.86.208.16
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - client-fingerprint: firefox
   flow: xtls-rprx-vision
   network: tcp
@@ -117,34 +198,21 @@ proxies:
     path: /api/se1k2rfxlsuer3ry4u6e84kl8rqp721p
   name: '[LT] 17-anaer | 立陶宛 008 · 1656bf'
   cipher: auto
-- client-fingerprint: firefox
-  flow: xtls-rprx-vision
-  name: '[LT] 30-yy1588133 | D hos[ ] · f55d26'
+- name: '[LT] 31-ghafas | 725 · 8f3b21'
+  type: trojan
+  server: 89.116.180.49
   port: 443
-  reality-opts:
-    public-key: vrcsm8L_tY7sNbnCEdLCEjOthh_w9bdWS3wFPgsIomk
-    short-id: 4fa44664f6a566d3
-  server: 84.32.215.100
-  servername: ltnew.aether-runet.top
-  tls: true
-  type: vless
-  uuid: 7914b0c4-dbef-437c-8034-13f45ea204ea
-  cipher: auto
-- name: '[LT] 32-0xradikal | LT | 立陶宛 LT 85D835 · 931830'
-  server: 195.208.123.103
-  port: 443
-  type: vless
-  uuid: b84aac36-70b2-419a-9101-cad65da41513
+  password: f18d6149-e214-8554-e737-f7523c8b2eea
+  sni: 89.116.180.49
   udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: edge-lv21.haval-store.sbs
-  reality-opts:
-    public-key: C0-iQbHTmSuyMBmxGkGMGlsIQXnLMfmlFmJwrs5KrhM
-    short-id: 04a84d5129ae5113
-  client-fingerprint: firefox
-  network: tcp
-  cipher: auto
+  client-fingerprint: chrome
+- name: '[LT] 31-ghafas | 798 · a5dbe3'
+  type: ss
+  server: 45.87.175.199
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: 1RWwXhwfAB5gAEozU4G2Pg
+  udp: true
 - name: '[LT] 37-xifan001 | 机房 P78 | LT - zhuhai.uk · 8e2c1b'
   type: http
   server: 89.124.11.9

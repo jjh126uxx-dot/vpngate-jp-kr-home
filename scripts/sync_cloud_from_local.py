@@ -30,6 +30,7 @@ import time
 import urllib.request
 import base64
 import hashlib
+import importlib
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -41,6 +42,7 @@ REPO = SCRIPT_DIR.parent
 sys.path.insert(0, str(SCRIPT_DIR))
 
 import build_cloud_aggregate as bca  # noqa: E402
+import remote_cloud_release as remote_release  # noqa: E402
 import verify_no_node_loss as nnl  # noqa: E402
 from verify_cloud_auto_pools import audit_auto_pools  # noqa: E402
 from remote_cloud_release import (  # noqa: E402
@@ -49,6 +51,72 @@ from remote_cloud_release import (  # noqa: E402
     shell_with_provider_payloads,
     validate_remote_release,
 )
+
+_loaded_release_input_stamp: tuple | None = None
+
+
+def source_nodes_sha256(document: dict) -> str:
+    """Bind a dry-run to exact source nodes without publishing source URLs."""
+    raw = json.dumps(
+        document.get("proxies") or [], ensure_ascii=False,
+        sort_keys=True, separators=(",", ":"),
+    ).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def audit_rows_sha256(audit_rows: dict) -> str:
+    raw = json.dumps(audit_rows, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def restore_dry_run_source_order(
+    source_docs: list[tuple[dict, dict, str]], state: dict,
+) -> list[tuple[dict, dict, str]]:
+    """Restore the exact input order used by an immutable dry-run generation."""
+    by_key = {source["key"]: (source, document) for source, document, _tag in source_docs}
+    rows = state.get("sources") or []
+    if len(rows) != len(source_docs) or len(by_key) != len(source_docs):
+        raise AssertionError("dry-run source count or duplicate keys changed")
+    ordered = []
+    for row in rows:
+        key = row["key"]
+        if key not in by_key:
+            raise AssertionError(f"dry-run source disappeared: {key}")
+        source, document = by_key[key]
+        if source_nodes_sha256(document) != row.get("nodes_sha256"):
+            raise AssertionError(f"dry-run source nodes changed: {key}")
+        ordered.append((source, document, str(row["fetch"])))
+    if {source["key"] for source, _doc, _tag in ordered} != set(by_key):
+        raise AssertionError("dry-run source set changed")
+    return ordered
+
+
+def reload_release_inputs_if_changed() -> None:
+    """Reload our builder between cloud builds, never the FlClash core.
+
+    The watcher already reloads this synchronizer. Builder/transport edits also
+    need to take effect there; otherwise the next hourly source update could
+    replace a fixed public release with the previous probe configuration.
+    """
+    global bca, remote_release, nnl, _loaded_release_input_stamp
+    global remote_provider_documents, serialize_remote_providers
+    global shell_with_provider_payloads, validate_remote_release
+    paths = (
+        Path(bca.__file__).resolve(), Path(remote_release.__file__).resolve(),
+        Path(nnl.__file__).resolve(),
+    )
+    stamp = tuple((path.stat().st_mtime_ns, path.stat().st_size, hashlib.sha256(path.read_bytes()).hexdigest()) for path in paths)
+    if stamp == _loaded_release_input_stamp:
+        return
+    bca = importlib.reload(bca)
+    remote_release = importlib.reload(remote_release)
+    nnl = importlib.reload(nnl)
+    remote_provider_documents = remote_release.remote_provider_documents
+    serialize_remote_providers = remote_release.serialize_remote_providers
+    shell_with_provider_payloads = remote_release.shell_with_provider_payloads
+    validate_remote_release = remote_release.validate_remote_release
+    _loaded_release_input_stamp = stamp
+    log("release builder/transport reloaded between builds; FlClash UI/core untouched")
 
 
 def legacy_entry_aliases(yaml_text: str, provider_files: dict[str, bytes]) -> dict[str, bytes]:
@@ -152,6 +220,10 @@ def read_local_source_snapshots() -> tuple[list[tuple[dict, dict, str]], dict[st
     loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
     cache_dir = REPO / ".cache" / "flclash-sources"
 
+    # The same private subscription can appear in several FlClash profiles.
+    # They are one original source, not extra node pools. Prefer a non-empty
+    # local snapshot over an empty duplicate, then process each source once.
+    prepared_rows: dict[str, tuple[dict, str, int, dict | None]] = {}
     for pid, label, url, lud in rows:
         pf = DATA / "profiles" / f"{pid}.yaml"
         doc = None
@@ -170,7 +242,11 @@ def read_local_source_snapshots() -> tuple[list[tuple[dict, dict, str]], dict[st
             # Private source (自用机场) — key is fixed and contains NO url
             s = {"key": "01-source", "label": "私有源", "residential": False}
         key = s["key"]
+        previous = prepared_rows.get(key)
+        if previous is None or (previous[3] is None and doc is not None):
+            prepared_rows[key] = (s, str(url or ""), int(lud or 0), doc)
 
+    for key, (s, url, lud, doc) in prepared_rows.items():
         if doc is not None:
             source_docs.append((s, doc, "flclash-local-snapshot"))
             branch_snaps[key] = {
@@ -184,10 +260,28 @@ def read_local_source_snapshots() -> tuple[list[tuple[dict, dict, str]], dict[st
             ))
         else:
             # Local snapshot empty/missing: pull upstream directly into OUR build cache (never touches FlClash DB).
-            fresh_doc, st = bca.build.load_source(s, cache_dir, None)
+            # The private source has no publishable/public `url` in `s`. Passing
+            # this URL-less descriptor to load_source raises KeyError and makes
+            # every hourly cloud build abort before it can publish anything.
+            # Use its node-only last-known-good snapshot first; only when no
+            # cached nodes exist may the original private URL be retried locally.
+            fresh_doc = {}
+            st = {"fetch": "missing"}
+            if key == "01-source":
+                private_result = bca.load_private_source_document(
+                    local_dir=None,
+                    cache_file=cache_dir / f"{key}.yaml",
+                    private_url=str(url or ""),
+                    private_key=key,
+                )
+                if private_result is not None:
+                    s, fresh_doc, private_fetch_kind, private_stats = private_result
+                    st = {**private_stats, "fetch": private_fetch_kind}
+            else:
+                fresh_doc, st = bca.build.load_source(s, cache_dir, None)
             cnt = len(fresh_doc.get("proxies") or []) if fresh_doc else 0
             log(f"source {key} local snapshot empty; fetched upstream directly for cloud build: {st.get('fetch')} nodes={cnt}")
-            if fresh_doc.get("proxies"):
+            if fresh_doc and fresh_doc.get("proxies"):
                 source_docs.append((s, fresh_doc, f"direct-upstream-fallback-{st.get('fetch')}"))
             else:
                 # Fall back to local repo cache if still empty
@@ -480,6 +574,11 @@ def public_cache_status() -> dict[str, dict[str, Any]]:
 def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
     started = time.time()
     evidence_now = time.time()
+    reload_release_inputs_if_changed()
+    expected_base_sha = None
+    if not dry_run:
+        _status, ref = gh_api("GET", f"/repos/{REPO_OWNER}/{REPO_NAME}/git/ref/heads/main")
+        expected_base_sha = ref["object"]["sha"]
     source_docs, branch_snaps = read_local_source_snapshots()
     require_complete_sources(source_docs)
     audit_rows = bca.load_audit_rows()
@@ -535,11 +634,11 @@ def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
         f"members={auto_report['members_checked']}"
     )
     # Hard gate: verify NO real node from any of the source snapshots is missing in cloud yaml.
-    nn_report = nnl.audit_cloud_yaml(cfg, source_docs)
+    nn_report = nnl.audit_cloud_yaml(cfg, source_docs, audit_rows=audit_rows)
     assert nn_report["ok"], f"node loss detected in local sync before push: {nn_report['missing_details_sample']}"
     log(f"node-loss audit PASS: cloud={nn_report['cloud_inline_nodes']} expected_sum={nn_report['expected_distinct_named_nodes_sum']} across {nn_report['sources_count']} sources")
     manifest, manifest_docs = bca.build_input_manifest(source_docs)
-    manifest_report = nnl.audit_cloud_yaml(cfg, manifest_docs)
+    manifest_report = nnl.audit_cloud_yaml(cfg, manifest_docs, audit_rows=audit_rows)
     assert manifest_report["ok"] and manifest_report["sources_count"] == 46, (
         "release manifest does not match the built nodes"
     )
@@ -549,7 +648,7 @@ def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
     # a source, a manually selectable node, or an automatic-pool guarantee.
     provider_files = serialize_remote_providers(remote_payloads)
     remote_audit_cfg = shell_with_provider_payloads(shell, remote_payloads)
-    remote_loss = nnl.audit_cloud_yaml(remote_audit_cfg, manifest_docs)
+    remote_loss = nnl.audit_cloud_yaml(remote_audit_cfg, manifest_docs, audit_rows=audit_rows)
     assert remote_loss["ok"] and remote_loss["sources_count"] == 46
     remote_auto = audit_auto_pools(remote_audit_cfg, audit_rows, now=evidence_now)
     assert remote_auto["passed"], "remote automatic-pool evidence changed: " + json.dumps({
@@ -593,14 +692,39 @@ def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
         "snapshots_pushed": False,
     }
     if dry_run:
-        out = Path(tempfile.gettempdir()) / "cloud-aggregate-dry-run.yaml"
-        out.write_text(yaml_text, encoding="utf-8")
-        provider_dir = Path(tempfile.gettempdir()) / "cloud-aggregate-dry-run-providers"
+        # A process-unique generation directory plus one atomic ready marker
+        # prevents a concurrent test from mixing this shell with older source
+        # metadata or provider bytes.
+        generation_dir = Path(tempfile.mkdtemp(prefix="cloud-aggregate-dry-run-"))
+        out = generation_dir / "cloud-aggregate.yaml"
+        out.write_bytes(yaml_text.encode("utf-8"))
+        provider_dir = generation_dir / "providers"
         provider_dir.mkdir(parents=True, exist_ok=True)
         for path, raw in provider_files.items():
             (provider_dir / Path(path).name).write_bytes(raw)
+        dry_state = {
+            "schema": "cloud-aggregate-dry-run-inputs-v1",
+            "evidence_now": evidence_now,
+            "shell_sha256": hashlib.sha256(yaml_text.encode("utf-8")).hexdigest(),
+            "evidence_sha256": audit_rows_sha256(audit_rows),
+            "release_digest": digest,
+            "sources": [
+                {"key": source["key"], "fetch": tag, "nodes_sha256": source_nodes_sha256(document)}
+                for source, document, tag in source_docs
+            ],
+        }
+        (generation_dir / "inputs.json").write_text(
+            json.dumps(dry_state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8",
+        )
+        ready = Path(tempfile.gettempdir()) / "cloud-aggregate-dry-run-generation.json"
+        temporary_ready = ready.with_name(f"{ready.name}.{os.getpid()}.tmp")
+        temporary_ready.write_text(json.dumps({
+            "directory": str(generation_dir), "release_digest": digest,
+        }), encoding="utf-8")
+        os.replace(temporary_ready, ready)
         result["dry_run_file"] = str(out)
         result["dry_run_provider_dir"] = str(provider_dir)
+        result["dry_run_inputs"] = str(generation_dir / "inputs.json")
         log(f"dry run built: {info}, yaml={len(yaml_text)} bytes")
         return result
 
@@ -613,6 +737,7 @@ def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
             result["commit_sha"] = push_atomic_release(
                 yaml_text, audit_rows, info, manifest, manifest_report, auto_report,
                 provider_files=provider_files,
+                expected_base_sha=expected_base_sha,
             )
             result["pushed"] = True
             prev_state.update({"sha256": digest, "pushed": True,
@@ -626,6 +751,7 @@ def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
     result["commit_sha"] = push_atomic_release(
         yaml_text, audit_rows, info, manifest, manifest_report, auto_report,
         provider_files=provider_files,
+        expected_base_sha=expected_base_sha,
     )
     result["pushed"] = True
     log(f"pushed cloud-aggregate.yaml and paired exit evidence atomically: commit={result['commit_sha'][:10]}")

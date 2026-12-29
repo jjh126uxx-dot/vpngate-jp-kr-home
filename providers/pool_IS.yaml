@@ -56,13 +56,38 @@ proxies:
   port: 19999
   server: 45.133.192.254
   type: ss
-- name: '[IS] 39-lanzm | 98 · 011b59'
-  server: 45.133.192.254
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[IS] 24-share-daily | IS-HTTP-01 · d8d8a2'
+  type: http
+  server: 185.165.170.1
+  port: 9443
   udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[IS] 26-awesome-vpn | Iceland/Reykjavik [冰岛:MatinGhanbari/v2ray · a280b4'
+  type: vless
+  server: 158.173.199.7
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[IS] 32-0xradikal | IS | 4BCE75 · 416737'
+  server: 158.173.199.17
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
 - name: '[IS] 11-f0rc3run | IS · Reykjavik · Shadowsocks · | 370 · fa7e77'
   type: ss
   server: leviko-is1966.shopingggg.ir

@@ -1,4 +1,18 @@
 proxies:
+- name: '[FI] 32-0xradikal | FI | 3A94C7 · 6995fa'
+  server: 185.212.149.7
+  port: 52080
+  type: vmess
+  uuid: ec3c8b97-f308-4fee-aa16-95e2c7595acd
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: false
+  network: http
+  http-opts:
+    method: GET
+    path:
+    - /3x
 - name: '[FI] 32-0xradikal | FI | D149FC · 0d191d'
   server: 185.212.149.7
   port: 2053
@@ -13,7 +27,16 @@ proxies:
     method: GET
     path:
     - /3x
-- name: '[FI] 03-nodesradar | Finland 02 · 2fa17d'
+- name: '[FI] 21-auuuu4 | CAP-01 static #3 · a6d081'
+  type: hysteria2
+  server: 95.216.27.15
+  port: 8447
+  password: capadm258b1ab7:8RdoQaU08L9NVHgURjbzIxER
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: DWDmNNRqwYLowEfP
+- name: '[FI] 03-nodesradar | Finland 01 · 2fa17d'
   type: ss
   server: 107.149.35.18
   port: 19999
@@ -27,13 +50,33 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[FI] 32-0xradikal | FI | 0D3D32 · 2fa17d'
+- name: '[FI] 18-jiedianshouce | node-081 · 2fa17d'
+  type: ss
   server: 107.149.35.18
   port: 19999
-  type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- name: '[FI] 21-auuuu4 | CAP-01 static #4 · d4ba12'
+  type: hysteria2
+  server: 95.216.27.15
+  port: 8444
+  password: capadm258b1ab7:8RdoQaU08L9NVHgURjbzIxER
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: DWDmNNRqwYLowEfP
+- name: '[FI] 32-0xradikal | FI | B917芬兰 · b3485d'
+  server: 107.149.35.15
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
 - name: '[FI] 11-f0rc3run | FI · Helsinki · Vmess · | 740 · 56a5bb'
   type: vmess
   server: 107.149.35.15
@@ -44,7 +87,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[FI] 31-ghafas | 芬兰 · 56a5bb'
+- name: '[FI] 31-ghafas | 423 · 56a5bb'
   type: vmess
   server: 107.149.35.15
   port: 11371
@@ -53,6 +96,16 @@ proxies:
   cipher: auto
   tls: true
   servername: xmfhlpy.com
+- name: '[FI] 38-billow001 | FI | 0230芬兰 · f85056'
+  type: vmess
+  server: 107.149.35.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
 - name: '[FI] 32-0xradikal | FI | 9D8DEE · 82b9e3'
   server: 107.149.35.6
   port: 11371
@@ -64,16 +117,22 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[FI] 38-billow001 | FI | 0230芬兰 · f85056'
-  type: vmess
-  server: 107.149.35.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
+- name: '[FI] 32-0xradikal | FI | 0D9芬兰1 · 2a9f06'
+  server: 107.149.35.16
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
   tls: true
-  servername: ''
-  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[FI] 32-0xradikal | FI | 168AAF · f37973'
   server: 31.76.30.253
   port: 8010
@@ -89,58 +148,23 @@ proxies:
     host: fi2.detectivegame.world
     mode: auto
   cipher: auto
-- name: '[FI] 21-auuuu4 | CAP-01 static #4 · ec8ee0'
+- name: '[FI] 32-0xradikal | FI | 23887A · 1c1711'
+  server: 107.149.35.7
+  port: 52014
   type: vless
-  server: 95.216.27.15
-  port: 2054
-  uuid: 8ba0939a-dbbd-4820-9d0e-acf91aae7203
-  network: tcp
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
   tls: true
-  servername: www.google.com
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
   client-fingerprint: chrome
-  reality-opts:
-    public-key: Tkkg6_NdththGNMt1e0fPoXL7Fp4N2EvZQST4yarBCM
-    short-id: abc0f18b2c98bc7e
-  skip-cert-verify: false
+  network: tcp
   cipher: auto
-- name: '[FI] 13-snakem982 | 芬兰 | DEU 11 · 6be741'
-  server: r9.pythonmakemigreat.wiki
-  port: 8443
-  type: vless
-  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
-  tls: true
-  reality-opts:
-    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
-  servername: stream.study.golangwikito.cfd
-  client-fingerprint: safari
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: stream.study.golangwikito.cfd
-    mode: packet-up
-    x-padding-bytes: 100-500
-  udp: true
-  cipher: auto
-- server: r9.pythonmakemigreat.wiki
-  port: 8443
-  type: vless
-  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
-  udp: true
-  tls: true
-  servername: stream.study.golangwikito.cfd
-  reality-opts:
-    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
-    short-id: ''
-  client-fingerprint: safari
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: stream.study.golangwikito.cfd
-    mode: packet-up
-    x-padding-bytes: 100-500
-  name: '[FI] 28-hoooou | 芬兰03 | 机房 | 纯净度99.6% · 6be741'
-  cipher: auto
-- name: '[FI] 13-snakem982 | 芬兰 | DEU 8 · 6ce82b'
+- name: '[FI] 07-passionsu-su | [ermaozi] ProxyPool | 芬兰 | DEU 6 · 6ce82b'
   server: 45.88.182.244
   port: 8443
   type: vless
@@ -177,7 +201,438 @@ proxies:
     x-padding-bytes: 100-500
   name: '[FI] 28-hoooou | 芬兰02 | 机房 | 纯净度99.6% · 6ce82b'
   cipher: auto
-- name: '[FI] 32-0xradikal | FI | 芬兰 FI 885250 · 6ce82b'
+- name: '[FI] 30-yy1588133 | ProxyPool | 芬兰 | DEU 6 · 6ce82b'
+  server: 45.88.182.244
+  port: 8443
+  type: vless
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  tls: true
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+  servername: stream.study.golangwikito.cfd
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: stream.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  udp: true
+  cipher: auto
+- server: r9.pythonmakemigreat.wiki
+  port: 8443
+  type: vless
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  udp: true
+  tls: true
+  servername: stream.study.golangwikito.cfd
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+    short-id: ''
+  client-fingerprint: safari
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: stream.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  name: '[FI] 28-hoooou | 芬兰03 | 机房 | 纯净度99.6% · 6be741'
+  cipher: auto
+- name: '[FI] 21-auuuu4 | CAP-01 static #5 · ec8ee0'
+  type: vless
+  server: 95.216.27.15
+  port: 2054
+  uuid: 8ba0939a-dbbd-4820-9d0e-acf91aae7203
+  network: tcp
+  tls: true
+  servername: www.google.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: Tkkg6_NdththGNMt1e0fPoXL7Fp4N2EvZQST4yarBCM
+    short-id: abc0f18b2c98bc7e
+  skip-cert-verify: false
+  cipher: auto
+- alterId: '0'
+  cipher: auto
+  network: tcp
+  port: 11371
+  server: 107.149.35.15
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  name: '[FI] 17-anaer | 芬兰 846 · af45e6'
+- name: '[FI] 38-billow001 | 芬兰 419 · af45e6'
+  type: vmess
+  network: tcp
+  server: 107.149.35.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: '0'
+  cipher: auto
+- name: '[FI] 31-ghafas | 64 · 8da36c'
+  type: vless
+  server: 77.83.247.149
+  port: 443
+  uuid: 22ddd10f-c3c9-5f31-a315-1b8928b4a38c
+  network: tcp
+  tls: true
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA
+    short-id: 1b430b2d
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[FI] 32-0xradikal | FI | 343B11 · 8da36c'
+  server: 77.83.247.149
+  port: 443
+  type: vless
+  uuid: 22ddd10f-c3c9-5f31-a315-1b8928b4a38c
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA
+    short-id: 1b430b2d
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- alterId: '0'
+  cipher: auto
+  network: tcp
+  port: 1270
+  server: 107.149.35.17
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  name: '[FI] 17-anaer | 芬兰 791 · ebf864'
+- alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  name: '[FI] 07-passionsu-su | C hos[ ] · 2cc0c4'
+  network: ws
+  port: 443
+  server: hub.victoriamet.net
+  servername: hub.victoriamet.net
+  tls: true
+  type: vless
+  uuid: 3825dcb0-bc7e-4c8a-832e-b6d74c98e219
+  ws-opts:
+    headers:
+      Host: hub.victoriamet.net
+    path: /gateway/v1/ws/0b9a45f442be0384dc7d896585f0f588
+  cipher: auto
+- name: '[FI] 12-nostalume | VLESS · shaoyouvip · 1073d6'
+  type: vless
+  server: otium-api-1.cloud-files.app
+  port: 443
+  uuid: f132b3dd-6d6b-4871-9e94-5541eabad929
+  alpn:
+  - h2
+  client-fingerprint: chrome
+  encryption: none
+  network: xhttp
+  tls: true
+  udp: true
+  xhttp-opts:
+    host: otium-api-1.cloud-files.app
+    mode: packet-up
+    path: /upload
+    reuse-settings:
+      h-max-request-times: 600-900
+      h-max-reusable-secs: 1800-3000
+      max-connections: '1'
+  xudp: true
+  packet-encoding: xudp
+  servername: otium-api-1.cloud-files.app
+  cipher: auto
+- name: '[FI] 12-nostalume | VLESS · shaoyouvip · d84c91'
+  type: vless
+  server: 191.44.44.15
+  port: 25570
+  reality-opts:
+    public-key: qB_eMu3ZO_wGITnyIqJ7Kt39-h9oHFnHlQQEqA-r3VA
+    short-id: 43dcff53849b81e6
+  uuid: f132b3dd-6d6b-4871-9e94-5541eabad929
+  client-fingerprint: firefox
+  encryption: none
+  flow: xtls-rprx-vision
+  network: tcp
+  tls: true
+  udp: true
+  xudp: true
+  packet-encoding: xudp
+  servername: kookas.fi
+  cipher: auto
+- alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  name: '[FI] 14-peasoft | vless-FI-1... · 2cc0c4'
+  network: ws
+  port: 443
+  server: hub.victoriamet.net
+  servername: hub.victoriamet.net
+  tls: true
+  type: vless
+  uuid: 3825dcb0-bc7e-4c8a-832e-b6d74c98e219
+  ws-opts:
+    headers:
+      Host: hub.victoriamet.net
+    path: /gateway/v1/ws/0b9a45f442be0384dc7d896585f0f588
+  cipher: auto
+- alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  name: '[FI] 16-ermaozi | vless-FI-1... · 2cc0c4'
+  network: ws
+  port: 443
+  server: hub.victoriamet.net
+  servername: hub.victoriamet.net
+  tls: true
+  type: vless
+  uuid: 3825dcb0-bc7e-4c8a-832e-b6d74c98e219
+  ws-opts:
+    headers:
+      Host: hub.victoriamet.net
+    path: /gateway/v1/ws/0b9a45f442be0384dc7d896585f0f588
+  cipher: auto
+- alpn:
+  - h2
+  client-fingerprint: firefox
+  name: '[FI] 20-kooker | FI_1 · acb18e'
+  network: xhttp
+  port: 443
+  server: 196.240.6.128
+  tls: true
+  type: vless
+  udp: true
+  uuid: bc28780a-98a3-409f-9343-70bf2260f31e
+  xhttp-opts:
+    host: bc28780a.ferrin.uk
+    mode: stream-one
+    path: /fi
+  servername: bc28780a.ferrin.uk
+  cipher: auto
+- name: '[FI] 21-auuuu4 | CAP-01 static · 107273'
+  type: hysteria2
+  server: 95.216.27.15
+  port: 8446
+  password: capadm258b1ab7:8RdoQaU08L9NVHgURjbzIxER
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: DWDmNNRqwYLowEfP
+- alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  name: '[FI] 30-yy1588133 | C hos[ ] · 2cc0c4'
+  network: ws
+  port: 443
+  server: hub.victoriamet.net
+  servername: hub.victoriamet.net
+  tls: true
+  type: vless
+  uuid: 3825dcb0-bc7e-4c8a-832e-b6d74c98e219
+  ws-opts:
+    headers:
+      Host: hub.victoriamet.net
+    path: /gateway/v1/ws/0b9a45f442be0384dc7d896585f0f588
+  cipher: auto
+- name: '[FI] 31-ghafas | 1280 · b8cc17'
+  type: hysteria2
+  server: 152.234.218.131
+  port: 24446
+  password: 2fdf0aa3-2133-471b-a20e-c1abcf3fee74
+  sni: zerovpnn.duckdns.org
+- name: '[FI] 31-ghafas | 168 · ab95ad'
+  type: vless
+  server: iioa2.fars-remen.ir
+  port: 443
+  uuid: 69605b69-2e20-4481-8064-77c4cb1d5151
+  network: tcp
+  tls: true
+  servername: lg.kernelhost.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: D2kLsCUGFhNTZwmi9Sfka04nclJMPp5taB2xVVFdhhM
+    short-id: 35f5e63cd254412a
+  flow: xtls-rprx-vision
+  cipher: auto
+- name: '[FI] 31-ghafas | 234 · 5b2481'
+  type: vless
+  server: 164.5.225.111
+  port: 443
+  uuid: 45e66283-51ea-4184-8104-bef27b73b989
+  network: tcp
+  tls: false
+  cipher: auto
+- name: '[FI] 31-ghafas | 614 · 28f406'
+  type: trojan
+  server: fi.zhabulik.ru
+  port: 443
+  password: WFer-5gN21nfHbVB2N8s71Z74EPUfzVj
+  sni: fi.zhabulik.ru
+  udp: true
+  client-fingerprint: firefox
+- name: '[FI] 31-ghafas | 65 · a6a908'
+  type: vless
+  server: 85.192.31.110
+  port: 11443
+  uuid: 05522c21-2c05-47eb-824c-75aaa8f2b718
+  network: tcp
+  tls: true
+  servername: library.noralvio.com
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: 7DOi-_7P7m5erGRiVxongHUSDAUh8cV5xTRJEzWMSX0
+    short-id: c51cb1633e08f229
+  flow: xtls-rprx-vision
+  cipher: auto
+- name: '[FI] 31-ghafas | 912 · fafa57'
+  type: ss
+  server: fnq1.sublinkplas.ir
+  port: 53731
+  cipher: chacha20-ietf-poly1305
+  password: 2k24zEBHVsexAwMY10mobOH9s67t_OaF
+  udp: true
+- name: '[FI] 31-ghafas | 芬兰 · 08d311'
+  type: vless
+  server: 177.202.69.225
+  port: 443
+  uuid: 01cc1d60-a71f-448f-a460-95106d6df8e8
+  network: tcp
+  tls: true
+  servername: wyeu.pashalloh.org
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: 0Qc9ljCKpCmChVy5zlCiaXPeegD3N1Gfr6tQ3-cBCng
+    short-id: da4d87fa
+  flow: xtls-rprx-vision
+  cipher: auto
+- name: '[FI] 32-0xradikal | FI | 00FE9D · ce9062'
+  server: zerovpnn.duckdns.org
+  port: 24445
+  type: vless
+  uuid: 64f59576-d568-4ef5-a041-83aad7f48f99
+  udp: true
+  tls: true
+  servername: www.microsoft.com
+  reality-opts:
+    public-key: RNizoSeyTZa_4I0s2AxO651rITsFVK9BoAA9fvOorXA
+    short-id: 5643afdd2793a08c
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /20bc1d07aa38
+    host: www.microsoft.com
+  cipher: auto
+- name: '[FI] 32-0xradikal | FI | 3E9B2F · 5831d7'
+  server: 31.76.8.248
+  port: 443
+  type: vless
+  uuid: 518235b3-9112-4d29-b047-0a2371fa2c6c
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: hosting.sywl5.club
+  reality-opts:
+    public-key: eHdHpA-hKq3aXoVTW_ysflcYKmNbuCSExN167jKtnAY
+    short-id: fa6ca0ce38e58033
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[FI] 32-0xradikal | FI | 40芬兰08 · 8b2f92'
+  server: 5da348t.fi21.h1clayd.shop
+  port: 443
+  type: vless
+  uuid: 2fdf0aa3-2133-471b-a20e-c1abcf3fee74
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: 5da348t.fi21.h1clayd.shop
+  reality-opts:
+    public-key: YTIQithMLctGvyJ_jWKFwogPPLql_i0Sp9eD5-wlRnA
+    short-id: 25df9556b53873fd
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[FI] 32-0xradikal | FI | 69芬兰08 · 9bd99d'
+  server: 2.26.52.146
+  port: 2053
+  type: vless
+  uuid: 6cc640c4-6c30-47a0-92bb-e9b8251d188e
+  udp: true
+  tls: true
+  servername: www.asus.com
+  reality-opts:
+    public-key: tPQRefXOJunsTsqgywAqflGivA-7fjxLEXHCY37UgSI
+    short-id: a1b2c3d4e5f6a7b8
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: grpc
+  cipher: auto
+- name: '[FI] 32-0xradikal | FI | B586芬兰 · efb37e'
+  server: 78.17.39.27
+  port: 9443
+  type: vless
+  uuid: 67f34ab2-5c3f-4bd8-a9b2-f7f6633338a6
+  udp: true
+  tls: true
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: u_uo3UxJOOjVyAA_438Ao6Y9hnFQUgFxno_SqJWoOXE
+    short-id: 287769a7df6f6685
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /finland3-connect
+    host: www.cloudflare.com
+    mode: packet-up
+  cipher: auto
+- name: '[FI] 32-0xradikal | FI | E73895 · 7ccdde'
+  server: 31.76.30.224
+  port: 8010
+  type: vless
+  uuid: 43875cea-4940-4e9c-8362-b3858171968f
+  udp: true
+  tls: true
+  servername: fi1.detectivegame.world
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /xh
+    host: fi1.detectivegame.world
+    mode: auto
+  cipher: auto
+- name: '[FI] 32-0xradikal | FI | FE9D95 · d227e5'
+  server: 94.183.234.245
+  port: 443
+  type: vless
+  uuid: 5de0c218-0138-45d8-94d2-c2c3f37a1a6d
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.bing.com
+  reality-opts:
+    public-key: tfFzmbVByvoZxxIEUiHMv22_k0-nQz00L0XjU0bd_Fc
+    short-id: 7f1e29593aa94ad1
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[FI] 32-0xradikal | FI | 芬兰 FI 885250 · 52fc39'
   server: 45.88.182.244
   port: 8443
   type: vless
@@ -188,7 +643,8 @@ proxies:
   reality-opts:
     public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
     short-id: ''
-  client-fingerprint: firefox
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
   network: xhttp
   xhttp-opts:
     path: /
@@ -196,19 +652,44 @@ proxies:
     mode: packet-up
     x-padding-bytes: 100-500
   cipher: auto
-- name: '[FI] 26-awesome-vpn | Finland/Helsinki [芬兰:barry-far/V2ray-confi · 6e26c3'
-  type: vless
-  server: 77.83.247.149
-  port: 443
-  uuid: 22ddd10f-c3c9-5f31-a315-1b8928b4a38c
+- name: '[FI] 39-lanzm | 1125 · 378b7f'
+  server: 65.109.214.14
+  port: 3036
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: oEIwqvy6WfbQ6Yze4IOb_16U-obRWY6w
   udp: true
-  flow: xtls-rprx-vision
+- name: '[FI] 39-lanzm | 芬兰+ #2 · a0ada5'
+  server: 164.5.225.111
+  port: 443
+  type: vless
+  uuid: 45e66283-51ea-4184-8104-bef27b73b989
   tls: true
-  servername: www.cloudflare.com
+  udp: true
+  sni: 6eceedt.tr2.safetunn.shop
+  servername: 6eceedt.tr2.safetunn.shop
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  network: tcp
   reality-opts:
-    public-key: RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA
-    short-id: 1b430b2d
+    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
+    short-id: 35743ad235e9b7aa
+  cipher: auto
+- name: '[FI] 39-lanzm | 芬兰+ #3 · 755e80'
+  server: 6eceedt.tr2.safetunn.shop
+  port: 443
+  type: vless
+  uuid: 45e66283-51ea-4184-8104-bef27b73b989
+  tls: true
+  udp: true
+  sni: 6eceedt.tr2.safetunn.shop
+  servername: 6eceedt.tr2.safetunn.shop
+  flow: xtls-rprx-vision
   client-fingerprint: chrome
+  network: tcp
+  reality-opts:
+    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
+    short-id: 35743ad235e9b7aa
   cipher: auto
 - name: '[FI] 11-f0rc3run | FI · Helsinki · Shadowsocks · | 483 · 75287f'
   type: ss
@@ -219,7 +700,7 @@ proxies:
   udp: true
 - alpn:
   - h3
-  name: '[FI] 16-ermaozi | Join ->[Telegram:tik7net_vp... · f6dc68'
+  name: '[FI] 14-peasoft | Join ->[Telegram:tik7net_vp... · f6dc68'
   obfs: salamander
   obfs-password: eqzkfwjlso4xl4dn
   password: 55sr4jfcmwvaddh4
@@ -229,7 +710,7 @@ proxies:
   sni: dl.shayanshopsoftnew.ir
   tls: false
   type: hysteria2
-- name: '[FI] 16-ermaozi | Telegram: · 064a81'
+- name: '[FI] 14-peasoft | Telegram: · 064a81'
   obfs: salamander
   obfs-password: uw9b2qq5rx
   password: 6aab8efdf13945829ae3699c342be406
@@ -328,21 +809,6 @@ proxies:
     path: /proxyip=13.192.18.59
   name: '[FI] 17-anaer | 芬兰 012 · d20c41'
   cipher: auto
-- client-fingerprint: firefox
-  grpc-opts:
-    grpc-service-name: f2f5fad2c5c2
-  name: '[FI] 30-yy1588133 | A res[ ] · f0d7ed'
-  network: grpc
-  port: 443
-  reality-opts:
-    public-key: McJlRg7CqztfclP5SO-VabRSImxBhLl7SqY6IBmlIHk
-    short-id: 0962c67e1369530c
-  server: 82.41.162.246
-  servername: de09b2g.fi-p2.safetunn.shop
-  tls: true
-  type: vless
-  uuid: 6ef0be70-f97a-449e-8172-3e7b81b65747
-  cipher: auto
 - alpn:
   - h3
   name: '[FI] 30-yy1588133 | Join ->[Telegram:tik7net_vp... · f6dc68'
@@ -365,19 +831,182 @@ proxies:
   sni: fiproxy1.lockdwn.com
   tls: false
   type: hysteria2
-- client-fingerprint: firefox
-  flow: xtls-rprx-vision
-  name: '[FI] 30-yy1588133 | U ukn[ ] · a2c762'
+- name: '[FI] 31-ghafas | 1093 · 17a3e1'
+  type: hysteria2
+  server: giftcard.gateway-stream.com
+  port: 52062
+  password: 4savc5ig1n3549e4
+  sni: giftcard.gateway-stream.com
+  obfs: salamander
+  obfs-password: fuw2k1ddrouwxr3u
+- name: '[FI] 31-ghafas | 1099 · b46555'
+  type: hysteria2
+  server: 31.76.80.69
   port: 443
-  reality-opts:
-    public-key: myZ1bQgoznajR6Mb_CDb6X4S3vCAfNPLSt9VRr2Q6SE
-  server: 2.26.191.54
-  servername: nl.duvalio.com
-  tls: true
-  type: vless
-  uuid: de84ebc1-b565-4036-8bdd-5e6e3612a516
+  password: 6aab8efdf13945829ae3699c342be406
+  sni: fiproxy1.lockdwn.com
+  obfs: salamander
+  obfs-password: uw9b2qq5rx
+- name: '[FI] 31-ghafas | 1103 · 223fa0'
+  type: hysteria2
+  server: assets.gateway-stream.com
+  port: 52061
+  password: t8t2qojzsykqazfu
+  sni: assets.gateway-stream.com
+  obfs: salamander
+  obfs-password: fd3olglr2bmimgje
+- name: '[FI] 31-ghafas | 1115 · 881218'
+  type: hysteria2
+  server: assets.gateway-stream.com
+  port: 52026
+  password: t8t2qojzsykqazfu
+  sni: assets.gateway-stream.com
+  obfs: salamander
+  obfs-password: d6pv15sghiq1onts
+- name: '[FI] 31-ghafas | 1122 · 36ca55'
+  type: hysteria2
+  server: dl.shayanshopsoftnew.ir
+  port: 27822
+  password: 55sr4jfcmwvaddh4
+  sni: dl.shayanshopsoftnew.ir
+  obfs: salamander
+  obfs-password: eqzkfwjlso4xl4dn
+- name: '[FI] 31-ghafas | 1141 · 9823fb'
+  type: hysteria2
+  server: 92.42.102.225
+  port: 443
+  password: f6808c61-2b23-4285-aec6-9bb2f74dc6dd
+  sni: fn.acekai.ru
+  skip-cert-verify: true
+- name: '[FI] 31-ghafas | 1215 · 25eb6f'
+  type: hysteria2
+  server: 79.137.206.157
+  port: 21000
+  password: 77f73bd5-51bf-4143-8ebd-02f56ba376f4
+  sni: hy.kirian.su
+  obfs: salamander
+  obfs-password: 9VK3Nqd0bcXGPxcay9hRLY28HBtKo5
+- name: '[FI] 31-ghafas | 1247 · 3bb662'
+  type: hysteria2
+  server: 95.216.27.15
+  port: 8444
+  password: capadm258b1ab7:C4wYg47vEaPHbS7sk8CVhbXO
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: RdUhzis2KPCYxV3y
+- name: '[FI] 31-ghafas | 1283 · 4d3faf'
+  type: hysteria2
+  server: giftcard.gateway-stream.com
+  port: 52024
+  password: 8f0gvz5eul6omhq4
+  sni: giftcard.gateway-stream.com
+  obfs: salamander
+  obfs-password: fuw2k1ddrouwxr3u
+- name: '[FI] 31-ghafas | 1287 · 73408e'
+  type: hysteria2
+  server: giftcard.gateway-stream.com
+  port: 52050
+  password: fmaznn1lrzys7ddy
+  sni: giftcard.gateway-stream.com
+- name: '[FI] 31-ghafas | 1292 · 35e3d5'
+  type: hysteria2
+  server: giftcard.gateway-stream.com
+  port: 52029
+  password: 1m1xfvpaa5ek4omq
+  sni: giftcard.gateway-stream.com
+  obfs: salamander
+  obfs-password: fuw2k1ddrouwxr3u
+- name: '[FI] 31-ghafas | 1297 · a331b1'
+  type: hysteria2
+  server: giftcard.gateway-stream.com
+  port: 52033
+  password: 1m1xfvpaa5ek4omq
+  sni: giftcard.gateway-stream.com
+  obfs: salamander
+  obfs-password: fuw2k1ddrouwxr3u
+- name: '[FI] 31-ghafas | 1301 · 5cce35'
+  type: hysteria2
+  server: giftcard.gateway-stream.com
+  port: 52023
+  password: 4savc5ig1n3549e4
+  sni: giftcard.gateway-stream.com
+- name: '[FI] 31-ghafas | 1315 · 4c8d38'
+  type: hysteria2
+  server: giftcard.gateway-stream.com
+  port: 52070
+  password: g2d0ooqq3ykzsacc
+  sni: giftcard.gateway-stream.com
+  obfs: salamander
+  obfs-password: fuw2k1ddrouwxr3u
+- name: '[FI] 31-ghafas | 1320 · 72e442'
+  type: hysteria2
+  server: giftcard.gateway-stream.com
+  port: 52000
+  password: g2d0ooqq3ykzsacc
+  sni: giftcard.gateway-stream.com
+  obfs: salamander
+  obfs-password: fuw2k1ddrouwxr3u
+- name: '[FI] 31-ghafas | 1329 · 8dc6e1'
+  type: hysteria2
+  server: giftcard.gateway-stream.com
+  port: 52060
+  password: 1w61o8j0slf0q9yj
+  sni: giftcard.gateway-stream.com
+  obfs: salamander
+  obfs-password: fuw2k1ddrouwxr3u
+- name: '[FI] 31-ghafas | 1332 · 0cf7a3'
+  type: hysteria2
+  server: giftcard.gateway-stream.com
+  port: 52008
+  password: zvxywxoorgqk3fzb
+  sni: giftcard.gateway-stream.com
+  obfs: salamander
+  obfs-password: fuw2k1ddrouwxr3u
+- name: '[FI] 31-ghafas | 1336 · e28f51'
+  type: hysteria2
+  server: giftcard.gateway-stream.com
+  port: 52019
+  password: zvxywxoorgqk3fzb
+  sni: giftcard.gateway-stream.com
+  obfs: salamander
+  obfs-password: fuw2k1ddrouwxr3u
+- name: '[FI] 31-ghafas | 1337 · 0d64c5'
+  type: hysteria2
+  server: 177.202.65.183
+  port: 443
+  password: 96c05d38-f509-4968-8970-4a11918983ec
+  sni: fi.alderfield.apruxdomain.xyz
+  skip-cert-verify: true
+- name: '[FI] 31-ghafas | 1347 · 2d1856'
+  type: hysteria2
+  server: fi.alderfield.apruxdomain.xyz
+  port: 443
+  password: 96c05d38-f509-4968-8970-4a11918983ec
+  sni: fi.alderfield.apruxdomain.xyz
+- name: '[FI] 31-ghafas | 1536 · a79df8'
+  type: socks5
+  server: fi-esp.pvdata.host
+  port: 1080
+  username: MFVDV0x4elc0VDNZbHFYaThnY3JsMFRvOkBWaXBfZnJhZ21lbnRfdjJyYXk
+  password: ''
+- name: '[FI] 31-ghafas | 526 · 27a118'
+  type: vmess
+  server: 45.15.155.221
+  port: 660
+  uuid: 10421840-7687-4350-9651-0075b12fe1ec
+  alterId: '0'
   cipher: auto
-- name: '[FI] 31-ghafas | 10 · b8b3b9'
+  tls: false
+- name: '[FI] 31-ghafas | 578 · 168da5'
+  type: trojan
+  server: 31.76.102.62
+  port: 443
+  password: cEfvn-AQ3hGp2sM1-9pj6qpn-VX8qgj5
+  sni: static.anmbl.com
+  udp: true
+  client-fingerprint: chrome
+- name: '[FI] 31-ghafas | 596 · b8b3b9'
   type: trojan
   server: 132.243.223.7
   port: 443
@@ -388,221 +1017,6 @@ proxies:
   grpc-opts:
     grpc-service-name: ajv
   client-fingerprint: firefox
-- name: '[FI] 31-ghafas | 11 · 17a3e1'
-  type: hysteria2
-  server: giftcard.gateway-stream.com
-  port: 52062
-  password: 4savc5ig1n3549e4
-  sni: giftcard.gateway-stream.com
-  obfs: salamander
-  obfs-password: fuw2k1ddrouwxr3u
-- name: '[FI] 31-ghafas | 12 · b46555'
-  type: hysteria2
-  server: 31.76.80.69
-  port: 443
-  password: 6aab8efdf13945829ae3699c342be406
-  sni: fiproxy1.lockdwn.com
-  obfs: salamander
-  obfs-password: uw9b2qq5rx
-- name: '[FI] 31-ghafas | 13 · 223fa0'
-  type: hysteria2
-  server: assets.gateway-stream.com
-  port: 52061
-  password: t8t2qojzsykqazfu
-  sni: assets.gateway-stream.com
-  obfs: salamander
-  obfs-password: fd3olglr2bmimgje
-- name: '[FI] 31-ghafas | 14 · 36ca55'
-  type: hysteria2
-  server: dl.shayanshopsoftnew.ir
-  port: 27822
-  password: 55sr4jfcmwvaddh4
-  sni: dl.shayanshopsoftnew.ir
-  obfs: salamander
-  obfs-password: eqzkfwjlso4xl4dn
-- name: '[FI] 31-ghafas | 15 · 881218'
-  type: hysteria2
-  server: assets.gateway-stream.com
-  port: 52026
-  password: t8t2qojzsykqazfu
-  sni: assets.gateway-stream.com
-  obfs: salamander
-  obfs-password: d6pv15sghiq1onts
-- name: '[FI] 31-ghafas | 16 · 9823fb'
-  type: hysteria2
-  server: 92.42.102.225
-  port: 443
-  password: f6808c61-2b23-4285-aec6-9bb2f74dc6dd
-  sni: fn.acekai.ru
-  skip-cert-verify: true
-- name: '[FI] 31-ghafas | 17 · 25eb6f'
-  type: hysteria2
-  server: 79.137.206.157
-  port: 21000
-  password: 77f73bd5-51bf-4143-8ebd-02f56ba376f4
-  sni: hy.kirian.su
-  obfs: salamander
-  obfs-password: 9VK3Nqd0bcXGPxcay9hRLY28HBtKo5
-- name: '[FI] 31-ghafas | 18 · 3bb662'
-  type: hysteria2
-  server: 95.216.27.15
-  port: 8444
-  password: capadm258b1ab7:C4wYg47vEaPHbS7sk8CVhbXO
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: RdUhzis2KPCYxV3y
-- name: '[FI] 31-ghafas | 19 · 4d3faf'
-  type: hysteria2
-  server: giftcard.gateway-stream.com
-  port: 52024
-  password: 8f0gvz5eul6omhq4
-  sni: giftcard.gateway-stream.com
-  obfs: salamander
-  obfs-password: fuw2k1ddrouwxr3u
-- name: '[FI] 31-ghafas | 20 · 73408e'
-  type: hysteria2
-  server: giftcard.gateway-stream.com
-  port: 52050
-  password: fmaznn1lrzys7ddy
-  sni: giftcard.gateway-stream.com
-- name: '[FI] 31-ghafas | 21 · 5cce35'
-  type: hysteria2
-  server: giftcard.gateway-stream.com
-  port: 52023
-  password: 4savc5ig1n3549e4
-  sni: giftcard.gateway-stream.com
-- name: '[FI] 31-ghafas | 22 · 4c8d38'
-  type: hysteria2
-  server: giftcard.gateway-stream.com
-  port: 52070
-  password: g2d0ooqq3ykzsacc
-  sni: giftcard.gateway-stream.com
-  obfs: salamander
-  obfs-password: fuw2k1ddrouwxr3u
-- name: '[FI] 31-ghafas | 23 · 72e442'
-  type: hysteria2
-  server: giftcard.gateway-stream.com
-  port: 52000
-  password: g2d0ooqq3ykzsacc
-  sni: giftcard.gateway-stream.com
-  obfs: salamander
-  obfs-password: fuw2k1ddrouwxr3u
-- name: '[FI] 31-ghafas | 24 · 8dc6e1'
-  type: hysteria2
-  server: giftcard.gateway-stream.com
-  port: 52060
-  password: 1w61o8j0slf0q9yj
-  sni: giftcard.gateway-stream.com
-  obfs: salamander
-  obfs-password: fuw2k1ddrouwxr3u
-- name: '[FI] 31-ghafas | 25 · 35e3d5'
-  type: hysteria2
-  server: giftcard.gateway-stream.com
-  port: 52029
-  password: 1m1xfvpaa5ek4omq
-  sni: giftcard.gateway-stream.com
-  obfs: salamander
-  obfs-password: fuw2k1ddrouwxr3u
-- name: '[FI] 31-ghafas | 26 · a331b1'
-  type: hysteria2
-  server: giftcard.gateway-stream.com
-  port: 52033
-  password: 1m1xfvpaa5ek4omq
-  sni: giftcard.gateway-stream.com
-  obfs: salamander
-  obfs-password: fuw2k1ddrouwxr3u
-- name: '[FI] 31-ghafas | 27 · 0cf7a3'
-  type: hysteria2
-  server: giftcard.gateway-stream.com
-  port: 52008
-  password: zvxywxoorgqk3fzb
-  sni: giftcard.gateway-stream.com
-  obfs: salamander
-  obfs-password: fuw2k1ddrouwxr3u
-- name: '[FI] 31-ghafas | 28 · 0d64c5'
-  type: hysteria2
-  server: 177.202.65.183
-  port: 443
-  password: 96c05d38-f509-4968-8970-4a11918983ec
-  sni: fi.alderfield.apruxdomain.xyz
-  skip-cert-verify: true
-- name: '[FI] 31-ghafas | 29 · e28f51'
-  type: hysteria2
-  server: giftcard.gateway-stream.com
-  port: 52019
-  password: zvxywxoorgqk3fzb
-  sni: giftcard.gateway-stream.com
-  obfs: salamander
-  obfs-password: fuw2k1ddrouwxr3u
-- name: '[FI] 31-ghafas | 30 · 2d1856'
-  type: hysteria2
-  server: fi.alderfield.apruxdomain.xyz
-  port: 443
-  password: 96c05d38-f509-4968-8970-4a11918983ec
-  sni: fi.alderfield.apruxdomain.xyz
-- name: '[FI] 31-ghafas | 31 · 054a08'
-  type: hysteria2
-  server: assets.gateway-stream.com
-  port: 52086
-  password: kjq3gpn1xom1ted9
-  sni: assets.gateway-stream.com
-- name: '[FI] 31-ghafas | 32 · 3cefaa'
-  type: hysteria2
-  server: assets.gateway-stream.com
-  port: 52087
-  password: kjq3gpn1xom1ted9
-  sni: assets.gateway-stream.com
-- name: '[FI] 31-ghafas | 33 · a79df8'
-  type: socks5
-  server: fi-esp.pvdata.host
-  port: 1080
-  username: MFVDV0x4elc0VDNZbHFYaThnY3JsMFRvOkBWaXBfZnJhZ21lbnRfdjJyYXk
-  password: ''
-- name: '[FI] 31-ghafas | 芬兰 · 168da5'
-  type: trojan
-  server: 31.76.102.62
-  port: 443
-  password: cEfvn-AQ3hGp2sM1-9pj6qpn-VX8qgj5
-  sni: static.anmbl.com
-  udp: true
-  client-fingerprint: chrome
-- name: '[FI] 31-ghafas | 芬兰 · 27a118'
-  type: vmess
-  server: 45.15.155.221
-  port: 660
-  uuid: 10421840-7687-4350-9651-0075b12fe1ec
-  alterId: '0'
-  cipher: auto
-  tls: false
-- name: '[FI] 31-ghafas | 芬兰 · 6c678b'
-  type: vless
-  server: ona.cryo-networks.com
-  port: 443
-  uuid: d8dae5bb-3e09-43d4-a04f-da224cb80486
-  network: tcp
-  tls: true
-  servername: graphs.4cdn.de
-  client-fingerprint: edge
-  reality-opts:
-    public-key: tIQQp41fRrliguh9hOjPdKHkR5P_tFHqfhpHU_SKazc
-    short-id: eb11f7630faaaf60
-  flow: xtls-rprx-vision
-  cipher: auto
-- name: '[FI] 31-ghafas | 芬兰 · c0870e'
-  type: vless
-  server: fdn2.code-academy.ir
-  port: 8080
-  uuid: d8dae5bb-3e09-43d4-a04f-da224cb80486
-  network: tcp
-  tls: true
-  servername: tgju.org
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: tIQQp41fRrliguh9hOjPdKHkR5P_tFHqfhpHU_SKazc
-    short-id: eb11f7630faaaf60
-  flow: xtls-rprx-vision
-  cipher: auto
 - name: '[FI] 32-0xradikal | FI | 3ED634 · e852b8'
   server: 193.233.23.187
   port: 8443
@@ -614,25 +1028,11 @@ proxies:
   reality-opts:
     public-key: dY1BlEfqsT3LNPjCkXoPL81jXjR3Pw7x0d6V4J-_bzk
     short-id: 8c2a1950542261ee
+    support-x25519mlkem768: true
   client-fingerprint: chrome
   network: grpc
   grpc-opts:
     grpc-service-name: www_grpc
-  cipher: auto
-- name: '[FI] 32-0xradikal | FI | 4355B9 · 53029f'
-  server: 177.3.214.49
-  port: 443
-  type: vless
-  uuid: eb61cd28-3131-412d-9948-68c79f178815
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: idjb.pashalloh.org
-  reality-opts:
-    public-key: 2LwLDscq3fVaACeFETnFOhK7sg8vt0LMOVWy17mw6VY
-    short-id: da4d87fa
-  client-fingerprint: chrome
-  network: tcp
   cipher: auto
 - name: '[FI] 32-0xradikal | FI | 4486FE · e39a43'
   server: 193.233.23.187
@@ -646,24 +1046,9 @@ proxies:
   reality-opts:
     public-key: dY1BlEfqsT3LNPjCkXoPL81jXjR3Pw7x0d6V4J-_bzk
     short-id: 8c2a1950542261ee
+    support-x25519mlkem768: true
   client-fingerprint: chrome
   network: tcp
-  cipher: auto
-- name: '[FI] 32-0xradikal | FI | 69芬兰08 · 3c69bd'
-  server: 2.26.52.146
-  port: 2053
-  type: vless
-  uuid: 6cc640c4-6c30-47a0-92bb-e9b8251d188e
-  udp: true
-  tls: true
-  servername: www.asus.com
-  reality-opts:
-    public-key: tPQRefXOJunsTsqgywAqflGivA-7fjxLEXHCY37UgSI
-    short-id: a1b2c3d4e5f6a7b8
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-service-name: grpc
   cipher: auto
 - name: '[FI] 32-0xradikal | FI | 87BDDA · 9ddedc'
   server: 31.77.248.223
@@ -691,6 +1076,7 @@ proxies:
   reality-opts:
     public-key: dY1BlEfqsT3LNPjCkXoPL81jXjR3Pw7x0d6V4J-_bzk
     short-id: 8c2a1950542261ee
+    support-x25519mlkem768: true
   client-fingerprint: chrome
   network: xhttp
   xhttp-opts:
@@ -709,6 +1095,7 @@ proxies:
   reality-opts:
     public-key: pCeD1QRrKZk3GFSJ1HPYi7nsDiOaViF5LeJUosmgQx0
     short-id: 6789f9d3
+    support-x25519mlkem768: true
   client-fingerprint: chrome
   network: xhttp
   xhttp-opts:
@@ -716,7 +1103,7 @@ proxies:
     host: sempre.moscow
     mode: auto
   cipher: auto
-- name: '[FI] 32-0xradikal | FI | 芬兰 FI 5C7291 · a4542d'
+- name: '[FI] 32-0xradikal | FI | 芬兰 FI 5C7291 · 7058e5'
   server: 81.163.22.114
   port: 443
   type: vless
@@ -724,142 +1111,22 @@ proxies:
   udp: true
   tls: true
   servername: oecxdhvdfbmwptoldi.fcloudservices.lat
-  client-fingerprint: ios
+  client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[FI] 32-0xradikal | FI | 芬兰8B57 · 34e5d2'
-  server: 31.76.19.245
-  port: 24445
+- name: '[FI] 32-0xradikal | FI | 芬兰7D79 · 4bcc62'
+  server: 144.31.129.48
+  port: 443
   type: vless
-  uuid: 64f59576-d568-4ef5-a041-83aad7f48f99
+  uuid: 991a2857-4944-42d7-b5da-cd62e102efee
   udp: true
   tls: true
-  servername: www.microsoft.com
+  flow: xtls-rprx-vision
+  servername: fi1.s812331.shop
   reality-opts:
-    public-key: RNizoSeyTZa_4I0s2AxO651rITsFVK9BoAA9fvOorXA
-    short-id: 5643afdd2793a08c
+    public-key: Eu9Z6KZECXrwDMXBiNritZRaAR-O62AyOEh5_w-8xHE
+    short-id: e5853a24e1dcb789
+    support-x25519mlkem768: true
   client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /20bc1d07aa38
-    host: www.microsoft.com
-    mode: auto
-  cipher: auto
-- name: '[FI] 35-hamzawih0 | Finland #02 VLESS · 135302'
-  type: vless
-  server: 2.27.26.140
-  port: 443
-  uuid: 02e2d68f-9982-4467-ad47-00cbeeae30e6
-  udp: true
   network: tcp
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: HKkU-5UanGjWdmX8E-EGulXMk1BnidkFsVveyyOlTg8
-    short-id: 90f9d05bf95cb335
-  servername: aq.cdn-global.pro
-  client-fingerprint: chrome
-  cipher: auto
-- type: vless
-  name: '[FI] 36-yugezhang27 | 芬兰_youtube@资源分享师_191 · 4566f3'
-  server: 6eceedt.tr2.safetunn.shop
-  port: 443
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: 6eceedt.tr2.safetunn.shop
-  sni: 6eceedt.tr2.safetunn.shop
-  skip-cert-verify: false
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
-    short-id: 35743ad235e9b7aa
-  cipher: auto
-- name: '[FI] 39-lanzm | FI | 69芬兰08 · dbcbb3'
-  server: 2.26.52.146
-  port: 2053
-  type: vless
-  uuid: 6cc640c4-6c30-47a0-92bb-e9b8251d188e
-  tls: true
-  udp: true
-  sni: www.asus.com
-  servername: www.asus.com
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-service-name: grpc
-  reality-opts:
-    public-key: tPQRefXOJunsTsqgywAqflGivA-7fjxLEXHCY37UgSI
-    short-id: a1b2c3d4e5f6a7b8
-  cipher: auto
-- name: '[FI] 39-lanzm | FI_1 · 5e3b19'
-  server: r9.pythonmakemigreat.wiki
-  port: 8443
-  type: vless
-  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
-  tls: true
-  udp: true
-  sni: stream.study.golangwikito.cfd
-  servername: stream.study.golangwikito.cfd
-  client-fingerprint: safari
-  network: xhttp
-  ws-opts:
-    path: /
-    headers:
-      Host: stream.study.golangwikito.cfd
-  reality-opts:
-    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
-  cipher: auto
-- name: '[FI] 39-lanzm | FI_2 · 0fac96'
-  server: kx7.pythonmakemigreat.wiki
-  port: 8443
-  type: vless
-  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
-  tls: true
-  udp: true
-  sni: cdn.study.golangwikito.cfd
-  servername: cdn.study.golangwikito.cfd
-  client-fingerprint: safari
-  network: xhttp
-  packet-encoding: xudp
-  ws-opts:
-    path: /
-  reality-opts:
-    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
-    short-id: 40a4b9403abe554c
-  cipher: auto
-- name: '[FI] 39-lanzm | FI_3 · b6ad00'
-  server: r8.pythonmakemigreat.wiki
-  port: 443
-  type: vless
-  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
-  tls: true
-  udp: true
-  sni: cdn.study.golangwikito.cfd
-  servername: cdn.study.golangwikito.cfd
-  client-fingerprint: firefox
-  network: xhttp
-  packet-encoding: xudp
-  ws-opts:
-    path: /
-  reality-opts:
-    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
-  cipher: auto
-- name: '[FI] 39-lanzm | FI_4 · a7115b'
-  server: 45.88.182.244
-  port: 443
-  type: vless
-  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
-  tls: true
-  udp: true
-  sni: cdn.study.golangwikito.cfd
-  servername: cdn.study.golangwikito.cfd
-  client-fingerprint: ios
-  network: xhttp
-  packet-encoding: xudp
-  ws-opts:
-    path: /
-  reality-opts:
-    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
   cipher: auto

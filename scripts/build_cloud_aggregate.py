@@ -20,7 +20,10 @@ Design requirements (user's explicit contract):
   - every country group `proxies[0] == '<group> · 自动选择'` (hidden url-test)
   - countries Asia-Pacific-first (both ordinary and residential)
   - residential nodes ONLY in `🏠` groups (never in ordinary country groups)
-  - `url-test` groups use `tolerance: 0`, `use` providers and an explicit Cloudflare 204 URL. Explicit URLs make the UI's group test use the same endpoint as the nodes. Provider health checks stay disabled: a group-card history is only written by testing that group, not by background member checks.
+  - `url-test` groups use `tolerance: 0`, bounded verified providers and one
+    explicit Cloudflare 204 URL.  Provider health checks refresh only automatic
+    candidates, not ordinary/manual providers.  Routing and the UI therefore
+    read the same health record and a newly dead node loses its selection.
 """
 from __future__ import annotations
 import argparse
@@ -48,11 +51,14 @@ from geo_classify import (  # noqa: E402
     sort_country_codes,
 )
 from exit_consensus import CONSENSUS_URLS, advance_stability, consensus_country, dynamic_exit_ip, observed_country, stable_consensus_country  # noqa: E402
+AUTO_HEALTH_REFRESH_CONTRACT = "bounded-auto-provider-refresh-v1"
 TEST_URL = "https://cp.cloudflare.com/generate_204"
 EXPECTED_STATUS = "204"
-# With provider-backed groups this is not an active timer. Keeping the provider
-# URL equal to the group URL avoids Concord's register_extra startup sweeps.
-INTERVAL = 86400
+# One URL is essential: Concord keys url-test routing health by this string.
+# Only the explicitly marked bounded auto providers below enable its timer.
+INTERVAL = 300
+HEALTH_CHECK_INTERVAL = 300
+AUTO_PROVIDER_PREFIXES = ("pool_top", "pool_auto_", "pool_res_auto")
 # Curated top-level global auto pool size (concrete leaf nodes, never sub-groups).
 TOP_AUTO_POOL_SIZE = 160
 TOP_AUTO_PER_COUNTRY_CAP = 10
@@ -262,14 +268,12 @@ def is_loopback_server(server: object) -> bool:
     except ValueError:
         return False
 def url_test_group(name: str, use: list[str], *, hidden: bool, lazy: bool = True, group_filter: str = "") -> dict:
-    """A bounded automatic pool whose UI test uses the published 204 endpoint.
+    """A bounded automatic pool whose UI and router share the same 204 health.
 
-    Concord skips provider timer registration when group and provider URLs
-    match. This is intentional: `lazy: true` still performs an initial round
-    for an enabled timer, which would probe every automatic pool at startup.
-    A group card has its own health record; probing members or merely selecting
-    the group does not synthesize that record. FlClash's single-group lightning
-    action does write it, using this explicit URL and the five-second budget.
+    ``lazy`` does not reliably suppress Concord's first provider round.  The
+    resource bound therefore lives in the provider payloads: only curated,
+    country-verified automatic candidates have a timer; all other manual nodes
+    retain their own provider with health checking disabled.
     """
     g: dict[str, Any] = {
         "name": name,
@@ -512,18 +516,24 @@ def build_cloud_groups(
         dedup = [n for n in ordered_names if not (n in seen or seen.add(n))]
         if not dedup:
             return
+        auto_refresh = (
+            name == "pool_top"
+            or name.startswith("pool_auto_")
+            or name == "pool_res_auto"
+        )
         providers[name] = {
             "type": "inline",
             "payload": [by_name_obj[n] for n in dedup],
-            # No standalone provider sweep or startup storm. The matching URL
-            # lets manual node/group tests share one UI-visible health record.
-            # 5 s covers domestic cross-border jitter better than the old 2.5 s.
+            # Keep UI/manual delay records on the same key used by url-test.
+            # Only bounded automatic pools refresh; all manual/rest pools stay
+            # quiet. The candidates were already exit-country verified.
             "health-check": {
-                "enable": False,
+                "enable": auto_refresh,
                 "url": TEST_URL,
-                "interval": 0,
+                "expected-status": EXPECTED_STATUS,
+                "interval": HEALTH_CHECK_INTERVAL if auto_refresh else 0,
                 "timeout": PROBE_TIMEOUT_MS,
-                "lazy": True,
+                "lazy": False,
             },
         }
     add_provider("pool_top", top_set)
@@ -611,7 +621,7 @@ def build_cloud_groups(
     master_proxies = [x for x in master_children if x in existing_names]
     groups[0]["proxies"] = master_proxies
     return groups, providers
-def validate_cloud_layout(doc: dict) -> dict:
+def validate_cloud_layout(doc: dict, *, auto_trusted_names: set[str] | None = None) -> dict:
     groups = {g["name"]: g for g in doc["proxy-groups"]}
     assert len(groups) == len(doc["proxy-groups"]), "duplicate group names"
     providers = doc.get("proxy-providers") or {}
@@ -632,9 +642,14 @@ def validate_cloud_layout(doc: dict) -> dict:
     for pname, pdef in providers.items():
         assert isinstance(pdef, dict) and pdef.get("type") == "inline", f"provider {pname} must be inline"
         hc = pdef.get("health-check")
+        automatic_provider = pname == "pool_top" or pname.startswith("pool_auto_") or pname == "pool_res_auto"
         if hc is not None:
-            assert isinstance(hc, dict) and hc.get("enable") is False, f"provider {pname} health-check must have enable: false"
-            assert int(hc.get("interval") or 0) == 0, f"provider {pname} health-check interval must be 0"
+            assert isinstance(hc, dict), f"provider {pname} health-check must be a map"
+            assert hc.get("enable") is automatic_provider, f"provider {pname} must refresh only if it is an automatic candidate pool"
+            expected_interval = HEALTH_CHECK_INTERVAL if automatic_provider else 0
+            assert int(hc.get("interval") or 0) == expected_interval, f"provider {pname} health-check interval must be {expected_interval}"
+            assert hc.get("expected-status") == EXPECTED_STATUS
+            assert hc.get("lazy") is False
             assert hc.get("url") == TEST_URL, f"provider {pname} health-check url must be TEST_URL"
             assert 0 < int(hc.get("timeout") or 0) <= PROBE_TIMEOUT_MS, f"provider {pname} health-check timeout must be 1..{PROBE_TIMEOUT_MS}"
         payload = pdef.get("payload") or []
@@ -644,6 +659,13 @@ def validate_cloud_layout(doc: dict) -> dict:
             assert inm in name_set, f"provider {pname} node {inm} not in top-level proxies"
             assert inm not in owner_of, f"node {inm} duplicated in providers {owner_of.get(inm)} and {pname}"
             owner_of[inm] = pname
+        if automatic_provider:
+            limit = (TOP_AUTO_POOL_SIZE if pname == "pool_top" else
+                     RESIDENTIAL_AUTO_POOL_SIZE if pname == "pool_res_auto" else COUNTRY_AUTO_POOL_SIZE)
+            assert len(payload) <= limit, f"provider {pname} exceeds its automatic probe bound"
+            trusted_names = _AUTO_TRUSTED_NAMES if auto_trusted_names is None else auto_trusted_names
+            for item in payload:
+                assert item["name"] in trusted_names, f"unverified node in active automatic pool {pname}"
     for g in doc["proxy-groups"]:
         for pname in g.get("use") or []:
             assert pname in providers, f"group {g['name']} references unknown provider {pname}"
@@ -651,11 +673,11 @@ def validate_cloud_layout(doc: dict) -> dict:
             assert g.get("empty-fallback") == "REJECT", f"url-test {g['name']} must fail closed, never COMPATIBLE"
             assert g.get("tolerance", 0) == 0, f"url-test {g['name']} must have tolerance 0"
             assert not g.get("fixed"), f"url-test {g['name']} must not have fixed pin"
-            assert not g.get("proxies"), f"url-test {g['name']} must use `use` (inline providers), not `proxies`, to avoid Concord forced interval and startup sweeps"
+            assert not g.get("proxies"), f"url-test {g['name']} must use bounded inline providers, not direct `proxies`"
             assert g.get("url") == TEST_URL, f"url-test {g['name']} must keep the provider/UI URL aligned"
             assert g.get("use"), f"url-test {g['name']} missing use"
             assert g.get("url") == TEST_URL and g.get("expected-status") == EXPECTED_STATUS, f"url-test {g['name']} must expose its explicit UI probe URL"
-            assert int(g.get("interval", 0)) >= 86400, f"url-test {g['name']} must not create a short-lived refresh plan"
+            assert int(g.get("interval", 0)) == INTERVAL, f"url-test {g['name']} must use the bounded five-minute interval"
             assert 0 < int(g.get("timeout", 0)) <= PROBE_TIMEOUT_MS, f"url-test {g['name']} timeout must be 1..{PROBE_TIMEOUT_MS}"
             assert g.get("max-failed-times", 0) >= 50, f"url-test {g['name']} missing max-failed-times guard"
         elif g.get("type") == "select":
@@ -687,7 +709,7 @@ def validate_cloud_layout(doc: dict) -> dict:
             assert g["proxies"][1:], "unverified country keeps all manual nodes but cannot auto-route elsewhere"
             continue
         assert auto["type"] == "url-test" and auto.get("hidden") is True and auto["tolerance"] == 0
-        assert auto.get("interval", 0) >= 86400
+        assert auto.get("interval", 0) == INTERVAL
         code = next(c for c in BY_CODE if country_label(c, False) == label)
         # Check visible selector tail is all concrete [CC] nodes with zero loss of country nodes
         assert all(m in name_set and m.startswith(f"[{code}] ") for m in g["proxies"][1:]), (label, "visible country selector tail must be concrete [CC] nodes")
@@ -740,6 +762,11 @@ def root_live_nodes() -> dict[str, dict]:
         return {}
     try:
         doc = yaml.load(path.read_text(encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
+        if doc.get("auto-health-refresh-contract") == AUTO_HEALTH_REFRESH_CONTRACT:
+            # Remote shells contain no inline nodes, but the builder's previous
+            # generation marker is enough to disable the optional live-probe
+            # ordering overlay. Country/exit evidence remains authoritative.
+            return {}
         previous_nodes = list(doc.get("proxies") or [])
         if not previous_nodes and (doc.get("proxy-providers") or {}):
             from remote_cloud_release import load_remote_provider_documents
@@ -854,6 +881,10 @@ def build_from_documents(
         geo.close()
     groups, proxy_providers = build_cloud_groups(all_nodes, meta_by_name, node_stats)
     cfg = {
+        # Explicit generation marker, not runtime state. It lets the next local
+        # watcher build adopt this health contract without needing to fetch the
+        # previous generation's 148 remote providers just to read proxy names.
+        "auto-health-refresh-contract": AUTO_HEALTH_REFRESH_CONTRACT,
         "mode": "rule",
         "log-level": "info",
         "ipv6": False,
@@ -1081,7 +1112,7 @@ def main() -> None:
     from verify_cloud_auto_pools import audit_auto_pools
 
     manifest, manifest_docs = build_input_manifest(source_docs)
-    no_loss = nnl.audit_cloud_yaml(cfg, manifest_docs)
+    no_loss = nnl.audit_cloud_yaml(cfg, manifest_docs, audit_rows=audit_rows)
     if not no_loss["ok"] or no_loss["expected_distinct_named_nodes_sum"] < 100 or any(
         row["expected_distinct_named_nodes"] == 0 for row in no_loss["per_source"]
     ):
@@ -1101,7 +1132,7 @@ def main() -> None:
     shell, remote_payloads = remote_provider_documents(cfg)
     transport_info = validate_remote_release(shell, cfg, remote_payloads)
     remote_audit_cfg = shell_with_provider_payloads(shell, remote_payloads)
-    remote_loss = nnl.audit_cloud_yaml(remote_audit_cfg, manifest_docs)
+    remote_loss = nnl.audit_cloud_yaml(remote_audit_cfg, manifest_docs, audit_rows=audit_rows)
     remote_auto = audit_auto_pools(remote_audit_cfg, audit_rows, now=evidence_now)
     if not remote_loss["ok"] or not remote_auto["passed"]:
         raise SystemExit("refusing cloud release: remote transport changed source or automatic pools")

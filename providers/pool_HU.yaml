@@ -1,15 +1,14 @@
 proxies:
-- name: '[HU] 32-0xradikal | HU | 020DAB · 1f6afd'
-  server: 87.229.35.8
-  port: 1270
+- name: '[HU] 38-billow001 | HU | 080490 · 8e1cdc'
   type: vmess
+  server: 87.229.35.17
+  port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
-  udp: true
   tls: true
-  servername: xmfhlpy.com
-  network: tcp
+  servername: ''
+  skip-cert-verify: true
 - name: '[HU] 38-billow001 | HU | E59D44 · 327120'
   type: vmess
   server: 212.11.29.35
@@ -40,17 +39,18 @@ proxies:
   tls: true
   alterId: '0'
   cipher: auto
-- name: '[HU] 38-billow001 | HU | 080490 · 8e1cdc'
-  type: vmess
-  server: 87.229.35.17
+- name: '[HU] 32-0xradikal | HU | 020DAB · 1f6afd'
+  server: 87.229.35.8
   port: 1270
+  type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
+  udp: true
   tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[HU] 32-0xradikal | HU | 0872C1 · d1e57c'
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[HU] 32-0xradikal | HU | 0F3匈牙利2 · d1e57c'
   server: 87.229.35.16
   port: 52014
   type: vless
@@ -62,9 +62,74 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[HU] 32-0xradikal | HU | DD7EF1 · 47bcd0'
+  server: 87.229.35.7
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[HU] 32-0xradikal | HU | 9F15C8 · fe091f'
+  server: 87.229.35.17
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[HU] 24-share-daily | HU-HTTP-01 · c089a9'
+  type: http
+  server: 146.70.203.18
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[HU] 24-share-daily | HU-HTTP-02 · c089a9'
+  type: http
+  server: 146.70.203.18
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[HU] 12-nostalume | VMESS · wzmwayne · 09f381'
+  type: vmess
+  server: 87.229.48.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+- name: '[HU] 39-lanzm | HU_speednode_0029 · aae776'
+  server: 87.229.48.15
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  servername: xmfhlpy.com
+  udp: true
+  sni: xmfhlpy.com
 - alterId: '0'
   cipher: auto
   network: tcp
@@ -97,7 +162,7 @@ proxies:
   type: vmess
   uuid: c1122444-af45-4b6b-bc27-ef8de60ba7e2
   name: '[HU] 17-anaer | 匈牙利 003 · 15e52e'
-- name: '[HU] 31-ghafas | 匈牙利 · 14e50f'
+- name: '[HU] 31-ghafas | 1520 · 14e50f'
   type: socks5
   server: hu-bud.pvdata.host
   port: 1080

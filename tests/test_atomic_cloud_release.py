@@ -12,6 +12,22 @@ from verify_cloud_auto_pools import audit_auto_pools
 
 
 class AtomicCloudReleaseTests(unittest.TestCase):
+    def test_dry_run_source_manifest_restores_order_and_rejects_changed_nodes(self):
+        documents = [
+            ({"key": "private"}, {"proxies": [{"name": "private", "port": 1}]}, "local"),
+            ({"key": "public"}, {"proxies": [{"name": "public", "port": 2}]}, "local"),
+        ]
+        state = {"sources": [
+            {"key": source["key"], "fetch": tag, "nodes_sha256": sync.source_nodes_sha256(document)}
+            for source, document, tag in documents
+        ]}
+        restored = sync.restore_dry_run_source_order(list(reversed(documents)), state)
+        self.assertEqual([source["key"] for source, _doc, _tag in restored], ["private", "public"])
+        self.assertEqual([tag for _source, _doc, tag in restored], ["local", "local"])
+        documents[1][1]["proxies"][0]["port"] = 3
+        with self.assertRaisesRegex(AssertionError, "source nodes changed"):
+            sync.restore_dry_run_source_order(documents, state)
+
     def test_alias_generation_follows_yaml_serialization(self):
         source = Path(sync.__file__).read_text(encoding="utf-8")
         function = source[source.index("def sync_cloud("):source.index('if __name__ == "__main__":')]
@@ -300,6 +316,104 @@ class AtomicCloudReleaseTests(unittest.TestCase):
             docs, _snapshots = sync.read_local_source_snapshots()
         self.assertEqual([tag for _source, _doc, tag in docs], ["repo-cache-fallback"])
         self.assertEqual(docs[0][1]["proxies"][0]["name"], "kept")
+
+    def test_empty_private_local_snapshot_uses_cache_without_url_keyerror(self):
+        """A private profile is not a public source and has no URL in sources.json."""
+        import sqlite3
+        import tempfile
+        import yaml
+
+        private_url = "https://private.invalid/subscription?token=not-published"
+        public_sources = [
+            {"key": f"fixture-source-{index:02d}", "label": "fixture", "url": f"https://unused.invalid/{index}"}
+            for index in range(45)
+        ]
+        cached = {"proxies": [{
+            "name": "private cached node", "type": "ss", "server": "192.0.2.9",
+            "port": 443, "cipher": "aes-128-gcm", "password": "secret",
+        }]}
+        with tempfile.TemporaryDirectory() as tmp, \
+                patch.object(sync, "DATA", Path(tmp) / "com.follow" / "clash"), \
+                patch.object(sync, "REPO", Path(tmp)), \
+                patch.object(sync.bca.build, "load_source") as public_loader:
+            data = Path(tmp) / "com.follow" / "clash"
+            (data / "profiles").mkdir(parents=True)
+            connection = sqlite3.connect(data / "database.sqlite")
+            connection.execute(
+                "CREATE TABLE profiles (id TEXT, label TEXT, url TEXT, "
+                "last_update_date INTEGER, type TEXT, auto_update INTEGER, "
+                "auto_update_duration_millis INTEGER)"
+            )
+            connection.execute(
+                "INSERT INTO profiles VALUES (?,?,?,?,?,?,?)",
+                ("private", "private", private_url, 1, "url", 1, 86400000),
+            )
+            connection.execute(
+                "INSERT INTO profiles VALUES (?,?,?,?,?,?,?)",
+                ("private-copy", "private duplicate", private_url, 1, "url", 1, 86400000),
+            )
+            connection.commit()
+            connection.close()
+            (data / "profiles" / "private.yaml").write_text("proxies: []\n", encoding="utf-8")
+            (Path(tmp) / "sources.json").write_text(json.dumps(public_sources), encoding="utf-8")
+            cache = Path(tmp) / ".cache" / "flclash-sources"
+            cache.mkdir(parents=True)
+            (cache / "01-source.yaml").write_text(yaml.safe_dump(cached), encoding="utf-8")
+
+            docs, snapshots = sync.read_local_source_snapshots()
+            complete_docs = [*docs, *((source, cached, "fixture-public") for source in public_sources)]
+            sync.require_complete_sources(complete_docs)
+
+        public_loader.assert_not_called()
+        self.assertEqual(len(docs), 1)
+        self.assertEqual(len(complete_docs), 46)
+        source, doc, tag = docs[0]
+        self.assertEqual(source["key"], "01-source")
+        self.assertEqual(doc["proxies"][0]["name"], "private cached node")
+        self.assertEqual(tag, "direct-upstream-fallback-local-cache-private")
+        self.assertEqual(snapshots["01-source"]["doc"]["proxies"][0]["name"], "private cached node")
+        self.assertNotIn(private_url, repr(snapshots))
+
+    def test_duplicate_private_profile_prefers_its_nonempty_local_snapshot(self):
+        import sqlite3
+        import tempfile
+        import yaml
+
+        private_url = "https://private.invalid/subscription?token=not-published"
+        node = {"name": "fresh private local", "type": "ss", "server": "192.0.2.8",
+                "port": 443, "cipher": "aes-128-gcm", "password": "secret"}
+        with tempfile.TemporaryDirectory() as tmp, \
+                patch.object(sync, "DATA", Path(tmp) / "com.follow" / "clash"), \
+                patch.object(sync, "REPO", Path(tmp)), \
+                patch.object(sync.bca.build, "load_source") as public_loader:
+            data = Path(tmp) / "com.follow" / "clash"
+            (data / "profiles").mkdir(parents=True)
+            connection = sqlite3.connect(data / "database.sqlite")
+            connection.execute(
+                "CREATE TABLE profiles (id TEXT, label TEXT, url TEXT, "
+                "last_update_date INTEGER, type TEXT, auto_update INTEGER, "
+                "auto_update_duration_millis INTEGER)"
+            )
+            connection.executemany(
+                "INSERT INTO profiles VALUES (?,?,?,?,?,?,?)",
+                [("a", "empty copy", private_url, 1, "url", 1, 86400000),
+                 ("b", "fresh copy", private_url, 2, "url", 1, 86400000),
+                 ("c", "another empty copy", private_url, 1, "url", 1, 86400000)],
+            )
+            connection.commit()
+            connection.close()
+            for pid, nodes in (("a", []), ("b", [node]), ("c", [])):
+                (data / "profiles" / f"{pid}.yaml").write_text(
+                    yaml.safe_dump({"proxies": nodes}), encoding="utf-8",
+                )
+            (Path(tmp) / "sources.json").write_text("[]", encoding="utf-8")
+            docs, snapshots = sync.read_local_source_snapshots()
+
+        public_loader.assert_not_called()
+        self.assertEqual(len(docs), 1)
+        self.assertEqual(docs[0][2], "flclash-local-snapshot")
+        self.assertEqual(docs[0][1]["proxies"][0]["name"], "fresh private local")
+        self.assertEqual(snapshots["01-source"]["last_update_epoch"], 2)
 
 
 if __name__ == "__main__":

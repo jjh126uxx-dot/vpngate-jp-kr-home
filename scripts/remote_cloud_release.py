@@ -120,11 +120,14 @@ def remote_provider_documents(
         health_check = copy.deepcopy(source.get("health-check") or {
             "enable": False,
             "url": "https://cp.cloudflare.com/generate_204",
+            "expected-status": "204",
             "interval": 0,
             "timeout": 5000,
             "lazy": True,
         })
-        health_check.update({"enable": False, "interval": 0})
+        health_check["lazy"] = False
+        # Preserve the deliberate automatic/manual boundary from the builder.
+        # A blanket disable here would silently remove stale-node failover.
         shell["proxy-providers"][name] = {
             "type": "http",
             "url": f"{PROVIDER_BASE_URL}/{name}.yaml",
@@ -189,8 +192,11 @@ def validate_remote_cloud_layout(
         assert provider.get("url") == f"{PROVIDER_BASE_URL}/{name}.yaml"
         assert "payload" not in provider, "runtime payload must not be serialized in shell"
         health_check = provider.get("health-check") or {}
-        assert health_check.get("enable") is False
-        assert int(health_check.get("interval") or 0) == 0
+        automatic_provider = name == "pool_top" or name.startswith("pool_auto_") or name == "pool_res_auto"
+        assert health_check.get("enable") is automatic_provider
+        assert int(health_check.get("interval") or 0) == (300 if automatic_provider else 0)
+        assert health_check.get("url") == "https://cp.cloudflare.com/generate_204"
+        assert health_check.get("expected-status") == "204"
         document = payloads[name]
         assert set(document) == {"proxies"}, f"unexpected fields in provider {name}"
         assert isinstance(document["proxies"], list) and document["proxies"]
@@ -230,7 +236,7 @@ def validate_remote_cloud_layout(
             assert group.get("use") == expected_use, f"manual/auto pool boundary changed: {name}"
             assert auto.get("tolerance") == 0 and not auto.get("fixed")
             assert auto.get("empty-fallback") == "REJECT"
-            assert int(auto.get("interval") or 0) >= 86400
+            assert int(auto.get("interval") or 0) == 300
             assert not auto.get("proxies")
             assert auto.get("url") == "https://cp.cloudflare.com/generate_204"
         else:
