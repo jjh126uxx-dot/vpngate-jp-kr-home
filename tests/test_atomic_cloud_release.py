@@ -131,16 +131,16 @@ class AtomicCloudReleaseTests(unittest.TestCase):
                 extra_files={"scripts/build_cloud_aggregate.py": b"# fixed\n"},
                 stats_document={"validation": {"total_inline_nodes": 1}, "sources": []},
             )
-        self.assertIn(b"# fixed\n", self.blobs.values())
-        stats = next(raw for raw in self.blobs.values() if raw.startswith(b'{\n  "validation"'))
-        self.assertEqual(json.loads(stats)["sources"], [])
-        with self.assertRaises(AssertionError):
-            sync.push_atomic_release(
-                self.yaml, self.rows, {"total_inline_nodes": 1}, {"sources": []},
-                {"ok": True}, {"passed": True},
-                provider_files={"providers/pool_top.yaml": b"proxies: []\n"},
-                extra_files={"cloud-aggregate.yaml": b"overwrite"},
-            )
+            self.assertIn(b"# fixed\n", self.blobs.values())
+            stats = next(raw for raw in self.blobs.values() if raw.startswith(b'{\n  "validation"'))
+            self.assertEqual(json.loads(stats)["sources"], [])
+            with self.assertRaises(AssertionError):
+                sync.push_atomic_release(
+                    self.yaml, self.rows, {"total_inline_nodes": 1}, {"sources": []},
+                    {"ok": True}, {"passed": True},
+                    provider_files={"providers/pool_top.yaml": b"proxies: []\n"},
+                    extra_files={"cloud-aggregate.yaml": b"overwrite"},
+                )
 
     def test_concurrent_ref_update_retries_without_force(self):
         shell = self.yaml
