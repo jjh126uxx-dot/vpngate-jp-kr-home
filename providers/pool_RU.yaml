@@ -14,32 +14,16 @@ proxies:
     headers:
       Host: cdn.dobrotogether.fun
   cipher: auto
-- name: '[RU] 04-haiwanai | 俄罗斯 01 · 5f49fa'
-  type: vmess
-  server: 136.176.124.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: '[RU] 07-passionsu-su | [ermaozi] 俄罗斯 | RUS · 588906'
-  server: sowt-analitics.me
-  port: 443
+- name: '[RU] 32-0xradikal | RU | D2E464 · 33dc81'
+  server: 194.26.229.207
+  port: 2200
   type: vless
-  uuid: 3825dcb0-bc7e-4c8a-832e-b6d74c98e219
-  tls: true
-  alpn:
-  - http/1.1
-  servername: sowt-analitics.me
-  client-fingerprint: chrome
+  uuid: f2d2907c-1d74-43eb-8fd2-fc55dfd92427
+  udp: true
+  tls: false
   network: ws
   ws-opts:
-    path: /gateway/v1/ws/4988a090b20f2c75aede7e1984d20ad9
-    headers:
-      Host: sowt-analitics.me
-  udp: true
+    path: /v1
   cipher: auto
 - name: '[RU] 09-zhuhaiuk | RU - zhuhai.uk · a42f71'
   type: http
@@ -50,37 +34,6 @@ proxies:
   tls: true
   sni: 178.219.43.226
   skip-cert-verify: true
-- name: '[RU] 10-komeiji6 | 俄罗斯 | 非代理·广播 | 01 · 24d297'
-  type: vless
-  server: dl-39.antiviruses.cc
-  port: 443
-  uuid: 187a5654-dea9-4637-b072-eb0580387ea6
-  udp: true
-  tls: true
-  servername: dl-39.antiviruses.cc
-  client-fingerprint: firefox
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 5ACmogKrN-Hr55Eie3O9Rq9zd7kyYXinzNO5pgZpUgo
-    short-id: dacec8b2f96e897e
-  cipher: auto
-- name: '[RU] 10-komeiji6 | 俄罗斯 | 非代理·广播 | 01 · 6f0835'
-  type: vless
-  server: 95.129.236.3
-  port: 443
-  uuid: 3825dcb0-bc7e-4c8a-832e-b6d74c98e219
-  udp: true
-  tls: true
-  servername: eleven.local.whatsyourna.me
-  client-fingerprint: chrome
-  alpn:
-  - http/1.1
-  network: ws
-  ws-opts:
-    path: /gateway/v1/ws/0b9a45f442be0384dc7d896585f0f588
-    headers:
-      Host: eleven.local.whatsyourna.me
-  cipher: auto
 - name: '[RU] 14-peasoft | Telegram = · 9fb998'
   obfs: salamander
   obfs-password: 9bb2b3afa0f45b0a269b715272dfddf83fada486866b1d2f
@@ -121,14 +74,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
-- name: '[RU] 31-ghafas | 1228 · 2e5460'
-  type: hysteria2
-  server: 84.38.185.57
-  port: 36115
-  password: 1798670539:4d35323b-a292-4fc3-b61d-2d9dc5b51cfe:WdVMOpamm8prwVC8MYnyGOWJj7LqgMCb3YXiJovkixo
-  sni: kz2.lumacache.com
-  obfs: salamander
-  obfs-password: aef2161e904b6499eb1f8dbe880f344f293f59dcb8ca667b
 - name: '[RU] 31-ghafas | 77 · f5e900'
   type: vless
   server: 72.56.38.83
@@ -150,28 +95,6 @@ proxies:
   password: 5GLNLmNZFM
   sni: 159.194.246.98
   udp: true
-- name: '[RU] 32-0xradikal | RU | D2E464 · 33dc81'
-  server: 194.26.229.207
-  port: 2200
-  type: vless
-  uuid: f2d2907c-1d74-43eb-8fd2-fc55dfd92427
-  udp: true
-  tls: false
-  network: ws
-  ws-opts:
-    path: /v1
-  cipher: auto
-- name: '[RU] 32-0xradikal | RU | F20A99 · 1c96f8'
-  server: 136.176.124.8
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
 - name: '[RU] 35-hamzawih0 | Russia #02 VLESS · 930db4'
   type: vless
   server: 94.26.228.10
@@ -263,6 +186,54 @@ proxies:
     headers:
       Host: cdn.playremote.stream
     path: /session-ws
+  cipher: auto
+- name: '[RU] 07-passionsu-su | [ermaozi] 俄罗斯 | RUS · 588906'
+  server: sowt-analitics.me
+  port: 443
+  type: vless
+  uuid: 3825dcb0-bc7e-4c8a-832e-b6d74c98e219
+  tls: true
+  alpn:
+  - http/1.1
+  servername: sowt-analitics.me
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /gateway/v1/ws/4988a090b20f2c75aede7e1984d20ad9
+    headers:
+      Host: sowt-analitics.me
+  udp: true
+  cipher: auto
+- name: '[RU] 10-komeiji6 | 俄罗斯 | 非代理·广播 | 01 · 24d297'
+  type: vless
+  server: dl-39.antiviruses.cc
+  port: 443
+  uuid: 187a5654-dea9-4637-b072-eb0580387ea6
+  udp: true
+  tls: true
+  servername: dl-39.antiviruses.cc
+  client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 5ACmogKrN-Hr55Eie3O9Rq9zd7kyYXinzNO5pgZpUgo
+    short-id: dacec8b2f96e897e
+  cipher: auto
+- name: '[RU] 10-komeiji6 | 俄罗斯 | 非代理·广播 | 01 · 6f0835'
+  type: vless
+  server: 95.129.236.3
+  port: 443
+  uuid: 3825dcb0-bc7e-4c8a-832e-b6d74c98e219
+  udp: true
+  tls: true
+  servername: eleven.local.whatsyourna.me
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /gateway/v1/ws/0b9a45f442be0384dc7d896585f0f588
+    headers:
+      Host: eleven.local.whatsyourna.me
   cipher: auto
 - network: xhttp
   port: 8080
@@ -826,6 +797,14 @@ proxies:
   sni: ru03.arpanet-cdn.com
   obfs: salamander
   obfs-password: 588c76723192f87cfe6d6786816177cd2bd9773acdc545928d7d1d5e8338d4ce
+- name: '[RU] 31-ghafas | 1228 · 2e5460'
+  type: hysteria2
+  server: 84.38.185.57
+  port: 36115
+  password: 1798670539:4d35323b-a292-4fc3-b61d-2d9dc5b51cfe:WdVMOpamm8prwVC8MYnyGOWJj7LqgMCb3YXiJovkixo
+  sni: kz2.lumacache.com
+  obfs: salamander
+  obfs-password: aef2161e904b6499eb1f8dbe880f344f293f59dcb8ca667b
 - name: '[RU] 31-ghafas | 1288 · e119e3'
   type: hysteria2
   server: hy2.u-xo.ru

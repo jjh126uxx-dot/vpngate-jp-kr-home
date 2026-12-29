@@ -1,60 +1,86 @@
 proxies:
-- name: '[KR] 32-0xradikal | KR | 7E8798 · d685f6'
-  server: 129.154.61.196
-  port: 800
+- name: '[KR] 18-jiedianshouce | node-126 · 3a3009'
+  server: 158.247.216.148
+  port: 50066
+  type: ss
+  cipher: aes-256-gcm
+  password: pYZ0ZzFviAsg4Yq2aRuN
+  udp: true
+- name: '[KR] 19-hulibuld | KR | ss · 3a3009'
+  server: 158.247.216.148
+  port: 50066
+  udp: true
+  type: ss
+  cipher: aes-256-gcm
+  password: pYZ0ZzFviAsg4Yq2aRuN
+- name: '[KR] 30-yy1588133 | KR - zhuhai.uk 02 · 3a3009'
+  type: ss
+  server: 158.247.216.148
+  port: 50066
+  cipher: aes-256-gcm
+  password: pYZ0ZzFviAsg4Yq2aRuN
+- name: '[KR] 32-0xradikal | KR | 824A04 · 5d2a53'
+  server: 158.247.197.93
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[KR] 32-0xradikal | KR | 3B631B · 205ce3'
+  server: 141.164.37.134
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[KR] 19-hulibuld | KR | vmess · 0afe7b'
+  server: 140.238.2.81
+  port: 39892
+  udp: true
   type: vmess
-  uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
+  uuid: 2f05e358-0758-45ef-98c0-23e975ad2c46
   alterId: '0'
   cipher: auto
-  udp: true
+  network: ws
+  ws-opts:
+    path: /2f05e358-0758-45ef-98c0-23e975ad2c46-vm
+    headers:
+      Host: www.bing.com
+- name: '[KR] 39-lanzm | 213 · 010ffe'
+  server: 132.145.80.230
+  port: 80
+  type: vmess
+  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
+  alterId: '0'
+  cipher: auto
   tls: false
-  network: tcp
-- name: '[KR] 19-hulibuld | KR | vmess · 838ed1'
-  server: 129.154.61.196
-  port: 800
+  skip-cert-verify: false
+  servername: 132.145.80.230
+  network: ws
+  ws-opts:
+    path: /cctv13.m3u8
+    headers:
+      Host: 132.145.80.230
   udp: true
-  type: vmess
-  uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
-  alterId: '0'
-  cipher: auto
-- name: '[KR] 38-billow001 | KR | 7E8798 · 838ed1'
-  type: vmess
-  server: 129.154.61.196
-  port: 800
-  uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
-  alterId: '0'
-  cipher: auto
-- name: '[KR] 32-0xradikal | KR | 6C9E0A · 52bc4c'
-  server: 141.164.34.105
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[KR] 11-f0rc3run | KR · Seoul · Vmess · | 600 · 970033'
-  type: vmess
-  server: 141.164.37.134
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: '[KR] 38-billow001 | KR | 77F675 · 263f7f'
-  type: vmess
-  server: 141.164.37.134
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
+  sni: 132.145.80.230
 - name: '[KR] 32-0xradikal | KR | 77F675 · 3f3d7e'
   server: 141.164.37.134
   port: 1270
@@ -66,27 +92,22 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[KR] 38-billow001 | KR | B757F6 · 066225'
-  type: vmess
-  server: 158.247.233.85
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-- name: '[KR] 32-0xradikal | KR | 5C22韩国 · 21e9f9'
-  server: 141.164.54.56
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
+- name: '[KR] 32-0xradikal | KR | 韩国3192 · 6deb39'
+  server: 141.164.34.105
+  port: 8443
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
   tls: true
-  servername: xmfhlpy.com
+  flow: xtls-rprx-vision
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
   network: tcp
+  cipher: auto
 - name: '[KR] 31-ghafas | 316 · 8aba73'
   type: vmess
   server: 132.145.80.230
@@ -100,70 +121,6 @@ proxies:
     path: /cctv13.m3u8
     headers:
       Host: kr02.a0a.xyz
-- name: '[KR] 11-f0rc3run | KR · Seoul · Shadowsocks · | 276 · 6dd7c3'
-  type: ss
-  server: 141.164.54.56
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[KR] 31-ghafas | 809 · 6dd7c3'
-  type: ss
-  server: 141.164.54.56
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[KR] 32-0xradikal | KR | 05EF78 · 6dd7c3'
-  server: 141.164.54.56
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[KR] 37-xifan001 | 机房 P78 | KR - zhuhai.uk · dbd8e0'
-  type: socks5
-  server: 121.169.46.116
-  port: 1090
-  username: VDJjbE0wUWxNMFE2Og==
-  udp: true
-- name: '[KR] 32-0xradikal | KR | 9616D8 · 5a169d'
-  server: 141.164.34.105
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[KR] 32-0xradikal | KR | B757F6 · 29a827'
-  server: 158.247.233.85
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[KR] 21-auuuu4 | CAP-01 static · 294f1d'
-  type: hysteria2
-  server: 151.245.106.49
-  port: 8444
-  password: capadm82c81367:a6RtzN3JClM6BaqzRTqO7etq
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: Hpp7fuZbpiaWTVGR
-- name: '[KR] 01-source | 韩国 · 481546'
-  type: anytls
-  server: dnsjp.85s.me
-  port: 6566
-  password: 794dc0dc-c736-422c-80ba-9f47e2856677
-  udp: true
-  skip-cert-verify: true
-  ech-opts:
-    enable: true
-    config: AEb+DQBCogAgACDhjhoq67zw/1K3V819qRokerr4iGkZySEUkwjmDH2jMAAIAAEAAQABAAMAD2VjaC5leGFtcGxlLmNvbQAA
 - name: '[KR] 07-passionsu-su | KR-43.200.1.210-0406 · f82a31'
   server: 43.200.1.210
   port: 443
@@ -171,14 +128,6 @@ proxies:
   password: 31591f6d-a620-4d78-80c1-a2c1625f8192
   sni: 43.200.1.210
   skip-cert-verify: false
-- name: '[KR] 07-passionsu-su | [ermaozi] 韩国 | KOR · 29d939'
-  server: 3.38.185.207
-  port: 443
-  type: trojan
-  password: 31591f6d-a620-4d78-80c1-a2c1625f8192
-  sni: 3.38.185.207
-  skip-cert-verify: true
-  udp: true
 - name: '[KR] 09-zhuhaiuk | KR - zhuhai.uk 02 · 96fd70'
   type: ss
   server: 107.174.178.50
@@ -220,57 +169,6 @@ proxies:
   sni: www.bing.com
   type: hysteria2
   up: ''
-- client-fingerprint: random
-  name: '[KR] 14-peasoft | 韩国2 · 690418'
-  password: 47f74d8a-31f4-40fa-bea1-7a4643fd77ca
-  port: 36779
-  server: 177.2.20.241
-  skip-cert-verify: true
-  sni: www.lamer.com
-  type: anytls
-  udp: true
-- name: '[KR] 15-ripaojiedian | 韩国 · 5acfca'
-  server: 107.149.126.46
-  port: 443
-  type: vless
-  uuid: c5b9a993-f3f2-422d-a98c-eee34a9ed187
-  tls: true
-  tfo: false
-  flow: xtls-rprx-vision
-  skip-cert-verify: true
-  reality-opts:
-    public-key: e1beBiMjrdapDLRqDbOpKDFxJNMc6PsK4jCTNlfIOwU
-    short-id: bd4d01addd9e9d51
-  servername: www.17173.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-  cipher: auto
-- name: '[KR] 15-ripaojiedian | 韩国2 · 690418'
-  server: 177.2.20.241
-  port: 36779
-  type: anytls
-  password: 47f74d8a-31f4-40fa-bea1-7a4643fd77ca
-  client-fingerprint: random
-  udp: true
-  sni: www.lamer.com
-  skip-cert-verify: true
-- client-fingerprint: random
-  name: '[KR] 16-ermaozi | 韩国2 · 690418'
-  password: 47f74d8a-31f4-40fa-bea1-7a4643fd77ca
-  port: 36779
-  server: 177.2.20.241
-  skip-cert-verify: true
-  sni: www.lamer.com
-  type: anytls
-  udp: true
-- name: '[KR] 18-jiedianshouce | node-126 · 3a3009'
-  server: 158.247.216.148
-  port: 50066
-  type: ss
-  cipher: aes-256-gcm
-  password: pYZ0ZzFviAsg4Yq2aRuN
-  udp: true
 - name: '[KR] 19-hulibuld | KR | hysteria2 · 80ac14'
   server: 132.226.226.189
   port: 50160
@@ -279,26 +177,6 @@ proxies:
   password: 1671a252e2a97dc2bda4e515475931da
   skip-cert-verify: true
   sni: www.bing.com
-- name: '[KR] 19-hulibuld | KR | ss · 3a3009'
-  server: 158.247.216.148
-  port: 50066
-  udp: true
-  type: ss
-  cipher: aes-256-gcm
-  password: pYZ0ZzFviAsg4Yq2aRuN
-- name: '[KR] 19-hulibuld | KR | vmess · 0afe7b'
-  server: 140.238.2.81
-  port: 39892
-  udp: true
-  type: vmess
-  uuid: 2f05e358-0758-45ef-98c0-23e975ad2c46
-  alterId: '0'
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /2f05e358-0758-45ef-98c0-23e975ad2c46-vm
-    headers:
-      Host: www.bing.com
 - name: '[KR] 30-yy1588133 | A res[ ] · c8df50'
   password: 47f74d8a-31f4-40fa-bea1-7a4643fd77ca
   port: 56778
@@ -307,12 +185,6 @@ proxies:
   sni: www.lamer.com.jp
   type: anytls
   udp: true
-- name: '[KR] 30-yy1588133 | KR - zhuhai.uk 02 · 3a3009'
-  type: ss
-  server: 158.247.216.148
-  port: 50066
-  cipher: aes-256-gcm
-  password: pYZ0ZzFviAsg4Yq2aRuN
 - name: '[KR] 30-yy1588133 | KR-43.200.1.210-0406 · f82a31'
   server: 43.200.1.210
   port: 443
@@ -334,14 +206,6 @@ proxies:
     path: /
     headers:
       Host: 54.180.96.67
-- name: '[KR] 30-yy1588133 | 韩国 | KOR #1 · 29d939'
-  password: 31591f6d-a620-4d78-80c1-a2c1625f8192
-  port: 443
-  server: 3.38.185.207
-  skip-cert-verify: true
-  sni: 3.38.185.207
-  type: trojan
-  udp: true
 - name: '[KR] 31-ghafas | 134 · c25406'
   type: vless
   server: 64.176.226.66
@@ -374,22 +238,6 @@ proxies:
   cipher: auto
   tls: true
   servername: xmfhlpy.com
-- name: '[KR] 32-0xradikal | KR | 3B631B · 205ce3'
-  server: 141.164.37.134
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
 - name: '[KR] 32-0xradikal | KR | 4F4E2B · 3bd671'
   server: 64.176.226.66
   port: 1270
@@ -403,22 +251,6 @@ proxies:
   network: tcp
 - name: '[KR] 32-0xradikal | KR | 77F739 · c25406'
   server: 64.176.226.66
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
-- name: '[KR] 32-0xradikal | KR | 824A04 · 5d2a53'
-  server: 158.247.197.93
   port: 52014
   type: vless
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
@@ -497,22 +329,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[KR] 32-0xradikal | KR | 韩国3192 · 6deb39'
-  server: 141.164.34.105
-  port: 8443
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: adfstat.yandex.ru
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
 - name: '[KR] 35-hamzawih0 | South Korea #01 VLESS · 901109'
   type: vless
   server: b555a3t.de17.dunmore.icu
@@ -550,23 +366,6 @@ proxies:
   cipher: aes-256-cfb
   password: 1234!@#$
   udp: true
-- name: '[KR] 39-lanzm | 213 · 010ffe'
-  server: 132.145.80.230
-  port: 80
-  type: vmess
-  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
-  alterId: '0'
-  cipher: auto
-  tls: false
-  skip-cert-verify: false
-  servername: 132.145.80.230
-  network: ws
-  ws-opts:
-    path: /cctv13.m3u8
-    headers:
-      Host: 132.145.80.230
-  udp: true
-  sni: 132.145.80.230
 - name: '[KR] 39-lanzm | KR_1 · 813007'
   server: 158.180.78.108
   port: 443
@@ -596,6 +395,14 @@ proxies:
   ws-opts:
     path: /
   cipher: auto
+- name: '[KR] 07-passionsu-su | [ermaozi] 韩国 | KOR · 29d939'
+  server: 3.38.185.207
+  port: 443
+  type: trojan
+  password: 31591f6d-a620-4d78-80c1-a2c1625f8192
+  sni: 3.38.185.207
+  skip-cert-verify: true
+  udp: true
 - name: '[KR] 11-f0rc3run | KR · Seoul · Vmess · | 268 · e83431'
   type: vmess
   server: 217.142.138.61
@@ -609,6 +416,41 @@ proxies:
     method: GET
     path:
     - /
+- client-fingerprint: random
+  name: '[KR] 14-peasoft | 韩国2 · 690418'
+  password: 47f74d8a-31f4-40fa-bea1-7a4643fd77ca
+  port: 36779
+  server: 177.2.20.241
+  skip-cert-verify: true
+  sni: www.lamer.com
+  type: anytls
+  udp: true
+- name: '[KR] 15-ripaojiedian | 韩国 · 5acfca'
+  server: 107.149.126.46
+  port: 443
+  type: vless
+  uuid: c5b9a993-f3f2-422d-a98c-eee34a9ed187
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  reality-opts:
+    public-key: e1beBiMjrdapDLRqDbOpKDFxJNMc6PsK4jCTNlfIOwU
+    short-id: bd4d01addd9e9d51
+  servername: www.17173.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  cipher: auto
+- name: '[KR] 15-ripaojiedian | 韩国2 · 690418'
+  server: 177.2.20.241
+  port: 36779
+  type: anytls
+  password: 47f74d8a-31f4-40fa-bea1-7a4643fd77ca
+  client-fingerprint: random
+  udp: true
+  sni: www.lamer.com
+  skip-cert-verify: true
 - cipher: chacha20-ietf-poly1305
   name: '[KR] 16-ermaozi | ss-KR-1126... · 712da3'
   password: '12242'
@@ -625,6 +467,15 @@ proxies:
   ws-opts:
     path: /
   cipher: auto
+- client-fingerprint: random
+  name: '[KR] 16-ermaozi | 韩国2 · 690418'
+  password: 47f74d8a-31f4-40fa-bea1-7a4643fd77ca
+  port: 36779
+  server: 177.2.20.241
+  skip-cert-verify: true
+  sni: www.lamer.com
+  type: anytls
+  udp: true
 - cipher: chacha20-ietf-poly1305
   password: '12242'
   port: 10099
@@ -1034,6 +885,14 @@ proxies:
   ws-opts:
     path: /
   cipher: auto
+- name: '[KR] 30-yy1588133 | 韩国 | KOR #1 · 29d939'
+  password: 31591f6d-a620-4d78-80c1-a2c1625f8192
+  port: 443
+  server: 3.38.185.207
+  skip-cert-verify: true
+  sni: 3.38.185.207
+  type: trojan
+  udp: true
 - client-fingerprint: random
   name: '[KR] 30-yy1588133 | 韩国 · ab530a'
   password: 47f74d8a-31f4-40fa-bea1-7a4643fd77ca

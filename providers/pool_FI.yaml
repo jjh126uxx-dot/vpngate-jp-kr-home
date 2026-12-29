@@ -1,55 +1,97 @@
 proxies:
-- name: '[FI] 03-nodesradar | Finland 01 · 2fa17d'
-  type: ss
-  server: 107.149.35.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[FI] 21-auuuu4 | CAP-01 static · 107273'
+  type: hysteria2
+  server: 95.216.27.15
+  port: 8446
+  password: capadm258b1ab7:8RdoQaU08L9NVHgURjbzIxER
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: DWDmNNRqwYLowEfP
+- name: '[FI] 13-snakem982 | 芬兰 | DEU 3 · 5ae92f'
+  server: 196.240.5.36
+  port: 443
+  type: vless
+  uuid: 3617be38-4e8f-4f46-bbc1-4e262c562653
+  tls: true
+  alpn:
+  - h2
+  servername: 3617be38.ferrin.uk
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /fi
+    mode: stream-one
   udp: true
-- name: '[FI] 11-f0rc3run | FI · Helsinki · Shadowsocks · | 472 · 2fa17d'
-  type: ss
-  server: 107.149.35.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[FI] 18-jiedianshouce | node-081 · 2fa17d'
-  type: ss
-  server: 107.149.35.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[FI] 11-f0rc3run | FI · Helsinki · Vmess · | 740 · 56a5bb'
-  type: vmess
-  server: 107.149.35.15
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
   cipher: auto
+- alpn:
+  - h2
+  client-fingerprint: firefox
+  name: '[FI] 14-peasoft | 芬兰 | DEU #3 · 5ae92f'
+  network: xhttp
+  port: 443
+  server: 196.240.5.36
+  servername: 3617be38.ferrin.uk
+  tls: true
+  type: vless
+  udp: true
+  uuid: 3617be38-4e8f-4f46-bbc1-4e262c562653
+  xhttp-opts:
+    mode: stream-one
+    path: /fi
+  cipher: auto
+- alpn:
+  - h2
+  client-fingerprint: firefox
+  name: '[FI] 16-ermaozi | 芬兰 | DEU #2 · 5ae92f'
+  network: xhttp
+  port: 443
+  server: 196.240.5.36
+  servername: 3617be38.ferrin.uk
+  tls: true
+  type: vless
+  udp: true
+  uuid: 3617be38-4e8f-4f46-bbc1-4e262c562653
+  xhttp-opts:
+    mode: stream-one
+    path: /fi
+  cipher: auto
+- name: '[FI] 23-sunmiao4458 | 芬兰 | DEU 3 · 5ae92f'
+  server: 196.240.5.36
+  port: 443
+  type: vless
+  uuid: 3617be38-4e8f-4f46-bbc1-4e262c562653
+  tls: true
+  alpn:
+  - h2
+  servername: 3617be38.ferrin.uk
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /fi
+    mode: stream-one
+  udp: true
+  cipher: auto
+- name: '[FI] 32-0xradikal | FI | 芬兰 FI 885250 · 52fc39'
+  server: 45.88.182.244
+  port: 8443
+  type: vless
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
   udp: true
   tls: true
-  servername: xmfhlpy.com
-- name: '[FI] 31-ghafas | 423 · 56a5bb'
-  type: vmess
-  server: 107.149.35.15
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
+  servername: stream.study.golangwikito.cfd
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+    short-id: ''
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: stream.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
   cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-- name: '[FI] 32-0xradikal | FI | 9D8DEE · 82b9e3'
-  server: 107.149.35.6
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
 - name: '[FI] 32-0xradikal | FI | 1DD7B6 · 612b9e'
   server: 65.109.219.49
   port: 443
@@ -81,46 +123,6 @@ proxies:
     host: fi2.detectivegame.world
     mode: auto
   cipher: auto
-- alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  name: '[FI] 07-passionsu-su | C hos[ ] · 2cc0c4'
-  network: ws
-  port: 443
-  server: hub.victoriamet.net
-  servername: hub.victoriamet.net
-  tls: true
-  type: vless
-  uuid: 3825dcb0-bc7e-4c8a-832e-b6d74c98e219
-  ws-opts:
-    headers:
-      Host: hub.victoriamet.net
-    path: /gateway/v1/ws/0b9a45f442be0384dc7d896585f0f588
-  cipher: auto
-- name: '[FI] 12-nostalume | VLESS · shaoyouvip · 1073d6'
-  type: vless
-  server: otium-api-1.cloud-files.app
-  port: 443
-  uuid: f132b3dd-6d6b-4871-9e94-5541eabad929
-  alpn:
-  - h2
-  client-fingerprint: chrome
-  encryption: none
-  network: xhttp
-  tls: true
-  udp: true
-  xhttp-opts:
-    host: otium-api-1.cloud-files.app
-    mode: packet-up
-    path: /upload
-    reuse-settings:
-      h-max-request-times: 600-900
-      h-max-reusable-secs: 1800-3000
-      max-connections: '1'
-  xudp: true
-  packet-encoding: xudp
-  servername: otium-api-1.cloud-files.app
-  cipher: auto
 - name: '[FI] 12-nostalume | VLESS · shaoyouvip · d84c91'
   type: vless
   server: 191.44.44.15
@@ -140,38 +142,6 @@ proxies:
   servername: kookas.fi
   cipher: auto
 - alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  name: '[FI] 14-peasoft | vless-FI-1... · 2cc0c4'
-  network: ws
-  port: 443
-  server: hub.victoriamet.net
-  servername: hub.victoriamet.net
-  tls: true
-  type: vless
-  uuid: 3825dcb0-bc7e-4c8a-832e-b6d74c98e219
-  ws-opts:
-    headers:
-      Host: hub.victoriamet.net
-    path: /gateway/v1/ws/0b9a45f442be0384dc7d896585f0f588
-  cipher: auto
-- alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  name: '[FI] 16-ermaozi | vless-FI-1... · 2cc0c4'
-  network: ws
-  port: 443
-  server: hub.victoriamet.net
-  servername: hub.victoriamet.net
-  tls: true
-  type: vless
-  uuid: 3825dcb0-bc7e-4c8a-832e-b6d74c98e219
-  ws-opts:
-    headers:
-      Host: hub.victoriamet.net
-    path: /gateway/v1/ws/0b9a45f442be0384dc7d896585f0f588
-  cipher: auto
-- alpn:
   - h2
   client-fingerprint: firefox
   name: '[FI] 20-kooker | FI_1 · acb18e'
@@ -187,31 +157,6 @@ proxies:
     mode: stream-one
     path: /fi
   servername: bc28780a.ferrin.uk
-  cipher: auto
-- name: '[FI] 21-auuuu4 | CAP-01 static · 107273'
-  type: hysteria2
-  server: 95.216.27.15
-  port: 8446
-  password: capadm258b1ab7:8RdoQaU08L9NVHgURjbzIxER
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: DWDmNNRqwYLowEfP
-- alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  name: '[FI] 30-yy1588133 | C hos[ ] · 2cc0c4'
-  network: ws
-  port: 443
-  server: hub.victoriamet.net
-  servername: hub.victoriamet.net
-  tls: true
-  type: vless
-  uuid: 3825dcb0-bc7e-4c8a-832e-b6d74c98e219
-  ws-opts:
-    headers:
-      Host: hub.victoriamet.net
-    path: /gateway/v1/ws/0b9a45f442be0384dc7d896585f0f588
   cipher: auto
 - name: '[FI] 31-ghafas | 1280 · b8cc17'
   type: hysteria2
@@ -233,22 +178,6 @@ proxies:
     short-id: 35f5e63cd254412a
   flow: xtls-rprx-vision
   cipher: auto
-- name: '[FI] 31-ghafas | 234 · 5b2481'
-  type: vless
-  server: 164.5.225.111
-  port: 443
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
-  network: tcp
-  tls: false
-  cipher: auto
-- name: '[FI] 31-ghafas | 614 · 28f406'
-  type: trojan
-  server: fi.zhabulik.ru
-  port: 443
-  password: WFer-5gN21nfHbVB2N8s71Z74EPUfzVj
-  sni: fi.zhabulik.ru
-  udp: true
-  client-fingerprint: firefox
 - name: '[FI] 31-ghafas | 65 · a6a908'
   type: vless
   server: 85.192.31.110
@@ -270,20 +199,6 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: 2k24zEBHVsexAwMY10mobOH9s67t_OaF
   udp: true
-- name: '[FI] 31-ghafas | 芬兰 · 08d311'
-  type: vless
-  server: 177.202.69.225
-  port: 443
-  uuid: 01cc1d60-a71f-448f-a460-95106d6df8e8
-  network: tcp
-  tls: true
-  servername: wyeu.pashalloh.org
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: 0Qc9ljCKpCmChVy5zlCiaXPeegD3N1Gfr6tQ3-cBCng
-    short-id: da4d87fa
-  flow: xtls-rprx-vision
-  cipher: auto
 - name: '[FI] 32-0xradikal | FI | 00FE9D · ce9062'
   server: zerovpnn.duckdns.org
   port: 24445
@@ -301,22 +216,6 @@ proxies:
   xhttp-opts:
     path: /20bc1d07aa38
     host: www.microsoft.com
-  cipher: auto
-- name: '[FI] 32-0xradikal | FI | 3E9B2F · 5831d7'
-  server: 31.76.8.248
-  port: 443
-  type: vless
-  uuid: 518235b3-9112-4d29-b047-0a2371fa2c6c
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: hosting.sywl5.club
-  reality-opts:
-    public-key: eHdHpA-hKq3aXoVTW_ysflcYKmNbuCSExN167jKtnAY
-    short-id: fa6ca0ce38e58033
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
   cipher: auto
 - name: '[FI] 32-0xradikal | FI | 40芬兰08 · 8b2f92'
   server: 5da348t.fi21.h1clayd.shop
@@ -401,26 +300,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[FI] 32-0xradikal | FI | 芬兰 FI 885250 · 52fc39'
-  server: 45.88.182.244
-  port: 8443
-  type: vless
-  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
-  udp: true
-  tls: true
-  servername: stream.study.golangwikito.cfd
-  reality-opts:
-    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
-    short-id: ''
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: stream.study.golangwikito.cfd
-    mode: packet-up
-    x-padding-bytes: 100-500
-  cipher: auto
 - name: '[FI] 39-lanzm | 1125 · 378b7f'
   server: 65.109.214.14
   port: 3036
@@ -460,6 +339,22 @@ proxies:
     public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
     short-id: 35743ad235e9b7aa
   cipher: auto
+- alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  name: '[FI] 07-passionsu-su | C hos[ ] · 2cc0c4'
+  network: ws
+  port: 443
+  server: hub.victoriamet.net
+  servername: hub.victoriamet.net
+  tls: true
+  type: vless
+  uuid: 3825dcb0-bc7e-4c8a-832e-b6d74c98e219
+  ws-opts:
+    headers:
+      Host: hub.victoriamet.net
+    path: /gateway/v1/ws/0b9a45f442be0384dc7d896585f0f588
+  cipher: auto
 - name: '[FI] 11-f0rc3run | FI · Helsinki · Shadowsocks · | 483 · 75287f'
   type: ss
   server: leviko-fi2124.shopingggg.ir
@@ -467,6 +362,30 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- name: '[FI] 12-nostalume | VLESS · shaoyouvip · 1073d6'
+  type: vless
+  server: otium-api-1.cloud-files.app
+  port: 443
+  uuid: f132b3dd-6d6b-4871-9e94-5541eabad929
+  alpn:
+  - h2
+  client-fingerprint: chrome
+  encryption: none
+  network: xhttp
+  tls: true
+  udp: true
+  xhttp-opts:
+    host: otium-api-1.cloud-files.app
+    mode: packet-up
+    path: /upload
+    reuse-settings:
+      h-max-request-times: 600-900
+      h-max-reusable-secs: 1800-3000
+      max-connections: '1'
+  xudp: true
+  packet-encoding: xudp
+  servername: otium-api-1.cloud-files.app
+  cipher: auto
 - alpn:
   - h3
   name: '[FI] 14-peasoft | Join ->[Telegram:tik7net_vp... · f6dc68'
@@ -489,6 +408,38 @@ proxies:
   sni: fiproxy1.lockdwn.com
   tls: false
   type: hysteria2
+- alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  name: '[FI] 14-peasoft | vless-FI-1... · 2cc0c4'
+  network: ws
+  port: 443
+  server: hub.victoriamet.net
+  servername: hub.victoriamet.net
+  tls: true
+  type: vless
+  uuid: 3825dcb0-bc7e-4c8a-832e-b6d74c98e219
+  ws-opts:
+    headers:
+      Host: hub.victoriamet.net
+    path: /gateway/v1/ws/0b9a45f442be0384dc7d896585f0f588
+  cipher: auto
+- alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  name: '[FI] 16-ermaozi | vless-FI-1... · 2cc0c4'
+  network: ws
+  port: 443
+  server: hub.victoriamet.net
+  servername: hub.victoriamet.net
+  tls: true
+  type: vless
+  uuid: 3825dcb0-bc7e-4c8a-832e-b6d74c98e219
+  ws-opts:
+    headers:
+      Host: hub.victoriamet.net
+    path: /gateway/v1/ws/0b9a45f442be0384dc7d896585f0f588
+  cipher: auto
 - alpn:
   - h3
   obfs: salamander
@@ -577,6 +528,22 @@ proxies:
       Host: billowing-scene-fd36.amirmohammad13860008.workers.dev
     path: /proxyip=13.192.18.59
   name: '[FI] 17-anaer | 芬兰 012 · d20c41'
+  cipher: auto
+- alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  name: '[FI] 30-yy1588133 | C hos[ ] · 2cc0c4'
+  network: ws
+  port: 443
+  server: hub.victoriamet.net
+  servername: hub.victoriamet.net
+  tls: true
+  type: vless
+  uuid: 3825dcb0-bc7e-4c8a-832e-b6d74c98e219
+  ws-opts:
+    headers:
+      Host: hub.victoriamet.net
+    path: /gateway/v1/ws/0b9a45f442be0384dc7d896585f0f588
   cipher: auto
 - alpn:
   - h3
@@ -759,6 +726,14 @@ proxies:
   port: 1080
   username: MFVDV0x4elc0VDNZbHFYaThnY3JsMFRvOkBWaXBfZnJhZ21lbnRfdjJyYXk
   password: ''
+- name: '[FI] 31-ghafas | 234 · 5b2481'
+  type: vless
+  server: 164.5.225.111
+  port: 443
+  uuid: 45e66283-51ea-4184-8104-bef27b73b989
+  network: tcp
+  tls: false
+  cipher: auto
 - name: '[FI] 31-ghafas | 526 · 27a118'
   type: vmess
   server: 45.15.155.221
@@ -786,6 +761,44 @@ proxies:
   grpc-opts:
     grpc-service-name: ajv
   client-fingerprint: firefox
+- name: '[FI] 31-ghafas | 614 · 28f406'
+  type: trojan
+  server: fi.zhabulik.ru
+  port: 443
+  password: WFer-5gN21nfHbVB2N8s71Z74EPUfzVj
+  sni: fi.zhabulik.ru
+  udp: true
+  client-fingerprint: firefox
+- name: '[FI] 31-ghafas | 芬兰 · 08d311'
+  type: vless
+  server: 177.202.69.225
+  port: 443
+  uuid: 01cc1d60-a71f-448f-a460-95106d6df8e8
+  network: tcp
+  tls: true
+  servername: wyeu.pashalloh.org
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: 0Qc9ljCKpCmChVy5zlCiaXPeegD3N1Gfr6tQ3-cBCng
+    short-id: da4d87fa
+  flow: xtls-rprx-vision
+  cipher: auto
+- name: '[FI] 32-0xradikal | FI | 3E9B2F · 5831d7'
+  server: 31.76.8.248
+  port: 443
+  type: vless
+  uuid: 518235b3-9112-4d29-b047-0a2371fa2c6c
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: hosting.sywl5.club
+  reality-opts:
+    public-key: eHdHpA-hKq3aXoVTW_ysflcYKmNbuCSExN167jKtnAY
+    short-id: fa6ca0ce38e58033
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[FI] 32-0xradikal | FI | 3ED634 · e852b8'
   server: 193.233.23.187
   port: 8443

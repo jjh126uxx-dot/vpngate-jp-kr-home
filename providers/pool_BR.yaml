@@ -12,13 +12,6 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: '[BR] 11-f0rc3run | BR · São Paulo · Shadowsocks · | 627 · 72d2d9'
-  type: ss
-  server: 103.14.27.185
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - alterId: '0'
   cipher: auto
   name: '[BR] 07-passionsu-su | A res[ ] · 6de63d'
@@ -77,6 +70,17 @@ proxies:
 - name: '[BR] 32-0xradikal | BR | E4C27B · 01e835'
   server: 151.244.213.33
   port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[BR] 32-0xradikal | BR | 02BDAE · e78d28'
+  server: 151.245.115.8
+  port: 1270
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
@@ -176,6 +180,17 @@ proxies:
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - alterId: '0'
   cipher: auto
+  name: '[BR] 07-passionsu-su | A res[ ] · 4b9705'
+  port: 1270
+  server: 151.244.213.17
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: '0'
+  cipher: auto
   name: '[BR] 07-passionsu-su | A res[ ] · 6ba9e4'
   port: 11371
   server: 151.244.213.42
@@ -185,6 +200,19 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: '0'
+  cipher: auto
+  name: '[BR] 07-passionsu-su | [ermaozi] 巴西 | BRA #1 · 02d0e9'
+  network: tcp
+  port: 1270
+  server: 151.244.213.35
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
 - alterId: '0'
   cipher: auto
   port: 11371
@@ -407,20 +435,20 @@ proxies:
   skip-cert-verify: true
   servername: xmfhlpy.com
   udp: true
-- name: '[BR] 32-0xradikal | BR | 02BDAE · e78d28'
-  server: 151.245.115.8
-  port: 1270
+- name: '[BR] 39-lanzm | 2351 · bcff26'
+  server: 151.244.213.24
+  port: 11371
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
-  udp: true
   tls: true
   servername: xmfhlpy.com
-  network: tcp
-- name: '[BR] 39-lanzm | 2351 · bcff26'
-  server: 151.244.213.24
-  port: 11371
+  udp: true
+  sni: xmfhlpy.com
+- name: '[BR] 39-lanzm | 2352 · 14980d'
+  server: 151.244.213.53
+  port: 1270
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
@@ -539,6 +567,16 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
+- name: '[BR] 38-billow001 | BR | 79BC7F · d6b3ad'
+  type: vmess
+  server: 103.14.27.207
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
 - name: '[BR] 32-0xradikal | BR | 0248DF · 552485'
   server: 103.88.232.55
   port: 1270
@@ -642,6 +680,13 @@ proxies:
   tls: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: '[BR] 11-f0rc3run | BR · São Paulo · Shadowsocks · | 627 · 72d2d9'
+  type: ss
+  server: 103.14.27.185
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 - name: '[BR] 32-0xradikal | BR | 0D1巴西0 · 4b87b6'
   server: 151.244.213.26
   port: 1270
@@ -753,6 +798,22 @@ proxies:
   cipher: auto
 - name: '[BR] 32-0xradikal | BR | 0CE84C · 1b887c'
   server: 151.244.213.61
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[BR] 32-0xradikal | BR | E64B93 · 70beec'
+  server: 151.245.115.16
   port: 52014
   type: vless
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
@@ -899,6 +960,28 @@ proxies:
   udp: true
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   cipher: auto
+- alterId: '0'
+  cipher: auto
+  name: '[BR] 07-passionsu-su | A res[ ] · 11e71f'
+  port: 1270
+  server: 151.244.213.53
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: '0'
+  cipher: auto
+  name: '[BR] 30-yy1588133 | A res[ ] · 11e71f'
+  port: 1270
+  server: 151.244.213.53
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - name: '[BR] 32-0xradikal | BR | 7C4961 · 7f791f'
   server: 151.244.213.25
   port: 52014
@@ -915,16 +998,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[BR] 38-billow001 | BR | 79BC7F · d6b3ad'
-  type: vmess
-  server: 103.14.27.207
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
 - name: '[BR] 07-passionsu-su | [zhuhaiuk] BR - zhuhai.uk 01 · 67c20d'
   type: vless
   server: 151.244.213.25
@@ -1068,28 +1141,33 @@ proxies:
   tls: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alterId: '0'
-  cipher: auto
-  name: '[BR] 07-passionsu-su | A res[ ] · 11e71f'
-  port: 1270
-  server: 151.244.213.53
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
+- name: '[BR] 32-0xradikal | BR | F2D92A · 39f1f1'
+  server: 151.244.213.34
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alterId: '0'
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
   cipher: auto
-  name: '[BR] 07-passionsu-su | A res[ ] · 4b9705'
-  port: 1270
+- name: '[BR] 32-0xradikal | BR | 7C1CE5 · 42c76d'
   server: 151.244.213.17
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
+  port: 1270
   type: vmess
-  udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
 - alterId: '0'
   cipher: auto
   name: '[BR] 07-passionsu-su | A res[ ] · d41a57'
@@ -1107,30 +1185,6 @@ proxies:
   servername: xmfhlpy.com
   tls: true
   type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alterId: '0'
-  cipher: auto
-  name: '[BR] 07-passionsu-su | [ermaozi] 巴西 | BRA #1 · 02d0e9'
-  network: tcp
-  port: 1270
-  server: 151.244.213.35
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  xudp: true
-- alterId: '0'
-  cipher: auto
-  name: '[BR] 30-yy1588133 | A res[ ] · 11e71f'
-  port: 1270
-  server: 151.244.213.53
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - alterId: '0'
   cipher: auto
@@ -1173,17 +1227,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[BR] 32-0xradikal | BR | 7C1CE5 · 42c76d'
-  server: 151.244.213.17
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
 - name: '[BR] 32-0xradikal | BR | 8302E4 · f45e96'
   server: 151.244.213.16
   port: 52014
@@ -1238,22 +1281,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[BR] 32-0xradikal | BR | E64B93 · 70beec'
-  server: 151.245.115.16
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
 - name: '[BR] 32-0xradikal | BR | EDF2FD · cf65c5'
   server: 151.244.213.15
   port: 11371
@@ -1265,22 +1292,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[BR] 32-0xradikal | BR | F2D92A · 39f1f1'
-  server: 151.244.213.34
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
 - type: vless
   name: '[BR] 36-yugezhang27 | 巴西_youtube@资源分享师_78 · dc49de'
   server: 151.243.137.69

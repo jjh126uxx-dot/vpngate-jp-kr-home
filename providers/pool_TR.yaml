@@ -1,4 +1,18 @@
 proxies:
+- name: '[TR] 09-zhuhaiuk | TR - zhuhai.uk · 21927c'
+  type: vless
+  server: 6eceedt.tr2.safetunn.shop
+  port: 443
+  uuid: 45e66283-51ea-4184-8104-bef27b73b989
+  flow: xtls-rprx-vision
+  tls: true
+  servername: 6eceedt.tr2.safetunn.shop
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
+    short-id: 35743ad235e9b7aa
+  cipher: auto
 - name: '[TR] 39-lanzm | 土耳其+ · 4e469b'
   server: 164.5.225.111
   port: 443
@@ -19,46 +33,6 @@ proxies:
     public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
     short-id: 35743ad235e9b7aa
   cipher: auto
-- name: '[TR] 09-zhuhaiuk | TR - zhuhai.uk · 21927c'
-  type: vless
-  server: 6eceedt.tr2.safetunn.shop
-  port: 443
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
-  flow: xtls-rprx-vision
-  tls: true
-  servername: 6eceedt.tr2.safetunn.shop
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
-    short-id: 35743ad235e9b7aa
-  cipher: auto
-- name: '[TR] 31-ghafas | 114 · 06be13'
-  type: vless
-  server: ahbvoltnet.ahbpanel.ir
-  port: 8080
-  uuid: 486161ba-79d2-466c-84cf-67b1aa004e23
-  network: ws
-  tls: false
-  ws-opts:
-    path: /ws
-    headers:
-      Host: ahbvoltnet.ahbpanel.ir
-  cipher: auto
-- name: '[TR] 31-ghafas | 29 · 738ec3'
-  type: vless
-  server: sawyers-debrief.sports-streams.org
-  port: 443
-  uuid: c26ad11c-958d-427c-a027-89fbe073e84c
-  network: tcp
-  tls: true
-  servername: play.google.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
-    short-id: ''
-  flow: xtls-rprx-vision
-  cipher: auto
 - name: '[TR] 31-ghafas | 964 · d243f2'
   type: ss
   server: turkeygaming.panelstan.ir
@@ -66,24 +40,6 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: 3Rh09ZJjnRCwphIy5K9aTT16vR9Lt5dF
   udp: true
-- name: '[TR] 32-0xradikal | TR | A36253 · 45612f'
-  server: tr.subscriptionservice.ir
-  port: 8443
-  type: vless
-  uuid: 525d0004-f81a-49bb-bfab-4fe8e1a8b1ae
-  udp: true
-  tls: false
-  encryption: mlkem768x25519plus.native.0rtt.i-mCIgozdUXjdnvwa_1h7C1tM-A4lq45e1XfJTCQawk
-  servername: play.googleapis.com
-  network: http
-  http-opts:
-    method: GET
-    path:
-    - /
-    headers:
-      Host:
-      - play.googleapis.com
-  cipher: auto
 - name: '[TR] 35-hamzawih0 | Türkiye #01 VLESS · c03c8d'
   type: vless
   server: trn14.mobileemdad.top
@@ -330,12 +286,38 @@ proxies:
       Host: tr63.msi-tech.ir
   name: '[TR] 28-hoooou | 土耳其02 | 机房 | 纯净度100.0% · 40af6c'
   cipher: auto
+- name: '[TR] 31-ghafas | 114 · 06be13'
+  type: vless
+  server: ahbvoltnet.ahbpanel.ir
+  port: 8080
+  uuid: 486161ba-79d2-466c-84cf-67b1aa004e23
+  network: ws
+  tls: false
+  ws-opts:
+    path: /ws
+    headers:
+      Host: ahbvoltnet.ahbpanel.ir
+  cipher: auto
 - name: '[TR] 31-ghafas | 1182 · ea2f94'
   type: hysteria2
   server: me17.msjia8844.site
   port: 7443
   password: M8LP9DztTr3znqCkmf-r08CQLBLLFK1r
   sni: me17.msjia8844.site
+- name: '[TR] 31-ghafas | 29 · 738ec3'
+  type: vless
+  server: sawyers-debrief.sports-streams.org
+  port: 443
+  uuid: c26ad11c-958d-427c-a027-89fbe073e84c
+  network: tcp
+  tls: true
+  servername: play.google.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
+    short-id: ''
+  flow: xtls-rprx-vision
+  cipher: auto
 - name: '[TR] 31-ghafas | 465 · 8530cb'
   type: vmess
   server: 212.87.198.79
@@ -362,6 +344,24 @@ proxies:
     path: /
     host: www.aparat.com
     mode: auto
+  cipher: auto
+- name: '[TR] 32-0xradikal | TR | A36253 · 45612f'
+  server: tr.subscriptionservice.ir
+  port: 8443
+  type: vless
+  uuid: 525d0004-f81a-49bb-bfab-4fe8e1a8b1ae
+  udp: true
+  tls: false
+  encryption: mlkem768x25519plus.native.0rtt.i-mCIgozdUXjdnvwa_1h7C1tM-A4lq45e1XfJTCQawk
+  servername: play.googleapis.com
+  network: http
+  http-opts:
+    method: GET
+    path:
+    - /
+    headers:
+      Host:
+      - play.googleapis.com
   cipher: auto
 - name: '[TR] 39-lanzm | TR_土耳其-> _土耳其_土耳其 · 214008'
   type: vless

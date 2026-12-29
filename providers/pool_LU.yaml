@@ -41,36 +41,6 @@ proxies:
     path: /
     headers:
       Host: sahand.serveminecraft.net
-- name: '[LU] 30-yy1588133 | LU-202.78.162.5-0424 · 0cb86c'
-  server: 202.78.162.5
-  port: 443
-  type: vmess
-  uuid: 716eded6-2201-4dbd-9d63-1638c9e8e677
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: pendar.onthewifi.com
-- name: '[LU] 32-0xradikal | LU | 6CE111 · 4ee6f8'
-  server: 158.173.198.7
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
 - encryption: none
   network: ws
   packet-encoding: xudp
@@ -94,6 +64,20 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
+- name: '[LU] 30-yy1588133 | LU-202.78.162.5-0424 · 0cb86c'
+  server: 202.78.162.5
+  port: 443
+  type: vmess
+  uuid: 716eded6-2201-4dbd-9d63-1638c9e8e677
+  alterId: '0'
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: pendar.onthewifi.com
 - name: '[LU] 31-ghafas | 1531 · 56934c'
   type: socks5
   server: lu-lux.pvdata.host

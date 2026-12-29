@@ -55,14 +55,6 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: 4Aq0dfygV4UbmCmN
-- name: '[IN] 30-yy1588133 | 印度 | IND 2 · 68299e'
-  password: 90040b1b-551a-4565-b14e-a18138cf08a6
-  port: 36779
-  server: 177.2.20.151
-  skip-cert-verify: true
-  sni: www.lamer.com
-  type: anytls
-  udp: true
 - name: '[IN] 30-yy1588133 | 印度 | IND · 91e458'
   server: 103.227.210.196
   port: 443
@@ -77,20 +69,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
-  cipher: auto
-- name: '[IN] 31-ghafas | 261 · 314eeb'
-  type: vless
-  server: 65.20.69.97
-  port: 443
-  uuid: f650c47e-1039-4706-a9cd-773b75ec958d
-  network: tcp
-  tls: true
-  servername: www.iisc.ac.in
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: aP4772JA2ZngRbfk_IFwy2bufXXIMaGJHWgGxRfqL0Y
-    short-id: 8ab1d99d
-  flow: xtls-rprx-vision
   cipher: auto
 - name: '[IN] 32-0xradikal | IN | 08E338 · e2554d'
   server: 107.181.139.171
@@ -225,6 +203,14 @@ proxies:
   uuid: 93761b91-be43-4f3f-af40-65ea34d3eae2
   name: '[IN] 17-anaer | 印度 005 · b9242d'
   cipher: auto
+- name: '[IN] 30-yy1588133 | 印度 | IND 2 · 68299e'
+  password: 90040b1b-551a-4565-b14e-a18138cf08a6
+  port: 36779
+  server: 177.2.20.151
+  skip-cert-verify: true
+  sni: www.lamer.com
+  type: anytls
+  udp: true
 - name: '[IN] 31-ghafas | 1159 · 9e8f15'
   type: hysteria2
   server: mumbai-3.nezhasu.com
@@ -232,6 +218,20 @@ proxies:
   password: 2b195c17-5ff5-4b0d-a809-210b92212394
   sni: mumbai-3.nezhasu.com
   skip-cert-verify: true
+- name: '[IN] 31-ghafas | 261 · 314eeb'
+  type: vless
+  server: 65.20.69.97
+  port: 443
+  uuid: f650c47e-1039-4706-a9cd-773b75ec958d
+  network: tcp
+  tls: true
+  servername: www.iisc.ac.in
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: aP4772JA2ZngRbfk_IFwy2bufXXIMaGJHWgGxRfqL0Y
+    short-id: 8ab1d99d
+  flow: xtls-rprx-vision
+  cipher: auto
 - name: '[IN] 37-xifan001 | 个人 P8 | IN 个人 · 56e47c'
   type: http
   server: 161.248.65.133

@@ -1,14 +1,4 @@
 proxies:
-- name: '[SC] 12-nostalume | VLESS · jichangx · 66f8ec'
-  type: vless
-  server: 196.240.7.8
-  port: 443
-  uuid: bc28780a-98a3-409f-9343-70bf2260f31e
-  network: xhttp
-  tls: true
-  servername: bc28780a.ferrin.uk
-  client-fingerprint: firefox
-  cipher: auto
 - name: '[SC] 31-ghafas | 135 · 8fb593'
   type: vless
   server: 45.130.125.76
@@ -24,17 +14,16 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   cipher: auto
-- name: '[SC] 31-ghafas | 776 · 72759d'
-  type: trojan
-  server: 45.130.125.76
+- name: '[SC] 12-nostalume | VLESS · jichangx · 66f8ec'
+  type: vless
+  server: 196.240.7.8
   port: 443
-  password: mitivpn
-  sni: www.app-cloud.ir
-  udp: true
-  network: ws
-  ws-opts:
-    path: /?ed=2048
-  client-fingerprint: chrome
+  uuid: bc28780a-98a3-409f-9343-70bf2260f31e
+  network: xhttp
+  tls: true
+  servername: bc28780a.ferrin.uk
+  client-fingerprint: firefox
+  cipher: auto
 - network: ws
   password: humanity
   port: 443
@@ -384,4 +373,15 @@ proxies:
     path: /assignment
     headers:
       Host: www.calmloud.com
+  client-fingerprint: chrome
+- name: '[SC] 31-ghafas | 776 · 72759d'
+  type: trojan
+  server: 45.130.125.76
+  port: 443
+  password: mitivpn
+  sni: www.app-cloud.ir
+  udp: true
+  network: ws
+  ws-opts:
+    path: /?ed=2048
   client-fingerprint: chrome

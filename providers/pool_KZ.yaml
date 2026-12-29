@@ -47,20 +47,6 @@ proxies:
   network: tcp
   udp: true
   cipher: auto
-- name: '[KZ] 12-nostalume | VLESS · wzmwayne · 0cf925'
-  type: vless
-  server: 2.27.130.64
-  port: 443
-  reality-opts:
-    public-key: 2fgsbEAn-ALVpjnE4ZTPrzaZY70vVplYwldCnslInE0
-    short-id: 86b80f1e713a33ad
-  uuid: 2a33b816-991a-4a10-8dd4-d570758dc484
-  client-fingerprint: firefox
-  flow: xtls-rprx-vision
-  servername: kz.pink-service.ru
-  tls: true
-  udp: true
-  cipher: auto
 - client-fingerprint: firefox
   flow: xtls-rprx-vision
   name: '[KZ] 30-yy1588133 | C hos[ ] · 9a4980'
@@ -98,19 +84,6 @@ proxies:
   network: tcp
   udp: true
   cipher: auto
-- name: '[KZ] 31-ghafas | 372 · 472612'
-  type: vmess
-  server: 38.107.234.57
-  port: 80
-  uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
-  alterId: '0'
-  cipher: auto
-  tls: false
-  network: ws
-  ws-opts:
-    path: /vmess/
-    headers:
-      Host: viber.com
 - name: '[KZ] 32-0xradikal | KZ | 3C299B · ea86ed'
   server: 136.176.125.9
   port: 19999
@@ -235,20 +208,20 @@ proxies:
     headers:
       Host: 3h-kazakhstan1.09vpn.com
   cipher: auto
-- name: '[KZ] 39-lanzm | KZ | D0BDC9 · 472612'
-  server: 38.107.234.57
-  port: 80
-  type: vmess
-  uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
-  alterId: '0'
-  cipher: auto
-  network: ws
-  tls: false
+- name: '[KZ] 12-nostalume | VLESS · wzmwayne · 0cf925'
+  type: vless
+  server: 2.27.130.64
+  port: 443
+  reality-opts:
+    public-key: 2fgsbEAn-ALVpjnE4ZTPrzaZY70vVplYwldCnslInE0
+    short-id: 86b80f1e713a33ad
+  uuid: 2a33b816-991a-4a10-8dd4-d570758dc484
+  client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  servername: kz.pink-service.ru
+  tls: true
   udp: true
-  ws-opts:
-    path: /vmess/
-    headers:
-      Host: viber.com
+  cipher: auto
 - name: '[KZ] 14-peasoft | vless-KZ-1... · 5c8e50'
   port: 443
   server: 2.27.130.64
@@ -350,6 +323,19 @@ proxies:
     short-id: 86b80f1e713a33ad
   flow: xtls-rprx-vision
   cipher: auto
+- name: '[KZ] 31-ghafas | 372 · 472612'
+  type: vmess
+  server: 38.107.234.57
+  port: 80
+  uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
+  alterId: '0'
+  cipher: auto
+  tls: false
+  network: ws
+  ws-opts:
+    path: /vmess/
+    headers:
+      Host: viber.com
 - name: '[KZ] 31-ghafas | 404 · 0a6758'
   type: vmess
   server: 89.44.193.52
@@ -378,3 +364,17 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[KZ] 39-lanzm | KZ | D0BDC9 · 472612'
+  server: 38.107.234.57
+  port: 80
+  type: vmess
+  uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
+  alterId: '0'
+  cipher: auto
+  network: ws
+  tls: false
+  udp: true
+  ws-opts:
+    path: /vmess/
+    headers:
+      Host: viber.com

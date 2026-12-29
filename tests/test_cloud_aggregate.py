@@ -49,6 +49,25 @@ class CloudAggregateTests(unittest.TestCase):
         self.assertEqual(shell.get("auto-health-refresh-contract"), bca.AUTO_HEALTH_REFRESH_CONTRACT)
         self.assertEqual(shell["proxies"], [])
 
+    def test_domestic_routes_precede_the_master_automatic_pool(self):
+        node = {"name": "🇸🇬 新加坡 A", "type": "ss", "server": "203.0.113.1",
+                "port": 443, "cipher": "aes-256-gcm", "password": "a"}
+        rows = {bca.build.node_key(bca.clean_base_node(node)): dual_row("SG", "198.51.100.1", 10)}
+        cfg = bca.build_from_documents(
+            [({"key": "test", "label": "test"}, {"proxies": [node]}, "test")], rows
+        )
+        self.assertEqual(cfg["rules"], [
+            "IP-CIDR,127.0.0.0/8,DIRECT,no-resolve",
+            "GEOSITE,private,DIRECT",
+            "GEOIP,LAN,DIRECT,no-resolve",
+            "GEOSITE,cn,DIRECT",
+            "GEOIP,CN,DIRECT,no-resolve",
+            "MATCH,🧭 节点总控",
+        ])
+        # This is an ordinary rule-only fixture; no outbound or delay probe is
+        # needed to prove that domestic traffic cannot enter the master pool.
+        self.assertLess(cfg["rules"].index("GEOSITE,cn,DIRECT"), cfg["rules"].index("MATCH,🧭 节点总控"))
+
     def test_unreachable_private_source_uses_node_only_last_good_cache(self):
         import tempfile
         from pathlib import Path

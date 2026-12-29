@@ -1,15 +1,14 @@
 proxies:
-- name: '[MY] 32-0xradikal | MY | F47353 · dff95f'
-  server: 152.233.3.33
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
+- ip: 172.16.0.2/32
+  ipv6: 2606:4700:110:8af2:447b:a9b9:b420:ebff/128
+  mtu: 1420
+  name: '[MY] 30-yy1588133 | MY_3 · 0cc5b3'
+  port: 1014
+  private-key: eGpcqvonUvA7/m1lcaERbf2opGESbp375ieSliLc3WU=
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  server: 8.6.112.30
+  type: wireguard
   udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
 - ip: 172.16.0.2
   ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c
   mtu: 1280
@@ -24,13 +23,6 @@ proxies:
   server: 8.6.112.246
   type: wireguard
   udp: true
-- name: '[MY] 29-hdyou | trojan-MY-... · 1b792f'
-  type: trojan
-  server: 47.250.84.25
-  port: 443
-  password: 5931134d1cde66bf83a54acdfebe7ab2
-  udp: true
-  skip-cert-verify: true
 - ip: 172.16.0.2/32
   keepalive: '5'
   mtu: 1280
@@ -84,6 +76,16 @@ proxies:
   wnoisecount: '15'
   wnoisedelay: 1-2
   wpayloadsize: 5-10
+- ip: 172.16.0.2/32
+  ipv6: 2606:4700:110:8af2:447b:a9b9:b420:ebff/128
+  mtu: 1420
+  name: '[MY] 30-yy1588133 | Other_1 · 0824df'
+  port: 1180
+  private-key: eGpcqvonUvA7/m1lcaERbf2opGESbp375ieSliLc3WU=
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  server: 8.6.112.35
+  type: wireguard
+  udp: true
 - ip: 172.16.0.2/32
   ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
   mtu: 1280
@@ -140,79 +142,8 @@ proxies:
   server: 8.6.112.251
   type: wireguard
   udp: true
-- name: '[MY] 04-haiwanai | 马来西亚 01 · 74045c'
-  type: ss
-  server: 152.233.3.33
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- cipher: aes-256-gcm
-  name: '[MY] 07-passionsu-su | [ermaozi] ss-MY-1625... · 74045c'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 152.233.3.33
-  type: ss
-- name: '[MY] 11-f0rc3run | MY · Kuala Lumpur · Shadowsocks · | 594 · 74045c'
-  type: ss
-  server: 152.233.3.33
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- cipher: aes-256-gcm
-  name: '[MY] 14-peasoft | ss-MY-1625... · 74045c'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 152.233.3.33
-  type: ss
-- cipher: aes-256-gcm
-  name: '[MY] 16-ermaozi | ss-MY-1625... · 74045c'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 152.233.3.33
-  type: ss
-- cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 152.233.3.33
-  type: ss
-  name: '[MY] 17-anaer | ss- #3 · 74045c'
-- name: '[MY] 29-hdyou | ss-MY-1625... · 74045c'
-  type: ss
-  server: 152.233.3.33
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  udp: true
-- cipher: aes-256-gcm
-  name: '[MY] 30-yy1588133 | ss-MY-1625... · 74045c'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 152.233.3.33
-  type: ss
-- name: '[MY] 32-0xradikal | MY | 2马来西亚7C4 · 74045c'
-  server: 152.233.3.33
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- cipher: aes-256-gcm
-  name: '[MY] 38-billow001 | ss-MY-1625... · 74045c'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 152.233.3.33
-  type: ss
 - name: '[MY] 32-0xradikal | MY | 7E8马来西亚6 · 498002'
   server: 151.244.14.18
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[MY] 32-0xradikal | MY | 07446A · 9bcf77'
-  server: 151.244.14.9
   port: 19999
   type: ss
   cipher: aes-256-gcm

@@ -903,6 +903,15 @@ def build_from_documents(
         "proxy-groups": groups,
         "rules": [
             "IP-CIDR,127.0.0.0/8,DIRECT,no-resolve",
+            # Domestic routing must not depend on an automatic pool or a
+            # manual health test.  Concord and Mihomo both support these
+            # built-in GEOSITE/GEOIP matchers.  Keep the no-resolve flag on
+            # IP-only rules so an unrelated foreign hostname does not trigger
+            # a premature DNS lookup before its domain rule is considered.
+            "GEOSITE,private,DIRECT",
+            "GEOIP,LAN,DIRECT,no-resolve",
+            "GEOSITE,cn,DIRECT",
+            "GEOIP,CN,DIRECT,no-resolve",
             "MATCH,🧭 节点总控",
         ],
     }

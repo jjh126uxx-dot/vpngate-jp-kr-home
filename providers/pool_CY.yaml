@@ -1,29 +1,4 @@
 proxies:
-- name: '[CY] 31-ghafas | 254 · 1c97db'
-  type: vless
-  server: 195.85.59.161
-  port: 8080
-  uuid: dbf403f4-b871-4446-8712-675562dbbb7b
-  network: ws
-  tls: false
-  ws-opts:
-    path: /?ed=2560
-    headers:
-      Host: 0221.enedrehd.workers.dev
-  cipher: auto
-- name: '[CY] 31-ghafas | 522 · 6ecf1d'
-  type: vmess
-  server: 203.24.108.8
-  port: 443
-  uuid: c5a2d7b8-bf84-4f97-8577-b9b87f2baaf7
-  alterId: '0'
-  cipher: auto
-  tls: true
-  network: ws
-  ws-opts:
-    path: /AUIKN8AU
-    headers:
-      Host: oplg1.cfcdn2.xyz
 - name: '[CY] 24-share-daily | CY-HTTP-01 · 38eb97'
   type: http
   server: 213.207.130.34
@@ -55,6 +30,31 @@ proxies:
   skip-cert-verify: false
   alpn:
   - h3
+- name: '[CY] 31-ghafas | 254 · 1c97db'
+  type: vless
+  server: 195.85.59.161
+  port: 8080
+  uuid: dbf403f4-b871-4446-8712-675562dbbb7b
+  network: ws
+  tls: false
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: 0221.enedrehd.workers.dev
+  cipher: auto
+- name: '[CY] 31-ghafas | 522 · 6ecf1d'
+  type: vmess
+  server: 203.24.108.8
+  port: 443
+  uuid: c5a2d7b8-bf84-4f97-8577-b9b87f2baaf7
+  alterId: '0'
+  cipher: auto
+  tls: true
+  network: ws
+  ws-opts:
+    path: /AUIKN8AU
+    headers:
+      Host: oplg1.cfcdn2.xyz
 - name: '[CY] 31-ghafas | 999 · 9ec0e8'
   type: ss
   server: 134.255.210.49
