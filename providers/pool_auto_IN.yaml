@@ -1,4 +1,23 @@
 proxies:
+- name: '[IN] 09-zhuhaiuk | IN - zhuhai.uk · 62516f'
+  type: http
+  server: 139.59.87.113
+  port: 443
+  username: testuser1
+  password: e4b72b531a2d10900519
+  tls: true
+  sni: 8b3b5771.acsnet.co
+- name: '[IN] 11-f0rc3run | IN · Mumbai · Vmess · | 959 · d122e4'
+  type: vmess
+  server: 152.67.8.205
+  port: 80
+  uuid: 9db4c708-aef8-4359-821b-38e47990be0d
+  alterId: '0'
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
 - name: '[IN] 32-0xradikal | IN | 08E338 · e2554d'
   server: 107.181.139.171
   port: 443
@@ -30,26 +49,3 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[IN] 31-ghafas | 292 · 04270c'
-  type: vmess
-  server: 152.67.8.205
-  port: 80
-  uuid: 9db4c708-aef8-4359-821b-38e47990be0d
-  alterId: '0'
-  cipher: auto
-  tls: false
-  network: ws
-  ws-opts:
-    path: /
-- name: '[IN] 32-0xradikal | IN | 00E443 · 04270c'
-  server: 152.67.8.205
-  port: 80
-  type: vmess
-  uuid: 9db4c708-aef8-4359-821b-38e47990be0d
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: false
-  network: ws
-  ws-opts:
-    path: /
