@@ -113,6 +113,30 @@ class RemoteCloudReleaseTests(unittest.TestCase):
         )
         self.assertTrue(report["ok"])
 
+    def test_no_loss_uses_paired_evidence_clock(self):
+        full = sample_release()
+        _shell, payloads = remote.remote_provider_documents(full)
+        fetched = remote.shell_with_provider_payloads(_shell, payloads)
+        now = __import__("time").time() + 7200
+        rows = {}
+        for node in full["proxies"]:
+            cc = "JP" if node["name"].startswith("[JP] ") else "SG"
+            observations = {
+                url: {"alive": True, "country": cc, "exit_ip": "198.51.100.44",
+                      "rtt_ms": 15, "checked_at": now}
+                for url in ("http://ip-api.com/json/", "https://api.ip.sb/geoip")
+            }
+            row = advance_stability(
+                evidence_row(observations, now - 120, "test"),
+                evidence_row(observations, now, "test"),
+            )
+            rows[base.node_key(bca.clean_base_node(node))] = row
+        source = [({"key": "test"}, full, "test")]
+        result = nnl.audit_cloud_yaml(fetched, source, audit_rows=rows, evidence_now=now)
+        self.assertTrue(result["ok"])
+        with self.assertRaisesRegex(AssertionError, "unverified node"):
+            nnl.audit_cloud_yaml(fetched, source, audit_rows=rows, evidence_now=now + 21601)
+
     def test_provider_round_trip_preserves_password_and_node_dict(self):
         full = sample_release()
         node = full["proxies"][0]

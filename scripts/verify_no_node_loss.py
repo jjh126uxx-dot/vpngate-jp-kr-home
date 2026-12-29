@@ -49,8 +49,8 @@ def conn_sig(n: dict) -> str:
 def audit_cloud_yaml(
     cloud_doc: dict,
     source_docs: list[tuple[dict, dict, str]],
-    *,
     audit_rows: dict[str, dict] | None = None,
+    evidence_now: float | None = None,
 ) -> dict:
     assert "proxies" in cloud_doc and isinstance(cloud_doc["proxies"], list), "cloud yaml missing `proxies`"
     if cloud_doc["proxies"]:
@@ -153,7 +153,9 @@ def audit_cloud_yaml(
         audit_rows = bca.load_audit_rows()
     trusted_names = {
         node["name"] for node in top_proxies
-        if bca.verified_auto_country(audit_rows.get(bca.build.node_key(bca.clean_base_node(node))))
+        if bca.verified_auto_country(
+            audit_rows.get(bca.build.node_key(bca.clean_base_node(node))), now=evidence_now,
+        )
     }
     if top_proxies is cloud_doc["proxies"]:
         bca.validate_cloud_layout(cloud_doc, auto_trusted_names=trusted_names)
@@ -256,6 +258,8 @@ def main() -> int:
     ap.add_argument("--snapshots-dir", default="")
     ap.add_argument("--cache-dir", default="")
     ap.add_argument("--manifest", default="", help="Path to output/build-input-manifest.json from build_cloud_aggregate.py")
+    ap.add_argument("--evidence", default="", help="Paired exit evidence JSON")
+    ap.add_argument("--evidence-audit", default="", help="Paired auto-pool audit containing checked_at")
     ap.add_argument("--json-out", default="")
     args = ap.parse_args()
 
@@ -286,7 +290,13 @@ def main() -> int:
                 pseudo_nodes.append(d)
             source_docs.append(({"key": srow["key"], "label": srow["key"]}, {"proxies": pseudo_nodes}, srow.get("fetch_kind", "manifest")))
         # For manifest fingerprints, clean_base_node is idempotent on already-cleaned dicts, and `name` is stripped by conn_sig.
-        report = audit_cloud_yaml(cloud_doc, source_docs)
+        # Replay the same immutable release evidence; do not compare a
+        # published generation against the verifier process's current clock.
+        evidence_path = Path(args.evidence) if args.evidence else root / "exit-audit-cache.json"
+        evidence_audit = Path(args.evidence_audit) if args.evidence_audit else root / "output" / "auto-pool-evidence-audit.json"
+        paired_now = float(json.loads(evidence_audit.read_text(encoding="utf-8"))["checked_at"]) if evidence_audit.exists() else None
+        paired_rows = json.loads(evidence_path.read_text(encoding="utf-8"))
+        report = audit_cloud_yaml(cloud_doc, source_docs, audit_rows=paired_rows, evidence_now=paired_now)
         report["mode"] = "build-input-manifest"
     else:
         source_docs = load_sources_for_cli(cloud_path, snapshots_dir, cache_dir)
