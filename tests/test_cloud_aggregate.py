@@ -628,5 +628,66 @@ class CloudAggregateTests(unittest.TestCase):
         native.negative_ttl = 3600
         self.assertTrue(native._cache_fresh(dual_row("SG"), NOW))
         self.assertFalse(native._cache_fresh(single_round("SG"), NOW))
+
+    def test_main_captures_release_clock_after_both_audit_rounds(self):
+        import sys
+        import tempfile
+        from unittest.mock import patch
+
+        def fresh_audit_rows():
+            # A completed second round at NOW+120, 60 seconds before release.
+            # The pre-audit clock is six hours older and cannot validate it.
+            row = dual_row("SG")
+            row["checked_at"] = NOW + 120
+            for observation in row["observations"].values():
+                observation["checked_at"] = NOW + 120
+            for item in row["stability_history"]:
+                item["checked_at"] += 120
+            return {"sg-connection": row}
+
+        def fake_build(_sources, rows, *, now):
+            self.assertEqual(now, NOW + 180)
+            self.assertTrue(any(bca.verified_auto_country(row, now=now) == "SG" for row in rows.values()))
+            return {"proxy-groups": [], "proxy-providers": {}, "proxies": []}
+
+        empty_result = {
+            "ok": True, "expected_distinct_named_nodes_sum": 100,
+            "per_source": [{"expected_distinct_named_nodes": 1}],
+        }
+        auto_result = {"passed": True, "groups_checked": 1, "members_checked": 1, "errors": []}
+        args = [
+            "build_cloud_aggregate.py", "--audit-mihomo", "fake-mihomo",
+            "--output", str(Path("unused-output.yaml")),
+            "--stats-output", str(Path("unused-output/stats.json")),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "scripts").mkdir()
+            (root / "sources.json").write_text("[]", encoding="utf-8")
+            with patch.object(bca.time, "time", return_value=NOW + 180) as clock:
+                def fake_audit(*_args, **_kwargs):
+                    # The pre-fix main consulted its release clock here.
+                    self.assertEqual(clock.call_count, 0)
+                    return {"stable_auto_candidates": 1}
+
+                with patch.object(sys, "argv", args), \
+                    patch.object(bca, "__file__", str(root / "scripts" / "build_cloud_aggregate.py")), \
+                    patch.object(bca, "load_private_source_document", return_value=(
+                        {"key": "01-source"}, {"proxies": [{}]}, "cache", {},
+                    )), \
+                    patch.object(bca, "audit_source_documents", side_effect=fake_audit), \
+                    patch.object(bca, "load_audit_rows", side_effect=fresh_audit_rows), \
+                    patch.object(bca, "build_from_documents", side_effect=fake_build), \
+                    patch.object(bca, "validate_cloud_layout", return_value={}), \
+                    patch.object(bca, "build_input_manifest", return_value=({"sources": []}, [])), \
+                    patch("verify_no_node_loss.audit_cloud_yaml", return_value=empty_result), \
+                    patch("verify_cloud_auto_pools.audit_auto_pools", return_value=auto_result), \
+                    patch("remote_cloud_release.remote_provider_documents", return_value=({"proxies": []}, {})), \
+                    patch("remote_cloud_release.validate_remote_release", return_value={}), \
+                    patch("remote_cloud_release.shell_with_provider_payloads", return_value={}), \
+                    patch("remote_cloud_release.serialize_remote_providers", return_value={}), \
+                    patch.object(bca.build, "atomic_write"):
+                    bca.main()
+                self.assertGreaterEqual(clock.call_count, 1)
 if __name__ == "__main__":
     unittest.main()

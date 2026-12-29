@@ -1038,7 +1038,6 @@ def main() -> None:
     parser.add_argument("--audit-only", action="store_true")
     args = parser.parse_args()
     root = Path(__file__).resolve().parent.parent
-    evidence_now = time.time()
     sources = json.loads((root / "sources.json").read_text(encoding="utf-8"))
     cache_dir = root / ".cache" / "flclash-sources"
     local_dir = Path(args.local_snapshots_dir).resolve() if args.local_snapshots_dir else None
@@ -1096,6 +1095,10 @@ def main() -> None:
         audit_rows = load_audit_rows()
         if args.audit_only:
             return
+    # Fresh evidence produced by the two audit rounds must not be compared to
+    # a clock captured before those rounds started. Pin one post-audit clock
+    # for every build and transport gate so no gate crosses a TTL boundary.
+    evidence_now = time.time()
     cfg = build_from_documents(source_docs, audit_rows, now=evidence_now)
     info = validate_cloud_layout(cfg)
     expected_keys = {source["key"] for source in sources} | {priv_key}

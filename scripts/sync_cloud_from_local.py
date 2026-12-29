@@ -573,7 +573,6 @@ def public_cache_status() -> dict[str, dict[str, Any]]:
 
 def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
     started = time.time()
-    evidence_now = time.time()
     reload_release_inputs_if_changed()
     expected_base_sha = None
     if not dry_run:
@@ -615,6 +614,10 @@ def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
         )
         bca.merge_audit_cache(REPO / "exit-audit-cache.json", audit_rows, refreshed)
         audit_rows = bca.load_audit_rows()
+    # Use the same post-audit clock for inline and remote-provider gates. A
+    # pre-audit timestamp incorrectly expires the evidence just measured and
+    # can turn all valid automatic pools into empty REJECT groups.
+    evidence_now = time.time()
     cfg = bca.build_from_documents(
         source_docs, audit_rows, geo_cache_dir=REPO / ".cache", now=evidence_now,
     )
