@@ -1,4 +1,20 @@
 proxies:
+- name: '[HK] 32-0xradikal | HK | 6A4859 · f9b33b'
+  server: 151.247.44.16
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[HK] 01-source | 香港 · eec9bf'
   type: anytls
   server: hkat2.85s.me
@@ -20,6 +36,13 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
+- name: '[HK] 11-f0rc3run | HK · Hong Kong · Shadowsocks · | 912 · 81b816'
+  type: ss
+  server: 38.207.142.92
+  port: 3443
+  cipher: chacha20-ietf-poly1305
+  password: woHsND8gRnonokyrw9G0NjfOvmd5IWpsEZZWKfHY2jM
+  udp: true
 - cipher: chacha20-ietf-poly1305
   password: woHsND8gRnonokyrw9G0NjfOvmd5IWpsEZZWKfHY2jM
   port: 3443
@@ -37,7 +60,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[HK] 11-f0rc3run | HK · Hong Kong · Vmess · | 1000 · ac628c'
+- name: '[HK] 11-f0rc3run | HK · Hong Kong · Vmess · | 891 · ac628c'
   type: vmess
   server: 87.83.171.8
   port: 1270
@@ -137,7 +160,7 @@ proxies:
   port: 19999
   server: 151.247.44.9
   type: ss
-- name: '[HK] 11-f0rc3run | HK · Hong Kong · Shadowsocks · | 847 · 9bdcb6'
+- name: '[HK] 11-f0rc3run | HK · Hong Kong · Shadowsocks · | 629 · 9bdcb6'
   type: ss
   server: 151.247.44.9
   port: 19999
@@ -242,43 +265,6 @@ proxies:
   port: 3060
   username: '123'
   password: '123'
-- name: '[HK] 11-f0rc3run | HK · Hong Kong · Vmess · | 1090 · ac0b86'
-  type: vmess
-  server: boots-sunny-advisors-coordination.trycloudflare.com
-  port: 443
-  uuid: 2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: boots-sunny-advisors-coordination.trycloudflare.com
-  network: ws
-  ws-opts:
-    path: /2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea-vm
-    headers:
-      Host: boots-sunny-advisors-coordination.trycloudflare.com
-- name: '[HK] 11-f0rc3run | HK · Hong Kong · Vmess · | 998 · 010d76'
-  type: vmess
-  server: 47.83.171.176
-  port: 20292
-  uuid: 57f5c2bd-bb79-4fd8-eea1-a84d1ddf3a21
-  alterId: '0'
-  cipher: auto
-  udp: true
-  network: ws
-  ws-opts:
-    path: /
-- name: '[HK] 11-f0rc3run | HK · San Po Kong · Vmess · | 1058 · 8a3f62'
-  type: vmess
-  server: 38.55.96.246
-  port: 2082
-  uuid: e8d0f1ad-1b9c-4d92-a334-449dc4c38ff8
-  alterId: '0'
-  cipher: auto
-  udp: true
-  network: ws
-  ws-opts:
-    path: /vmess
 - name: '[HK] 12-nostalume | HYSTERIA2 · wzmwayne · 2938c6'
   type: hysteria2
   server: 202.146.222.29
