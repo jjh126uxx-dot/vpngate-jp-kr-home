@@ -282,6 +282,20 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
+- ip: 172.16.0.2/32
+  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
+  mtu: 1280
+  name: '[SG] 14-peasoft | SG_2 · cd6ddf'
+  port: 8742
+  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  reserved:
+  - 0
+  - 0
+  - 0
+  server: 8.6.112.207
+  type: wireguard
+  udp: true
 - name: '[SG] 31-ghafas | 1002 · d52577'
   type: ss
   server: 178.83.114.108
@@ -1778,6 +1792,37 @@ proxies:
   type: vmess
   uuid: b831381d-6324-4d53-ad4f-8cda48b30811
   name: '[SG] 17-anaer | 新加坡 019 · f8ecf2'
+- name: '[SG] 12-nostalume | VLESS · wzmwayne · 8fc26a'
+  type: vless
+  server: 163.128.98.245
+  port: 443
+  reality-opts:
+    public-key: ttU-Vneu-8G5Msy0QXGSfzwRILjC-bdAKAzkqZQjZVM
+    short-id: f85930b7b7fd1b57
+  uuid: 999ccd5a-7f5d-4cd2-8686-176bb0dc507b
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  network: tcp
+  servername: www.apple.com
+  tls: true
+  udp: true
+  cipher: auto
+- name: '[SG] 32-0xradikal | SG | 81C8B8 · 8fc26a'
+  server: 163.128.98.245
+  port: 443
+  type: vless
+  uuid: 999ccd5a-7f5d-4cd2-8686-176bb0dc507b
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.apple.com
+  reality-opts:
+    public-key: ttU-Vneu-8G5Msy0QXGSfzwRILjC-bdAKAzkqZQjZVM
+    short-id: f85930b7b7fd1b57
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[SG] 19-hulibuld | SG | vless · 324f75'
   server: 66.90.116.78
   port: 443
@@ -2359,22 +2404,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[SG] 32-0xradikal | SG | 88D59C · 093fee'
-  server: 5.34.177.164
-  port: 443
-  type: vless
-  uuid: ca678d26-5435-4d13-b378-06c4c3b070ff
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: gateway.icloud.com
-  reality-opts:
-    public-key: cwWhNuekusD1iPZZ--7G891dU9PCacxyCYwsZxOApHA
-    short-id: b2efed6d157e7bb0
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
 - name: '[SG] 39-lanzm | SG | 9CE007 · 8a5641'
   server: 141.193.213.21
   port: 2096
@@ -2925,21 +2954,6 @@ proxies:
   network: ws
   ws-opts:
     path: /
-  cipher: auto
-- name: '[SG] 12-nostalume | VLESS · wzmwayne · 8fc26a'
-  type: vless
-  server: 163.128.98.245
-  port: 443
-  reality-opts:
-    public-key: ttU-Vneu-8G5Msy0QXGSfzwRILjC-bdAKAzkqZQjZVM
-    short-id: f85930b7b7fd1b57
-  uuid: 999ccd5a-7f5d-4cd2-8686-176bb0dc507b
-  client-fingerprint: chrome
-  flow: xtls-rprx-vision
-  network: tcp
-  servername: www.apple.com
-  tls: true
-  udp: true
   cipher: auto
 - name: '[SG] 14-peasoft | SG_speednode_0125 · 2a5d4e'
   port: 443
@@ -6489,18 +6503,18 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[SG] 32-0xradikal | SG | 81C8B8 · 8fc26a'
-  server: 163.128.98.245
+- name: '[SG] 32-0xradikal | SG | 88D59C · 093fee'
+  server: 5.34.177.164
   port: 443
   type: vless
-  uuid: 999ccd5a-7f5d-4cd2-8686-176bb0dc507b
+  uuid: ca678d26-5435-4d13-b378-06c4c3b070ff
   udp: true
   tls: true
   flow: xtls-rprx-vision
-  servername: www.apple.com
+  servername: gateway.icloud.com
   reality-opts:
-    public-key: ttU-Vneu-8G5Msy0QXGSfzwRILjC-bdAKAzkqZQjZVM
-    short-id: f85930b7b7fd1b57
+    public-key: cwWhNuekusD1iPZZ--7G891dU9PCacxyCYwsZxOApHA
+    short-id: b2efed6d157e7bb0
     support-x25519mlkem768: true
   client-fingerprint: chrome
   network: tcp
