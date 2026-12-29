@@ -1,17 +1,14 @@
 proxies:
 - name: 🇭🇰 中国香港 (Hong Kong) 01 (家宽)
-  server: f01.fzvip1.com
-  port: 27120
+  server: 103.225.22.54
+  port: 56780
   udp: true
-  type: trojan
-  password: bd596c57-76fe-4da7-8832-4fa46c67d02d
-  sni: www.biliimg.com
-  skip-cert-verify: true
-- name: 🇭🇰 中国香港 (Hong Kong) 02 (家宽)
-  server: 56481.df6h451rh.xin
-  port: 443
-  udp: true
-  type: anytls
-  password: 2902c46c8493
-  sni: images.ctfassets.net
-  skip-cert-verify: true
+  type: vmess
+  uuid: 17e42a50-debe-461d-91ea-0fca3b99fb9f
+  alterId: '0'
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /17e42a50-debe-461d-91ea-0fca3b99fb9f-vm
+    headers:
+      Host: www.bing.com
