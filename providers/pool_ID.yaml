@@ -1,37 +1,4 @@
 proxies:
-- name: '[ID] 07-passionsu-su | [zhuhaiuk] ID - zhuhai.uk · dac8c5'
-  type: http
-  server: 103.86.117.202
-  port: 443
-  tls: true
-  skip-cert-verify: true
-- name: '[ID] 32-0xradikal | ID | 27035F · b81ee4'
-  server: 87.229.48.7
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
-- name: '[ID] 32-0xradikal | ID | A6F4印度尼西亚 · 40aa0a'
-  server: 168.110.215.172
-  port: 8443
-  type: vless
-  uuid: 00f9eb23-97a7-45c2-84f5-2e977eb61a51
-  udp: true
-  tls: false
-  network: ws
-  ws-opts:
-    path: /
-  cipher: auto
 - name: '[ID] 04-haiwanai | 印尼 01 · d3df35'
   type: vless
   server: 168.110.215.172
@@ -44,18 +11,6 @@ proxies:
     headers:
       Host: 168.110.215.172
   cipher: auto
-- name: '[ID] 07-passionsu-su | D hos · 6640af'
-  password: APJ7RmY9
-  port: 62000
-  server: 202.155.99.180
-  type: socks5
-  username: gebHTLF6
-- name: '[ID] 07-passionsu-su | ID_1 · 6df0b7'
-  password: APJ7RmY9
-  port: 62000
-  server: 202.155.99.222
-  type: socks5
-  username: gebHTLF6
 - name: '[ID] 07-passionsu-su | [ermaozi] vless-ID-1... · ce0ac4'
   network: ws
   port: 8443
@@ -68,12 +23,6 @@ proxies:
       Host: 168.110.215.172
     path: /
   cipher: auto
-- name: '[ID] 09-zhuhaiuk | ID - zhuhai.uk · 6640af'
-  type: socks5
-  server: 202.155.99.180
-  port: 62000
-  username: gebHTLF6
-  password: APJ7RmY9
 - name: '[ID] 14-peasoft | vless-ID-1... · ce0ac4'
   network: ws
   port: 8443
@@ -114,12 +63,6 @@ proxies:
     path: /
   name: '[ID] 17-anaer | vless-ID-1... · 13fdaa'
   cipher: auto
-- name: '[ID] 22-longyang1233 | Node-1 · 6640af'
-  type: socks5
-  server: 202.155.99.180
-  port: 62000
-  username: gebHTLF6
-  password: APJ7RmY9
 - name: '[ID] 24-share-daily | ID-HTTP-01 · 0ce965'
   type: http
   server: 103.87.68.50
@@ -154,18 +97,6 @@ proxies:
     headers:
       Host: 168.110.215.172
   cipher: auto
-- name: '[ID] 30-yy1588133 | D hos · 6640af'
-  password: APJ7RmY9
-  port: 62000
-  server: 202.155.99.180
-  type: socks5
-  username: gebHTLF6
-- name: '[ID] 30-yy1588133 | D hos[ ] · 6df0b7'
-  password: APJ7RmY9
-  port: 62000
-  server: 202.155.99.222
-  type: socks5
-  username: gebHTLF6
 - name: '[ID] 30-yy1588133 | vless-ID-1... · ce0ac4'
   network: ws
   port: 8443
@@ -235,6 +166,17 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: ARgvGZywA+gacgGV26Bvmu05+wZmRW/j+AdU+Z8Bt44=
   udp: true
+- name: '[ID] 32-0xradikal | ID | A6F4印度尼西亚 · 40aa0a'
+  server: 168.110.215.172
+  port: 8443
+  type: vless
+  uuid: 00f9eb23-97a7-45c2-84f5-2e977eb61a51
+  udp: true
+  tls: false
+  network: ws
+  ws-opts:
+    path: /
+  cipher: auto
 - alpn:
   - http/1.1
   client-fingerprint: chrome

@@ -1,18 +1,27 @@
 proxies:
-- name: '[LU] 03-nodesradar | Luxembourg 01 · c4cbe8'
-  type: ss
-  server: 92.223.88.176
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- encryption: none
+  network: ws
+  packet-encoding: xudp
+  port: 444
+  server: 107.189.5.203
+  skip-cert-verify: false
+  tls: false
+  type: vless
   udp: true
-- name: '[LU] 18-jiedianshouce | node-073 · c4cbe8'
-  type: ss
-  server: 92.223.88.176
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  uuid: 2bbcaede-7820-4a21-8357-c86aec278c4e
+  ws-opts:
+    headers:
+      Host: play.google.com
+    path: /A2
+  name: '[LU] 17-anaer | 卢森堡 001 · 7552bd'
+  cipher: auto
+- name: '[LU] 24-share-daily | LU-HTTP-01 · 1f54d7'
+  type: http
+  server: 185.221.132.226
+  port: 9443
   udp: true
+  tls: true
+  skip-cert-verify: true
 - name: '[LU] 30-yy1588133 | LU-202.78.162.5-0416 · dea790'
   server: 202.78.162.5
   port: 443
@@ -41,29 +50,6 @@ proxies:
     path: /
     headers:
       Host: sahand.serveminecraft.net
-- encryption: none
-  network: ws
-  packet-encoding: xudp
-  port: 444
-  server: 107.189.5.203
-  skip-cert-verify: false
-  tls: false
-  type: vless
-  udp: true
-  uuid: 2bbcaede-7820-4a21-8357-c86aec278c4e
-  ws-opts:
-    headers:
-      Host: play.google.com
-    path: /A2
-  name: '[LU] 17-anaer | 卢森堡 001 · 7552bd'
-  cipher: auto
-- name: '[LU] 24-share-daily | LU-HTTP-01 · 1f54d7'
-  type: http
-  server: 185.221.132.226
-  port: 9443
-  udp: true
-  tls: true
-  skip-cert-verify: true
 - name: '[LU] 30-yy1588133 | LU-202.78.162.5-0424 · 0cb86c'
   server: 202.78.162.5
   port: 443

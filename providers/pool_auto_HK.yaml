@@ -1,70 +1,68 @@
 proxies:
-- cipher: aes-256-gcm
-  name: '[HK] 16-ermaozi | ss-HK-1625... · 9bdcb6'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 151.247.44.9
-  type: ss
-- cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 151.247.44.9
-  type: ss
-  name: '[HK] 17-anaer | ss-HK-1625... · 9bdcb6'
-- name: '[HK] 29-hdyou | ss-HK-1625... · 9bdcb6'
-  type: ss
-  server: 151.247.44.9
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  udp: true
-- cipher: aes-256-gcm
-  name: '[HK] 30-yy1588133 | ss-HK-1625... · 9bdcb6'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 151.247.44.9
-  type: ss
-- name: '[HK] 32-0xradikal | HK | FE9446 · 9bdcb6'
-  server: 151.247.44.9
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- cipher: aes-256-gcm
-  name: '[HK] 38-billow001 | ss-HK-1625... · 9bdcb6'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 151.247.44.9
-  type: ss
-- name: '[HK] 39-lanzm | 683 · 9bdcb6'
-  server: 151.247.44.9
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[HK] 01-source | 香港 · eec9bf'
+- name: '[HK] 01-source | 香港移动 03 · b81f17'
   type: anytls
-  server: hkat2.85s.me
+  server: hkat.85s.me
   port: 443
   password: 794dc0dc-c736-422c-80ba-9f47e2856677
   udp: true
-  skip-cert-verify: true
   ech-opts:
     enable: true
-    config: AEb+DQBCpwAgACDnk/VKAhDYAo1xd2dH4gGx1kMlHtouosEv7AMsSIPNJQAIAAEAAQABAAMAD2VjaC5leGFtcGxlLmNvbQAA
-- name: '[HK] 11-f0rc3run | HK · Hong Kong · Vmess · | 748 · d1e612'
-  type: vmess
-  server: 151.247.44.15
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
+    config: AEb+DQBCoQAgACD96pBGDMAAM4z1omsknsqwFvZWq5RpFpua/RkfnuOSBQAIAAEAAQABAAMAD2VjaC5leGFtcGxlLmNvbQAA
+- name: '[HK] 01-source | 香港移动 04 · b81f17'
+  type: anytls
+  server: hkat.85s.me
+  port: 443
+  password: 794dc0dc-c736-422c-80ba-9f47e2856677
   udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: '[HK] 11-f0rc3run | HK · Hong Kong · Shadowsocks · | 416 · 8e56e1'
+  ech-opts:
+    enable: true
+    config: AEb+DQBCoQAgACD96pBGDMAAM4z1omsknsqwFvZWq5RpFpua/RkfnuOSBQAIAAEAAQABAAMAD2VjaC5leGFtcGxlLmNvbQAA
+- name: '[HK] 01-source | 香港移动 05 · b81f17'
+  type: anytls
+  server: hkat.85s.me
+  port: 443
+  password: 794dc0dc-c736-422c-80ba-9f47e2856677
+  udp: true
+  ech-opts:
+    enable: true
+    config: AEb+DQBCoQAgACD96pBGDMAAM4z1omsknsqwFvZWq5RpFpua/RkfnuOSBQAIAAEAAQABAAMAD2VjaC5leGFtcGxlLmNvbQAA
+- name: '[HK] 29-hdyou | 香港 | HKG · 6e82c8'
+  type: vless
+  server: 202.85.53.7
+  port: 48826
+  uuid: c190fa36-269d-4de8-9a34-79125242f061
+  udp: true
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: 202.85.53.7
+  cipher: auto
+- name: '[HK] 09-zhuhaiuk | HK - zhuhai.uk 02 · a4c0c1'
+  type: hysteria2
+  server: 209.33.160.146
+  port: 8443
+  password: me:OEy8hzwq_GU7Eg0ImSdrvHs2
+  sni: bing.com
+  skip-cert-verify: true
+- name: '[HK] 39-lanzm | HK | 75BFA2 · 30a647'
+  server: 202.85.53.7
+  port: 48826
+  type: vless
+  uuid: c190fa36-269d-4de8-9a34-79125242f061
+  tls: false
+  udp: true
+  sni: 202.85.53.7
+  servername: 202.85.53.7
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: 202.85.53.7
+  cipher: auto
+- name: '[HK] 11-f0rc3run | HK · Hong Kong · Shadowsocks · | 839 · 8e56e1'
   type: ss
   server: 151.247.44.18
   port: 19999
@@ -85,38 +83,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[HK] 32-0xradikal | HK | 52B86F · d8a1e6'
-  server: 87.83.171.8
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[HK] 38-billow001 | HK | F73285 · 7ef902'
-  type: vmess
-  server: 151.247.44.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[HK] 32-0xradikal | HK | C1CAF5 · 542454'
-  server: 151.247.44.15
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
 - name: '[HK] 38-billow001 | HK | 01F06C · 0eac9f'
   type: vmess
   server: 87.83.171.8
@@ -127,15 +93,49 @@ proxies:
   tls: true
   servername: ''
   skip-cert-verify: true
-- name: '[HK] 38-billow001 | HK | 9香港2DB · 33f643'
+- name: '[HK] 37-xifan001 | 机房 P78 | HK - zhuhai.uk · c5af1e'
+  type: http
+  server: fan.240104.xyz
+  port: 443
+  tls: true
+  sni: fan.240104.xyz
+  skip-cert-verify: true
+  udp: true
+- name: '[HK] 32-0xradikal | HK | 128F6A · 17e435'
+  server: 187.54.52.254
+  port: 15670
+  type: vless
+  uuid: 601cb3b6-a056-40cb-a8fe-90832111fca2
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.lovelive-anime.jp
+  reality-opts:
+    public-key: V-qxCxy3KTQMAPQiZm638mbZXVpxVw1VOCUDcvLdY3Q
+    short-id: d405e0cb146f67f2
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[HK] 11-f0rc3run | HK · Hong Kong · Vmess · | 1004 · 4e019f'
   type: vmess
-  server: 151.247.44.17
+  server: 151.247.44.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[HK] 38-billow001 | HK | F5E9FC · d6e326'
+  type: vmess
+  server: 151.247.44.8
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
   tls: true
-  servername: xmfhlpy.com
+  servername: ''
   skip-cert-verify: true
 - name: '[HK] 38-billow001 | HK | 065FA6 · cbe3fa'
   type: vmess
@@ -147,53 +147,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
-- name: '[HK] 38-billow001 | HK | F5E9FC · d6e326'
-  type: vmess
-  server: 151.247.44.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[HK] 32-0xradikal | HK | EF49D0 · de17c3'
-  server: 151.247.44.17
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[HK] 11-f0rc3run | HK · Hong Kong · Vmess · | 766 · 2c292a'
-  type: vmess
-  server: 151.247.44.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: '[HK] 32-0xradikal | HK | 4F7BFE · 4b3055'
-  server: 181.215.18.22
-  port: 443
-  type: vless
-  uuid: b0f584cf-d5a1-41db-92a5-aa5b22b24bed
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: www.ubuntu.com
-  reality-opts:
-    public-key: nN-dapb9wZH7U5qxQ4PyJUnftMJO1KQK6pUqA_1feHE
-    short-id: fac2b6838ebd77f9
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
 - name: '[HK] 07-passionsu-su | [ermaozi] 香港_speednode_0034 · 6a6e74'
   port: 443
   server: fan.240104.xyz
@@ -229,37 +182,171 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[HK] 16-ermaozi | 香港 | HKG 3 · ef98c0'
-  server: 8.217.1.203
-  port: 8443
-  type: vless
-  uuid: 8b17beac-b143-447d-aa68-14cbb121a602
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 74P0QFvaK6B13rHsxR_t0lqRlg4YLuORD4VaHr5Jd38
-    short-id: 0bf55f64
-  servername: www.apple.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-  cipher: auto
-- name: '[HK] 31-ghafas | 329 · ac628c'
+- name: '[HK] 38-billow001 | HK | F73285 · 7ef902'
   type: vmess
-  server: 87.83.171.8
-  port: 1270
+  server: 151.247.44.6
+  port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
   tls: true
+  servername: ''
+  skip-cert-verify: true
+- name: '[HK] 11-f0rc3run | HK · Hong Kong · Vmess · | 999 · d6a364'
+  type: vmess
+  server: 151.247.44.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
   servername: xmfhlpy.com
-- name: '[HK] 37-xifan001 | 机房 P78 | HK - zhuhai.uk 02 · 757fb5'
+- name: '[HK] 19-hulibuld | HK | vmess · 6b97e8'
+  server: 156.226.169.36
+  port: 12753
+  udp: true
+  type: vmess
+  uuid: e9b7976f-44c7-47c2-98cb-471481a022db
+  alterId: '0'
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /adfavvawd
+    headers:
+      Host: hk2.kkgezi.cloudns.be
+- name: '[HK] 04-haiwanai | 香港 01 · 33568c'
+  type: vless
+  server: 202.85.53.7
+  port: 48826
+  uuid: c190fa36-269d-4de8-9a34-79125242f061
+  udp: true
+  network: ws
+  ws-opts:
+    path: /?ed=2560fp=chrome
+    headers:
+      Host: 202.85.53.7
+  cipher: auto
+- name: '[HK] 34-mhmdxahmd | HK香港 · 6bfc7e'
   type: http
-  server: 202.85.53.25
+  server: fan.240104.xyz
   port: 443
   tls: true
-  skip-cert-verify: true
+- name: '[HK] 32-0xradikal | HK | 52B86F · d8a1e6'
+  server: 87.83.171.8
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
   udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[HK] 11-f0rc3run | HK · Hong Kong · Vmess · | 1003 · d1e612'
+  type: vmess
+  server: 151.247.44.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[HK] 32-0xradikal | HK | 442A15 · a512cb'
+  server: 156.226.169.36
+  port: 12753
+  type: vmess
+  uuid: e9b7976f-44c7-47c2-98cb-471481a022db
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: false
+  servername: hk2.kkgezi.cloudns.be
+  network: ws
+  ws-opts:
+    path: /adfavvawd
+    headers:
+      Host: hk2.kkgezi.cloudns.be
+- name: '[HK] 32-0xradikal | HK | B834B4 · 925d70'
+  server: 151.247.44.7
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[HK] 11-f0rc3run | HK · Hong Kong · Vmess · | 1002 · 2c292a'
+  type: vmess
+  server: 151.247.44.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[HK] 11-f0rc3run | HK · Ho Man Tin · Vmess · | 1001 · dfe7c3'
+  type: vmess
+  server: 103.225.22.54
+  port: 56780
+  uuid: 17e42a50-debe-461d-91ea-0fca3b99fb9f
+  alterId: '0'
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /17e42a50-debe-461d-91ea-0fca3b99fb9f-vm
+    headers:
+      Host: www.bing.com
+- name: '[HK] 19-hulibuld | HK | vmess · dfe7c3'
+  server: 103.225.22.54
+  port: 56780
+  udp: true
+  type: vmess
+  uuid: 17e42a50-debe-461d-91ea-0fca3b99fb9f
+  alterId: '0'
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /17e42a50-debe-461d-91ea-0fca3b99fb9f-vm
+    headers:
+      Host: www.bing.com
+- name: '[HK] 31-ghafas | 269 · 0f3305'
+  type: vmess
+  server: 103.225.22.54
+  port: 56780
+  uuid: 17e42a50-debe-461d-91ea-0fca3b99fb9f
+  alterId: '0'
+  cipher: auto
+  tls: false
+  network: ws
+  ws-opts:
+    path: /17e42a50-debe-461d-91ea-0fca3b99fb9f-vm
+    headers:
+      Host: www.bing.com
+- name: '[HK] 39-lanzm | HK | 41F631 · 0f3305'
+  server: 103.225.22.54
+  port: 56780
+  type: vmess
+  uuid: 17e42a50-debe-461d-91ea-0fca3b99fb9f
+  alterId: '0'
+  cipher: auto
+  network: ws
+  tls: false
+  udp: true
+  ws-opts:
+    path: /17e42a50-debe-461d-91ea-0fca3b99fb9f-vm
+    headers:
+      Host: www.bing.com
 - name: '[HK] 01-source | 香港 高速 01 · 20aef9'
   type: anytls
   server: dnsjp.85s.me
@@ -310,6 +397,82 @@ proxies:
   ech-opts:
     enable: true
     config: AEb+DQBCpwAgACDnk/VKAhDYAo1xd2dH4gGx1kMlHtouosEv7AMsSIPNJQAIAAEAAQABAAMAD2VjaC5leGFtcGxlLmNvbQAA
+- name: '[HK] 18-jiedianshouce | node-067 · 4779c0'
+  server: 103.225.22.54
+  port: 56780
+  type: vmess
+  uuid: 17e42a50-debe-461d-91ea-0fca3b99fb9f
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: false
+  servername: www.bing.com
+  network: ws
+  ws-opts:
+    path: /17e42a50-debe-461d-91ea-0fca3b99fb9f-vm
+    headers:
+      Host: www.bing.com
+- name: '[HK] 32-0xradikal | HK | 41F631 · 4779c0'
+  server: 103.225.22.54
+  port: 56780
+  type: vmess
+  uuid: 17e42a50-debe-461d-91ea-0fca3b99fb9f
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: false
+  servername: www.bing.com
+  network: ws
+  ws-opts:
+    path: /17e42a50-debe-461d-91ea-0fca3b99fb9f-vm
+    headers:
+      Host: www.bing.com
+- name: '[HK] 09-zhuhaiuk | HK - zhuhai.uk · 3482a0'
+  type: socks5
+  server: 47.243.173.50
+  port: 11211
+  username: '111'
+  password: '111'
+- name: '[HK] 38-billow001 | HK | 9香港2DB · 33f643'
+  type: vmess
+  server: 151.247.44.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+- name: '[HK] 32-0xradikal | HK | C1CAF5 · 542454'
+  server: 151.247.44.15
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- password: pLBgZ2mOWDopvTI6CUWu5ZkI
+  port: 31003
+  server: 2.26.204.46
+  type: socks5
+  username: socks
+  name: '[HK] 17-anaer | HK - zhuhai.uk · 4d92df'
+- name: '[HK] 30-yy1588133 | HK_1 · 4d92df'
+  password: pLBgZ2mOWDopvTI6CUWu5ZkI
+  port: 31003
+  server: 2.26.204.46
+  type: socks5
+  username: socks
+- name: '[HK] 11-f0rc3run | HK · Hong Kong · Shadowsocks · | 859 · 77cace'
+  type: ss
+  server: 87.83.171.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 - name: '[HK] 31-ghafas | 876 · 77cace'
   type: ss
   server: 87.83.171.18
@@ -331,84 +494,53 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[HK] 34-mhmdxahmd | HK香港 · 6bfc7e'
+- name: '[HK] 37-xifan001 | 机房 P78 | HK - zhuhai.uk 02 · 757fb5'
   type: http
-  server: fan.240104.xyz
+  server: 202.85.53.25
   port: 443
   tls: true
-- name: '[HK] 32-0xradikal | HK | 8香港0BC · 89514e'
-  server: 151.247.44.6
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[HK] 32-0xradikal | HK | C9AB39 · 154c4f'
-  server: 151.247.44.8
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[HK] 37-xifan001 | 机房 P78 | HK - zhuhai.uk · c5af1e'
-  type: http
-  server: fan.240104.xyz
-  port: 443
-  tls: true
-  sni: fan.240104.xyz
   skip-cert-verify: true
   udp: true
-- name: '[HK] 19-hulibuld | HK | vmess · 6f4872'
-  server: 156.245.232.239
-  port: 35043
+- name: '[HK] 32-0xradikal | HK | 2A6D06 · 2defc8'
+  server: 85.155.149.171
+  port: 443
+  type: vless
+  uuid: 9285b55d-ad50-4908-a1ad-9be28427c462
   udp: true
-  type: vmess
-  uuid: b15e481d-17e4-41a8-84c2-23d4f0514d9a
-  alterId: '0'
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.ubuntu.com
+  reality-opts:
+    public-key: TA40HnnTC91oXccGREVMJzWD_eOUbD2ZNeCowk6oOh0
+    short-id: 131762b75bb6de0e
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
   cipher: auto
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: 156.245.232.239
-- name: '[HK] 38-billow001 | HK | F125F6 · 6f4872'
+- name: '[HK] 11-f0rc3run | HK · Hong Kong · Vmess · | 1107 · dd4ee2'
   type: vmess
   server: 156.245.232.239
   port: 35043
-  uuid: b15e481d-17e4-41a8-84c2-23d4f0514d9a
-  alterId: '0'
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: 156.245.232.239
-- name: '[HK] 32-0xradikal | HK | 570F14 · 40438c'
-  server: 156.245.232.239
-  port: 35043
-  type: vmess
   uuid: b15e481d-17e4-41a8-84c2-23d4f0514d9a
   alterId: '0'
   cipher: auto
   udp: true
-  tls: false
-  servername: www.pubgmobile.com
   network: ws
   ws-opts:
     path: /
-    headers:
-      Host: www.pubgmobile.com
-- name: '[HK] 30-yy1588133 | HK - zhuhai.uk · 2d8b27'
-  type: socks5
-  server: 47.243.225.10
-  port: 8888
-  username: '123'
-  password: '123'
+- name: '[HK] 32-0xradikal | HK | 6A4859 · f9b33b'
+  server: 151.247.44.16
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto

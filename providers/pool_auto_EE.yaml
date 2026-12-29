@@ -1,4 +1,49 @@
 proxies:
+- server: 132.243.65.76
+  port: 8443
+  type: vless
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  udp: true
+  tls: true
+  servername: ee2.relaysurf.icu
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /connect
+    host: ee2.relaysurf.icu
+    mode: packet-up
+  name: '[EE] 28-hoooou | 爱沙尼亚02 | 机房 | 纯净度100.0% · 149f5a'
+  cipher: auto
+- name: '[EE] 32-0xradikal | EE | 55爱沙尼亚91 · 149f5a'
+  server: 132.243.65.76
+  port: 8443
+  type: vless
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  udp: true
+  tls: true
+  servername: ee2.relaysurf.icu
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /connect
+    host: ee2.relaysurf.icu
+    mode: packet-up
+  cipher: auto
+- name: '[EE] 32-0xradikal | EE | 11A3DC · 733384'
+  server: 132.243.65.36
+  port: 8443
+  type: vless
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  udp: true
+  tls: true
+  servername: ee1.relayhub.icu
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /connect
+    host: ee1.relayhub.icu
+    mode: packet-up
+  cipher: auto
 - server: 132.243.65.220
   port: 8443
   type: vless
@@ -27,51 +72,6 @@ proxies:
   xhttp-opts:
     path: /connect
     host: ee3.relayhub.icu
-    mode: packet-up
-  cipher: auto
-- server: 31.77.30.169
-  port: 8443
-  type: vless
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  udp: true
-  tls: true
-  servername: ee1.relayhub.icu
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /connect
-    host: ee1.relayhub.icu
-    mode: packet-up
-  name: '[EE] 28-hoooou | 爱沙尼亚06 | 机房 | 纯净度100.0% · 9e8745'
-  cipher: auto
-- name: '[EE] 32-0xradikal | EE | 10420E · 9e8745'
-  server: 31.77.30.169
-  port: 8443
-  type: vless
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  udp: true
-  tls: true
-  servername: ee1.relayhub.icu
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /connect
-    host: ee1.relayhub.icu
-    mode: packet-up
-  cipher: auto
-- name: '[EE] 32-0xradikal | EE | 11A3DC · 733384'
-  server: 132.243.65.36
-  port: 8443
-  type: vless
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  udp: true
-  tls: true
-  servername: ee1.relayhub.icu
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /connect
-    host: ee1.relayhub.icu
     mode: packet-up
   cipher: auto
 - type: vless
@@ -263,23 +263,6 @@ proxies:
     mode: packet-up
     path: /connect
   cipher: auto
-- alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  network: xhttp
-  port: 8443
-  server: 132.243.65.36
-  servername: ee1.relayhub.icu
-  tls: true
-  type: vless
-  udp: true
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  xhttp-opts:
-    mode: packet-up
-    path: /connect
-  name: '[EE] 17-anaer | 爱沙尼亚 | EST #1 · 37ae1e'
-  cipher: auto
 - client-fingerprint: firefox
   name: '[EE] 07-passionsu-su | [ermaozi] 爱沙尼亚 | EST #1 · 910a04'
   network: xhttp
@@ -351,33 +334,36 @@ proxies:
     mode: packet-up
     path: /connect
   cipher: auto
-- server: 132.243.65.76
-  port: 8443
-  type: vless
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  udp: true
-  tls: true
-  servername: ee2.relaysurf.icu
+- alpn:
+  - h2
+  - http/1.1
   client-fingerprint: chrome
   network: xhttp
+  port: 8443
+  server: 132.243.65.36
+  servername: ee1.relayhub.icu
+  tls: true
+  type: vless
+  udp: true
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
   xhttp-opts:
-    path: /connect
-    host: ee2.relaysurf.icu
     mode: packet-up
-  name: '[EE] 28-hoooou | 爱沙尼亚02 | 机房 | 纯净度100.0% · 149f5a'
+    path: /connect
+  name: '[EE] 17-anaer | 爱沙尼亚 | EST #1 · 37ae1e'
   cipher: auto
-- name: '[EE] 32-0xradikal | EE | 55爱沙尼亚91 · 149f5a'
-  server: 132.243.65.76
-  port: 8443
+- name: '[EE] 32-0xradikal | EE | 爱沙尼亚0A93 · 6f2773'
+  server: 185.88.37.245
+  port: 443
   type: vless
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  uuid: 3b86f75c-2624-48e9-b311-63c23712e012
   udp: true
   tls: true
-  servername: ee2.relaysurf.icu
+  flow: xtls-rprx-vision
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: JiX1_vNPXBc5Vq7_njHQ_CndmBz0QGdEkNHjozDaJwA
+    short-id: 543d0cfabaa7
+    support-x25519mlkem768: true
   client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /connect
-    host: ee2.relaysurf.icu
-    mode: packet-up
+  network: tcp
   cipher: auto
