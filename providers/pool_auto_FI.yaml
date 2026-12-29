@@ -1,35 +1,4 @@
 proxies:
-- name: '[FI] 32-0xradikal | FI | 3ED634 · e852b8'
-  server: 193.233.23.187
-  port: 8443
-  type: vless
-  uuid: f3fc37d0-262c-4545-bfb6-89905405ed14
-  udp: true
-  tls: true
-  servername: www.wikipedia.org
-  reality-opts:
-    public-key: dY1BlEfqsT3LNPjCkXoPL81jXjR3Pw7x0d6V4J-_bzk
-    short-id: 8c2a1950542261ee
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: grpc
-  grpc-opts:
-    grpc-service-name: www_grpc
-  cipher: auto
-- name: '[FI] 32-0xradikal | FI | D149FC · 0d191d'
-  server: 185.212.149.7
-  port: 2053
-  type: vmess
-  uuid: aeb3c019-ae83-4677-af97-846baa787ad5
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: false
-  network: http
-  http-opts:
-    method: GET
-    path:
-    - /3x
 - name: '[FI] 32-0xradikal | FI | 69芬兰08 · 9bd99d'
   server: 2.26.52.146
   port: 2053
@@ -47,24 +16,34 @@ proxies:
   grpc-opts:
     grpc-service-name: grpc
   cipher: auto
-- name: '[FI] 21-auuuu4 | CAP-01 static #2 · 56a139'
-  type: hysteria2
-  server: 95.216.27.15
-  port: 8445
-  password: capadm258b1ab7:8RdoQaU08L9NVHgURjbzIxER
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: DWDmNNRqwYLowEfP
-- name: '[FI] 21-auuuu4 | CAP-01 static #4 · d4ba12'
-  type: hysteria2
-  server: 95.216.27.15
-  port: 8444
-  password: capadm258b1ab7:8RdoQaU08L9NVHgURjbzIxER
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: DWDmNNRqwYLowEfP
+- name: '[FI] 32-0xradikal | FI | D149FC · 0d191d'
+  server: 185.212.149.7
+  port: 2053
+  type: vmess
+  uuid: aeb3c019-ae83-4677-af97-846baa787ad5
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: false
+  network: http
+  http-opts:
+    method: GET
+    path:
+    - /3x
+- name: '[FI] 32-0xradikal | FI | 3A94C7 · 6995fa'
+  server: 185.212.149.7
+  port: 52080
+  type: vmess
+  uuid: ec3c8b97-f308-4fee-aa16-95e2c7595acd
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: false
+  network: http
+  http-opts:
+    method: GET
+    path:
+    - /3x
 - name: '[FI] 03-nodesradar | Finland 01 · 2fa17d'
   type: ss
   server: 107.149.35.18
@@ -86,6 +65,24 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- name: '[FI] 21-auuuu4 | CAP-01 static #3 · a6d081'
+  type: hysteria2
+  server: 95.216.27.15
+  port: 8447
+  password: capadm258b1ab7:8RdoQaU08L9NVHgURjbzIxER
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: DWDmNNRqwYLowEfP
+- name: '[FI] 21-auuuu4 | CAP-01 static #2 · 56a139'
+  type: hysteria2
+  server: 95.216.27.15
+  port: 8445
+  password: capadm258b1ab7:8RdoQaU08L9NVHgURjbzIxER
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: DWDmNNRqwYLowEfP
 - name: '[FI] 11-f0rc3run | FI · Helsinki · Shadowsocks · | 593 · d785eb'
   type: ss
   server: 107.149.35.9
@@ -100,20 +97,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[FI] 32-0xradikal | FI | 3A94C7 · 6995fa'
-  server: 185.212.149.7
-  port: 52080
-  type: vmess
-  uuid: ec3c8b97-f308-4fee-aa16-95e2c7595acd
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: false
-  network: http
-  http-opts:
-    method: GET
-    path:
-    - /3x
 - name: '[FI] 21-auuuu4 | CAP-01 static · 107273'
   type: hysteria2
   server: 95.216.27.15
@@ -123,15 +106,77 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: DWDmNNRqwYLowEfP
-- name: '[FI] 21-auuuu4 | CAP-01 static #3 · a6d081'
+- name: '[FI] 21-auuuu4 | CAP-01 static #4 · d4ba12'
   type: hysteria2
   server: 95.216.27.15
-  port: 8447
+  port: 8444
   password: capadm258b1ab7:8RdoQaU08L9NVHgURjbzIxER
   sni: vpn.local
   skip-cert-verify: true
   obfs: salamander
   obfs-password: DWDmNNRqwYLowEfP
+- name: '[FI] 32-0xradikal | FI | B917芬兰 · b3485d'
+  server: 107.149.35.15
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[FI] 32-0xradikal | FI | F9芬兰10 · ab4353'
+  server: 107.149.35.17
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- alterId: '0'
+  cipher: auto
+  network: tcp
+  port: 11371
+  server: 107.149.35.15
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  name: '[FI] 17-anaer | 芬兰 846 · af45e6'
+- name: '[FI] 38-billow001 | 芬兰 419 · af45e6'
+  type: vmess
+  network: tcp
+  server: 107.149.35.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: '0'
+  cipher: auto
+- name: '[FI] 38-billow001 | FI | 0230芬兰 · f85056'
+  type: vmess
+  server: 107.149.35.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- name: '[FI] 11-f0rc3run | FI · Helsinki · Vmess · | 900 · adade2'
+  type: vmess
+  server: 107.149.35.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
 - name: '[FI] 31-ghafas | 64 · 8da36c'
   type: vless
   server: 77.83.247.149
@@ -162,37 +207,42 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- alterId: '0'
-  cipher: auto
-  network: tcp
+- name: '[FI] 11-f0rc3run | FI · Helsinki · Vmess · | 884 · d9df9b'
+  type: vmess
+  server: 107.149.35.6
   port: 11371
-  server: 107.149.35.15
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  name: '[FI] 17-anaer | 芬兰 846 · af45e6'
-- name: '[FI] 38-billow001 | 芬兰 419 · af45e6'
-  type: vmess
-  network: tcp
-  server: 107.149.35.15
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: '0'
-  cipher: auto
-- name: '[FI] 32-0xradikal | FI | F9芬兰10 · ab4353'
-  server: 107.149.35.17
-  port: 1270
-  type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
   udp: true
   tls: true
   servername: xmfhlpy.com
+- name: '[FI] 32-0xradikal | FI | 0D9芬兰1 · 2a9f06'
+  server: 107.149.35.16
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
   network: tcp
+  cipher: auto
+- alterId: '0'
+  cipher: auto
+  network: tcp
+  port: 1270
+  server: 107.149.35.17
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  name: '[FI] 17-anaer | 芬兰 791 · ebf864'
 - alterId: '0'
   cipher: auto
   network: tcp
@@ -213,18 +263,8 @@ proxies:
   tls: true
   alterId: '0'
   cipher: auto
-- alterId: '0'
-  cipher: auto
-  network: tcp
-  port: 1270
-  server: 107.149.35.17
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  name: '[FI] 17-anaer | 芬兰 791 · ebf864'
-- name: '[FI] 32-0xradikal | FI | 0D9芬兰1 · 2a9f06'
-  server: 107.149.35.16
+- name: '[FI] 32-0xradikal | FI | 23887A · 1c1711'
+  server: 107.149.35.7
   port: 52014
   type: vless
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
@@ -239,9 +279,20 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[FI] 11-f0rc3run | FI · Helsinki · Vmess · | 884 · d9df9b'
-  type: vmess
+- name: '[FI] 32-0xradikal | FI | 9D8DEE · 82b9e3'
   server: 107.149.35.6
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[FI] 11-f0rc3run | FI · Helsinki · Vmess · | 881 · 56a5bb'
+  type: vmess
+  server: 107.149.35.15
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
@@ -249,26 +300,113 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[FI] 11-f0rc3run | FI · Helsinki · Vmess · | 900 · adade2'
+- name: '[FI] 31-ghafas | 423 · 56a5bb'
   type: vmess
-  server: 107.149.35.17
-  port: 1270
+  server: 107.149.35.15
+  port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
-  udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[FI] 38-billow001 | FI | 0230芬兰 · f85056'
-  type: vmess
-  server: 107.149.35.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
+- name: '[FI] 32-0xradikal | FI | 87BDDA · 9ddedc'
+  server: 31.77.248.223
+  port: 8443
+  type: vless
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  udp: true
   tls: true
-  servername: ''
-  skip-cert-verify: true
+  servername: fi1.relaysurf.icu
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /connect
+    host: fi1.relaysurf.icu
+    mode: packet-up
+  cipher: auto
+- name: '[FI] 32-0xradikal | FI | 4486FE · e39a43'
+  server: 193.233.23.187
+  port: 443
+  type: vless
+  uuid: f3fc37d0-262c-4545-bfb6-89905405ed14
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.wikipedia.org
+  reality-opts:
+    public-key: dY1BlEfqsT3LNPjCkXoPL81jXjR3Pw7x0d6V4J-_bzk
+    short-id: 8c2a1950542261ee
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[FI] 31-ghafas | 1280 · b8cc17'
+  type: hysteria2
+  server: 152.234.218.131
+  port: 24446
+  password: 2fdf0aa3-2133-471b-a20e-c1abcf3fee74
+  sni: zerovpnn.duckdns.org
+- name: '[FI] 32-0xradikal | FI | B586芬兰 · efb37e'
+  server: 78.17.39.27
+  port: 9443
+  type: vless
+  uuid: 67f34ab2-5c3f-4bd8-a9b2-f7f6633338a6
+  udp: true
+  tls: true
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: u_uo3UxJOOjVyAA_438Ao6Y9hnFQUgFxno_SqJWoOXE
+    short-id: 287769a7df6f6685
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /finland3-connect
+    host: www.cloudflare.com
+    mode: packet-up
+  cipher: auto
+- name: '[FI] 32-0xradikal | FI | C97F35 · 0364aa'
+  server: 193.233.23.187
+  port: 4443
+  type: vless
+  uuid: f3fc37d0-262c-4545-bfb6-89905405ed14
+  udp: true
+  tls: true
+  servername: www.wikipedia.org
+  reality-opts:
+    public-key: dY1BlEfqsT3LNPjCkXoPL81jXjR3Pw7x0d6V4J-_bzk
+    short-id: 8c2a1950542261ee
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: www.wikipedia.org
+    mode: auto
+  cipher: auto
+- name: '[FI] 32-0xradikal | FI | 3ED634 · e852b8'
+  server: 193.233.23.187
+  port: 8443
+  type: vless
+  uuid: f3fc37d0-262c-4545-bfb6-89905405ed14
+  udp: true
+  tls: true
+  servername: www.wikipedia.org
+  reality-opts:
+    public-key: dY1BlEfqsT3LNPjCkXoPL81jXjR3Pw7x0d6V4J-_bzk
+    short-id: 8c2a1950542261ee
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: www_grpc
+  cipher: auto
+- name: '[FI] 31-ghafas | 1239 · 407c24'
+  type: hysteria2
+  server: 31.76.19.245
+  port: 24446
+  password: 2fdf0aa3-2133-471b-a20e-c1abcf3fee74
+  sni: zerovpnn.duckdns.org
 - name: '[FI] 04-haiwanai | 芬兰 01 · de2b0d'
   type: ss
   server: 213.176.92.148
@@ -320,17 +458,6 @@ proxies:
   port: 40647
   server: 213.176.92.148
   type: ss
-- name: '[FI] 32-0xradikal | FI | B917芬兰 · b3485d'
-  server: 107.149.35.15
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
 - name: '[FI] 32-0xradikal | FI | E71624 · de2b0d'
   server: 213.176.92.148
   port: 40647
@@ -344,191 +471,3 @@ proxies:
   port: 40647
   server: 213.176.92.148
   type: ss
-- name: '[FI] 32-0xradikal | FI | 9D8DEE · 82b9e3'
-  server: 107.149.35.6
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[FI] 11-f0rc3run | FI · Helsinki · Vmess · | 881 · 56a5bb'
-  type: vmess
-  server: 107.149.35.15
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: '[FI] 31-ghafas | 423 · 56a5bb'
-  type: vmess
-  server: 107.149.35.15
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-- name: '[FI] 32-0xradikal | FI | 23887A · 1c1711'
-  server: 107.149.35.7
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
-- name: '[FI] 32-0xradikal | FI | E73895 · 7ccdde'
-  server: 31.76.30.224
-  port: 8010
-  type: vless
-  uuid: 43875cea-4940-4e9c-8362-b3858171968f
-  udp: true
-  tls: true
-  servername: fi1.detectivegame.world
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /xh
-    host: fi1.detectivegame.world
-    mode: auto
-  cipher: auto
-- name: '[FI] 32-0xradikal | FI | 4486FE · e39a43'
-  server: 193.233.23.187
-  port: 443
-  type: vless
-  uuid: f3fc37d0-262c-4545-bfb6-89905405ed14
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: www.wikipedia.org
-  reality-opts:
-    public-key: dY1BlEfqsT3LNPjCkXoPL81jXjR3Pw7x0d6V4J-_bzk
-    short-id: 8c2a1950542261ee
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
-- name: '[FI] 32-0xradikal | FI | C97F35 · 0364aa'
-  server: 193.233.23.187
-  port: 4443
-  type: vless
-  uuid: f3fc37d0-262c-4545-bfb6-89905405ed14
-  udp: true
-  tls: true
-  servername: www.wikipedia.org
-  reality-opts:
-    public-key: dY1BlEfqsT3LNPjCkXoPL81jXjR3Pw7x0d6V4J-_bzk
-    short-id: 8c2a1950542261ee
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: www.wikipedia.org
-    mode: auto
-  cipher: auto
-- name: '[FI] 32-0xradikal | FI | 87BDDA · 9ddedc'
-  server: 31.77.248.223
-  port: 8443
-  type: vless
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  udp: true
-  tls: true
-  servername: fi1.relaysurf.icu
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /connect
-    host: fi1.relaysurf.icu
-    mode: packet-up
-  cipher: auto
-- name: '[FI] 32-0xradikal | FI | 168AAF · f37973'
-  server: 31.76.30.253
-  port: 8010
-  type: vless
-  uuid: 43875cea-4940-4e9c-8362-b3858171968f
-  udp: true
-  tls: true
-  servername: fi2.detectivegame.world
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /xh
-    host: fi2.detectivegame.world
-    mode: auto
-  cipher: auto
-- name: '[FI] 32-0xradikal | FI | B586芬兰 · efb37e'
-  server: 78.17.39.27
-  port: 9443
-  type: vless
-  uuid: 67f34ab2-5c3f-4bd8-a9b2-f7f6633338a6
-  udp: true
-  tls: true
-  servername: www.cloudflare.com
-  reality-opts:
-    public-key: u_uo3UxJOOjVyAA_438Ao6Y9hnFQUgFxno_SqJWoOXE
-    short-id: 287769a7df6f6685
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /finland3-connect
-    host: www.cloudflare.com
-    mode: packet-up
-  cipher: auto
-- name: '[FI] 32-0xradikal | FI | 29芬兰18 · 8dda6c'
-  server: 66.151.34.234
-  port: 443
-  type: vless
-  uuid: c5499b59-f1f5-4245-83b7-dcc057ca4971
-  udp: true
-  tls: true
-  servername: 5post-gate.x5.ru
-  reality-opts:
-    public-key: 4eQItUpygXb5-K6w56pQXpYshFZs8TPSsSZhT_AA3VY
-    short-id: '92'
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
-- name: '[FI] 31-ghafas | 1280 · b8cc17'
-  type: hysteria2
-  server: 152.234.218.131
-  port: 24446
-  password: 2fdf0aa3-2133-471b-a20e-c1abcf3fee74
-  sni: zerovpnn.duckdns.org
-- name: '[FI] 31-ghafas | 1239 · 407c24'
-  type: hysteria2
-  server: 31.76.19.245
-  port: 24446
-  password: 2fdf0aa3-2133-471b-a20e-c1abcf3fee74
-  sni: zerovpnn.duckdns.org
-- name: '[FI] 32-0xradikal | FI | 1DD7B6 · 612b9e'
-  server: 65.109.219.49
-  port: 443
-  type: vless
-  uuid: fc27b8cf-e2d4-4e72-a6bb-b87c73476257
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: www.ubuntu.com
-  reality-opts:
-    public-key: 5jZHFhjZlqvsukF_WDvL5JRukrPOyqQb144NbPJdjV4
-    short-id: e0a9a29791b649a4
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto

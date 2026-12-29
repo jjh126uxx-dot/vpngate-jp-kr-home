@@ -1,86 +1,4 @@
 proxies:
-- name: '[RU] 31-ghafas | 56 · 7092bb'
-  type: vless
-  server: cdn.dobrotogether.fun
-  port: 443
-  uuid: 00000000-0000-0001-0000-000000000000
-  network: ws
-  tls: true
-  ws-opts:
-    path: /session-ws
-    headers:
-      Host: cdn.dobrotogether.fun
-  servername: cdn.dobrotogether.fun
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  cipher: auto
-- name: '[RU] 39-lanzm | 俄罗斯 | 9E787B · 7970ff'
-  server: 91.215.42.128
-  port: 443
-  type: vless
-  uuid: 00000000-0000-0001-0000-000000000000
-  tls: true
-  udp: true
-  sni: cdn.dobrotogether.fun
-  servername: cdn.dobrotogether.fun
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  alpn:
-  - http/1.1
-  ws-opts:
-    path: /session-ws
-    headers:
-      Host: cdn.dobrotogether.fun
-  cipher: auto
-- name: '[RU] 32-0xradikal | 俄罗斯 | D01626 · ab6a60'
-  server: cdn.playremote.stream
-  port: 443
-  type: vless
-  uuid: 00000000-0000-0001-0000-000000000000
-  udp: true
-  tls: true
-  servername: cdn.playremote.stream
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /session-ws
-    headers:
-      Host: cdn.playremote.stream
-  cipher: auto
-- name: '[RU] 32-0xradikal | 俄罗斯 | 8028FB · 56b96d'
-  server: cdn.dobrotogether.fun
-  port: 443
-  type: vless
-  uuid: 00000000-0000-0001-0000-000000000000
-  udp: true
-  tls: true
-  servername: cdn.dobrotogether.fun
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /session-ws
-    headers:
-      Host: cdn.dobrotogether.fun
-  cipher: auto
-- client-fingerprint: chrome
-  network: ws
-  port: 443
-  server: cdn.dobrotogether.fun
-  servername: cdn.dobrotogether.fun
-  skip-cert-verify: false
-  tfo: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: 00000000-0000-0001-0000-000000000000
-  ws-opts:
-    headers:
-      Host: cdn.dobrotogether.fun
-    path: /session-ws
-  name: '[RU] 17-anaer | 俄罗斯 020 · fc800c'
-  cipher: auto
 - alpn:
   - http/1.1
   client-fingerprint: chrome
@@ -112,6 +30,88 @@ proxies:
     headers:
       Host: cdn.playremote.stream
     path: /session-ws
+  cipher: auto
+- client-fingerprint: chrome
+  network: ws
+  port: 443
+  server: cdn.dobrotogether.fun
+  servername: cdn.dobrotogether.fun
+  skip-cert-verify: false
+  tfo: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: 00000000-0000-0001-0000-000000000000
+  ws-opts:
+    headers:
+      Host: cdn.dobrotogether.fun
+    path: /session-ws
+  name: '[RU] 17-anaer | 俄罗斯 020 · fc800c'
+  cipher: auto
+- name: '[RU] 32-0xradikal | 俄罗斯 | 8028FB · 56b96d'
+  server: cdn.dobrotogether.fun
+  port: 443
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
+  udp: true
+  tls: true
+  servername: cdn.dobrotogether.fun
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /session-ws
+    headers:
+      Host: cdn.dobrotogether.fun
+  cipher: auto
+- name: '[RU] 39-lanzm | 俄罗斯 | 9E787B · 7970ff'
+  server: 91.215.42.128
+  port: 443
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
+  tls: true
+  udp: true
+  sni: cdn.dobrotogether.fun
+  servername: cdn.dobrotogether.fun
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /session-ws
+    headers:
+      Host: cdn.dobrotogether.fun
+  cipher: auto
+- name: '[RU] 31-ghafas | 56 · 7092bb'
+  type: vless
+  server: cdn.dobrotogether.fun
+  port: 443
+  uuid: 00000000-0000-0001-0000-000000000000
+  network: ws
+  tls: true
+  ws-opts:
+    path: /session-ws
+    headers:
+      Host: cdn.dobrotogether.fun
+  servername: cdn.dobrotogether.fun
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[RU] 32-0xradikal | 俄罗斯 | D01626 · ab6a60'
+  server: cdn.playremote.stream
+  port: 443
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
+  udp: true
+  tls: true
+  servername: cdn.playremote.stream
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /session-ws
+    headers:
+      Host: cdn.playremote.stream
   cipher: auto
 - name: '[RU] 07-passionsu-su | [ermaozi] 俄罗斯 | RUS · 588906'
   server: sowt-analitics.me
@@ -384,6 +384,16 @@ proxies:
   type: vmess
   uuid: 04621bae-ab36-11ec-b909-0242ac120002
   name: '[RU] 17-anaer | 俄罗斯 017 · ce5f6b'
+- alterId: '0'
+  cipher: auto
+  network: tcp
+  port: 11371
+  server: 185.164.175.69
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  name: '[RU] 17-anaer | 俄罗斯 018 · 50f7f8'
 - client-fingerprint: chrome
   network: xhttp
   port: 443
@@ -972,4 +982,14 @@ proxies:
   reality-opts:
     public-key: WxGctlhIxPEjIbw1Y_Y39G7Ga-SirC2Zzj0tmKvGz1s
     short-id: 2b5234ca3d680ea5
+  cipher: auto
+- name: '[RU] 38-billow001 | 俄罗斯 011 · 50f7f8'
+  type: vmess
+  network: tcp
+  server: 185.164.175.69
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: '0'
   cipher: auto

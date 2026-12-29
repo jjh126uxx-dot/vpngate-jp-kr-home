@@ -1,27 +1,4 @@
 proxies:
-- name: '[TW] 37-xifan001 | TW 个人 P8 | TW - zhuhai.uk · e371ff'
-  type: http
-  server: tw4-cdn-route.couldflare-cdn.com
-  port: 443
-  username: mrwdfNTD8M79LCukCieldrqZWqs=
-  password: exaxgqkKkd0TAMrCxeonWg==
-  tls: true
-  skip-cert-verify: true
-  udp: true
-- name: '[TW] 31-ghafas | 242 · 3fcf64'
-  type: vless
-  server: 130.94.36.68
-  port: 443
-  uuid: 1e95ba10-cae4-4ecc-b8c9-f170fb71e401
-  network: tcp
-  tls: true
-  servername: www.ubuntu.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: G45q_rRSLtVkkIbM8Uvgrzd1P0-vctdMIXH_--H93hs
-    short-id: 5d8f27f6f68c50ed
-  flow: xtls-rprx-vision
-  cipher: auto
 - name: '[TW] 32-0xradikal | TW | 8D9A17 · 3fcf64'
   server: 130.94.36.68
   port: 443
@@ -37,4 +14,30 @@ proxies:
     support-x25519mlkem768: true
   client-fingerprint: chrome
   network: tcp
+  cipher: auto
+- name: '[TW] 37-xifan001 | TW 个人 P8 | TW - zhuhai.uk · e371ff'
+  type: http
+  server: tw4-cdn-route.couldflare-cdn.com
+  port: 443
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+  password: exaxgqkKkd0TAMrCxeonWg==
+  tls: true
+  skip-cert-verify: true
+  udp: true
+- name: '[TW] 15-ripaojiedian | 台湾2 · d6d649'
+  server: 130.94.36.68
+  port: 443
+  type: vless
+  uuid: 1e95ba10-cae4-4ecc-b8c9-f170fb71e401
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  reality-opts:
+    public-key: G45q_rRSLtVkkIbM8Uvgrzd1P0-vctdMIXH_--H93hs
+    short-id: 5d8f27f6f68c50ed
+  servername: www.ubuntu.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
   cipher: auto

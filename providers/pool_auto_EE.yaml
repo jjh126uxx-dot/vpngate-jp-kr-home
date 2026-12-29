@@ -1,33 +1,20 @@
 proxies:
-- server: 132.243.65.76
-  port: 8443
-  type: vless
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  udp: true
-  tls: true
-  servername: ee2.relaysurf.icu
+- alpn:
+  - h2
+  - http/1.1
   client-fingerprint: chrome
   network: xhttp
-  xhttp-opts:
-    path: /connect
-    host: ee2.relaysurf.icu
-    mode: packet-up
-  name: '[EE] 28-hoooou | 爱沙尼亚02 | 机房 | 纯净度100.0% · 149f5a'
-  cipher: auto
-- name: '[EE] 32-0xradikal | EE | 55爱沙尼亚91 · 149f5a'
-  server: 132.243.65.76
   port: 8443
-  type: vless
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  udp: true
+  server: 132.243.65.36
+  servername: ee1.relayhub.icu
   tls: true
-  servername: ee2.relaysurf.icu
-  client-fingerprint: chrome
-  network: xhttp
+  type: vless
+  udp: true
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
   xhttp-opts:
-    path: /connect
-    host: ee2.relaysurf.icu
     mode: packet-up
+    path: /connect
+  name: '[EE] 17-anaer | 爱沙尼亚 | EST #1 · 37ae1e'
   cipher: auto
 - name: '[EE] 32-0xradikal | EE | 11A3DC · 733384'
   server: 132.243.65.36
@@ -72,6 +59,107 @@ proxies:
   xhttp-opts:
     path: /connect
     host: ee3.relayhub.icu
+    mode: packet-up
+  cipher: auto
+- client-fingerprint: firefox
+  name: '[EE] 07-passionsu-su | [ermaozi] 爱沙尼亚 | EST #1 · 910a04'
+  network: xhttp
+  port: 8443
+  server: 132.243.65.76
+  servername: ee2.relaysurf.icu
+  tls: true
+  type: vless
+  udp: true
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  xhttp-opts:
+    mode: packet-up
+    path: /connect
+  cipher: auto
+- client-fingerprint: firefox
+  network: xhttp
+  port: 8443
+  server: 132.243.65.76
+  servername: ee2.relaysurf.icu
+  tls: true
+  type: vless
+  udp: true
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  xhttp-opts:
+    mode: packet-up
+    path: /connect
+  name: '[EE] 17-anaer | 爱沙尼亚 | EST #2 · 910a04'
+  cipher: auto
+- server: 132.243.65.76
+  port: 8443
+  type: vless
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  udp: true
+  tls: true
+  servername: ee2.relaysurf.icu
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /connect
+    host: ee2.relaysurf.icu
+    mode: packet-up
+  name: '[EE] 28-hoooou | 爱沙尼亚01 | 机房 | 纯净度100.0% · 910a04'
+  cipher: auto
+- client-fingerprint: firefox
+  network: xhttp
+  port: 8443
+  server: 132.243.65.76
+  servername: ee2.relaysurf.icu
+  tls: true
+  type: vless
+  udp: true
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  xhttp-opts:
+    mode: packet-up
+    path: /connect
+  name: '[EE] 28-hoooou | 爱沙尼亚05 | 机房 | 纯净度100.0% · 910a04'
+  cipher: auto
+- client-fingerprint: firefox
+  name: '[EE] 30-yy1588133 | 爱沙尼亚 | EST #1 · 910a04'
+  network: xhttp
+  port: 8443
+  server: 132.243.65.76
+  servername: ee2.relaysurf.icu
+  tls: true
+  type: vless
+  udp: true
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  xhttp-opts:
+    mode: packet-up
+    path: /connect
+  cipher: auto
+- server: 132.243.65.76
+  port: 8443
+  type: vless
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  udp: true
+  tls: true
+  servername: ee2.relaysurf.icu
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /connect
+    host: ee2.relaysurf.icu
+    mode: packet-up
+  name: '[EE] 28-hoooou | 爱沙尼亚02 | 机房 | 纯净度100.0% · 149f5a'
+  cipher: auto
+- name: '[EE] 32-0xradikal | EE | 55爱沙尼亚91 · 149f5a'
+  server: 132.243.65.76
+  port: 8443
+  type: vless
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  udp: true
+  tls: true
+  servername: ee2.relaysurf.icu
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /connect
+    host: ee2.relaysurf.icu
     mode: packet-up
   cipher: auto
 - type: vless
@@ -262,94 +350,6 @@ proxies:
   xhttp-opts:
     mode: packet-up
     path: /connect
-  cipher: auto
-- client-fingerprint: firefox
-  name: '[EE] 07-passionsu-su | [ermaozi] 爱沙尼亚 | EST #1 · 910a04'
-  network: xhttp
-  port: 8443
-  server: 132.243.65.76
-  servername: ee2.relaysurf.icu
-  tls: true
-  type: vless
-  udp: true
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  xhttp-opts:
-    mode: packet-up
-    path: /connect
-  cipher: auto
-- client-fingerprint: firefox
-  network: xhttp
-  port: 8443
-  server: 132.243.65.76
-  servername: ee2.relaysurf.icu
-  tls: true
-  type: vless
-  udp: true
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  xhttp-opts:
-    mode: packet-up
-    path: /connect
-  name: '[EE] 17-anaer | 爱沙尼亚 | EST #2 · 910a04'
-  cipher: auto
-- server: 132.243.65.76
-  port: 8443
-  type: vless
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  udp: true
-  tls: true
-  servername: ee2.relaysurf.icu
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /connect
-    host: ee2.relaysurf.icu
-    mode: packet-up
-  name: '[EE] 28-hoooou | 爱沙尼亚01 | 机房 | 纯净度100.0% · 910a04'
-  cipher: auto
-- client-fingerprint: firefox
-  network: xhttp
-  port: 8443
-  server: 132.243.65.76
-  servername: ee2.relaysurf.icu
-  tls: true
-  type: vless
-  udp: true
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  xhttp-opts:
-    mode: packet-up
-    path: /connect
-  name: '[EE] 28-hoooou | 爱沙尼亚05 | 机房 | 纯净度100.0% · 910a04'
-  cipher: auto
-- client-fingerprint: firefox
-  name: '[EE] 30-yy1588133 | 爱沙尼亚 | EST #1 · 910a04'
-  network: xhttp
-  port: 8443
-  server: 132.243.65.76
-  servername: ee2.relaysurf.icu
-  tls: true
-  type: vless
-  udp: true
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  xhttp-opts:
-    mode: packet-up
-    path: /connect
-  cipher: auto
-- alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  network: xhttp
-  port: 8443
-  server: 132.243.65.36
-  servername: ee1.relayhub.icu
-  tls: true
-  type: vless
-  udp: true
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  xhttp-opts:
-    mode: packet-up
-    path: /connect
-  name: '[EE] 17-anaer | 爱沙尼亚 | EST #1 · 37ae1e'
   cipher: auto
 - name: '[EE] 32-0xradikal | EE | 爱沙尼亚0A93 · 6f2773'
   server: 185.88.37.245
