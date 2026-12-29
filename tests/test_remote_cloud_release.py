@@ -81,6 +81,9 @@ class RemoteCloudReleaseTests(unittest.TestCase):
         })
         self.assertEqual(payloads[remote.REST_PROVIDER]["proxies"][0]["name"], "🌐 unclassified manual")
         remote.validate_remote_cloud_layout(shell, payloads)
+        for group in shell["proxy-groups"]:
+            if group.get("type") == "url-test":
+                self.assertFalse(group["lazy"], group["name"])
         reconstructed = remote.shell_with_provider_payloads(shell, payloads)
         def stable_rows(cc, ip, rtt):
             now = __import__("time").time()

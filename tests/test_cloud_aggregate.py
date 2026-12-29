@@ -202,11 +202,17 @@ class CloudAggregateTests(unittest.TestCase):
         res_jp = {"name": "🇯🇵 日本家宽01 住宅专线", "type": "ss", "server": "203.0.113.51", "port": 8388, "cipher": "aes-256-gcm", "password": "p2"}
         loopback = {"name": "HY-LOCAL", "type": "socks5", "server": "127.0.0.1", "port": 10808}
         banner = {"name": "套餐到期：2027-01-19", "type": "ss", "server": "qq.com", "port": 1234}
+        # Give both real entries current, stable same-country exit evidence so
+        # this fixture exercises url-test rather than the fail-closed selector.
+        rows = {
+            bca.build.node_key(bca.clean_base_node(ordinary_jp)): dual_row("JP", "198.51.100.50", 30),
+            bca.build.node_key(bca.clean_base_node(res_jp)): dual_row("JP", "198.51.100.51", 40),
+        }
         cfg = bca.build_from_documents(
             [
                 ({"key": "s1", "label": "普通"}, {"proxies": [ordinary_jp, res_jp, loopback, banner]}, "t"),
             ],
-            {},
+            rows,
         )
         info = bca.validate_cloud_layout(cfg)
         # loopback is kept in top-level proxies (0 loss), banner is the only excluded item
@@ -217,8 +223,10 @@ class CloudAggregateTests(unittest.TestCase):
         self.assertEqual(len(jp_members), 2)  # auto group + ordinary_jp
         self.assertTrue(all(not m.startswith("🏠") for m in jp_members))
         self.assertFalse(any("HY-LOCAL" in item["name"] for pname in groups["🚀 自动选择"].get("use", []) for item in cfg["proxy-providers"][pname]["payload"]))
-        self.assertTrue(groups["🇯🇵 日本 · 自动选择"]["lazy"] is True)
-        self.assertTrue(groups["🚀 自动选择"]["lazy"] is True)
+        self.assertFalse(groups["🇯🇵 日本 · 自动选择"]["lazy"])
+        self.assertFalse(groups["🏠 日本 · 自动选择"]["lazy"])
+        self.assertFalse(groups["🏠 住宅 · 自动选择"]["lazy"])
+        self.assertFalse(groups["🚀 自动选择"]["lazy"])
         self.assertGreaterEqual(cfg.get("memory-limit", 0), 1_000_000_000)
     def test_bounded_refresh_url_test_and_flat_auto_pools(self):
         # Build enough ordinary nodes across JP/HK/US so pools exist
@@ -299,6 +307,7 @@ class CloudAggregateTests(unittest.TestCase):
         for group in cfg["proxy-groups"]:
             if group["type"] != "url-test":
                 continue
+            self.assertFalse(group["lazy"], group["name"])
             self.assertEqual(group.get("url"), bca.TEST_URL, group["name"])
             self.assertEqual(group.get("expected-status"), bca.EXPECTED_STATUS)
             self.assertEqual(group.get("interval"), 60, group["name"])

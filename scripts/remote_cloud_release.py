@@ -267,6 +267,10 @@ def validate_remote_cloud_layout(
     for group in shell["proxy-groups"]:
         for provider_name in group.get("use") or []:
             assert provider_name in providers
+        if group.get("type") == "url-test":
+            assert group.get("lazy") is False, f"automatic group must actively refresh: {group['name']}"
+            assert group.get("url") == TEST_URL
+            assert group.get("expected-status") == "204"
     return {
         "total_inline_nodes": len(all_nodes),
         "shell_inline_nodes": 0,

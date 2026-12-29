@@ -269,13 +269,13 @@ def is_loopback_server(server: object) -> bool:
         return ip.is_loopback or ip.is_unspecified
     except ValueError:
         return False
-def url_test_group(name: str, use: list[str], *, hidden: bool, lazy: bool = True, group_filter: str = "") -> dict:
+def url_test_group(name: str, use: list[str], *, hidden: bool, lazy: bool = False, group_filter: str = "") -> dict:
     """A bounded automatic pool whose UI and router share the same 204 health.
 
-    ``lazy`` does not reliably suppress Concord's first provider round.  The
-    resource bound therefore lives in the provider payloads: only curated,
-    country-verified automatic candidates have a timer; all other manual nodes
-    retain their own provider with health checking disabled.
+    Do not make an automatic group's own schedule lazy. An unused lazy group
+    can keep an untested (or stale failed) leaf while its parent selector still
+    routes through that leaf. The bounded automatic providers already limit
+    probing to curated candidates; manual providers never gain a timer.
     """
     g: dict[str, Any] = {
         "name": name,
@@ -571,7 +571,7 @@ def build_cloud_groups(
         # Empty evidence is never an excuse to route through a guessed country.
         top_use = []
     if top_use:
-        groups.append(url_test_group("🚀 自动选择", top_use, hidden=False, lazy=True))
+            groups.append(url_test_group("🚀 自动选择", top_use, hidden=False))
     else:
         groups.append(select_group("🚀 自动选择", ["REJECT"]))
     # 🌍 全部节点: 自动选择 first, then category selectors, then EVERY concrete node (0 node hidden/dropped).
@@ -581,7 +581,7 @@ def build_cloud_groups(
     groups.append(select_group("🌍 全部节点", all_children))
     if res_codes and "pool_res_auto" in providers:
         groups.append(select_group("🏠 住宅", ["🏠 住宅 · 自动选择", *res_labels]))
-        groups.append(url_test_group("🏠 住宅 · 自动选择", ["pool_res_auto"], hidden=True, lazy=True))
+        groups.append(url_test_group("🏠 住宅 · 自动选择", ["pool_res_auto"], hidden=True))
     else:
         groups.append(select_group("🏠 住宅", ["🚀 自动选择"]))
     for c in normal_codes:
@@ -597,7 +597,7 @@ def build_cloud_groups(
             use_list.append(pname)
         if use_list:
             cc_filter = "^" + _regex_escape(f"[{c}] ")
-            groups.append(url_test_group(auto_name, use_list, hidden=True, lazy=True, group_filter=cc_filter))
+            groups.append(url_test_group(auto_name, use_list, hidden=True, group_filter=cc_filter))
         elif cc_auto_members:
             groups.append(select_group(auto_name, cc_auto_members))
         else:
@@ -614,7 +614,7 @@ def build_cloud_groups(
             res_members = trusted_for(sort_names(res_by_cc_all[c]))[:1]
         if res_members and "pool_res_auto" in providers:
             res_filter = "^" + _regex_escape(f"🏠 [{c}] ")
-            groups.append(url_test_group(auto_name, ["pool_res_auto"], hidden=True, lazy=True, group_filter=res_filter))
+            groups.append(url_test_group(auto_name, ["pool_res_auto"], hidden=True, group_filter=res_filter))
         else:
             groups.append(select_group(auto_name, res_members if res_members and res_members[0] in _AUTO_TRUSTED_NAMES else ["REJECT"]))
         groups.append(select_group(lbl, [auto_name, *sort_names(res_by_cc_all[c])]))
@@ -680,6 +680,7 @@ def validate_cloud_layout(doc: dict, *, auto_trusted_names: set[str] | None = No
             assert g.get("use"), f"url-test {g['name']} missing use"
             assert g.get("url") == TEST_URL and g.get("expected-status") == EXPECTED_STATUS, f"url-test {g['name']} must expose its explicit UI probe URL"
             assert int(g.get("interval", 0)) == INTERVAL, f"url-test {g['name']} must use the bounded 60-second interval"
+            assert g.get("lazy") is False, f"url-test {g['name']} must actively refresh its selected leaf"
             assert 0 < int(g.get("timeout", 0)) <= PROBE_TIMEOUT_MS, f"url-test {g['name']} timeout must be 1..{PROBE_TIMEOUT_MS}"
             assert g.get("max-failed-times", 0) >= 50, f"url-test {g['name']} missing max-failed-times guard"
         elif g.get("type") == "select":
