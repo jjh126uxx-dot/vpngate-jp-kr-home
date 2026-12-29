@@ -44,6 +44,7 @@ sys.path.insert(0, str(SCRIPT_DIR))
 import build_cloud_aggregate as bca  # noqa: E402
 import remote_cloud_release as remote_release  # noqa: E402
 import verify_no_node_loss as nnl  # noqa: E402
+import native_core_audit as native_audit  # noqa: E402
 from verify_cloud_auto_pools import audit_auto_pools  # noqa: E402
 from remote_cloud_release import (  # noqa: E402
     remote_provider_documents,
@@ -98,12 +99,12 @@ def reload_release_inputs_if_changed() -> None:
     need to take effect there; otherwise the next hourly source update could
     replace a fixed public release with the previous probe configuration.
     """
-    global bca, remote_release, nnl, _loaded_release_input_stamp
+    global bca, remote_release, nnl, native_audit, _loaded_release_input_stamp
     global remote_provider_documents, serialize_remote_providers
     global shell_with_provider_payloads, validate_remote_release
     paths = (
         Path(bca.__file__).resolve(), Path(remote_release.__file__).resolve(),
-        Path(nnl.__file__).resolve(),
+        Path(nnl.__file__).resolve(), Path(native_audit.__file__).resolve(),
     )
     stamp = tuple((path.stat().st_mtime_ns, path.stat().st_size, hashlib.sha256(path.read_bytes()).hexdigest()) for path in paths)
     if stamp == _loaded_release_input_stamp:
@@ -111,6 +112,7 @@ def reload_release_inputs_if_changed() -> None:
     bca = importlib.reload(bca)
     remote_release = importlib.reload(remote_release)
     nnl = importlib.reload(nnl)
+    native_audit = importlib.reload(native_audit)
     remote_provider_documents = remote_release.remote_provider_documents
     serialize_remote_providers = remote_release.serialize_remote_providers
     shell_with_provider_payloads = remote_release.shell_with_provider_payloads

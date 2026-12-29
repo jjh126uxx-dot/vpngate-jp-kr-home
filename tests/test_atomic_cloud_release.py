@@ -12,6 +12,21 @@ from verify_cloud_auto_pools import audit_auto_pools
 
 
 class AtomicCloudReleaseTests(unittest.TestCase):
+    def test_release_reload_also_refreshes_native_probe_transport(self):
+        stamp = sync._loaded_release_input_stamp
+        try:
+            sync._loaded_release_input_stamp = None
+            sync.reload_release_inputs_if_changed()
+            self.assertIs(sync.bca.build, __import__("build_flclash_aggregate"))
+            self.assertTrue(callable(sync.native_audit.default_tls_context))
+            self.assertIsNotNone(sync._loaded_release_input_stamp)
+            self.assertTrue(any(path.name == "native_core_audit.py" for path in (
+                Path(sync.bca.__file__), Path(sync.remote_release.__file__),
+                Path(sync.nnl.__file__), Path(sync.native_audit.__file__),
+            )))
+        finally:
+            sync._loaded_release_input_stamp = stamp
+
     def test_dry_run_source_manifest_restores_order_and_rejects_changed_nodes(self):
         documents = [
             ({"key": "private"}, {"proxies": [{"name": "private", "port": 1}]}, "local"),

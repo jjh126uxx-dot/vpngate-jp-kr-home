@@ -88,6 +88,24 @@ EXTRA_DROP_FIELDS = (
     "x-toolall-mihomo", "x-hiddify", "remark",
 )
 _VALID_CC = re.compile(r"^[A-Z]{2}$")
+_TLS_CONTEXT: ssl.SSLContext | None = None
+_TLS_CONTEXT_LOCK = threading.Lock()
+
+
+def default_tls_context() -> ssl.SSLContext:
+    """Reuse certificate roots without weakening HTTPS verification.
+
+    Constructing a context reloads every Windows root store. Doing that for
+    every node adds local latency before the proxy request can even start.
+    One immutable context is safe for concurrent sockets and retains the
+    default CERT_REQUIRED and hostname checks for each destination host.
+    """
+    global _TLS_CONTEXT
+    if _TLS_CONTEXT is None:
+        with _TLS_CONTEXT_LOCK:
+            if _TLS_CONTEXT is None:
+                _TLS_CONTEXT = ssl.create_default_context()
+    return _TLS_CONTEXT
 
 
 class CoreBrokenError(RuntimeError):
@@ -157,7 +175,7 @@ def doh_query(domain: str, doh_ip: str = "1.1.1.1", bind_ip: str | None = None, 
             if bind_ip:
                 s.bind((bind_ip, 0))
             s.connect((doh_server, 443))
-            ctx = ssl.create_default_context()
+            ctx = default_tls_context()
             ss = ctx.wrap_socket(s, server_hostname="cloudflare-dns.com")
             ss.settimeout(timeout)
             b64 = base64.urlsafe_b64encode(pkt).rstrip(b"=").decode("ascii")
@@ -1052,7 +1070,7 @@ class NativeExitAuditor:
             if b" 200" not in head.split(b"\r\n")[0]:
                 return {"alive": False}
             if scheme == "https":
-                ctx = ssl.create_default_context()
+                ctx = default_tls_context()
                 s = ctx.wrap_socket(s, server_hostname=host)
                 s.settimeout(timeout_s)
             s.sendall(

@@ -689,5 +689,53 @@ class CloudAggregateTests(unittest.TestCase):
                     patch.object(bca.build, "atomic_write"):
                     bca.main()
                 self.assertGreaterEqual(clock.call_count, 1)
+
+    def test_https_probes_reuse_one_verified_tls_context(self):
+        from unittest.mock import MagicMock, patch
+        from native_core_audit import NativeExitAuditor, default_tls_context
+        import native_core_audit as native
+        import socket as socket_module
+        import ssl as ssl_module
+
+        contexts = []
+
+        def create_context():
+            context = MagicMock()
+            context.wrap_socket.side_effect = lambda sock, server_hostname: sock
+            contexts.append(context)
+            return context
+
+        body = b'{"ip":"198.51.100.10","country_code":"SG"}'
+        responses = [
+            b"HTTP/1.1 200 Connection established\r\n\r\n",
+            b"HTTP/1.1 200 OK\r\nContent-Length: " + str(len(body)).encode() + b"\r\n\r\n" + body,
+            b"",
+        ] * 2
+
+        class FakeSocket:
+            def settimeout(self, _timeout):
+                pass
+
+            def sendall(self, _payload):
+                pass
+
+            def recv(self, _size):
+                return responses.pop(0) if responses else b""
+
+            def close(self):
+                pass
+
+        with patch.object(native, "_TLS_CONTEXT", None), \
+                patch.object(native.ssl, "create_default_context", side_effect=create_context) as factory, \
+                patch.object(socket_module, "create_connection", side_effect=lambda *_args, **_kwargs: FakeSocket()), \
+                patch.object(native, "parse_ip_body", side_effect=lambda _url, _text: ("198.51.100.10", "SG")):
+            self.assertIs(default_tls_context(), default_tls_context())
+            first = NativeExitAuditor._http_probe_via_port(12345, "https://api.ip.sb/geoip", 2)
+            second = NativeExitAuditor._http_probe_via_port(12345, "https://api.ip.sb/geoip", 2)
+
+        self.assertEqual(factory.call_count, 1)
+        self.assertEqual(first["country"], "SG")
+        self.assertEqual(second["exit_ip"], "198.51.100.10")
+        self.assertEqual(contexts[0].wrap_socket.call_args.kwargs["server_hostname"], "api.ip.sb")
 if __name__ == "__main__":
     unittest.main()
