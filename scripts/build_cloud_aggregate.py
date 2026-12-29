@@ -51,13 +51,15 @@ from geo_classify import (  # noqa: E402
     sort_country_codes,
 )
 from exit_consensus import CONSENSUS_URLS, advance_stability, consensus_country, dynamic_exit_ip, observed_country, stable_consensus_country  # noqa: E402
-AUTO_HEALTH_REFRESH_CONTRACT = "bounded-auto-provider-refresh-v1"
+AUTO_HEALTH_REFRESH_CONTRACT = "bounded-auto-provider-refresh-v2"
 TEST_URL = "https://cp.cloudflare.com/generate_204"
 EXPECTED_STATUS = "204"
 # One URL is essential: Concord keys url-test routing health by this string.
 # Only the explicitly marked bounded auto providers below enable its timer.
-INTERVAL = 300
-HEALTH_CHECK_INTERVAL = 300
+# Keep one shared probe record for the UI and url-test routing. Sixty seconds
+# bounds stale selections without probing the much larger manual pools.
+INTERVAL = 60
+HEALTH_CHECK_INTERVAL = 60
 AUTO_PROVIDER_PREFIXES = ("pool_top", "pool_auto_", "pool_res_auto")
 # Curated top-level global auto pool size (concrete leaf nodes, never sub-groups).
 TOP_AUTO_POOL_SIZE = 160
@@ -677,7 +679,7 @@ def validate_cloud_layout(doc: dict, *, auto_trusted_names: set[str] | None = No
             assert g.get("url") == TEST_URL, f"url-test {g['name']} must keep the provider/UI URL aligned"
             assert g.get("use"), f"url-test {g['name']} missing use"
             assert g.get("url") == TEST_URL and g.get("expected-status") == EXPECTED_STATUS, f"url-test {g['name']} must expose its explicit UI probe URL"
-            assert int(g.get("interval", 0)) == INTERVAL, f"url-test {g['name']} must use the bounded five-minute interval"
+            assert int(g.get("interval", 0)) == INTERVAL, f"url-test {g['name']} must use the bounded 60-second interval"
             assert 0 < int(g.get("timeout", 0)) <= PROBE_TIMEOUT_MS, f"url-test {g['name']} timeout must be 1..{PROBE_TIMEOUT_MS}"
             assert g.get("max-failed-times", 0) >= 50, f"url-test {g['name']} missing max-failed-times guard"
         elif g.get("type") == "select":
@@ -907,6 +909,16 @@ def build_from_documents(
     return cfg
 
 
+def auto_trusted_names_for_build() -> frozenset[str]:
+    """Return an immutable eligibility snapshot for this exact build.
+
+    When this file runs as a script, Python also imports its public module for
+    helpers. Passing this snapshot avoids consulting the other module instance's
+    process-global set; it does not weaken the exit-country requirement.
+    """
+    return frozenset(_AUTO_TRUSTED_NAMES)
+
+
 def build_input_manifest(
     source_docs: list[tuple[dict, dict, str]],
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
@@ -1133,7 +1145,10 @@ def main() -> None:
     )
 
     shell, remote_payloads = remote_provider_documents(cfg)
-    transport_info = validate_remote_release(shell, cfg, remote_payloads)
+    transport_info = validate_remote_release(
+        shell, cfg, remote_payloads,
+        auto_trusted_names=auto_trusted_names_for_build(),
+    )
     remote_audit_cfg = shell_with_provider_payloads(shell, remote_payloads)
     remote_loss = nnl.audit_cloud_yaml(remote_audit_cfg, manifest_docs, audit_rows=audit_rows)
     remote_auto = audit_auto_pools(remote_audit_cfg, audit_rows, now=evidence_now)

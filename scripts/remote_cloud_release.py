@@ -18,6 +18,11 @@ from typing import Any
 import yaml
 
 from geo_classify import BY_CODE, country_label
+from build_cloud_aggregate import (
+    HEALTH_CHECK_INTERVAL,
+    INTERVAL,
+    TEST_URL,
+)
 
 
 PROVIDER_BASE_URL = (
@@ -119,7 +124,7 @@ def remote_provider_documents(
         source = source_providers.get(name) or payloads[name]
         health_check = copy.deepcopy(source.get("health-check") or {
             "enable": False,
-            "url": "https://cp.cloudflare.com/generate_204",
+            "url": TEST_URL,
             "expected-status": "204",
             "interval": 0,
             "timeout": 5000,
@@ -194,8 +199,8 @@ def validate_remote_cloud_layout(
         health_check = provider.get("health-check") or {}
         automatic_provider = name == "pool_top" or name.startswith("pool_auto_") or name == "pool_res_auto"
         assert health_check.get("enable") is automatic_provider
-        assert int(health_check.get("interval") or 0) == (300 if automatic_provider else 0)
-        assert health_check.get("url") == "https://cp.cloudflare.com/generate_204"
+        assert int(health_check.get("interval") or 0) == (HEALTH_CHECK_INTERVAL if automatic_provider else 0)
+        assert health_check.get("url") == TEST_URL
         assert health_check.get("expected-status") == "204"
         document = payloads[name]
         assert set(document) == {"proxies"}, f"unexpected fields in provider {name}"
@@ -236,9 +241,9 @@ def validate_remote_cloud_layout(
             assert group.get("use") == expected_use, f"manual/auto pool boundary changed: {name}"
             assert auto.get("tolerance") == 0 and not auto.get("fixed")
             assert auto.get("empty-fallback") == "REJECT"
-            assert int(auto.get("interval") or 0) == 300
+            assert int(auto.get("interval") or 0) == INTERVAL
             assert not auto.get("proxies")
-            assert auto.get("url") == "https://cp.cloudflare.com/generate_204"
+            assert auto.get("url") == TEST_URL
         else:
             assert auto.get("proxies") == ["REJECT"] or auto.get("proxies")
     for auto_name in auto_names:
@@ -272,12 +277,19 @@ def validate_remote_cloud_layout(
 
 
 def validate_remote_release(
-    shell: dict[str, Any], full_doc: dict[str, Any], payloads: dict[str, dict]
+    shell: dict[str, Any], full_doc: dict[str, Any], payloads: dict[str, dict],
+    *, auto_trusted_names: set[str] | frozenset[str] | None = None,
 ) -> dict[str, Any]:
     """Prove that the transport conversion did not alter the generated release."""
     import build_cloud_aggregate as bca
 
-    bca.validate_cloud_layout(full_doc)
+    # Script execution can create distinct __main__ and named-module instances.
+    # Carry the built generation's eligibility explicitly rather than reading a
+    # different module instance's empty global set. None remains fail-closed for
+    # independent callers; they must provide a real audited snapshot.
+    if auto_trusted_names is None:
+        auto_trusted_names = bca.auto_trusted_names_for_build()
+    bca.validate_cloud_layout(full_doc, auto_trusted_names=set(auto_trusted_names))
     info = validate_remote_cloud_layout(shell, payloads)
     source_nodes = full_doc.get("proxies") or []
     remote_nodes = [node for document in payloads.values() for node in document["proxies"]]

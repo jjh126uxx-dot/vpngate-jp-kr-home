@@ -223,7 +223,7 @@ class CloudAggregateTests(unittest.TestCase):
                 self.assertEqual(g.get("url"), bca.TEST_URL, g["name"])
                 self.assertNotIn("proxies", g, g["name"])
                 self.assertTrue(g.get("use"))
-                self.assertEqual(g["interval"], 300)
+                self.assertEqual(g["interval"], bca.INTERVAL)
                 self.assertEqual(g["tolerance"], 0)
                 self.assertGreater(g["timeout"], 0)
                 self.assertLessEqual(g["timeout"], bca.PROBE_TIMEOUT_MS)
@@ -250,7 +250,7 @@ class CloudAggregateTests(unittest.TestCase):
             hc = pdef.get("health-check")
             if hc is not None:
                 self.assertEqual(hc.get("enable"), is_auto)
-                self.assertEqual(int(hc.get("interval") or 0), 300 if is_auto else 0)
+                self.assertEqual(int(hc.get("interval") or 0), bca.HEALTH_CHECK_INTERVAL if is_auto else 0)
                 self.assertLessEqual(int(hc.get("timeout") or 0), bca.PROBE_TIMEOUT_MS)
         # 4. Every ordinary node with a country appears in its country visible selector (0 loss)
         all_vis = []
@@ -275,13 +275,14 @@ class CloudAggregateTests(unittest.TestCase):
         self.assertEqual(cfg["test-url"], bca.TEST_URL)
         self.assertEqual(bca.TEST_URL, "https://cp.cloudflare.com/generate_204")
         self.assertEqual(bca.PROBE_TIMEOUT_MS, 5000)
-        self.assertEqual(bca.INTERVAL, 300)
+        self.assertEqual(bca.INTERVAL, 60)
+        self.assertEqual(bca.HEALTH_CHECK_INTERVAL, 60)
         for group in cfg["proxy-groups"]:
             if group["type"] != "url-test":
                 continue
             self.assertEqual(group.get("url"), bca.TEST_URL, group["name"])
             self.assertEqual(group.get("expected-status"), bca.EXPECTED_STATUS)
-            self.assertEqual(group.get("interval"), 300, group["name"])
+            self.assertEqual(group.get("interval"), 60, group["name"])
             self.assertEqual(group.get("timeout"), 5000, group["name"])
             self.assertFalse(group.get("proxies"), group["name"])
         for pname, provider in cfg["proxy-providers"].items():
@@ -290,7 +291,7 @@ class CloudAggregateTests(unittest.TestCase):
             is_auto = pname == "pool_top" or pname.startswith("pool_auto_") or pname == "pool_res_auto"
             self.assertEqual(check["enable"], is_auto)
             self.assertEqual(check["expected-status"], "204")
-            self.assertEqual(check["interval"], 300 if is_auto else 0)
+            self.assertEqual(check["interval"], 60 if is_auto else 0)
             self.assertFalse(check["lazy"])
     def test_release_evidence_snapshot_cannot_cross_expiry_boundary(self):
         nodes = [
@@ -683,11 +684,12 @@ class CloudAggregateTests(unittest.TestCase):
                     patch("verify_no_node_loss.audit_cloud_yaml", return_value=empty_result), \
                     patch("verify_cloud_auto_pools.audit_auto_pools", return_value=auto_result), \
                     patch("remote_cloud_release.remote_provider_documents", return_value=({"proxies": []}, {})), \
-                    patch("remote_cloud_release.validate_remote_release", return_value={}), \
+                    patch("remote_cloud_release.validate_remote_release", return_value={}) as transport_gate, \
                     patch("remote_cloud_release.shell_with_provider_payloads", return_value={}), \
                     patch("remote_cloud_release.serialize_remote_providers", return_value={}), \
                     patch.object(bca.build, "atomic_write"):
                     bca.main()
+                self.assertIn("auto_trusted_names", transport_gate.call_args.kwargs)
                 self.assertGreaterEqual(clock.call_count, 1)
 
     def test_https_probes_reuse_one_verified_tls_context(self):

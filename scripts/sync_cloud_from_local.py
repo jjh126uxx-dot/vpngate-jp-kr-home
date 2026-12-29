@@ -648,7 +648,10 @@ def sync_cloud(dry_run: bool = False, force_push: bool = False) -> dict:
         "release manifest does not match the built nodes"
     )
     shell, remote_payloads = remote_provider_documents(cfg)
-    transport_info = validate_remote_release(shell, cfg, remote_payloads)
+    transport_info = validate_remote_release(
+        shell, cfg, remote_payloads,
+        auto_trusted_names=bca.auto_trusted_names_for_build(),
+    )
     # Audit the exact shell and provider bytes; no transport rewrite can erase
     # a source, a manually selectable node, or an automatic-pool guarantee.
     provider_files = serialize_remote_providers(remote_payloads)

@@ -139,6 +139,24 @@ class RemoteCloudReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "node changed during conversion"):
             remote.validate_remote_release(shell, full, payloads)
 
+    def test_transport_uses_the_exact_build_trust_snapshot(self):
+        """The imported helper must not depend on __main__'s module-global set."""
+        from unittest.mock import patch
+
+        full = sample_release()
+        trusted = bca.auto_trusted_names_for_build()
+        self.assertTrue(trusted)
+        shell, payloads = remote.remote_provider_documents(full)
+        with patch.object(bca, "_AUTO_TRUSTED_NAMES", set()):
+            info = remote.validate_remote_release(
+                shell, full, payloads, auto_trusted_names=trusted,
+            )
+        self.assertEqual(info["total_inline_nodes"], 4)
+
+        # An empty supplied snapshot is not permission to bypass the gate.
+        with self.assertRaisesRegex(AssertionError, "unverified node in active automatic pool"):
+            remote.validate_remote_release(shell, full, payloads, auto_trusted_names=set())
+
     def test_empty_fetched_automatic_pool_fails_closed(self):
         full = sample_release()
         shell, payloads = remote.remote_provider_documents(full)
