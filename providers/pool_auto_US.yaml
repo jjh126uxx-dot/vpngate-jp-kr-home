@@ -122,6 +122,15 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: JGdHdB3KKnCG9sTv
+- name: '[US] 21-auuuu4 | CAP-01 static #3 · 46b66c'
+  type: hysteria2
+  server: 74.208.55.79
+  port: 8446
+  password: capadm3ef1363f:1GdM6pA9CiqY35ffsN4UAn34
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: JGdHdB3KKnCG9sTv
 - name: '[US] 21-auuuu4 | FV-01 static #2 · 0a38ea'
   type: ss
   server: 108.181.133.138
@@ -159,21 +168,6 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: DZRy4Q3QH0jUGfKFl2jDCZ
   udp: true
-- client-fingerprint: firefox
-  flow: xtls-rprx-vision
-  name: '[US] 06-au1rxx | vless · 4777ba'
-  network: raw
-  port: 443
-  reality-opts:
-    public-key: 1_CSS7nA3U8kSSv58ByLZ00QiWviEabgHdH6KpjwBTs
-    short-id: b53f8b8c
-  server: 23.238.110.6
-  servername: apple.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 052ff513-0ecd-42cd-b724-190fb42c67b4
-  cipher: auto
 - alterId: '0'
   cipher: auto
   name: '[US] 06-au1rxx | vmess · e09e02'
@@ -186,15 +180,6 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: '[US] 21-auuuu4 | CAP-01 static #3 · 46b66c'
-  type: hysteria2
-  server: 74.208.55.79
-  port: 8446
-  password: capadm3ef1363f:1GdM6pA9CiqY35ffsN4UAn34
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: JGdHdB3KKnCG9sTv
 - name: '[US] 32-0xradikal | US | ADB67E · eb602f'
   server: 45.43.206.89
   port: 1270
@@ -472,4 +457,11 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- cipher: aes-256-gcm
+  name: '[US] 06-au1rxx | shadowsocks · f0c8a6'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 45.43.206.171
+  type: ss
   udp: true

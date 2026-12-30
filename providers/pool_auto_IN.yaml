@@ -1,13 +1,4 @@
 proxies:
-- name: '[IN] 21-auuuu4 | CAP-01 static #3 · c95803'
-  type: hysteria2
-  server: 194.61.31.126
-  port: 8447
-  password: capadmf1d2526a:kLv257VD0xaNnv8Zni55g7dC
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: 4Aq0dfygV4UbmCmN
 - name: '[IN] 21-auuuu4 | CAP-01 static #4 · 6dc4b8'
   type: hysteria2
   server: 194.61.31.126
@@ -17,29 +8,6 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: 4Aq0dfygV4UbmCmN
-- name: '[IN] 31-ghafas | 印度 · 04270c'
-  type: vmess
-  server: 152.67.8.205
-  port: 80
-  uuid: 9db4c708-aef8-4359-821b-38e47990be0d
-  alterId: '0'
-  cipher: auto
-  tls: false
-  network: ws
-  ws-opts:
-    path: /
-- name: '[IN] 32-0xradikal | IN | 00E443 · 04270c'
-  server: 152.67.8.205
-  port: 80
-  type: vmess
-  uuid: 9db4c708-aef8-4359-821b-38e47990be0d
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: false
-  network: ws
-  ws-opts:
-    path: /
 - name: '[IN] 21-auuuu4 | CAP-01 static #5 · 0f1983'
   type: vless
   server: 194.61.31.126
@@ -54,13 +22,50 @@ proxies:
     short-id: 83877c9bc8b1934e
   skip-cert-verify: false
   cipher: auto
-- name: '[IN] 24-share-daily | IN-HTTP-01 · acf65d'
-  type: http
-  server: 129.154.248.18
+- client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  name: '[IN] 07-passionsu-su | C hos[ ] · 55dc7e'
+  network: tcp
   port: 443
+  reality-opts:
+    public-key: wzyuVMzVnJzVqc-3JTjMNq_Rzpr4HnOTQmPofxuM_Ro
+    short-id: 79ce32eef8138ae8
+  server: 217.217.250.170
+  servername: www.ubuntu.com
+  tls: true
+  type: vless
+  uuid: 0fcaa241-ef61-41a2-89b8-55e8e668ead8
+  cipher: auto
+- client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  name: '[IN] 30-yy1588133 | C hos[ ] · 55dc7e'
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: wzyuVMzVnJzVqc-3JTjMNq_Rzpr4HnOTQmPofxuM_Ro
+    short-id: 79ce32eef8138ae8
+  server: 217.217.250.170
+  servername: www.ubuntu.com
+  tls: true
+  type: vless
+  uuid: 0fcaa241-ef61-41a2-89b8-55e8e668ead8
+  cipher: auto
+- name: '[IN] 32-0xradikal | 印度 | 203ACA · 55dc7e'
+  server: 217.217.250.170
+  port: 443
+  type: vless
+  uuid: 0fcaa241-ef61-41a2-89b8-55e8e668ead8
   udp: true
   tls: true
-  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: www.ubuntu.com
+  reality-opts:
+    public-key: wzyuVMzVnJzVqc-3JTjMNq_Rzpr4HnOTQmPofxuM_Ro
+    short-id: 79ce32eef8138ae8
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[IN] 32-0xradikal | IN | 08E338 · e2554d'
   server: 107.181.139.171
   port: 443
@@ -77,6 +82,13 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[IN] 24-share-daily | IN-HTTP-01 · acf65d'
+  type: http
+  server: 129.154.248.18
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
 - name: '[IN] 32-0xradikal | 印度 | 10827A · 81c8dd'
   server: 178.212.35.198
   port: 443
@@ -92,3 +104,35 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[IN] 14-peasoft | 印度 | IND #1 · 6f8e1e'
+  password: 02e79dc6-40ed-41f6-b810-1c59980da3fe
+  port: 55619
+  server: 152.175.12.244
+  skip-cert-verify: true
+  sni: www.biliimg.com
+  type: trojan
+  udp: true
+- name: '[IN] 16-ermaozi | 印度 | IND #1 · 6f8e1e'
+  password: 02e79dc6-40ed-41f6-b810-1c59980da3fe
+  port: 55619
+  server: 152.175.12.244
+  skip-cert-verify: true
+  sni: www.biliimg.com
+  type: trojan
+  udp: true
+- name: '[IN] 23-sunmiao4458 | 印度 | IND · 6f8e1e'
+  server: 152.175.12.244
+  port: 55619
+  type: trojan
+  password: 02e79dc6-40ed-41f6-b810-1c59980da3fe
+  sni: www.biliimg.com
+  skip-cert-verify: true
+  udp: true
+- name: '[IN] 30-yy1588133 | 印度 | IND #1 · 6f8e1e'
+  password: 02e79dc6-40ed-41f6-b810-1c59980da3fe
+  port: 55619
+  server: 152.175.12.244
+  skip-cert-verify: true
+  sni: www.biliimg.com
+  type: trojan
+  udp: true

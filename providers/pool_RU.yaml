@@ -1,4 +1,19 @@
 proxies:
+- name: '[RU] 32-0xradikal | 俄罗斯 | 9E787B · 655fbd'
+  server: 91.215.42.128
+  port: 443
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
+  udp: true
+  tls: true
+  servername: cdn.dobrotogether.fun
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /session-ws
+    headers:
+      Host: cdn.dobrotogether.fun
+  cipher: auto
 - name: '[RU] 31-ghafas | 俄罗斯 · 7092bb'
   type: vless
   server: cdn.dobrotogether.fun
@@ -14,21 +29,6 @@ proxies:
   alpn:
   - http/1.1
   client-fingerprint: chrome
-  cipher: auto
-- name: '[RU] 32-0xradikal | 俄罗斯 | 9E787B · 655fbd'
-  server: 91.215.42.128
-  port: 443
-  type: vless
-  uuid: 00000000-0000-0001-0000-000000000000
-  udp: true
-  tls: true
-  servername: cdn.dobrotogether.fun
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /session-ws
-    headers:
-      Host: cdn.dobrotogether.fun
   cipher: auto
 - name: '[RU] 13-snakem982 | 俄罗斯 | RUS · 1b9ecd'
   server: cdn.playremote.stream
@@ -141,6 +141,20 @@ proxies:
     public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
     short-id: 089727d3
   cipher: auto
+- name: '[RU] 10-komeiji6 | 俄罗斯 | 非代理·广播 | 02 · 510e02'
+  server: 178.20.46.61
+  port: 2053
+  type: vless
+  client-fingerprint: chrome
+  uuid: ec25f1e3-9a28-4222-ab0e-1f2d8ac8d426
+  network: tcp
+  tls: true
+  servername: spbu.ru
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: e-PWE_TTSNjorZpA48yifjGLdzNnlo04IVDOzVHKNnQ
+    short-id: be6f7f3b9e3a816c
+  cipher: auto
 - name: '[RU] 15-ripaojiedian | 俄罗斯 · 6c39bd'
   server: prem-n1.go-cdn.dev
   port: 34038
@@ -204,26 +218,6 @@ proxies:
   type: vmess
   uuid: 86b4e35c-1061-47b3-8c6c-811d1853a477
   name: '[RU] 17-anaer | 俄罗斯 003 · 79c2f6'
-- alterId: '0'
-  cipher: auto
-  network: tcp
-  port: 1270
-  server: 185.164.175.89
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  name: '[RU] 17-anaer | 俄罗斯 004 · 476844'
-- alterId: '0'
-  cipher: auto
-  network: tcp
-  port: 11371
-  server: 185.164.175.78
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  name: '[RU] 17-anaer | 俄罗斯 007 · 97a5c9'
 - alterId: '0'
   cipher: auto
   network: tcp
@@ -579,6 +573,22 @@ proxies:
     headers:
       Host: cdn.playremote.stream
   cipher: auto
+- name: '[RU] 19-hulibuld | ?? | vless · 34886b'
+  server: 201.24.113.15
+  port: 7443
+  udp: true
+  type: vless
+  uuid: 69d4ab17-6127-4dd2-a5da-b583f29c1993
+  tls: true
+  servername: rockdash113.argonaft2.online
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /api
+    headers:
+      Host: rockdash113.argonaft2.online
+  cipher: auto
 - name: '[RU] 19-hulibuld | ?? | vless · 631555'
   server: 78.159.250.199
   port: 443
@@ -591,6 +601,20 @@ proxies:
   reality-opts:
     public-key: drY21DHNOr6ezJLA2B10mzTExeJ9-gVBfTBNLwVBtWI
   client-fingerprint: chrome
+  cipher: auto
+- name: '[RU] 19-hulibuld | RU | vless · 5570a7'
+  server: 178.20.46.61
+  port: 2053
+  udp: true
+  type: vless
+  uuid: ec25f1e3-9a28-4222-ab0e-1f2d8ac8d426
+  flow: xtls-rprx-vision
+  tls: true
+  servername: spbu.ru
+  reality-opts:
+    public-key: e-PWE_TTSNjorZpA48yifjGLdzNnlo04IVDOzVHKNnQ
+    short-id: be6f7f3b9e3a816c
+  client-fingerprint: qq
   cipher: auto
 - name: '[RU] 19-hulibuld | RU | vless · 6bf227'
   server: 95.129.236.176
@@ -945,6 +969,22 @@ proxies:
     short-id: 16895459a2c7768d
   servername: wa.sfasti.ru
   client-fingerprint: firefox
+  cipher: auto
+- type: vless
+  name: '[RU] 36-yugezhang27 | 俄罗斯_youtube@资源分享师_27 · f77377'
+  server: 178.20.46.61
+  port: 2053
+  uuid: ec25f1e3-9a28-4222-ab0e-1f2d8ac8d426
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: spbu.ru
+  sni: spbu.ru
+  skip-cert-verify: false
+  client-fingerprint: qq
+  reality-opts:
+    public-key: e-PWE_TTSNjorZpA48yifjGLdzNnlo04IVDOzVHKNnQ
+    short-id: be6f7f3b9e3a816c
   cipher: auto
 - name: '[RU] 39-lanzm | 俄罗斯 | RU 俄罗斯 196872 · 0ef297'
   server: 83.171.241.164

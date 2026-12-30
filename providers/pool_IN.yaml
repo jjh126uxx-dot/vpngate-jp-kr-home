@@ -1,13 +1,27 @@
 proxies:
-- name: '[IN] 21-auuuu4 | CAP-01 static #3 · c95803'
-  type: hysteria2
-  server: 194.61.31.126
-  port: 8447
-  password: capadmf1d2526a:kLv257VD0xaNnv8Zni55g7dC
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: 4Aq0dfygV4UbmCmN
+- name: '[IN] 31-ghafas | 印度 · 04270c'
+  type: vmess
+  server: 152.67.8.205
+  port: 80
+  uuid: 9db4c708-aef8-4359-821b-38e47990be0d
+  alterId: '0'
+  cipher: auto
+  tls: false
+  network: ws
+  ws-opts:
+    path: /
+- name: '[IN] 32-0xradikal | IN | 00E443 · 04270c'
+  server: 152.67.8.205
+  port: 80
+  type: vmess
+  uuid: 9db4c708-aef8-4359-821b-38e47990be0d
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: false
+  network: ws
+  ws-opts:
+    path: /
 - name: '[IN] 11-f0rc3run | IN · Mumbai · Vmess · | 959 · d122e4'
   type: vmess
   server: 152.67.8.205
@@ -19,22 +33,6 @@ proxies:
   network: ws
   ws-opts:
     path: /
-- name: '[IN] 14-peasoft | 印度 | IND #1 · 6f8e1e'
-  password: 02e79dc6-40ed-41f6-b810-1c59980da3fe
-  port: 55619
-  server: 152.175.12.244
-  skip-cert-verify: true
-  sni: www.biliimg.com
-  type: trojan
-  udp: true
-- name: '[IN] 16-ermaozi | 印度 | IND #1 · 6f8e1e'
-  password: 02e79dc6-40ed-41f6-b810-1c59980da3fe
-  port: 55619
-  server: 152.175.12.244
-  skip-cert-verify: true
-  sni: www.biliimg.com
-  type: trojan
-  udp: true
 - alterId: '0'
   cipher: auto
   h2-opts: {}
@@ -170,22 +168,6 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: 4Aq0dfygV4UbmCmN
-- name: '[IN] 23-sunmiao4458 | 印度 | IND · 6f8e1e'
-  server: 152.175.12.244
-  port: 55619
-  type: trojan
-  password: 02e79dc6-40ed-41f6-b810-1c59980da3fe
-  sni: www.biliimg.com
-  skip-cert-verify: true
-  udp: true
-- name: '[IN] 30-yy1588133 | 印度 | IND #1 · 6f8e1e'
-  password: 02e79dc6-40ed-41f6-b810-1c59980da3fe
-  port: 55619
-  server: 152.175.12.244
-  skip-cert-verify: true
-  sni: www.biliimg.com
-  type: trojan
-  udp: true
 - name: '[IN] 30-yy1588133 | 印度 | IND · 9d8a2a'
   server: india-cf.ztjcloud.org
   port: 443
