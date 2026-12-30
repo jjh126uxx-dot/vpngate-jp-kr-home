@@ -1,80 +1,113 @@
 proxies:
-- name: '[KR] 11-f0rc3run | KR · Seoul · Shadowsocks · | 818 · d8073a'
-  type: ss
-  server: 158.247.233.85
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[KR] 32-0xradikal | KR | F92BBA · d8073a'
-  server: 158.247.233.85
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[KR] 11-f0rc3run | KR · Seoul · Vmess · | 896 · 728f77'
-  type: vmess
-  server: 141.164.54.56
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
+- alterId: '0'
   cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: '[KR] 32-0xradikal | KR | 77F675 · 3f3d7e'
-  server: 141.164.37.134
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[KR] 32-0xradikal | KR | 93C4EA · 51aad7'
-  server: 141.164.54.56
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[KR] 21-auuuu4 | CAP-01 static · 294f1d'
-  type: hysteria2
-  server: 151.245.106.49
-  port: 8444
-  password: capadm82c81367:a6RtzN3JClM6BaqzRTqO7etq
-  sni: vpn.local
+  network: ws
+  port: 80
+  server: 132.145.80.230
   skip-cert-verify: true
-  obfs: salamander
-  obfs-password: Hpp7fuZbpiaWTVGR
-- name: '[KR] 38-billow001 | KR | 232D4A · 85b99c'
   type: vmess
-  server: 158.247.225.206
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-- name: '[KR] 04-haiwanai | 韩国 01 · 5376a0'
+  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
+  ws-opts:
+    headers:
+      Host: 132.145.80.230
+    path: /cctv13.m3u8
+  name: '[KR] 17-anaer | 韩国 003 · 493d5f'
+- name: '[KR] 16-ermaozi | vless-KR-1... · d57d7e'
+  network: ws
+  port: 25555
+  server: 152.69.226.63
+  tls: false
   type: vless
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+  ws-opts:
+    path: /
+  cipher: auto
+- network: ws
+  port: 25555
+  server: 152.69.226.63
+  tls: false
+  type: vless
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+  ws-opts:
+    path: /
+  name: '[KR] 17-anaer | vless-KR-1... · d57d7e'
+  cipher: auto
+- name: '[KR] 30-yy1588133 | vless- #1 · d57d7e'
+  network: ws
+  port: 25555
+  server: 152.69.226.63
+  tls: false
+  type: vless
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+  ws-opts:
+    path: /
+  cipher: auto
+- name: '[KR] 32-0xradikal | KR | 6913F7 · d57d7e'
   server: 152.69.226.63
   port: 25555
+  type: vless
   uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
   udp: true
+  tls: false
   network: ws
   ws-opts:
     path: /
-    headers: {}
   cipher: auto
+- name: '[KR] 38-billow001 | vless-KR-1... · d57d7e'
+  network: ws
+  port: 25555
+  server: 152.69.226.63
+  tls: false
+  type: vless
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+  ws-opts:
+    path: /
+  cipher: auto
+- name: '[KR] 32-0xradikal | KR | C1BBF7 · d65cc7'
+  server: 132.145.80.230
+  port: 80
+  type: vmess
+  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: false
+  network: ws
+  ws-opts:
+    path: /cctv13.m3u8
+- name: '[KR] 32-0xradikal | KR | B61608 · 80dbd1'
+  server: 158.247.218.240
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[KR] 11-f0rc3run | KR · Seoul · Vmess · | 891 · 14be23'
+  type: vmess
+  server: 132.145.80.230
+  port: 80
+  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
+  alterId: '0'
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /cctv13.m3u8
+- cipher: chacha20-ietf-poly1305
+  name: '[KR] 30-yy1588133 | ss-KR-1126... · 712da3'
+  password: '12242'
+  port: 10099
+  server: 115.161.136.145
+  type: ss
 - name: '[KR] 32-0xradikal | KR | 韩国3192 · 6deb39'
   server: 141.164.34.105
   port: 8443
@@ -91,12 +124,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[KR] 25-shuaidaoya | KR²_1 | GPT | X | History · b41035'
-  port: 1090
-  server: 121.169.46.116
-  tls: false
-  type: socks5
-  username: T2clM0QlM0Q6
 - name: '[KR] 32-0xradikal | KR | D688D6 · e6e5bb'
   server: 203.227.191.97
   port: 443
@@ -113,6 +140,12 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[KR] 37-xifan001 | 机房 P78 | KR - zhuhai.uk · dbd8e0'
+  type: socks5
+  server: 121.169.46.116
+  port: 1090
+  username: VDJjbE0wUWxNMFE2Og==
+  udp: true
 - name: '[KR] 07-passionsu-su | D hos · fc3cc7'
   port: 1080
   server: 183.106.215.208
@@ -134,25 +167,12 @@ proxies:
   server: 183.106.215.208
   type: socks5
   udp: true
-- alterId: '0'
-  cipher: auto
-  network: ws
-  port: 80
-  server: 132.145.80.230
-  skip-cert-verify: true
-  type: vmess
-  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
-  ws-opts:
-    headers:
-      Host: 132.145.80.230
-    path: /cctv13.m3u8
-  name: '[KR] 17-anaer | 韩国 003 · 493d5f'
-- name: '[KR] 37-xifan001 | 机房 P78 | KR - zhuhai.uk · dbd8e0'
-  type: socks5
-  server: 121.169.46.116
+- name: '[KR] 25-shuaidaoya | KR²_1 | GPT | X | History · b41035'
   port: 1090
-  username: VDJjbE0wUWxNMFE2Og==
-  udp: true
+  server: 121.169.46.116
+  tls: false
+  type: socks5
+  username: T2clM0QlM0Q6
 - name: '[KR] 01-source | 韩国 · 1ab90d'
   type: anytls
   server: dns.85s.me
@@ -572,18 +592,6 @@ proxies:
   udp: true
   sni: 43.200.1.210
   network: tcp
-- name: '[KR] 32-0xradikal | KR | C1BBF7 · d65cc7'
-  server: 132.145.80.230
-  port: 80
-  type: vmess
-  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: false
-  network: ws
-  ws-opts:
-    path: /cctv13.m3u8
 - name: '[KR] 32-0xradikal | KR | 韩国27韩国 · 3a3009'
   server: 158.247.216.148
   port: 50066

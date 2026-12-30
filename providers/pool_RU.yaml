@@ -1,21 +1,34 @@
 proxies:
-- name: '[RU] 39-lanzm | 俄罗斯 | D01626 · eb9b89'
+- name: '[RU] 32-0xradikal | 俄罗斯 | D01626 · ab6a60'
   server: cdn.playremote.stream
   port: 443
   type: vless
   uuid: 00000000-0000-0001-0000-000000000000
-  tls: true
   udp: true
-  sni: cdn.playremote.stream
+  tls: true
   servername: cdn.playremote.stream
   client-fingerprint: chrome
   network: ws
-  alpn:
-  - http/1.1
   ws-opts:
     path: /session-ws
     headers:
       Host: cdn.playremote.stream
+  cipher: auto
+- name: '[RU] 31-ghafas | 俄罗斯 · 7092bb'
+  type: vless
+  server: cdn.dobrotogether.fun
+  port: 443
+  uuid: 00000000-0000-0001-0000-000000000000
+  network: ws
+  tls: true
+  ws-opts:
+    path: /session-ws
+    headers:
+      Host: cdn.dobrotogether.fun
+  servername: cdn.dobrotogether.fun
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
   cipher: auto
 - name: '[RU] 13-snakem982 | 俄罗斯 | RUS · 1b9ecd'
   server: cdn.playremote.stream
@@ -85,22 +98,6 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   cipher: auto
-- name: '[RU] 31-ghafas | 俄罗斯 · 7092bb'
-  type: vless
-  server: cdn.dobrotogether.fun
-  port: 443
-  uuid: 00000000-0000-0001-0000-000000000000
-  network: ws
-  tls: true
-  ws-opts:
-    path: /session-ws
-    headers:
-      Host: cdn.dobrotogether.fun
-  servername: cdn.dobrotogether.fun
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  cipher: auto
 - name: '[RU] 32-0xradikal | 俄罗斯 | 9E787B · 655fbd'
   server: 91.215.42.128
   port: 443
@@ -115,6 +112,36 @@ proxies:
     path: /session-ws
     headers:
       Host: cdn.dobrotogether.fun
+  cipher: auto
+- name: '[RU] 39-lanzm | 俄罗斯 | D01626 · eb9b89'
+  server: cdn.playremote.stream
+  port: 443
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
+  tls: true
+  udp: true
+  sni: cdn.playremote.stream
+  servername: cdn.playremote.stream
+  client-fingerprint: chrome
+  network: ws
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /session-ws
+    headers:
+      Host: cdn.playremote.stream
+  cipher: auto
+- name: '[RU] 31-ghafas | 俄罗斯 · eb4d75'
+  type: vless
+  server: 194.26.229.207
+  port: 4100
+  uuid: 026ecbd6-2838-40f6-b530-d2c303c4f629
+  network: ws
+  tls: false
+  ws-opts:
+    path: /v1
+    headers:
+      Host: live.ok.ru
   cipher: auto
 - name: '[RU] 04-haiwanai | 俄罗斯 01 · fdce6c'
   type: vless
@@ -856,18 +883,6 @@ proxies:
     public-key: WffXZ6ChfnJCCb3oL-dR8cZumdU8fl9MHBD5jspK00g
     short-id: 157d7339554b3988
   flow: xtls-rprx-vision
-  cipher: auto
-- name: '[RU] 31-ghafas | 俄罗斯 · eb4d75'
-  type: vless
-  server: 194.26.229.207
-  port: 4100
-  uuid: 026ecbd6-2838-40f6-b530-d2c303c4f629
-  network: ws
-  tls: false
-  ws-opts:
-    path: /v1
-    headers:
-      Host: live.ok.ru
   cipher: auto
 - name: '[RU] 32-0xradikal | RU | 6B5俄罗斯7 · 15f3cb'
   server: 193.233.89.39
