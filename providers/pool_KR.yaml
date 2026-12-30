@@ -1,68 +1,61 @@
 proxies:
-- name: '[KR] 30-yy1588133 | vless- #1 · d57d7e'
-  network: ws
-  port: 25555
-  server: 152.69.226.63
-  tls: false
-  type: vless
-  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
-  ws-opts:
-    path: /
-  cipher: auto
-- name: '[KR] 32-0xradikal | KR | 6913F7 · d57d7e'
-  server: 152.69.226.63
-  port: 25555
-  type: vless
-  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
-  udp: true
-  tls: false
-  network: ws
-  ws-opts:
-    path: /
-  cipher: auto
-- name: '[KR] 38-billow001 | vless-KR-1... · d57d7e'
-  network: ws
-  port: 25555
-  server: 152.69.226.63
-  tls: false
-  type: vless
-  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
-  ws-opts:
-    path: /
-  cipher: auto
-- name: '[KR] 32-0xradikal | KR | 93C4EA · 51aad7'
-  server: 141.164.54.56
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[KR] 11-f0rc3run | KR · Seoul · Vmess · | 891 · 14be23'
-  type: vmess
-  server: 132.145.80.230
-  port: 80
-  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
-  alterId: '0'
-  cipher: auto
-  udp: true
-  network: ws
-  ws-opts:
-    path: /cctv13.m3u8
-- name: '[KR] 32-0xradikal | KR | 77F675 · 3f3d7e'
+- name: '[KR] 11-f0rc3run | KR · Seoul · Shadowsocks · | 822 · 91a14e'
+  type: ss
   server: 141.164.37.134
-  port: 1270
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[KR] 31-ghafas | 韩国 · 91a14e'
+  type: ss
+  server: 141.164.37.134
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[KR] 32-0xradikal | KR | 024A12 · 91a14e'
+  server: 141.164.37.134
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[KR] 11-f0rc3run | KR · Seoul · Vmess · | 899 · a9d0be'
   type: vmess
+  server: 141.164.54.56
+  port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
   udp: true
   tls: true
   servername: xmfhlpy.com
+- name: '[KR] 32-0xradikal | KR | D688D6 · e6e5bb'
+  server: 203.227.191.97
+  port: 443
+  type: vless
+  uuid: a816c16c-e49c-4504-b57c-8b984ba79c65
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.apple.com
+  reality-opts:
+    public-key: Q_N-kqitydYrE6X3Z4luYHH2YFpE1aIK8sd9hcOP03w
+    short-id: 48a23b8e56c6a285
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
   network: tcp
+  cipher: auto
+- name: '[KR] 11-f0rc3run | KR · Seoul · Vmess · | 900 · 67fd41'
+  type: vmess
+  server: 158.247.233.85
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
 - name: '[KR] 32-0xradikal | KR | B757F6 · 29a827'
   server: 158.247.233.85
   port: 11371
@@ -74,20 +67,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[KR] 11-f0rc3run | KR · Seoul · Shadowsocks · | 818 · d8073a'
-  type: ss
-  server: 158.247.233.85
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[KR] 32-0xradikal | KR | F92BBA · d8073a'
-  server: 158.247.233.85
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - name: '[KR] 04-haiwanai | 韩国 01 · 5376a0'
   type: vless
   server: 152.69.226.63
@@ -170,6 +149,13 @@ proxies:
   password: 9a172c5c-65b1-42a6-9d76-8e7f50e603df
   udp: true
   sni: atlkr1.jueduibupao.top
+- name: '[KR] 11-f0rc3run | KR · Seoul · Shadowsocks · | 817 · 3a3009'
+  type: ss
+  server: 158.247.216.148
+  port: 50066
+  cipher: aes-256-gcm
+  password: pYZ0ZzFviAsg4Yq2aRuN
+  udp: true
 - name: '[KR] 12-nostalume | HYSTERIA2 · wzmwayne · 1347e9'
   type: hysteria2
   server: 132.226.226.189
@@ -573,6 +559,13 @@ proxies:
   network: ws
   ws-opts:
     path: /cctv13.m3u8
+- name: '[KR] 32-0xradikal | KR | 韩国27韩国 · 3a3009'
+  server: 158.247.216.148
+  port: 50066
+  type: ss
+  cipher: aes-256-gcm
+  password: pYZ0ZzFviAsg4Yq2aRuN
+  udp: true
 - name: '[KR] 35-hamzawih0 | South Korea #01 VLESS · 9a0925'
   type: vless
   server: 57be90t.de27.quorral.top

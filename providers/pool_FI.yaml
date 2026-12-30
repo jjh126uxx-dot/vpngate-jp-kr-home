@@ -1,13 +1,38 @@
 proxies:
-- name: '[FI] 21-auuuu4 | CAP-01 static · 56a139'
-  type: hysteria2
-  server: 95.216.27.15
-  port: 8445
-  password: capadm258b1ab7:8RdoQaU08L9NVHgURjbzIxER
-  sni: vpn.local
+- name: '[FI] 11-f0rc3run | FI · Helsinki · Shadowsocks · | 432 · d785eb'
+  type: ss
+  server: 107.149.35.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[FI] 32-0xradikal | FI | 6337D2 · d785eb'
+  server: 107.149.35.9
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[FI] 11-f0rc3run | FI · Helsinki · Vmess · | 782 · d9df9b'
+  type: vmess
+  server: 107.149.35.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[FI] 38-billow001 | 芬兰 419 · af45e6'
+  type: vmess
+  network: tcp
+  server: 107.149.35.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
-  obfs: salamander
-  obfs-password: DWDmNNRqwYLowEfP
+  tls: true
+  alterId: '0'
+  cipher: auto
 - alpn:
   - h2
   - http/1.1
@@ -795,6 +820,23 @@ proxies:
     method: GET
     path:
     - /3x
+- name: '[FI] 32-0xradikal | FI | EDA954 · 4ae31a'
+  server: 89.124.252.147
+  port: 20446
+  type: vless
+  uuid: 6b2724c5-f87b-45d3-b357-39a592fc6f43
+  udp: true
+  tls: true
+  servername: lainaaheti.fi
+  reality-opts:
+    public-key: 1-mBr4zj15bagyIjzJB7uo81mjElXjyxgMhzLGCZ5UA
+    short-id: 42e1e8e8fa1f97e9
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: vnegrpc
+  cipher: auto
 - name: '[FI] 32-0xradikal | FI | F0FAF3 · fbe017'
   server: cbcaae9f.fernarchive.online
   port: 443
@@ -873,6 +915,22 @@ proxies:
   reality-opts:
     public-key: 2aMZqJwhGoxg40Yl7T5bkZ-c9-bTqzSZTbsHVJ_GZwA
     short-id: 68549e185a
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[FI] 32-0xradikal | FI | 芬兰4EDE · 03a009'
+  server: 96.62.103.78
+  port: 443
+  type: vless
+  uuid: a4256f93-bffe-43e0-81ee-58139264e67f
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: fina.amanservice.online
+  reality-opts:
+    public-key: k16dvNMhghjEQUOxqFhNctjGuk3U6vM_0crE5SyiAkw
+    short-id: ''
     support-x25519mlkem768: true
   client-fingerprint: chrome
   network: tcp

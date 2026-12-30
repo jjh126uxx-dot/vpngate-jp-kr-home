@@ -13,27 +13,16 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[IE] 03-nodesradar | Ireland 01 · 221a11'
-  type: ss
-  server: 151.245.149.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[IE] 11-f0rc3run | IE · Dublin · Shadowsocks · | 198 · 221a11'
-  type: ss
-  server: 151.245.149.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[IE] 32-0xradikal | IE | AC2D6E · 221a11'
-  server: 151.245.149.18
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
+- name: '[IE] 38-billow001 | 爱尔兰 063 · 83b5db'
+  type: vmess
+  network: tcp
+  server: 151.245.149.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: '0'
+  cipher: auto
 - name: '[IE] 38-billow001 | IE | D34406 · 0db82b'
   type: vmess
   server: 151.245.149.15
@@ -124,16 +113,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[IE] 11-f0rc3run | IE · Dublin · Vmess · | 559 · d0068e'
-  type: vmess
-  server: 151.245.149.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
 - name: '[IE] 38-billow001 | IE | 6802F0 · 572b16'
   type: vmess
   server: 149.34.243.244
@@ -144,13 +123,3 @@ proxies:
   tls: true
   servername: ''
   skip-cert-verify: true
-- name: '[IE] 38-billow001 | 爱尔兰 063 · 83b5db'
-  type: vmess
-  network: tcp
-  server: 151.245.149.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: '0'
-  cipher: auto

@@ -1,11 +1,48 @@
 proxies:
-- name: '[DE] 19-hulibuld | ?? | hysteria2 · 1a2d54'
+- name: '[DE] 03-nodesradar | Germany 37 · dcdbae'
+  type: ss
+  server: 57.129.113.16
+  port: 8388
+  cipher: chacha20-ietf-poly1305
+  password: NcAXc0UZI6yQJE1p8QmOv8
+  udp: true
+- name: '[DE] 32-0xradikal | DE | 0E543D · dcdbae'
+  server: 57.129.113.16
+  port: 8388
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: NcAXc0UZI6yQJE1p8QmOv8
+  udp: true
+- name: '[DE] 21-auuuu4 | CAP-01 static #3 · 28211d'
+  type: hysteria2
+  server: 89.163.239.238
+  port: 8447
+  password: capadm541bb988:fWmRfOcUWJW7wS1SGhbAI1wv
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: 3EVwb0oCVHdstdqF
+- name: '[DE] 32-0xradikal | DE | 4184德国 · 120a5b'
+  server: 3.250.129.76
+  port: 443
+  type: ss
+  cipher: 2022-blake3-chacha20-poly1305
+  password: WpKc4SE5TBuat1T8P+CXXyU9a8hDii+6LzyvoSt1x4M=
+  udp: true
+- name: '[DE] 31-ghafas | 102 · 2ee0d0'
+  type: hysteria2
   server: 31.76.27.151
   port: 48295
-  udp: true
+  password: 5wnfo81jw35128k0
+  sni: 31.76.27.151
+  obfs: salamander
+  obfs-password: 141bykif4148rtll
+- name: '[DE] 32-0xradikal | DE | A98B40 · 2ee0d0'
+  server: 31.76.27.151
+  port: 48295
   type: hysteria2
   password: 5wnfo81jw35128k0
-  skip-cert-verify: true
+  sni: 31.76.27.151
   obfs: salamander
   obfs-password: 141bykif4148rtll
 - name: '[DE] 31-ghafas | 德国 · 08791f'
@@ -22,12 +59,62 @@ proxies:
   cipher: 2022-blake3-chacha20-poly1305
   password: rBeuD9hXpLb0KHr0GLAA/wCB3RxtFf4GA/QfR37a9JM=
   udp: true
+- name: '[DE] 21-auuuu4 | CAP-01 static · 15c7d8'
+  type: hysteria2
+  server: 89.163.239.238
+  port: 8446
+  password: capadm541bb988:fWmRfOcUWJW7wS1SGhbAI1wv
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: 3EVwb0oCVHdstdqF
+- name: '[DE] 05-looomix | SS-888 · 16fa91'
+  type: ss
+  server: 34.245.63.105
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: pdcY5xUeRbF7hKHtjqZFLrSrT6gNauY3th5y2xL2jIo=
+  udp: true
+- name: '[DE] 32-0xradikal | DE | 9E6973 · 16fa91'
+  server: 34.245.63.105
+  port: 443
+  type: ss
+  cipher: 2022-blake3-chacha20-poly1305
+  password: pdcY5xUeRbF7hKHtjqZFLrSrT6gNauY3th5y2xL2jIo=
+  udp: true
+- name: '[DE] 19-hulibuld | ?? | hysteria2 · 1a2d54'
+  server: 31.76.27.151
+  port: 48295
+  udp: true
+  type: hysteria2
+  password: 5wnfo81jw35128k0
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: 141bykif4148rtll
+- name: '[DE] 32-0xradikal | DE | 9C3F12 · 4c5d1b'
+  server: 82.153.62.42
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
 - name: '[DE] 03-nodesradar | Germany 05 · c23ca2'
   type: ss
   server: 146.70.20.147
   port: 8080
   cipher: rc4-md5
   password: 14fFPrbezE3HDZzsMOr6
+  udp: true
+- name: '[DE] 03-nodesradar | Germany 03 · cc4c0a'
+  type: ss
+  server: 82.153.62.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: '[DE] 03-nodesradar | Germany 28 · b47651'
   type: ss
@@ -38,6 +125,12 @@ proxies:
   udp: true
 - name: '[DE] 07-passionsu-su | DE-82.153.62.27-0213 · b47651'
   server: 82.153.62.27
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[DE] 07-passionsu-su | DE-82.153.62.9-0265 · cc4c0a'
+  server: 82.153.62.9
   port: 19999
   type: ss
   cipher: aes-256-gcm
@@ -55,8 +148,20 @@ proxies:
   port: 19999
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   cipher: aes-256-gcm
+- name: '[DE] 29-hdyou | 德国 · cc4c0a'
+  type: ss
+  server: 82.153.62.9
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
 - name: '[DE] 30-yy1588133 | DE-82.153.62.27-0213 · b47651'
   server: 82.153.62.27
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[DE] 30-yy1588133 | DE-82.153.62.9-0265 · cc4c0a'
+  server: 82.153.62.9
   port: 19999
   type: ss
   cipher: aes-256-gcm
@@ -68,12 +173,32 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- name: '[DE] 32-0xradikal | DE | 9799德国 · cc4c0a'
+  server: 82.153.62.9
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 - name: '[DE] 38-billow001 | 德国 · b47651'
   server: 82.153.62.27
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[DE] 38-billow001 | 德国 · cc4c0a'
+  server: 82.153.62.9
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[DE] 03-nodesradar | Germany 61 · 4478d7'
+  type: ss
+  server: 185.176.204.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 - name: '[DE] 03-nodesradar | Germany 82 · 6652f3'
   type: ss
   server: 64.204.147.144
@@ -84,6 +209,13 @@ proxies:
 - name: '[DE] 11-f0rc3run | DE · Frankfurt am Main · Shadowsocks · | 2 · 6652f3'
   type: ss
   server: 64.204.147.144
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[DE] 11-f0rc3run | DE · Frankfurt · Shadowsocks · | 267 · 4478d7'
+  type: ss
+  server: 185.176.204.18
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -101,33 +233,54 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[DE] 11-f0rc3run | DE · Limburg an der Lahn · Shadowsocks · 3d1ab7'
-  type: ss
-  server: 57.129.76.107
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[DE] 31-ghafas | 85 · 3d1ab7'
-  type: ss
-  server: 57.129.76.107
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[DE] 32-0xradikal | DE | 0CEED4 · 3d1ab7'
-  server: 57.129.76.107
+- name: '[DE] 32-0xradikal | DE | A76A05 · 4478d7'
+  server: 185.176.204.18
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[DE] 32-0xradikal | DE | 67085D · ae49a4'
-  server: 34.245.145.19
-  port: 443
+- name: '[DE] 32-0xradikal | DE | D7德国35 · d36416'
+  server: 82.153.62.169
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[DE] 11-f0rc3run | DE · Frankfurt am Main · Shadowsocks · | 2 · 42f55d'
   type: ss
-  cipher: 2022-blake3-chacha20-poly1305
-  password: mSWFe+EQZHV6hoiALEeGn/8fA3LWPy/3KbOAgLZYy10=
+  server: 151.242.31.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[DE] 29-hdyou | 德国 · 42f55d'
+  type: ss
+  server: 151.242.31.18
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+- name: '[DE] 32-0xradikal | DE | 4472德国 · 62854e'
+  server: 82.153.62.96
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[DE] 32-0xradikal | DE | C88842 · 42f55d'
+  server: 151.242.31.18
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: '[DE] 38-billow001 | DE | 0245EF · 329b3f'
   type: vmess
@@ -139,6 +292,19 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
+- name: '[DE] 38-billow001 | 德国 · 42f55d'
+  server: 151.242.31.18
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[DE] 03-nodesradar | Germany 06 · 3a577f'
+  type: ss
+  server: 151.242.31.27
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 - name: '[DE] 03-nodesradar | Germany 74 · 269d98'
   type: ss
   server: 64.204.147.45
@@ -153,6 +319,12 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- name: '[DE] 07-passionsu-su | DE-151.242.31.27-0305 · 3a577f'
+  server: 151.242.31.27
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: '[DE] 07-passionsu-su | DE-64.204.147.162-0232 · 129aba'
   server: 64.204.147.162
   port: 19999
@@ -185,184 +357,27 @@ proxies:
   port: 19999
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   cipher: aes-256-gcm
+- name: '[DE] 29-hdyou | 德国 · 3a577f'
+  type: ss
+  server: 151.242.31.27
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
 - name: '[DE] 29-hdyou | 德国 · 705531'
   type: ss
   server: 151.242.31.153
   port: 19999
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   cipher: aes-256-gcm
+- name: '[DE] 30-yy1588133 | DE-151.242.31.27-0305 · 3a577f'
+  server: 151.242.31.27
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: '[DE] 30-yy1588133 | DE-64.204.147.162-0232 · 129aba'
   server: 64.204.147.162
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[DE] 31-ghafas | 92 · 705531'
-  type: ss
-  server: 151.242.31.153
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[DE] 32-0xradikal | DE | 53B78F · 129aba'
-  server: 64.204.147.162
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[DE] 32-0xradikal | DE | 8204D9 · 705531'
-  server: 151.242.31.153
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[DE] 32-0xradikal | DE | D30EB9 · 269d98'
-  server: 64.204.147.45
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[DE] 38-billow001 | 德国 074 · d3e6f7'
-  type: vmess
-  network: tcp
-  server: 82.153.62.144
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: '0'
-  cipher: auto
-- name: '[DE] 38-billow001 | 德国 · 705531'
-  server: 151.242.31.153
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[DE] 05-looomix | SS-1207 · 1a2ac3'
-  type: ss
-  server: 64.204.147.54
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[DE] 07-passionsu-su | DE-151.242.31.171-5389 · 1ce7a9'
-  server: 151.242.31.171
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[DE] 11-f0rc3run | DE · Frankfurt am Main · Shadowsocks · | 2 · 1a2ac3'
-  type: ss
-  server: 64.204.147.54
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[DE] 11-f0rc3run | DE · Frankfurt am Main · Shadowsocks · | 2 · 1ce7a9'
-  type: ss
-  server: 151.242.31.171
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[DE] 29-hdyou | 德国 · 1ce7a9'
-  type: ss
-  server: 151.242.31.171
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-- name: '[DE] 30-yy1588133 | DE-151.242.31.171-5389 · 1ce7a9'
-  server: 151.242.31.171
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[DE] 32-0xradikal | DE | 32280D · 1ce7a9'
-  server: 151.242.31.171
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[DE] 38-billow001 | 德国 · 1ce7a9'
-  server: 151.242.31.171
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[DE] 03-nodesradar | Germany 24 · 0eab94'
-  type: ss
-  server: 151.242.31.90
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[DE] 07-passionsu-su | DE-151.242.31.90-0218 · 0eab94'
-  server: 151.242.31.90
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[DE] 11-f0rc3run | DE · Frankfurt am Main · Shadowsocks · | 2 · 0eab94'
-  type: ss
-  server: 151.242.31.90
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[DE] 11-f0rc3run | DE · Frankfurt am Main · Shadowsocks · | 2 · 2e4f9f'
-  type: ss
-  server: 151.242.31.108
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[DE] 22-longyang1233 | SS-44-151.242.31.108 · 2e4f9f'
-  type: ss
-  server: 151.242.31.108
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  udp: true
-- name: '[DE] 29-hdyou | 德国 · 0eab94'
-  type: ss
-  server: 151.242.31.90
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-- name: '[DE] 29-hdyou | 德国 · 2e4f9f'
-  type: ss
-  server: 151.242.31.108
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-- name: '[DE] 30-yy1588133 | DE-151.242.31.90-0218 · 0eab94'
-  server: 151.242.31.90
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[DE] 32-0xradikal | DE | 1D092D · 2e4f9f'
-  server: 151.242.31.108
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[DE] 32-0xradikal | DE | 4BADBA · 0eab94'
-  server: 151.242.31.90
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[DE] 03-nodesradar | Germany 36 · ec55f6'
-  type: ss
-  server: 151.242.31.36
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true

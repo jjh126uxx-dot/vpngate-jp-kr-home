@@ -1,36 +1,19 @@
 proxies:
-- name: '[RU] 32-0xradikal | 俄罗斯 | 9E787B · 655fbd'
-  server: 91.215.42.128
-  port: 443
+- name: '[RU] 31-ghafas | 俄罗斯 · 7092bb'
   type: vless
+  server: cdn.dobrotogether.fun
+  port: 443
   uuid: 00000000-0000-0001-0000-000000000000
-  udp: true
-  tls: true
-  servername: cdn.dobrotogether.fun
-  client-fingerprint: chrome
   network: ws
+  tls: true
   ws-opts:
     path: /session-ws
     headers:
       Host: cdn.dobrotogether.fun
-  cipher: auto
-- name: '[RU] 39-lanzm | 俄罗斯 | D01626 · eb9b89'
-  server: cdn.playremote.stream
-  port: 443
-  type: vless
-  uuid: 00000000-0000-0001-0000-000000000000
-  tls: true
-  udp: true
-  sni: cdn.playremote.stream
-  servername: cdn.playremote.stream
-  client-fingerprint: chrome
-  network: ws
+  servername: cdn.dobrotogether.fun
   alpn:
   - http/1.1
-  ws-opts:
-    path: /session-ws
-    headers:
-      Host: cdn.playremote.stream
+  client-fingerprint: chrome
   cipher: auto
 - name: '[RU] 13-snakem982 | 俄罗斯 | RUS · 1b9ecd'
   server: cdn.playremote.stream
@@ -100,21 +83,38 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   cipher: auto
-- name: '[RU] 31-ghafas | 俄罗斯 · 7092bb'
-  type: vless
-  server: cdn.dobrotogether.fun
+- name: '[RU] 39-lanzm | 俄罗斯 | D01626 · eb9b89'
+  server: cdn.playremote.stream
   port: 443
+  type: vless
   uuid: 00000000-0000-0001-0000-000000000000
-  network: ws
   tls: true
+  udp: true
+  sni: cdn.playremote.stream
+  servername: cdn.playremote.stream
+  client-fingerprint: chrome
+  network: ws
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /session-ws
+    headers:
+      Host: cdn.playremote.stream
+  cipher: auto
+- name: '[RU] 32-0xradikal | 俄罗斯 | 9E787B · 655fbd'
+  server: 91.215.42.128
+  port: 443
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
+  udp: true
+  tls: true
+  servername: cdn.dobrotogether.fun
+  client-fingerprint: chrome
+  network: ws
   ws-opts:
     path: /session-ws
     headers:
       Host: cdn.dobrotogether.fun
-  servername: cdn.dobrotogether.fun
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
   cipher: auto
 - name: '[RU] 04-haiwanai | 俄罗斯 01 · fdce6c'
   type: vless
@@ -606,20 +606,6 @@ proxies:
   servername: free.nalumi.site
   reality-opts:
     public-key: drY21DHNOr6ezJLA2B10mzTExeJ9-gVBfTBNLwVBtWI
-  client-fingerprint: chrome
-  cipher: auto
-- name: '[RU] 19-hulibuld | RU | vless · 1f00fd'
-  server: 157.22.192.233
-  port: 443
-  udp: true
-  type: vless
-  uuid: 235235d8-698d-4d1e-8174-f81d8ec0991d
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.wildberries.ru
-  reality-opts:
-    public-key: H-qLz5id6T1EZqkQfiLR4L313-UdNuNq30Dw5uT-sjI
-    short-id: 843f1527bf032568
   client-fingerprint: chrome
   cipher: auto
 - name: '[RU] 19-hulibuld | RU | vless · 6bf227'
