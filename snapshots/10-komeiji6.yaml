@@ -1,76 +1,5 @@
 proxies:
-- alpn:
-  - h2
-  client-fingerprint: firefox
-  encryption: none
-  name: BY|非代理·原生|01
-  network: xhttp
-  port: 443
-  server: 134.17.14.124
-  servername: byw-2.avito.business
-  tls: true
-  type: vless
-  udp: true
-  uuid: 8d562809-fcba-4612-a8bb-e5e008c36112
-  xhttp-opts:
-    mode: stream-one
-    path: /api/v2/upload/8a3f1c5be24d2854
-    reuse-settings:
-      h-keep-alive-period: 45
-      h-max-request-times: 1200-1800
-      h-max-reusable-secs: 3600-6000
-      max-connections: '2'
-  xudp: true
-  cipher: auto
-- alpn:
-  - h2
-  client-fingerprint: firefox
-  encryption: none
-  name: BY|非代理·原生|02
-  network: xhttp
-  packet-encoding: xudp
-  port: 443
-  server: 134.17.14.102
-  servername: byw-3.avito.business
-  tls: true
-  type: vless
-  udp: true
-  uuid: 8d562809-fcba-4612-a8bb-e5e008c36112
-  xhttp-opts:
-    mode: stream-one
-    path: /api/v2/upload/8a3f1c5be24d2854
-    reuse-settings:
-      h-keep-alive-period: 45
-      h-max-request-times: 1200-1800
-      h-max-reusable-secs: 3600-6000
-      max-connections: '2'
-  xudp: true
-  cipher: auto
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: 20Mbps
-  name: 美国|非代理·原生|01
-  port: 35678
-  protocol: udp
-  server: 204.202.24.21
-  skip-cert-verify: true
-  type: hysteria
-  udp: true
-  up: 20Mbps
-- name: 美国|非代理·原生|02
-  server: 204.202.24.22
-  port: 35678
-  type: hysteria
-  auth-str: dongtaiwang.com
-  up: 20Mbps
-  down: 20Mbps
-  protocol: udp
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-- name: 美国|非代理·原生|03
+- name: 美国|非代理·原生|01
   type: vmess
   server: 172.67.190.164
   port: 443
@@ -86,7 +15,7 @@ proxies:
     headers:
       Host: guanwang.awsno.com
 - type: vmess
-  name: 美国|非代理·原生|04
+  name: 美国|非代理·原生|02
   server: 188.114.99.137
   port: 443
   uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
@@ -101,20 +30,32 @@ proxies:
     path: /hls/cctv5phd.m3u8
     headers:
       Host: guanwang.awsno.com
-- name: 德国|非代理·原生|01
-  server: 82.41.188.246
-  port: 443
-  type: vless
-  client-fingerprint: chrome
-  uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
-  tls: true
-  servername: b555a3t.de17.hopnode.icu
-  reality-opts:
-    public-key: IVZ-JmJkXnYqO7wRyaQC-fia2pP0Y9gwVbcuuEc7tnA
-    short-id: d27691e9594ce748
-  cipher: auto
+- name: 美国|非代理·原生|03
+  server: 137.175.82.43
+  port: 25672
+  type: hysteria
+  auth-str: dongtaiwang.com
+  up: 11Mbps
+  down: 55Mbps
+  protocol: udp
+  skip-cert-verify: true
+  alpn:
+  - h3
+  udp: true
+- name: 美国|非代理·原生|04
+  server: 137.175.82.41
+  port: 25673
+  type: hysteria
+  auth-str: dongtaiwang.com
+  up: 10Mbps
+  down: 50Mbps
+  protocol: udp
+  skip-cert-verify: true
+  alpn:
+  - h3
+  udp: true
 - name: 美国|非代理·原生|05
-  server: 38.6.222.131
+  server: 38.6.222.132
   port: 11008
   type: hysteria
   auth-str: dongtaiwang.com
@@ -125,104 +66,10 @@ proxies:
   alpn:
   - h3
   udp: true
-- name: 美国|非代理·原生|06
-  server: 137.175.82.41
-  port: 25674
-  type: hysteria
-  auth-str: dongtaiwang.com
-  up: 20Mbps
-  down: 20Mbps
-  protocol: udp
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-- name: 英国|非代理·广播|01
-  type: vless
-  server: 187.55.33.19
-  port: 825
-  uuid: d8b42cd5-b149-4356-9e61-111111111111
-  udp: true
-  cipher: auto
-- name: 美国|代理·原生|01
-  server: 204.202.24.20
-  port: 35678
-  type: hysteria
-  auth-str: dongtaiwang.com
-  up: 100Mbps
-  down: 100Mbps
-  protocol: udp
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-- name: 美国|非代理·原生|07
-  server: 137.175.82.43
-  port: 20022
-  type: hysteria
-  auth-str: dongtaiwang.com
-  up: 20Mbps
-  down: 20Mbps
-  protocol: udp
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-- name: 美国|非代理·原生|08
-  server: 137.175.82.41
-  port: 25671
-  type: hysteria
-  auth-str: dongtaiwang.com
-  up: 11Mbps
-  down: 55Mbps
-  protocol: udp
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-- name: 英国|非代理·广播|02
-  type: vless
-  server: 89.207.179.114
-  port: 837
-  uuid: d8b42cd5-b149-4356-9e61-444444444444
-  udp: true
-  cipher: auto
-- name: 英国|非代理·广播|03
-  port: 837
-  server: 187.55.33.19
-  type: vless
-  uuid: d8b42cd5-b149-4356-9e61-444444444444
-  cipher: auto
-- name: 美国|非代理·原生|09
-  server: 137.175.82.44
-  port: 20022
-  type: hysteria
-  auth-str: dongtaiwang.com
-  up: 11Mbps
-  down: 55Mbps
-  protocol: udp
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-- name: 德国|非代理·广播|01
-  type: vless
-  server: cache-24.antiviruses.cc
-  port: 443
-  uuid: 187a5654-dea9-4637-b072-eb0580387ea6
-  udp: true
-  tls: true
-  servername: cache-24.antiviruses.cc
-  client-fingerprint: firefox
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: gTA-nG-APnxj6Eby-ynDRnJCppV0Ga6twDxUqbXg1yg
-    short-id: 59ed248434b1c168
-  cipher: auto
 - type: hysteria
-  name: 美国|非代理·原生|10
-  server: 137.175.82.42
-  port: 25671
+  name: 美国|非代理·原生|06
+  server: 137.175.82.41
+  port: 20022
   password: dongtaiwang.com
   tls: true
   servername: bing.com
@@ -234,44 +81,32 @@ proxies:
   down: 55Mbps
   auth-str: dongtaiwang.com
   protocol: udp
-- alpn:
-  - h3
-  auth: kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU
-  down: 200
-  name: 荷兰|非代理·广播|01
-  obfs: salamander
-  obfs-password: wyoOcudctAvHXATWFq6_2dNYgOD3htWY
-  password: kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU
-  port: 47751
-  server: 172.233.38.94
+- name: 美国|非代理·原生|07
+  server: 137.175.82.41
+  port: 45678
+  type: hysteria
+  auth-str: dongtaiwang.com
+  up: 11Mbps
+  down: 55Mbps
+  protocol: udp
   skip-cert-verify: true
-  sni: api.push.apple.com
-  type: hysteria2
+  alpn:
+  - h3
   udp: true
-  up: 100
-- name: 英国|非代理·广播|04
-  type: vless
-  server: 187.55.33.19
-  port: 824
-  uuid: d8b42cd5-b149-4356-9e61-111111111111
+- name: 美国|非代理·原生|08
+  server: 137.175.82.44
+  port: 20022
+  type: hysteria
+  auth-str: dongtaiwang.com
+  up: 11Mbps
+  down: 55Mbps
+  protocol: udp
+  skip-cert-verify: true
+  alpn:
+  - h3
   udp: true
-  cipher: auto
-- name: 荷兰|非代理·广播|02
-  type: vless
-  server: 83.141.92.243
-  port: 17443
-  uuid: 44a20acd-da91-45ae-9074-9a3886a61a17
-  udp: true
-  tls: true
-  servername: 83-141-92-243.sslip.io
-  network: ws
-  ws-opts:
-    path: /smf-blank-nl-7827cb86c47846?smf_observe=gN9qRr7CwXqKQWso9m7P2MO48rl-OxbbQYBVfybYCuY
-    headers:
-      Host: 83-141-92-243.sslip.io
-  cipher: auto
-- name: 美国|非代理·原生|11
-  server: 38.174.184.194
+- name: 美国|非代理·原生|09
+  server: 137.175.82.42
   port: 20022
   type: hysteria
   auth-str: dongtaiwang.com
@@ -282,20 +117,34 @@ proxies:
   alpn:
   - h3
   udp: true
-- name: 德国|非代理·广播|02
-  type: vmess
-  server: 151.242.31.177
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
+- name: 美国|非代理·原生|10
+  server: 38.174.184.195
+  port: 25674
+  type: hysteria
+  auth-str: dongtaiwang.com
+  up: 20Mbps
+  down: 20Mbps
+  protocol: udp
+  skip-cert-verify: true
+  alpn:
+  - h3
   udp: true
-  tls: true
-  servername: xmfhlpy.com
+- name: 美国|非代理·原生|11
+  server: 137.175.82.41
+  port: 25672
+  type: hysteria
+  auth-str: dongtaiwang.com
+  up: 11Mbps
+  down: 55Mbps
+  protocol: udp
+  skip-cert-verify: true
+  alpn:
+  - h3
+  udp: true
 - type: hysteria
   name: 美国|非代理·原生|12
-  server: 137.175.82.41
-  port: 20022
+  server: 137.175.82.44
+  port: 25673
   password: dongtaiwang.com
   tls: true
   servername: bing.com
@@ -308,34 +157,20 @@ proxies:
   auth-str: dongtaiwang.com
   protocol: udp
 - name: 美国|非代理·原生|13
-  server: 137.175.82.43
-  port: 25672
+  server: 38.174.184.194
+  port: 20022
   type: hysteria
   auth-str: dongtaiwang.com
-  up: 11Mbps
-  down: 55Mbps
+  up: 20Mbps
+  down: 20Mbps
   protocol: udp
   skip-cert-verify: true
   alpn:
   - h3
   udp: true
-- name: 波兰|非代理·广播|01
-  type: vless
-  server: dl-39.antiviruses.cc
-  port: 443
-  uuid: 187a5654-dea9-4637-b072-eb0580387ea6
-  udp: true
-  tls: true
-  servername: dl-39.antiviruses.cc
-  client-fingerprint: firefox
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 5ACmogKrN-Hr55Eie3O9Rq9zd7kyYXinzNO5pgZpUgo
-    short-id: dacec8b2f96e897e
-  cipher: auto
 - name: 美国|非代理·原生|14
   server: 137.175.82.41
-  port: 25672
+  port: 25671
   type: hysteria
   auth-str: dongtaiwang.com
   up: 11Mbps
@@ -345,22 +180,499 @@ proxies:
   alpn:
   - h3
   udp: true
-- name: 泰国|未知|01
-  server: 13.227.65.57
-  port: 80
+- name: 美国|非代理·原生|15
+  server: 137.175.82.41
+  port: 25674
+  type: hysteria
+  auth-str: dongtaiwang.com
+  up: 20Mbps
+  down: 20Mbps
+  protocol: udp
+  skip-cert-verify: true
+  alpn:
+  - h3
+  udp: true
+- type: hysteria
+  name: 美国|非代理·原生|16
+  server: 137.175.82.42
+  port: 25671
+  password: dongtaiwang.com
+  tls: true
+  servername: bing.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  up: 11Mbps
+  down: 55Mbps
+  auth-str: dongtaiwang.com
+  protocol: udp
+- type: hysteria
+  name: 美国|代理·原生|01
+  server: 204.202.24.21
+  port: 35678
+  password: dongtaiwang.com
+  tls: true
+  servername: www.bing.com
+  sni: www.bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  up: 20Mbps
+  down: 20Mbps
+  auth-str: dongtaiwang.com
+  protocol: udp
+- type: hysteria
+  name: 美国|代理·原生|02
+  server: 204.202.24.22
+  port: 35678
+  password: dongtaiwang.com
+  tls: true
+  servername: www.bing.com
+  sni: www.bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  up: 20Mbps
+  down: 20Mbps
+  auth-str: dongtaiwang.com
+  protocol: udp
+- client-fingerprint: chrome
+  name: 波兰|非代理·广播|01
+  network: xhttp
+  port: 2053
+  server: 179.253.95.160
+  servername: streamlive.portal-guard.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 803f82ac-82e6-46e1-9eec-845324aa63c6
+  xhttp-opts:
+    host: streamlive.portal-guard.com
+    mode: auto
+    path: /assets/stream-7e92c4/
+  cipher: auto
+- type: vless
+  name: 香港|非代理·广播|01
+  server: 104.16.205.122
+  port: 2087
+  uuid: 51a0af77-a60c-4d9b-81a4-f50e1b38d90b
+  udp: true
+  tls: true
+  servername: sfsmzggh4hyy2i-0oy5s5dtmkjv2nam6.pages.dev
+  sni: sfsmzggh4hyy2i-0oy5s5dtmkjv2nam6.pages.dev
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: sfsmzggh4hyy2i-0oy5s5dtmkjv2nam6.pages.dev
+  cipher: auto
+- name: 荷兰|非代理·广播|01
+  type: vless
+  server: amer.4x0.ir
+  port: 443
+  uuid: ec1ad754-4ac8-4ed2-af70-2994fa95b1ea
+  udp: true
+  tls: true
+  servername: amer.4x0.ir
+  client-fingerprint: chrome
+  alpn:
+  - h2
+  - http/1.1
+  cipher: auto
+- name: 香港|非代理·广播|02
+  client-fingerprint: chrome
+  network: ws
+  port: 2053
+  server: 104.17.145.43
+  tls: true
+  type: vless
+  udp: true
+  uuid: 51a0af77-a60c-4d9b-81a4-f50e1b38d90b
+  ws-opts:
+    headers:
+      Host: pilot4f8f.pages.dev
+      User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/64.0.3282.167 Safari/537.36
+    path: /
+  xudp: true
+  packet-encoding: xudp
+  servername: pilot4f8f.pages.dev
+  cipher: auto
+- encryption: none
+  http-opts:
+    headers:
+      Host:
+      - newde2.setmedia.ir
+    path:
+    - /digikala
+  name: 德国|非代理·广播|01
+  network: http
+  port: 8080
+  server: 178.83.46.80
+  type: vless
+  udp: true
+  uuid: e103ec4c-8ce5-4ba4-b511-cd05008b9249
+  xudp: true
+  cipher: auto
+- name: 新加坡|非代理·广播|01
+  client-fingerprint: chrome
+  encryption: none
+  network: ws
+  port: 443
+  server: 216.205.52.123
+  tls: true
+  type: vless
+  udp: true
+  uuid: 1d16c6e0-1bbe-435b-b661-90043fee999c
+  ws-opts:
+    early-data-header-name: Sec-WebSocket-Protocol
+    headers:
+      Host: notls.lukongtou.eu.org
+      User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/49.0.2623.87 Safari/537.36
+    max-early-data: 2560
+    path: /Telegram-WangCai2
+  xudp: true
+  packet-encoding: xudp
+  servername: notls.lukongtou.eu.org
+  cipher: auto
+- name: 香港|非代理·广播|03
+  client-fingerprint: chrome
+  network: ws
+  port: 2083
+  server: 104.19.58.106
+  tls: true
+  type: vless
+  udp: true
+  uuid: 51a0af77-a60c-4d9b-81a4-f50e1b38d90b
+  ws-opts:
+    headers:
+      Host: pilot4f8f.pages.dev
+      User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.116 Safari/537.36
+    path: /
+  xudp: true
+  packet-encoding: xudp
+  servername: pilot4f8f.pages.dev
+  cipher: auto
+- name: 新加坡|非代理·广播|02
+  type: vless
+  server: 109.176.239.123
+  port: 443
+  uuid: 1d16c6e0-1bbe-435b-b661-90043fee999c
+  udp: true
+  tls: true
+  servername: notls.lukongtou.eu.org
+  network: ws
+  ws-opts:
+    path: Telegram-WangCai2
+    headers:
+      Host: notls.lukongtou.eu.org
+  cipher: auto
+- name: 香港|非代理·广播|04
+  client-fingerprint: chrome
+  network: ws
+  port: 2096
+  server: 104.17.129.74
+  tls: true
+  type: vless
+  udp: true
+  uuid: 51a0af77-a60c-4d9b-81a4-f50e1b38d90b
+  ws-opts:
+    headers:
+      Host: mohammad38526.pages.dev
+      User-Agent: Mozilla/5.0 (Linux; Android 8.0.0; FIG-LX3) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.80 Mobile Safari/537.36
+    path: /
+  xudp: true
+  packet-encoding: xudp
+  servername: mohammad38526.pages.dev
+  cipher: auto
+- name: 香港|非代理·广播|05
+  client-fingerprint: safari
+  network: ws
+  port: 2083
+  server: 172.66.44.211
+  tls: true
+  type: vless
+  udp: true
+  uuid: d342d11e-d424-4583-b36e-524ab1f0afa4
+  ws-opts:
+    headers:
+      Host: wk1.f1w.de5.net
+      User-Agent: Mozilla/5.0 (Linux; Android 7.1; Mi A1 Build/N2G47H) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.83 Mobile Safari/537.36
+    path: /
+  xudp: true
+  packet-encoding: xudp
+  servername: wk1.f1w.de5.net
+  cipher: auto
+- name: 新加坡|非代理·广播|03
+  client-fingerprint: chrome
+  network: ws
+  port: 443
+  server: 185.193.28.123
+  tls: true
+  type: vless
+  udp: true
+  uuid: 1d16c6e0-1bbe-435b-b661-90043fee999c
+  ws-opts:
+    headers:
+      Host: notls.lukongtou.eu.org
+      User-Agent: Mozilla/5.0 (Linux; Android 5.1.1; SM-J120M Build/LMY47X) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Mobile Safari/537.36
+    path: /telegram-wangcai2🇨🇳
+  xudp: true
+  packet-encoding: xudp
+  servername: notls.lukongtou.eu.org
+  cipher: auto
+- name: 德国|未知|01
+  type: ss
+  server: 8.209.96.89
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+- name: 爱沙尼亚|非代理·广播|01
+  type: vless
+  server: 132.243.65.220
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  udp: true
+  tls: true
+  servername: ee3.relayhub.icu
+  client-fingerprint: chrome
+  alpn:
+  - h2
+  - http/1.1
+  network: xhttp
+  xhttp-opts:
+    path: /connect
+    host: ee3.relayhub.icu
+    mode: packet-up
+  cipher: auto
+- name: 法国|代理·原生|01
+  type: hysteria2
+  server: 82.117.87.133
+  port: 20011
+  password: 7bd7c4aa-52c4-482c-bdcc-e7380fa6b5fe
+  udp: true
+  sni: metrics.prismix.cc
+  obfs: salamander
+  obfs-password: -bgbhGhG9yC-MCAQ6pJCHuycKqC7y9V5gXw_mKv8qpE
+- type: vless
+  name: 新加坡|非代理·广播|04
+  server: 185.193.29.123
+  port: 443
+  uuid: 1d16c6e0-1bbe-435b-b661-90043fee999c
+  udp: true
+  tls: true
+  servername: notls.lukongtou.eu.org
+  sni: notls.lukongtou.eu.org
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: Telegram-WangCai2🇨🇳
+    headers:
+      Host: notls.lukongtou.eu.org
+  cipher: auto
+- name: 香港|非代理·广播|06
+  client-fingerprint: chrome
+  network: ws
+  port: 443
+  server: 104.18.85.29
+  tls: true
+  type: vless
+  udp: true
+  uuid: 0c492b73-98de-4ad2-bbe9-eb25661d17ac
+  ws-opts:
+    headers:
+      Host: byyzz.pages.dev
+      User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/65.0.3325.181 Safari/537.36
+    path: /?proxyip=proxyip.oracle.cmliussss.net
+  xudp: true
+  packet-encoding: xudp
+  servername: byyzz.pages.dev
+  cipher: auto
+- name: 香港|非代理·广播|07
+  client-fingerprint: chrome
+  network: ws
+  port: 2096
+  server: 172.67.67.89
+  tls: true
+  type: vless
+  udp: true
+  uuid: 87f11bac-7d5a-408b-877b-5436bf9a1485
+  ws-opts:
+    headers:
+      Host: sayna-marazazian-try3324xyzcvbsfdg.pages.dev
+      User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/49.0.2623.110 Safari/537.36
+    path: /novels/torrent/teacher/pasargadco
+  xudp: true
+  packet-encoding: xudp
+  servername: sayna-marazazian-try3324xyzcvbsfdg.pages.dev
+  cipher: auto
+- name: 香港|非代理·广播|08
+  client-fingerprint: firefox
+  network: ws
+  port: 2096
+  server: 104.19.49.158
+  tls: true
+  type: vless
+  udp: true
+  uuid: 87f11bac-7d5a-408b-877b-5436bf9a1485
+  ws-opts:
+    headers:
+      Host: sayna-marazazian-try3324xyzcvbsfdg.pages.dev
+      User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/55.0.2883.87 Safari/537.36
+    path: /article/pasargadco
+  xudp: true
+  packet-encoding: xudp
+  servername: sayna-marazazian-try3324xyzcvbsfdg.pages.dev
+  cipher: auto
+- name: 波兰|非代理·广播|02
+  server: 178.20.46.61
+  port: 2053
   type: vless
   client-fingerprint: chrome
-  uuid: 376a3c7f-f765-403d-ab16-b8ff7fed1f1a
-  network: ws
-  tls: false
-  ws-opts:
-    path: '%2Fyay'
-    headers:
-      Host: d37bawnvqx75hf.cloudfront.net
+  uuid: ec25f1e3-9a28-4222-ab0e-1f2d8ac8d426
+  network: tcp
+  tls: true
+  servername: spbu.ru
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: e-PWE_TTSNjorZpA48yifjGLdzNnlo04IVDOzVHKNnQ
+    short-id: be6f7f3b9e3a816c
   cipher: auto
+- type: vless
+  name: 德国|非代理·广播|02
+  server: 130.17.13.115
+  port: 443
+  uuid: 92e8d9dc-8e3b-4f81-a278-d18c6bf1b962
+  udp: true
+  tls: true
+  servername: app-base-njw3ky.pages.dev
+  sni: app-base-njw3ky.pages.dev
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws?ip=130.17.13.115:443
+    headers:
+      Host: app-base-njw3ky.pages.dev
+  cipher: auto
+- name: 美国|非代理·原生|17
+  server: 137.175.82.43
+  port: 20022
+  type: hysteria
+  auth-str: dongtaiwang.com
+  up: 20Mbps
+  down: 20Mbps
+  protocol: udp
+  skip-cert-verify: true
+  alpn:
+  - h3
+  udp: true
+- name: 德国|非代理·广播|03
+  type: vless
+  server: 84.38.184.32
+  port: 443
+  uuid: 9791a066-8581-443f-84f5-2b63ba1eb4f8
+  udp: true
+  tls: true
+  servername: 84-38-184-32.sslip.io
+  network: ws
+  ws-opts:
+    path: /stream/video41?smf_observe=m5GmY9XyqNcJARHXRT4koBYiluxXzrWjBpSH6anHHBA
+    headers:
+      Host: 84-38-184-32.sslip.io
+  cipher: auto
+- name: 香港|非代理·广播|09
+  client-fingerprint: chrome
+  network: ws
+  port: 2053
+  server: 104.17.145.145
+  tls: true
+  type: vless
+  udp: true
+  uuid: 51a0af77-a60c-4d9b-81a4-f50e1b38d90b
+  ws-opts:
+    headers:
+      Host: pilot4f8f.pages.dev
+      User-Agent: Mozilla/5.0 (Windows NT 10.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36
+    path: /
+  xudp: true
+  packet-encoding: xudp
+  servername: pilot4f8f.pages.dev
+  cipher: auto
+- name: 香港|非代理·广播|10
+  client-fingerprint: chrome
+  network: ws
+  port: 2096
+  server: 104.26.14.111
+  tls: true
+  type: vless
+  udp: true
+  uuid: 87f11bac-7d5a-408b-877b-5436bf9a1485
+  ws-opts:
+    headers:
+      Host: sayna-marazazian-try3324xyzcvbsfdg.pages.dev
+      User-Agent: Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/62.0.3202.94 Safari/537.36
+    path: /novels/torrent/teacher/pasargadco
+  xudp: true
+  packet-encoding: xudp
+  servername: sayna-marazazian-try3324xyzcvbsfdg.pages.dev
+  cipher: auto
+- name: 法国|VPN·原生|01
+  type: trojan
+  server: 51.254.243.107
+  port: 21402
+  password: CiK7coMJSTGbfhRFYJGCDJQM
+  udp: true
+  sni: eu1.px.enzonic.com
+  alpn:
+  - h2
+  - http/1.1
 - type: hysteria
-  name: 美国|非代理·原生|15
-  server: 38.6.222.132
+  name: 美国|代理·原生|03
+  server: 204.202.24.20
+  port: 35678
+  password: dongtaiwang.com
+  tls: true
+  servername: www.bing.com
+  sni: www.bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  up: 100Mbps
+  down: 100Mbps
+  auth-str: dongtaiwang.com
+  protocol: udp
+- name: 美国|VPN·原生|01
+  server: 62.146.230.40
+  port: 443
+  type: vless
+  uuid: e36f1245-150f-41bb-a3ec-01c662c98994
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: XZVFWDs8_LVsmAsqRQxosqasifEKa7ckuc_7V6r9kkU
+    short-id: 3da6a1221cab7b2f
+  servername: www.ubuntu.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  cipher: auto
+- auth: eb2c21bf-ac84-442e-8869-c0f208ef9a4c
+  name: 法国|代理VPN·广播|01
+  password: eb2c21bf-ac84-442e-8869-c0f208ef9a4c
+  port: 8443
+  server: 135.126.18.11
+  skip-cert-verify: true
+  sni: fr.static-s3.org
+  tls: false
+  type: hysteria2
+- type: hysteria
+  name: 美国|未知|01
+  server: 38.6.222.131
   port: 11008
   password: dongtaiwang.com
   tls: true
@@ -373,295 +685,48 @@ proxies:
   down: 55Mbps
   auth-str: dongtaiwang.com
   protocol: udp
-- name: 德国|非代理·广播|03
+- name: 波兰|代理·广播|01
   type: vless
-  server: repo-23.antiviruses.cc
-  port: 443
-  uuid: 187a5654-dea9-4637-b072-eb0580387ea6
+  server: anycast-download.msemse.ru
+  port: 9443
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
   udp: true
   tls: true
-  servername: repo-23.antiviruses.cc
-  client-fingerprint: firefox
+  servername: anycast-download.msemse.ru
+  client-fingerprint: edge
   flow: xtls-rprx-vision
   reality-opts:
-    public-key: pT1-GkLmb-EneIRnj8r9q-UNbnOQnNEdXz-RQQvTlSM
-    short-id: f6c54ec794ca0eb2
+    public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
+    short-id: 089727d3
   cipher: auto
-- name: 美国|非代理·原生|16
-  server: 137.175.82.41
-  port: 25673
-  type: hysteria
-  auth-str: dongtaiwang.com
-  up: 10Mbps
-  down: 50Mbps
-  protocol: udp
+- name: 哈萨克斯坦|代理VPN·广播|01
+  server: 89.44.193.52
+  port: 443
+  type: vmess
   skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-- alpn:
-  - h2
-  client-fingerprint: chrome
-  encryption: none
-  name: 波兰|代理·广播|01
-  network: xhttp
+  uuid: 34417210-fdd7-4168-f99f-9b68e8874a7d
+  alterId: '0'
+  cipher: auto
+  network: ws
+  servername: zhongya.glnyhlgc.com
+  tls: true
+  ws-opts:
+    path: /7788/secret
+- name: 香港|代理·广播|01
+  client-fingerprint: edge
+  network: ws
   port: 2053
-  server: 179.253.95.137
-  servername: streamlive.portal-guard.com
+  server: 104.26.6.109
   tls: true
   type: vless
   udp: true
-  uuid: 786a8581-f9a3-4511-826f-8de315de4e52
-  xhttp-opts:
-    host: streamlive.portal-guard.com
-    mode: auto
-    path: /assets/stream-7e92c4/
-  xudp: true
-  cipher: auto
-- name: 德国|代理·广播|01
-  type: vless
-  server: repo-25.antiviruses.cc
-  port: 443
-  uuid: 187a5654-dea9-4637-b072-eb0580387ea6
-  udp: true
-  tls: true
-  servername: repo-25.antiviruses.cc
-  client-fingerprint: firefox
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: gTA-nG-APnxj6Eby-ynDRnJCppV0Ga6twDxUqbXg1yg
-    short-id: 59ed248434b1c168
-  cipher: auto
-- name: 美国|代理·原生|02
-  server: 151.101.65.242
-  port: 443
-  type: vless
-  client-fingerprint: chrome
-  uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-  network: ws
-  tls: true
-  servername: barbered-mattocks.video-streams.org
-  ws-opts:
-    path: '%2Fws'
-    headers:
-      Host: barbered-mattocks.video-streams.org
-  cipher: auto
-- name: 美国|非代理·原生|17
-  server: 137.175.82.44
-  port: 25673
-  type: hysteria
-  auth-str: dongtaiwang.com
-  up: 11Mbps
-  down: 55Mbps
-  protocol: udp
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-- type: hysteria
-  name: 美国|非代理·原生|18
-  server: 137.175.82.42
-  port: 20022
-  password: dongtaiwang.com
-  tls: true
-  servername: bing.com
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  up: 20Mbps
-  down: 20Mbps
-  auth-str: dongtaiwang.com
-  protocol: udp
-- name: 德国|代理·广播|02
-  type: vmess
-  server: 64.204.147.98
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: 德国|代理·广播|03
-  type: vless
-  server: mirror-53.antiviruses.cc
-  port: 443
-  uuid: 187a5654-dea9-4637-b072-eb0580387ea6
-  udp: true
-  tls: true
-  servername: mirror-53.antiviruses.cc
-  client-fingerprint: firefox
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: pT1-GkLmb-EneIRnj8r9q-UNbnOQnNEdXz-RQQvTlSM
-    short-id: f6c54ec794ca0eb2
-  cipher: auto
-- name: 波兰|代理·广播|02
-  server: 82.41.162.158
-  port: 443
-  type: vless
-  uuid: d667b167-9fb1-46b9-a1fc-0893028bc8da
-  tls: true
-  reality-opts:
-    public-key: H4v527IkwSBPHiYJ_X4MNt6hBM4OZ1PF8WYoX_9GEQ8
-    short-id: c03a3603d7c73b68
-  servername: 5852aax.pl7.fernpath.top
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /6f05d6ead046
-    host: 5852aax.pl7.fernpath.top
-    mode: auto
-  udp: true
-  cipher: auto
-- name: 美国|非代理·原生|19
-  server: 38.174.184.195
-  port: 25674
-  type: hysteria
-  auth-str: dongtaiwang.com
-  up: 20Mbps
-  down: 20Mbps
-  protocol: udp
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
-- name: 德国|代理·广播|04
-  type: vmess
-  server: 82.153.62.171
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: 德国|代理·广播|05
-  type: vless
-  server: update-70.antiviruses.cc
-  port: 443
-  uuid: 187a5654-dea9-4637-b072-eb0580387ea6
-  udp: true
-  tls: true
-  servername: update-70.antiviruses.cc
-  client-fingerprint: firefox
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: gTA-nG-APnxj6Eby-ynDRnJCppV0Ga6twDxUqbXg1yg
-    short-id: 59ed248434b1c168
-  cipher: auto
-- name: 芬兰|非代理·广播|01
-  type: vless
-  server: 95.129.236.3
-  port: 443
-  uuid: 3825dcb0-bc7e-4c8a-832e-b6d74c98e219
-  udp: true
-  tls: true
-  servername: eleven.local.whatsyourna.me
-  client-fingerprint: chrome
-  alpn:
-  - http/1.1
-  network: ws
-  ws-opts:
-    path: /gateway/v1/ws/0b9a45f442be0384dc7d896585f0f588
-    headers:
-      Host: eleven.local.whatsyourna.me
-  cipher: auto
-- name: 德国|代理·广播|06
-  server: 64.204.147.233
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-  udp: true
-- name: 德国|代理·广播|07
-  type: vmess
-  server: 64.204.147.80
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: 波兰|代理·广播|03
-  server: 82.41.188.145
-  port: 443
-  type: vless
-  uuid: d667b167-9fb1-46b9-a1fc-0893028bc8da
-  tls: true
-  reality-opts:
-    public-key: H4v527IkwSBPHiYJ_X4MNt6hBM4OZ1PF8WYoX_9GEQ8
-    short-id: c03a3603d7c73b68
-  servername: 5852aax.pl7.fernpath.top
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /6f05d6ead046
-    host: 5852aax.pl7.fernpath.top
-    mode: auto
-  udp: true
-  cipher: auto
-- name: 德国|代理·广播|08
-  type: vmess
-  server: 151.242.31.125
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- type: vless
-  name: 捷克|非代理·广播|01
-  server: 46.28.70.173
-  port: 443
-  uuid: 2a32bb23-ba3c-4c61-a6ae-0a13bea2e347
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: www.ubuntu.com
-  sni: www.ubuntu.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: AYWmPXv5wk39DJWgeWDYrgcDRahsirUaLmyVYGS_qTY
-    short-id: 2c15383bd35ced09
-  cipher: auto
-- name: 美国|代理·原生|03
-  client-fingerprint: chrome
-  network: ws
-  port: 443
-  server: barbered-mattocks.video-streams.org
-  tls: true
-  type: vless
-  udp: true
-  uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+  uuid: 51a0af77-a60c-4d9b-81a4-f50e1b38d90b
   ws-opts:
     headers:
-      Host: barbered-mattocks.video-streams.org
-      User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/534.24 (KHTML, like Gecko) Chrome/11.0.696.3 Safari/534.24
-    path: /ws
+      Host: pilot4f8f.pages.dev
+      User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/68.0.3440.75 Safari/537.36
+    path: /fp=chrome
   xudp: true
   packet-encoding: xudp
-  servername: barbered-mattocks.video-streams.org
-  cipher: auto
-- name: 美国|代理·原生|04
-  server: 151.101.1.242
-  port: 443
-  type: vless
-  client-fingerprint: chrome
-  uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-  network: ws
-  tls: true
-  servername: anecdotal-part.video-streams.org
-  ws-opts:
-    path: /ws
-    headers:
-      Host: anecdotal-part.video-streams.org
+  servername: pilot4f8f.pages.dev
   cipher: auto

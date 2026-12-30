@@ -1,197 +1,219 @@
 proxies:
-- name: node-002
-  network: ws
+- name: node-003
+  server: 140.99.164.184
   port: 443
-  server: 158.178.233.216
   type: vless
-  udp: true
-  uuid: 1b03a5f0-46c7-4e33-a019-6412935d58ef
-  cipher: auto
-- name: node-005
-  type: vless
-  server: 132.145.119.56
-  port: 21467
-  udp: true
-  uuid: 551bfb4b-7658-4126-a79b-4da0e11e9c92
-  network: ws
-  tls: false
-  servername: 132.145.119.56
-  client-fingerprint: chrome
-  host: 132.145.119.56
-  cipher: auto
-- name: node-008
-  type: vless
-  server: 195.123.240.202
-  port: 443
-  uuid: 4bd9a50d-204f-4df6-a8a8-120f4c4d0e61
-  udp: true
-  flow: xtls-rprx-vision
+  uuid: 0a769f28-2789-49bf-97ce-e7d6bb736577
   tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 4EvWElXORymcSnAccMgLPWP3NJBhR9DQpTi3bfsUSk8
+    short-id: d99d912db48510d1
   servername: www.ubuntu.com
-  reality-opts:
-    public-key: aHhylDmJKn--tWe46ToBKG37oQcAIkK1LEqMUv271ls
-    short-id: b62a206e928f79e5
   client-fingerprint: chrome
+  network: tcp
+  udp: true
   cipher: auto
-- name: node-020
+- name: node-009
   type: ss
-  server: 186.190.215.240
+  server: 23.166.88.145
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: node-021
-  server: zhenti.zalize.com
+- name: node-013
+  server: 193.151.163.18
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: node-016
+  type: ss
+  server: 134.195.198.163
   port: 443
-  type: vless
-  uuid: 97ff65fa-ce80-42ed-b546-1514829c4ce1
+  password: PmCqK98WqhSC
+  cipher: chacha20-ietf-poly1305
   udp: true
+- client-fingerprint: random
+  flow: xtls-rprx-vision
+  name: node-027
+  network: tcp
+  port: 52014
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  server: 149.88.106.76
+  servername: cloudflare.com
   tls: true
-  encryption: mlkem768x25519plus.native.0rtt.L5jXw-7wN-AfP8yL2ZAcXrjC-ExaHJuPnOB6Q2p6BTg
-  servername: ded1.ircdn.lat
-  client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /30262/api
-    headers:
-      Host: ded1.ircdn.lat
-    v2ray-http-upgrade: true
-    v2ray-http-upgrade-fast-open: true
-  cipher: auto
-- name: node-040
-  type: ss
-  server: 87.82.61.45
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: node-067
-  server: 103.225.22.54
-  port: 56780
-  type: vmess
-  uuid: 17e42a50-debe-461d-91ea-0fca3b99fb9f
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: false
-  servername: www.bing.com
-  network: ws
-  ws-opts:
-    path: /17e42a50-debe-461d-91ea-0fca3b99fb9f-vm
-    headers:
-      Host: www.bing.com
-- name: node-049
-  type: ss
-  server: 167.17.64.193
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: node-118
-  server: 82.41.188.205
-  port: 443
   type: vless
-  uuid: 3bdb9b1b-7d0f-4ec0-a9b5-e141ea66ce2d
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  cipher: auto
+- name: node-038
+  type: vless
+  server: node1.565651.xyz
+  port: 2053
+  uuid: bbeb1d86-f4a6-46c3-adcb-e67290d95ad7
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: zRYILDpfkddIbXYu10kE3d-NouoDNvQR_Rq9UPx-lyM
+    short-id: 4cec9735d61bb53e
+  cipher: auto
+- name: node-061
+  server: 108.165.164.112
+  port: 9443
+  type: vless
+  uuid: ef8ced2d-38a2-456a-95bc-a4b4ffebf097
   udp: true
   tls: true
   flow: xtls-rprx-vision
-  servername: 11a3aet.al1.safetunn.shop
+  servername: www.cloudflare.com
   reality-opts:
-    public-key: 7hfcirs6-nnlG8lUlMjxMjAkDYYqcTQ68QtZXFy6SWI
-    short-id: 8a554f2a5bffb13f
+    public-key: z3RLIQX-j_dCv4yBY0nKm5Kg0HQ5vaJ4PnnH9z7WME4
+    short-id: 24ac30913687cca6
     support-x25519mlkem768: true
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: node-073
+- name: node-017
   type: ss
-  server: 92.223.88.176
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  server: 195.238.126.20
+  port: 9002
+  cipher: aes-256-cfb
+  password: b8KkNDjEd5QqFyRm
   udp: true
-- name: node-126
-  server: 158.247.216.148
-  port: 50066
+- cipher: chacha20-ietf-poly1305
+  name: node-029
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  port: 8080
+  server: 82.38.31.203
   type: ss
-  cipher: aes-256-gcm
-  password: pYZ0ZzFviAsg4Yq2aRuN
-  udp: true
-- name: node-081
-  type: ss
-  server: 107.149.35.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: node-085
-  type: ss
-  server: 82.152.192.250
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: node-105
-  type: ss
-  server: 82.47.142.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: node-109
-  type: ss
-  server: 62.93.166.185
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: node-014
-  server: 84.20.18.99
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: node-015
-  type: vless
-  server: 158.178.234.195
+- name: node-043
+  server: 109.107.190.45
   port: 443
-  udp: true
-  uuid: 0ccb7a76-374b-49e7-a50e-b5359149055d
-  network: ws
-  tls: false
-  servername: 158.178.234.195
+  type: vless
+  uuid: 44b8fb29-a671-4662-194b-ff0f50865c83
+  tls: true
+  reality-opts:
+    public-key: iHlhiQGOU5cXMAxd8badvK5jnZZB5HXR8niG2pQc5mc
+    short-id: f441b1afebbdf5bc
+  servername: cloudflarestatus.com
   client-fingerprint: chrome
-  host: 158.178.234.195
-  cipher: auto
-- name: node-083
-  network: ws
-  port: 52923
-  server: 140.245.91.236
-  type: vless
+  network: xhttp
+  xhttp-opts:
+    path: /data/import
+    host: cloudflarestatus.com
   udp: true
-  uuid: f6c628d0-209d-48cd-bf99-627e96138b8e
   cipher: auto
-- name: node-090
-  server: www.ateabreak.com
+- name: node-066
+  server: ad9b92x.pl4.fernpath.top
   port: 443
   type: vless
-  uuid: 97ff65fa-ce80-42ed-b546-1514829c4ce1
+  uuid: 2572194e-39b2-4c45-a0a5-a29d3fb4c722
   udp: true
   tls: true
-  encryption: mlkem768x25519plus.native.0rtt.L5jXw-7wN-AfP8yL2ZAcXrjC-ExaHJuPnOB6Q2p6BTg
-  servername: ded1.ircdn.lat
+  servername: ad9b92x.pl4.fernpath.top
+  reality-opts:
+    public-key: U4KImCJ38rfcb5KnL4dTGstVuAtXcfek2SoMUn6mmyU
+    short-id: dfc038354e83b80e
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /ae6ebfd243fc
+    host: ad9b92x.pl4.fernpath.top
+    mode: auto
+  cipher: auto
+- name: node-025
+  type: ss
+  server: 87.86.210.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: node-057
+  server: 51.49.159.228
+  port: 80
+  type: vless
+  uuid: ff1c539d-1ec9-43c6-855e-46167eed6a46
+  tls: false
+  servername: 51.49.159.228
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  cipher: auto
+- name: node-071
+  server: 52.84.150.167
+  port: 443
+  type: vless
+  uuid: 65e817bd-d972-489d-865c-1a165dee79df
+  udp: true
+  tls: true
+  servername: sh.zyrpaketsalam.online
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /api/sync/v3
+    host: sh.zyrpaketsalam.online
+    mode: packet-up
+  cipher: auto
+- name: node-047
+  type: ss
+  server: 87.82.61.90
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: node-088
+  server: 35.236.181.93
+  port: 443
+  type: vless
+  uuid: e3c64d9b-ae65-4c95-b262-0821b77d0b69
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: uIIATCsIbBkFm2RPUL6ZS4dGnebgpuZT__F-ZFY2j3U
+    short-id: af7c64
+  servername: www.apple.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  cipher: auto
+- name: node-157
+  server: 95.129.236.176
+  port: 443
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
+  udp: true
+  tls: true
+  servername: cdn.playremote.stream
   client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /30262/api
+    path: /session-ws
     headers:
-      Host: ded1.ircdn.lat
-    v2ray-http-upgrade: true
-    v2ray-http-upgrade-fast-open: true
+      Host: cdn.playremote.stream
   cipher: auto
-- name: node-097
+- name: node-054
   type: ss
-  server: 82.152.192.60
+  server: 158.173.199.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: node-180
+  server: 158.247.239.153
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: node-098
+  type: ss
+  server: 82.152.192.242
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
