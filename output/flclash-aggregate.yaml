@@ -275,6 +275,42 @@ proxy-providers:
       interval: 0
       timeout: 5000
       lazy: false
+  pool_LA:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_LA.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://cp.cloudflare.com/generate_204
+      expected-status: '204'
+      interval: 0
+      timeout: 5000
+      lazy: false
+  pool_MM:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_MM.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://cp.cloudflare.com/generate_204
+      expected-status: '204'
+      interval: 0
+      timeout: 5000
+      lazy: false
+  pool_auto_IN:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_IN.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: true
+      url: https://cp.cloudflare.com/generate_204
+      expected-status: '204'
+      interval: 60
+      timeout: 5000
+      lazy: false
   pool_IN:
     type: http
     url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_IN.yaml
@@ -1843,6 +1879,8 @@ proxy-groups:
   - 🇵🇭 菲律宾
   - 🇮🇩 印度尼西亚
   - 🇰🇭 柬埔寨
+  - 🇱🇦 老挝
+  - 🇲🇲 缅甸
   - 🇮🇳 印度
   - 🇵🇰 巴基斯坦
   - 🇲🇳 蒙古
@@ -1965,6 +2003,8 @@ proxy-groups:
   - 🇵🇭 菲律宾
   - 🇮🇩 印度尼西亚
   - 🇰🇭 柬埔寨
+  - 🇱🇦 老挝
+  - 🇲🇲 缅甸
   - 🇮🇳 印度
   - 🇵🇰 巴基斯坦
   - 🇲🇳 蒙古
@@ -2081,6 +2121,9 @@ proxy-groups:
   - pool_auto_ID
   - pool_ID
   - pool_KH
+  - pool_LA
+  - pool_MM
+  - pool_auto_IN
   - pool_IN
   - pool_PK
   - pool_MN
@@ -2563,10 +2606,49 @@ proxy-groups:
   - pool_KH
   - pool_all_rest
   filter: '^\[KH\]\ '
+- name: 🇱🇦 老挝 · 自动选择
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 5000
+  lazy: true
+- name: 🇱🇦 老挝
+  type: select
+  proxies:
+  - 🇱🇦 老挝 · 自动选择
+  interval: 0
+  timeout: 5000
+  lazy: true
+  use:
+  - pool_top
+  - pool_LA
+  - pool_all_rest
+  filter: '^\[LA\]\ '
+- name: 🇲🇲 缅甸 · 自动选择
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 5000
+  lazy: true
+- name: 🇲🇲 缅甸
+  type: select
+  proxies:
+  - 🇲🇲 缅甸 · 自动选择
+  interval: 0
+  timeout: 5000
+  lazy: true
+  use:
+  - pool_top
+  - pool_MM
+  - pool_all_rest
+  filter: '^\[MM\]\ '
 - name: 🇮🇳 印度 · 自动选择
   type: url-test
   use:
   - pool_top
+  - pool_auto_IN
   url: https://cp.cloudflare.com/generate_204
   expected-status: '204'
   interval: 60
@@ -2586,6 +2668,7 @@ proxy-groups:
   lazy: true
   use:
   - pool_top
+  - pool_auto_IN
   - pool_IN
   - pool_all_rest
   filter: '^\[IN\]\ '

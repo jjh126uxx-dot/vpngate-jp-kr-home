@@ -103,21 +103,6 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: JGdHdB3KKnCG9sTv
-- name: '[US] 32-0xradikal | US | 8B8136 · 558208'
-  server: 104.17.0.1
-  port: 80
-  type: vmess
-  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: false
-  servername: vmess.lbw666.dpdns.org
-  network: ws
-  ws-opts:
-    path: /ws?ed=2048
-    headers:
-      Host: vmess.lbw666.dpdns.org
 - name: '[US] 32-0xradikal | US | 9E759D · 6c3efd'
   server: 135.148.42.13
   port: 8388
@@ -167,6 +152,14 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: H12pAAJYL
   udp: true
+- name: '[US] 19-hulibuld | US | hysteria2 · 6b0732'
+  server: 209.50.228.248
+  port: 2443
+  udp: true
+  type: hysteria2
+  password: b652305a-0c63-4527-8cb3-0ea582076124
+  skip-cert-verify: true
+  sni: ma2.freeguard.org
 - cipher: chacha20-ietf-poly1305
   name: '[US] 06-au1rxx | shadowsocks · a69e63'
   password: DZRy4Q3QH0jUGfKFl2jDCZ
@@ -215,6 +208,18 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: 6yzcGxLalx0T
   udp: true
+- name: '[US] 31-ghafas | 374 · d57dfe'
+  type: tuic
+  server: quick2.634570.xyz
+  port: 33556
+  uuid: 4aa8b639-21ab-45df-acf3-1b9f9a605e35
+  password: alvin9999.com
+  udp: true
+  congestion-controller: cubic
+  sni: quick2.634570.xyz
+  skip-cert-verify: false
+  alpn:
+  - h3
 - name: '[US] 32-0xradikal | US | 美国93E1 · 41fce1'
   server: 45.43.192.78
   port: 11371
@@ -237,14 +242,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[US] 19-hulibuld | US | hysteria2 · 6b0732'
-  server: 209.50.228.248
-  port: 2443
-  udp: true
-  type: hysteria2
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  skip-cert-verify: true
-  sni: ma2.freeguard.org
 - name: '[US] 12-nostalume | VMESS · radikal · 34f73a'
   type: vmess
   server: 45.43.206.152
@@ -276,18 +273,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
-- name: '[US] 31-ghafas | 374 · d57dfe'
-  type: tuic
-  server: quick2.634570.xyz
-  port: 33556
-  uuid: 4aa8b639-21ab-45df-acf3-1b9f9a605e35
-  password: alvin9999.com
-  udp: true
-  congestion-controller: cubic
-  sni: quick2.634570.xyz
-  skip-cert-verify: false
-  alpn:
-  - h3
 - name: '[US] 38-billow001 | US | B65934 · 882d96'
   type: vmess
   server: 45.43.192.69
@@ -424,6 +409,22 @@ proxies:
   type: vless
   udp: true
   uuid: 052ff513-0ecd-42cd-b724-190fb42c67b4
+  cipher: auto
+- name: '[US] 26-awesome-vpn | United States [美国] #2 · e6c737'
+  type: vless
+  server: 162.35.101.177
+  port: 443
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  udp: true
+  tls: true
+  servername: 0592efg.us8.h1clayd.click
+  reality-opts:
+    public-key: cO3wYHISTeorXcM8ffaDCDdqZ-olBQL-GyZqb-W7rTk
+    short-id: bd8f712209a9c283
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 99f2107b03f8
   cipher: auto
 - name: '[US] 32-0xradikal | US | F050D5 · 893b76'
   server: 185.242.5.122
