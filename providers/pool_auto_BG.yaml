@@ -52,16 +52,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[BG] 11-f0rc3run | BG · Sofia · Vmess · | 775 · 2bbe8d'
-  type: vmess
-  server: 82.22.99.15
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
 - name: '[BG] 38-billow001 | BG | 4A1175 · 0e5938'
   type: vmess
   server: 82.22.99.6
@@ -122,6 +112,16 @@ proxies:
   tls: true
   servername: ''
   skip-cert-verify: true
+- name: '[BG] 11-f0rc3run | BG · Sofia · Vmess · | 775 · 2bbe8d'
+  type: vmess
+  server: 82.22.99.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
 - name: '[BG] 11-f0rc3run | BG · Sofia · Vmess · | 773 · 71bfea'
   type: vmess
   server: 82.22.99.17
@@ -184,4 +184,35 @@ proxies:
     support-x25519mlkem768: true
   client-fingerprint: chrome
   network: tcp
+  cipher: auto
+- name: '[BG] 32-0xradikal | BG | 06DDFC · 8cab02'
+  server: 195.123.226.21
+  port: 443
+  type: vless
+  uuid: 6589c320-db68-43cd-a273-b46299bab355
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: gateway.icloud.com
+  reality-opts:
+    public-key: rabtI-ymNXBUvYYRwAw8DiR-1pdP7U0WPIaCBHEkgzo
+    short-id: 77bb0d07bddbc832
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[BG] 35-hamzawih0 | Bulgaria #01 VLESS · 8cab02'
+  type: vless
+  server: 195.123.226.21
+  port: 443
+  uuid: 6589c320-db68-43cd-a273-b46299bab355
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: rabtI-ymNXBUvYYRwAw8DiR-1pdP7U0WPIaCBHEkgzo
+    short-id: 77bb0d07bddbc832
+  servername: gateway.icloud.com
+  client-fingerprint: chrome
   cipher: auto

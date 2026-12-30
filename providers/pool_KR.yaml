@@ -1,14 +1,21 @@
 proxies:
-- name: '[KR] 32-0xradikal | KR | 7E8798 · d685f6'
-  server: 129.154.61.196
-  port: 800
+- name: '[KR] 12-nostalume | VMESS · clashnode · 735a7e'
   type: vmess
-  uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
+  server: 140.238.2.81
+  port: 39892
+  uuid: 2f05e358-0758-45ef-98c0-23e975ad2c46
   alterId: '0'
   cipher: auto
-  udp: true
+  network: ws
+  skip-cert-verify: false
   tls: false
-  network: tcp
+  udp: true
+  ws-opts:
+    headers:
+      Host: www.bing.com
+    path: /2f05e358-0758-45ef-98c0-23e975ad2c46-vm
+  xudp: true
+  packet-encoding: xudp
 - name: '[KR] 11-f0rc3run | KR · Seoul · Vmess · | 908 · 5ee4f1'
   type: vmess
   server: 158.247.225.206
@@ -30,6 +37,12 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
+- cipher: chacha20-ietf-poly1305
+  name: '[KR] 30-yy1588133 | ss-KR-1126... · 712da3'
+  password: '12242'
+  port: 10099
+  server: 115.161.136.145
+  type: ss
 - name: '[KR] 32-0xradikal | KR | 93C4EA · 51aad7'
   server: 141.164.54.56
   port: 1270
@@ -87,18 +100,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[KR] 09-zhuhaiuk | KR - zhuhai.uk 02 · c430ba'
-  type: ss
-  server: 107.174.178.50
-  port: 10093
-  cipher: aes-128-gcm
-  password: zbks5bFgbYeSpZyEQ6QY0Xiw
-- name: '[KR] 30-yy1588133 | KR - zhuhai.uk 02 · c430ba'
-  type: ss
-  server: 107.174.178.50
-  port: 10093
-  cipher: aes-128-gcm
-  password: zbks5bFgbYeSpZyEQ6QY0Xiw
 - name: '[KR] 25-shuaidaoya | KR²_1 | GPT | X | History · b41035'
   port: 1090
   server: 121.169.46.116
@@ -187,6 +188,12 @@ proxies:
     support-x25519mlkem768: true
   name: '[KR] 02-lemonnova | 韩国 < f6c527 · ae7e0a'
   cipher: auto
+- name: '[KR] 09-zhuhaiuk | KR - zhuhai.uk 02 · c430ba'
+  type: ss
+  server: 107.174.178.50
+  port: 10093
+  cipher: aes-128-gcm
+  password: zbks5bFgbYeSpZyEQ6QY0Xiw
 - name: '[KR] 09-zhuhaiuk | KR - zhuhai.uk · 8d85d5'
   type: anytls
   server: h1.woyaosongwaimai.top
@@ -417,6 +424,12 @@ proxies:
   sni: www.lamer.com.jp
   type: anytls
   udp: true
+- name: '[KR] 30-yy1588133 | KR - zhuhai.uk 02 · c430ba'
+  type: ss
+  server: 107.174.178.50
+  port: 10093
+  cipher: aes-128-gcm
+  password: zbks5bFgbYeSpZyEQ6QY0Xiw
 - name: '[KR] 30-yy1588133 | KR - zhuhai.uk · 8d85d5'
   type: anytls
   server: h1.woyaosongwaimai.top
@@ -431,12 +444,6 @@ proxies:
   server: 177.2.185.199
   type: ss
   udp: true
-- cipher: chacha20-ietf-poly1305
-  name: '[KR] 30-yy1588133 | ss-KR-1126... · 712da3'
-  password: '12242'
-  port: 10099
-  server: 115.161.136.145
-  type: ss
 - auth: 7e68e32f-8015-4f37-9082-70e8b0b58043
   fingerprint: 89:61:86:FE:B2:0C:B7:40:31:87:A4:5F:F3:BD:5D:DC:8B:FB:DD:41:9D:77:9D:55:D7:86:18:9D:36:73:1A:69
   name: '[KR] 30-yy1588133 | 韩国 | KOR #1 · 88a5d6'
