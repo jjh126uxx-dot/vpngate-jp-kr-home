@@ -63,6 +63,20 @@ proxies:
   port: 19999
   server: 185.231.233.146
   type: ss
+- name: '[PT] 03-nodesradar | Portugal 01 · fbfa14'
+  type: ss
+  server: 185.222.203.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[PT] 11-f0rc3run | PT · Lisbon · Shadowsocks · | 792 · fbfa14'
+  type: ss
+  server: 185.222.203.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 - name: '[PT] 11-f0rc3run | PT · Lisbon · Shadowsocks · | 791 · 1fb232'
   type: ss
   server: 185.222.203.9
@@ -81,16 +95,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[PT] 11-f0rc3run | PT · Lisbon · Vmess · | 881 · ac217d'
-  type: vmess
-  server: 185.222.203.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
 - name: '[PT] 32-0xradikal | PT | 23AB6B · 281720'
   server: 185.222.203.6
   port: 11371
@@ -102,16 +106,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[PT] 38-billow001 | PT | 6C6751 · f4c94e'
-  type: vmess
-  server: 185.222.203.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
 - name: '[PT] 38-billow001 | 葡萄牙 006 · 43e5bf'
   type: vmess
   network: tcp
@@ -132,16 +126,26 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[PT] 11-f0rc3run | PT · Lisbon · Vmess · | 880 · da4c58'
+- name: '[PT] 11-f0rc3run | PT · Lisbon · Vmess · | 881 · ac217d'
   type: vmess
-  server: 185.222.203.17
-  port: 1270
+  server: 185.222.203.6
+  port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
   udp: true
   tls: true
   servername: xmfhlpy.com
+- name: '[PT] 38-billow001 | PT | 6C6751 · f4c94e'
+  type: vmess
+  server: 185.222.203.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
 - name: '[PT] 32-0xradikal | PT | ECBDD5 · 4e2a83'
   server: 185.222.203.17
   port: 1270
@@ -153,18 +157,38 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[PT] 32-0xradikal | PT | C910F3 · a8374f'
-  server: 185.222.203.16
-  port: 52014
+- alterId: '0'
+  cipher: auto
+  network: tcp
+  port: 11371
+  server: 185.222.203.6
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  name: '[PT] 17-anaer | 葡萄牙 007 · 72f877'
+- name: '[PT] 11-f0rc3run | PT · Lisbon · Vmess · | 880 · da4c58'
+  type: vmess
+  server: 185.222.203.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[PT] 32-0xradikal | PT | 6F6058 · 7bab69'
+  server: 188.241.16.211
+  port: 443
   type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  uuid: 9e5ca10a-8a82-4479-80de-c4f6045ff888
   udp: true
   tls: true
   flow: xtls-rprx-vision
-  servername: cloudflare.com
+  servername: www.ubuntu.com
   reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
+    public-key: LlFiL8hk33yWWUgW_mTrTizRE4VD4TQV8sKuRXiIYB4
+    short-id: 737ab3e088bc33c4
     support-x25519mlkem768: true
   client-fingerprint: chrome
   network: tcp
@@ -185,13 +209,30 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- alterId: '0'
-  cipher: auto
-  network: tcp
-  port: 11371
-  server: 185.222.203.6
-  skip-cert-verify: true
+- name: '[PT] 32-0xradikal | PT | C910F3 · a8374f'
+  server: 185.222.203.16
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
   tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[PT] 32-0xradikal | PT | 452035 · fa32b8'
+  server: 185.222.203.8
+  port: 1270
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  name: '[PT] 17-anaer | 葡萄牙 007 · 72f877'
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
