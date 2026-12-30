@@ -1,12 +1,62 @@
 proxies:
-- name: '[TW] 07-passionsu-su | A res[ ] · 46f8ad'
-  password: exaxgqkKkd0TAMrCxeonWg==
-  port: 1443
-  server: twmoon1-cdn-route.couldflare-cdn.com
+- name: '[TW] 18-jiedianshouce | node-088 · 202b2f'
+  server: 35.236.181.93
+  port: 443
+  type: vless
+  uuid: e3c64d9b-ae65-4c95-b262-0821b77d0b69
   tls: true
-  type: http
-  username: mrwdfNTD8M79LCukCieldrqZWqs=
-- name: '[TW] 07-passionsu-su | TW-136.176.200.18-3775 · 2550cb'
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: uIIATCsIbBkFm2RPUL6ZS4dGnebgpuZT__F-ZFY2j3U
+    short-id: af7c64
+  servername: www.apple.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  cipher: auto
+- name: '[TW] 23-sunmiao4458 | 台湾 | TWN · 202b2f'
+  server: 35.236.181.93
+  port: 443
+  type: vless
+  uuid: e3c64d9b-ae65-4c95-b262-0821b77d0b69
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: uIIATCsIbBkFm2RPUL6ZS4dGnebgpuZT__F-ZFY2j3U
+    short-id: af7c64
+  servername: www.apple.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  cipher: auto
+- name: '[TW] 32-0xradikal | TW | C888台灣 · 202b2f'
+  server: 35.236.181.93
+  port: 443
+  type: vless
+  uuid: e3c64d9b-ae65-4c95-b262-0821b77d0b69
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.apple.com
+  reality-opts:
+    public-key: uIIATCsIbBkFm2RPUL6ZS4dGnebgpuZT__F-ZFY2j3U
+    short-id: af7c64
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[TW] 04-haiwanai | 台湾 01 · 02a977'
+  type: vless
+  server: prem-n1.go-cdn.dev
+  port: 34038
+  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0556
+  udp: true
+  tls: true
+  servername: prem.pythoncdn.com
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  cipher: auto
+- name: '[TW] 07-passionsu-su | TW-136.176.200.18-5471 · 2550cb'
   server: 136.176.200.18
   port: 19999
   type: ss
@@ -19,6 +69,15 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- name: '[TW] 12-nostalume | HTTP · shaoyouvip · 835ba2'
+  type: http
+  server: twmoon1-cdn-route.couldflare-cdn.com
+  port: 1443
+  tls: true
+  udp: true
+  sni: twmoon1-cdn-route.couldflare-cdn.com
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+  password: exaxgqkKkd0TAMrCxeonWg==
 - name: '[TW] 12-nostalume | HYSTERIA2 · wzmwayne · 14f147'
   type: hysteria2
   server: vpn-tw-002.fastervpn.world
@@ -26,139 +85,299 @@ proxies:
   skip-cert-verify: true
   sni: vpn-tw-002.fastervpn.world%25255cu0026insecure%25253d1%25255cu0026allowinsecure%25253d1
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-- name: '[TW] 12-nostalume | VMESS · au1rxx-v2ray · 796acd'
-  type: vmess
-  server: 136.176.200.15
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: raw
-  tls: true
-  servername: xmfhlpy.com
-- name: '[TW] 12-nostalume | VMESS · au1rxx-v2ray · 7d5662'
-  type: vmess
-  server: 136.176.200.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: '[TW] 15-ripaojiedian | 台湾 · 25488e'
-  server: 104.192.82.65
+- name: '[TW] 12-nostalume | TROJAN · clashstair · 5f571d'
+  type: trojan
+  server: zhilegelian444.bpca2026.top
   port: 443
+  network: ws
+  servername: zhilegelian444.bpca2026.top
+  ws-opts:
+    path: /images
+    headers:
+      Host: zhilegelian444.bpca2026.top
+  password: 9efd3f19-c7cb-4fa9-8d66-0598043597dc
+- name: '[TW] 12-nostalume | TROJAN · clashstair · fc06ef'
+  type: trojan
+  server: zhilegelian444.bpca2026.top
+  port: 443
+  udp: true
+  tls: true
+  servername: zhilegelian444.bpca2026.top
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /images
+    headers:
+      Host: zhilegelian444.bpca2026.top
+  password: 9efd3f19-c7cb-4fa9-8d66-0598043597dc
+- name: '[TW] 12-nostalume | VLESS · clashstair · 19a3e6'
   type: vless
-  uuid: 77825f08-71aa-4ddc-9890-526d3d26ce60
+  server: prem-n1.go-cdn.dev
+  port: 34038
+  uuid: e236e279-7c1b-4a20-9ad6-da0e067d0082
+  udp: true
+  flow: xtls-rprx-vision-udp443
+  tls: true
+  servername: prem.pythoncdn.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[TW] 12-nostalume | VLESS · clashstair · 3bf5e7'
+  type: vless
+  server: prem-n1.go-cdn.dev
+  port: 34038
+  uuid: e236e279-7c1b-4a20-9ad6-da0e067d0289
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: prem.pythoncdn.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[TW] 12-nostalume | VLESS · clashstair · 3c7ed8'
+  type: vless
+  server: prem-n1.go-cdn.dev
+  port: 34038
+  uuid: e236e279-7c1b-4a20-9ad6-da0e067d0616
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: prem.pythoncdn.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[TW] 12-nostalume | VLESS · clashstair · 3c8e56'
+  type: vless
+  server: prem-n1.go-cdn.dev
+  port: 34038
+  uuid: e236e279-7c1b-4a20-9ad6-da0e067d0566
+  tls: true
+  servername: prem.pythoncdn.com
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[TW] 12-nostalume | VLESS · clashstair · 7f8ae1'
+  type: vless
+  server: prem-n1.go-cdn.dev
+  port: 34038
+  uuid: e236e279-7c1b-4a20-9ad6-da0e067d0289
+  tls: true
+  servername: prem.pythoncdn.com
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[TW] 12-nostalume | VLESS · clashstair · 9b5fa9'
+  type: vless
+  server: prem-n1.go-cdn.dev
+  port: 34038
+  uuid: e236e279-7c1b-4a20-9ad6-da0e067d0633
+  tls: true
+  servername: prem.pythoncdn.com
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[TW] 12-nostalume | VLESS · clashstair · a6df66'
+  type: vless
+  server: prem-n1.go-cdn.dev
+  port: 34038
+  uuid: e236e279-7c1b-4a20-9ad6-da0e067d0122
+  udp: true
+  flow: xtls-rprx-vision-udp443
+  tls: true
+  servername: prem.pythoncdn.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[TW] 12-nostalume | VLESS · clashstair · b96cc6'
+  type: vless
+  server: prem-n1.go-cdn.dev
+  port: 34038
+  uuid: e236e279-7c1b-4a20-9ad6-da0e067d0616
+  tls: true
+  servername: prem.pythoncdn.com
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[TW] 12-nostalume | VLESS · clashstair · be2f12'
+  type: vless
+  server: prem-n1.go-cdn.dev
+  port: 34038
+  uuid: e236e279-7c1b-4a20-9ad6-da0e067d0082
+  tls: true
+  servername: prem.pythoncdn.com
+  flow: xtls-rprx-vision-udp443
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[TW] 12-nostalume | VLESS · datiya · 34a790'
+  type: vless
+  server: prem-n1.go-cdn.dev
+  port: 34038
+  uuid: e236e279-7c1b-4a20-9ad6-da0e067d0556
   tls: true
   tfo: false
   flow: xtls-rprx-vision
   skip-cert-verify: true
-  reality-opts:
-    public-key: k-AA9X2MUfS1okFJce-5Cxv8FR3Jg0WwCpM8rs8Ul1M
-    short-id: 664f6c2dcbea3b3d
-  servername: www.apple.com
+  servername: prem.pythoncdn.com
   client-fingerprint: chrome
   network: tcp
   udp: true
   cipher: auto
-- name: '[TW] 16-ermaozi | TW_1 · 46f8ad'
-  password: exaxgqkKkd0TAMrCxeonWg==
+- name: '[TW] 14-peasoft | 台湾2 · 2f0705'
+  network: ws
+  password: 9efd3f19-c7cb-4fa9-8d66-0598043597dc
+  port: 443
+  server: zhilegelian444.bpca2026.top
+  skip-cert-verify: true
+  sni: zhilegelian444.bpca2026.top
+  type: trojan
+  udp: true
+  ws-opts:
+    headers:
+      Host: zhilegelian444.bpca2026.top
+    path: /images
+- name: '[TW] 14-peasoft | 台湾2 · f250f1'
+  network: ws
+  password: 9efd3f19-c7cb-4fa9-8d66-0598043597dc
+  port: 443
+  server: zhilegelian444.bpca2026.top
+  skip-cert-verify: true
+  sni: zhilegelian444.bpca2026.top
+  type: trojan
+  ws-opts:
+    headers:
+      Host: zhilegelian444.bpca2026.top
+    path: '%2Fimages'
+- name: '[TW] 15-ripaojiedian | 台湾 · 18de7d'
+  server: prem-n1.go-cdn.dev
+  port: 34038
+  type: vless
+  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0556
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  servername: prem.pythoncdn.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  cipher: auto
+- name: '[TW] 15-ripaojiedian | 台湾2 · 2f0705'
+  server: zhilegelian444.bpca2026.top
+  port: 443
+  type: trojan
+  password: 9efd3f19-c7cb-4fa9-8d66-0598043597dc
+  sni: zhilegelian444.bpca2026.top
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /images
+    headers:
+      Host: zhilegelian444.bpca2026.top
+  udp: true
+- name: '[TW] 16-ermaozi | 台湾2 · 2f0705'
+  network: ws
+  password: 9efd3f19-c7cb-4fa9-8d66-0598043597dc
+  port: 443
+  server: zhilegelian444.bpca2026.top
+  skip-cert-verify: true
+  sni: zhilegelian444.bpca2026.top
+  type: trojan
+  udp: true
+  ws-opts:
+    headers:
+      Host: zhilegelian444.bpca2026.top
+    path: /images
+- name: '[TW] 16-ermaozi | 台湾2 · f250f1'
+  network: ws
+  password: 9efd3f19-c7cb-4fa9-8d66-0598043597dc
+  port: 443
+  server: zhilegelian444.bpca2026.top
+  skip-cert-verify: true
+  sni: zhilegelian444.bpca2026.top
+  type: trojan
+  ws-opts:
+    headers:
+      Host: zhilegelian444.bpca2026.top
+    path: '%2Fimages'
+- password: exaxgqkKkd0TAMrCxeonWg==
   port: 1443
   server: twmoon1-cdn-route.couldflare-cdn.com
   tls: true
   type: http
   username: mrwdfNTD8M79LCukCieldrqZWqs=
+  name: '[TW] 17-anaer | TW_1 · 46f8ad'
+- cipher: 2022-blake3-aes-256-gcm
+  password: ppVexAOsbUYHV3830aqetPR8GPsdT8rXr7bnOiWcwrs=
+  port: 443
+  server: 69.8.139.155
+  type: ss
+  udp: true
+  name: '[TW] 17-anaer | 台湾 | TWN 2 · fe7778'
+- password: 05e07026-0e23-408e-bb70-aad38c6a7a66
+  port: 51341
+  server: tw.huidu51.com
+  skip-cert-verify: true
+  sni: huiduzl892.com
+  type: anytls
+  udp: true
+  name: '[TW] 17-anaer | 台湾 | TWN · a790dd'
 - client-fingerprint: chrome
-  password: 0324fbc29561
-  port: 443
-  server: mfjh645drfj1dr6j5.df6h451rh.xin
-  skip-cert-verify: true
-  sni: px.ads.linkedin.com
-  type: anytls
-  udp: true
-  name: '[TW] 17-anaer | 台湾 · 0c29e1'
-- password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  port: 443
-  server: zhilegelian444.bpca2026.top
-  skip-cert-verify: true
-  sni: zhilegelian444.bpca2026.top
-  type: trojan
-  udp: true
-  name: '[TW] 17-anaer | 台湾1 · 4e6328'
-- client-fingerprint: chrome
-  password: 0324fbc29561
-  port: 443
-  server: a54ge.df6h451rh.xin
-  skip-cert-verify: true
-  sni: docs.microsoft.com
-  type: anytls
-  udp: true
-  name: '[TW] 17-anaer | 台湾2 · 8ad925'
-- password: 2902c46c8493
-  port: 443
-  server: er8u54dh.df6h451rh.xin
-  skip-cert-verify: true
-  sni: px.ads.linkedin.com
-  type: anytls
-  udp: true
-  name: '[TW] 17-anaer | 台湾3 · 2c9b02'
-- network: tcp
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  port: 443
-  server: zhilegelian444.bpca2026.top
-  skip-cert-verify: true
-  sni: zhilegelian444.bpca2026.top
-  type: trojan
-  udp: true
-  name: '[TW] 17-anaer | 台灣 001 · 82112e'
-- encryption: none
-  headerType: none
+  flow: xtls-rprx-vision
   network: tcp
-  port: 10000
-  security: none
-  server: 211.76.176.127
-  type: vless
-  uuid: d26598cf-2cdf-4219-80d0-94646dff160d
-  name: '[TW] 17-anaer | 台灣 008 · ea7ecc'
-  cipher: auto
-- encryption: none
-  network: tcp
-  packet-encoding: xudp
-  port: 10000
-  server: 61.221.84.89
-  skip-cert-verify: false
-  tls: false
-  type: vless
-  udp: true
-  uuid: d26598cf-2cdf-4219-80d0-94646dff160d
-  name: '[TW] 17-anaer | 台灣 009 · f37588'
-  cipher: auto
-- encryption: none
-  headerType: none
-  network: tcp
-  port: 10000
-  security: none
-  server: 61.221.84.90
-  type: vless
-  uuid: d26598cf-2cdf-4219-80d0-94646dff160d
-  name: '[TW] 17-anaer | 台灣 010 · 1fcfcd'
-  cipher: auto
-- alterId: '64'
-  cipher: auto
-  network: ws
-  port: 443
-  server: 211.22.180.68
+  port: 34038
+  server: prem-n1.go-cdn.dev
+  servername: prem.pythoncdn.com
   skip-cert-verify: true
+  tfo: false
   tls: true
-  type: vmess
-  uuid: 418048af-a293-4b99-9b0c-98ca3580dd24
+  type: vless
+  udp: true
+  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0556
+  name: '[TW] 17-anaer | 台湾 · 18de7d'
+  cipher: auto
+- network: ws
+  password: 9efd3f19-c7cb-4fa9-8d66-0598043597dc
+  port: 443
+  server: zhilegelian444.bpca2026.top
+  skip-cert-verify: true
+  sni: zhilegelian444.bpca2026.top
+  type: trojan
+  udp: true
   ws-opts:
     headers:
-      Host: www.82131333.xyz
-    path: /path/191019072927
-  name: '[TW] 17-anaer | 台灣 018 · 02b551'
+      Host: zhilegelian444.bpca2026.top
+    path: /images
+  name: '[TW] 17-anaer | 台湾2 · 2f0705'
+- network: ws
+  password: 9efd3f19-c7cb-4fa9-8d66-0598043597dc
+  port: 443
+  server: zhilegelian444.bpca2026.top
+  skip-cert-verify: true
+  sni: zhilegelian444.bpca2026.top
+  type: trojan
+  ws-opts:
+    headers:
+      Host: zhilegelian444.bpca2026.top
+    path: '%2Fimages'
+  name: '[TW] 17-anaer | 台湾2 · f250f1'
+- alterId: '0'
+  cipher: auto
+  network: tcp
+  port: 10001
+  server: 45.121.48.196
+  skip-cert-verify: true
+  type: vmess
+  uuid: 0ed35629-919a-4891-ba0f-13cd198f863b
+  name: '[TW] 17-anaer | 台灣 005 · 6164e5'
+- alterId: '0'
+  cipher: auto
+  network: tcp
+  port: 10001
+  server: 45.121.48.172
+  skip-cert-verify: true
+  type: vmess
+  uuid: dba51a2e-a788-43b7-9ac4-9f7cc1255f15
+  name: '[TW] 17-anaer | 台灣 006 · 3b53c0'
 - alterId: '0'
   cipher: auto
   network: http
@@ -167,7 +386,7 @@ proxies:
   skip-cert-verify: true
   type: vmess
   uuid: f6406b6d-5487-46da-f793-46611269a306
-  name: '[TW] 17-anaer | 台灣 020 · 92cf21'
+  name: '[TW] 17-anaer | 台灣 007 · 92cf21'
 - alterId: '0'
   cipher: auto
   network: ws
@@ -181,7 +400,7 @@ proxies:
     headers:
       Host: woideneu7.jsworld.eu.org
     path: /nishikata
-  name: '[TW] 17-anaer | 台灣 046 · 4fddd3'
+  name: '[TW] 17-anaer | 台灣 010 · 4fddd3'
 - alterId: '0'
   cipher: auto
   network: ws
@@ -194,7 +413,7 @@ proxies:
     headers:
       Host: v2ray2.udpgw.com
     path: /howdy
-  name: '[TW] 17-anaer | 台灣 047 · 66bdf3'
+  name: '[TW] 17-anaer | 台灣 011 · 66bdf3'
 - alterId: '64'
   cipher: auto
   network: ws
@@ -207,7 +426,7 @@ proxies:
     headers:
       Host: www.88612860.xyz
     path: /path/243535322906
-  name: '[TW] 17-anaer | 台灣 048 · 2a7371'
+  name: '[TW] 17-anaer | 台灣 012 · 2a7371'
 - alterId: '0'
   cipher: auto
   network: ws
@@ -220,25 +439,7 @@ proxies:
     headers:
       Host: tw4.594888.xyz
     path: /v2ray
-  name: '[TW] 17-anaer | 台灣 049 · fb5d15'
-- alterId: '0'
-  cipher: auto
-  network: tcp
-  port: 10001
-  server: 45.121.48.196
-  skip-cert-verify: true
-  type: vmess
-  uuid: 0ed35629-919a-4891-ba0f-13cd198f863b
-  name: '[TW] 17-anaer | 台灣 083 · 6164e5'
-- alterId: '0'
-  cipher: auto
-  network: tcp
-  port: 10001
-  server: 45.121.48.172
-  skip-cert-verify: true
-  type: vmess
-  uuid: dba51a2e-a788-43b7-9ac4-9f7cc1255f15
-  name: '[TW] 17-anaer | 台灣 084 · 3b53c0'
+  name: '[TW] 17-anaer | 台灣 013 · fb5d15'
 - name: '[TW] 21-auuuu4 | e2-TW · 78bed9'
   type: http
   server: global.rotgb.trustsource.live
@@ -255,74 +456,106 @@ proxies:
   tls: true
   type: http
   username: mrwdfNTD8M79LCukCieldrqZWqs=
-- name: '[TW] 30-yy1588133 | TW-136.176.200.18-3775 · 2550cb'
+- name: '[TW] 30-yy1588133 | TW-136.176.200.18-5471 · 2550cb'
   server: 136.176.200.18
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[TW] 30-yy1588133 | 台湾 | TWN · f95f10'
-  password: d83c2351-621c-461c-bf2b-d18c15e8f0c5
-  port: 36779
-  server: 177.2.20.151
-  skip-cert-verify: true
-  sni: www.lamer.com
-  type: anytls
-  udp: true
-- client-fingerprint: chrome
-  name: '[TW] 30-yy1588133 | 台湾 · 0c29e1'
-  password: 0324fbc29561
+- name: '[TW] 30-yy1588133 | 台湾 | TWN 2 · fe7778'
+  server: 69.8.139.155
   port: 443
-  server: mfjh645drfj1dr6j5.df6h451rh.xin
+  type: ss
+  cipher: 2022-blake3-aes-256-gcm
+  password: ppVexAOsbUYHV3830aqetPR8GPsdT8rXr7bnOiWcwrs=
+  udp: true
+- name: '[TW] 30-yy1588133 | 台湾 | TWN · a790dd'
+  password: 05e07026-0e23-408e-bb70-aad38c6a7a66
+  port: 51341
+  server: tw.huidu51.com
   skip-cert-verify: true
-  sni: px.ads.linkedin.com
+  sni: huiduzl892.com
   type: anytls
   udp: true
-- name: '[TW] 30-yy1588133 | 台湾1 · 82112e'
-  network: tcp
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+- name: '[TW] 30-yy1588133 | 台湾2 · 2f0705'
+  network: ws
+  password: 9efd3f19-c7cb-4fa9-8d66-0598043597dc
   port: 443
   server: zhilegelian444.bpca2026.top
   skip-cert-verify: true
   sni: zhilegelian444.bpca2026.top
   type: trojan
   udp: true
-- client-fingerprint: chrome
-  name: '[TW] 30-yy1588133 | 台湾2 · 8ad925'
-  password: 0324fbc29561
-  port: 443
-  server: a54ge.df6h451rh.xin
-  skip-cert-verify: true
-  sni: docs.microsoft.com
-  type: anytls
+  ws-opts:
+    headers:
+      Host: zhilegelian444.bpca2026.top
+    path: /images
+- name: '[TW] 31-ghafas | 10 · 27bd7c'
+  type: ss
+  server: r3mrcg001287h3p.cybervena.com
+  port: 50099
+  cipher: chacha20-ietf-poly1305
+  password: b1ae0fce-9340-4f2e-882d-fdb2218e2e2b
   udp: true
-- name: '[TW] 30-yy1588133 | 台湾3 · 2c9b02'
-  password: 2902c46c8493
-  port: 443
-  server: er8u54dh.df6h451rh.xin
-  skip-cert-verify: true
-  sni: px.ads.linkedin.com
-  type: anytls
+- name: '[TW] 31-ghafas | 11 · 98aade'
+  type: ss
+  server: r3mrcg001286ek2.cybervena.com
+  port: 50099
+  cipher: chacha20-ietf-poly1305
+  password: 7e731ec3-f8e1-43f6-92cf-3978d14705c4
   udp: true
-- name: '[TW] 31-ghafas | 1101 · e8d6a7'
-  type: hysteria2
-  server: vpn-tw-002.fastervpn.world
-  port: 443
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: vpn-tw-002.fastervpn.world%5cu0026insecure%3d1%5cu0026allowinsecure%3d1
-- name: '[TW] 31-ghafas | 1133 · 034eeb'
+- name: '[TW] 31-ghafas | 12 · 034eeb'
   type: hysteria2
   server: 103.115.109.49
   port: 443
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
   skip-cert-verify: true
-- name: '[TW] 31-ghafas | 1302 · 598946'
+- name: '[TW] 31-ghafas | 13 · e8d6a7'
   type: hysteria2
-  server: 103.246.219.152
+  server: vpn-tw-002.fastervpn.world
   port: 443
-  password: YlijfGmWucFyK7CWFSvhzNw9
-  sni: sky1.tw.fastline0927.com
-- name: '[TW] 31-ghafas | 430 · f8ad0b'
+  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+  sni: vpn-tw-002.fastervpn.world%5cu0026insecure%3d1%5cu0026allowinsecure%3d1
+- name: '[TW] 31-ghafas | 台灣 · 11976c'
+  type: ss
+  server: R3MRCG00129437X.cybervena.com
+  port: 50099
+  cipher: chacha20-ietf-poly1305
+  password: b1ae0fce-9340-4f2e-882d-fdb2218e2e2b
+  udp: true
+- name: '[TW] 31-ghafas | 台灣 · 2a0b4b'
+  type: vless
+  server: prem-n1.go-cdn.dev
+  port: 34038
+  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0282
+  network: tcp
+  tls: true
+  servername: prem.pythoncdn.com
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  cipher: auto
+- name: '[TW] 31-ghafas | 台灣 · 2a225f'
+  type: trojan
+  server: iikk.j7qe.47mb.a.rros.cc
+  port: 9444
+  password: V9uirQlKS-ZRd4jw9MbQI9HsMQbyeMo4VHWtfXIj6sk
+  sni: iikk.j7qe.47mb.a.rros.cc
+  udp: true
+- name: '[TW] 31-ghafas | 台灣 · 7f44ad'
+  type: ss
+  server: r3mrcg00129437x.cybervena.com
+  port: 50099
+  cipher: chacha20-ietf-poly1305
+  password: 7e731ec3-f8e1-43f6-92cf-3978d14705c4
+  udp: true
+- name: '[TW] 31-ghafas | 台灣 · e1b609'
+  type: trojan
+  server: zhilegelian444.bpca2026.top
+  port: 443
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  sni: zhilegelian444.bpca2026.top
+  udp: true
+- name: '[TW] 31-ghafas | 台灣 · f8ad0b'
   type: vmess
   server: 165.154.195.38
   port: 35034
@@ -330,48 +563,6 @@ proxies:
   alterId: '0'
   cipher: auto
   tls: false
-- name: '[TW] 31-ghafas | 547 · 2a225f'
-  type: trojan
-  server: iikk.j7qe.47mb.a.rros.cc
-  port: 9444
-  password: V9uirQlKS-ZRd4jw9MbQI9HsMQbyeMo4VHWtfXIj6sk
-  sni: iikk.j7qe.47mb.a.rros.cc
-  udp: true
-- name: '[TW] 31-ghafas | 695 · e1b609'
-  type: trojan
-  server: zhilegelian444.bpca2026.top
-  port: 443
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  sni: zhilegelian444.bpca2026.top
-  udp: true
-- name: '[TW] 31-ghafas | 894 · 11976c'
-  type: ss
-  server: R3MRCG00129437X.cybervena.com
-  port: 50099
-  cipher: chacha20-ietf-poly1305
-  password: b1ae0fce-9340-4f2e-882d-fdb2218e2e2b
-  udp: true
-- name: '[TW] 31-ghafas | 924 · 7f44ad'
-  type: ss
-  server: r3mrcg00129437x.cybervena.com
-  port: 50099
-  cipher: chacha20-ietf-poly1305
-  password: 7e731ec3-f8e1-43f6-92cf-3978d14705c4
-  udp: true
-- name: '[TW] 31-ghafas | 950 · 27bd7c'
-  type: ss
-  server: r3mrcg001287h3p.cybervena.com
-  port: 50099
-  cipher: chacha20-ietf-poly1305
-  password: b1ae0fce-9340-4f2e-882d-fdb2218e2e2b
-  udp: true
-- name: '[TW] 31-ghafas | 990 · 98aade'
-  type: ss
-  server: r3mrcg001286ek2.cybervena.com
-  port: 50099
-  cipher: chacha20-ietf-poly1305
-  password: 7e731ec3-f8e1-43f6-92cf-3978d14705c4
-  udp: true
 - name: '[TW] 32-0xradikal | TW | 6台灣85C · 7d5662'
   server: 136.176.200.8
   port: 1270
@@ -390,6 +581,15 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- password: exaxgqkKkd0TAMrCxeonWg==
+  port: 1443
+  server: twmoon1-cdn-route.couldflare-cdn.com
+  skip-cert-verify: false
+  sni: twmoon1-cdn-route.couldflare-cdn.com
+  tls: true
+  type: http
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+  name: '[TW] 37-xifan001 | TW 个人 P8 | TW_3/ · b0f386'
 - type: anytls
   name: '[TW] 37-xifan001 | TW 个人 P8 | _TW_台湾_IPV4 · 7f5d17'
   server: mfjh645drfj1dr6j5.df6h451rh.xin

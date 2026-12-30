@@ -1,43 +1,76 @@
 proxies:
-- name: '[RU] 39-lanzm | 俄罗斯 | 9E787B · 7970ff'
+- name: '[RU] 32-0xradikal | RU | 6B5俄罗斯7 · 15f3cb'
+  server: 193.233.89.39
+  port: 443
+  type: vless
+  uuid: 31cd4fca-b4bd-4434-871d-7832dc7f5482
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: biliberda.spectrus.space
+  reality-opts:
+    public-key: mb0tqhaP_7faGs4-HuGve9OSN8GJoMyeIIKKo2VNAWg
+    short-id: 0b51ddf12911312d
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[RU] 39-lanzm | 俄罗斯 | D01626 · eb9b89'
+  server: cdn.playremote.stream
+  port: 443
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
+  tls: true
+  udp: true
+  sni: cdn.playremote.stream
+  servername: cdn.playremote.stream
+  client-fingerprint: chrome
+  network: ws
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /session-ws
+    headers:
+      Host: cdn.playremote.stream
+  cipher: auto
+- name: '[RU] 18-jiedianshouce | node-157 · 6956f5'
+  server: 95.129.236.176
+  port: 443
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
+  udp: true
+  tls: true
+  servername: cdn.playremote.stream
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /session-ws
+    headers:
+      Host: cdn.playremote.stream
+  cipher: auto
+- name: '[RU] 19-hulibuld | RU | vless · 6bf227'
+  server: 95.129.236.176
+  port: 443
+  udp: true
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
+  tls: true
+  servername: cdn.playremote.stream
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /session-ws
+    headers:
+      Host: cdn.playremote.stream
+  cipher: auto
+- name: '[RU] 32-0xradikal | 俄罗斯 | 9E787B · 655fbd'
   server: 91.215.42.128
   port: 443
   type: vless
   uuid: 00000000-0000-0001-0000-000000000000
-  tls: true
-  udp: true
-  sni: cdn.dobrotogether.fun
-  servername: cdn.dobrotogether.fun
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  alpn:
-  - http/1.1
-  ws-opts:
-    path: /session-ws
-    headers:
-      Host: cdn.dobrotogether.fun
-  cipher: auto
-- name: '[RU] 32-0xradikal | 俄罗斯 | D01626 · ab6a60'
-  server: cdn.playremote.stream
-  port: 443
-  type: vless
-  uuid: 00000000-0000-0001-0000-000000000000
-  udp: true
-  tls: true
-  servername: cdn.playremote.stream
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /session-ws
-    headers:
-      Host: cdn.playremote.stream
-  cipher: auto
-- name: '[RU] 32-0xradikal | 俄罗斯 | 8028FB · 56b96d'
-  server: cdn.dobrotogether.fun
-  port: 443
-  type: vless
-  uuid: 00000000-0000-0001-0000-000000000000
   udp: true
   tls: true
   servername: cdn.dobrotogether.fun
@@ -48,88 +81,81 @@ proxies:
     headers:
       Host: cdn.dobrotogether.fun
   cipher: auto
-- alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  name: '[RU] 07-passionsu-su | U ukn[ ] · 1b9ecd'
-  network: ws
-  port: 443
-  server: cdn.playremote.stream
-  servername: cdn.playremote.stream
-  tls: true
+- name: '[RU] 04-haiwanai | 俄罗斯 01 · fdce6c'
   type: vless
-  uuid: 00000000-0000-0001-0000-000000000000
-  ws-opts:
-    headers:
-      Host: cdn.playremote.stream
-    path: /session-ws
-  cipher: auto
-- name: '[RU] 07-passionsu-su | [ermaozi] 俄罗斯 | RUS · 588906'
-  server: sowt-analitics.me
-  port: 443
-  type: vless
-  uuid: 3825dcb0-bc7e-4c8a-832e-b6d74c98e219
-  tls: true
-  alpn:
-  - http/1.1
-  servername: sowt-analitics.me
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /gateway/v1/ws/4988a090b20f2c75aede7e1984d20ad9
-    headers:
-      Host: sowt-analitics.me
-  udp: true
-  cipher: auto
-- name: '[RU] 10-komeiji6 | 俄罗斯 | 非代理·广播 | 01 · 24d297'
-  type: vless
-  server: dl-39.antiviruses.cc
-  port: 443
-  uuid: 187a5654-dea9-4637-b072-eb0580387ea6
+  server: prem-n1.go-cdn.dev
+  port: 34038
+  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0223
   udp: true
   tls: true
-  servername: dl-39.antiviruses.cc
-  client-fingerprint: firefox
+  servername: prem.pythoncdn.com
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  cipher: auto
+- name: '[RU] 10-komeiji6 | 俄罗斯 | 代理·广播 | 01 · dd8ea4'
+  type: vless
+  server: anycast-download.msemse.ru
+  port: 9443
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  udp: true
+  tls: true
+  servername: anycast-download.msemse.ru
+  client-fingerprint: edge
   flow: xtls-rprx-vision
   reality-opts:
-    public-key: 5ACmogKrN-Hr55Eie3O9Rq9zd7kyYXinzNO5pgZpUgo
-    short-id: dacec8b2f96e897e
+    public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
+    short-id: 089727d3
   cipher: auto
-- name: '[RU] 10-komeiji6 | 俄罗斯 | 非代理·广播 | 01 · 6f0835'
-  type: vless
-  server: 95.129.236.3
+- name: '[RU] 13-snakem982 | 俄罗斯 | RUS · 1b9ecd'
+  server: cdn.playremote.stream
   port: 443
-  uuid: 3825dcb0-bc7e-4c8a-832e-b6d74c98e219
-  udp: true
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
   tls: true
-  servername: eleven.local.whatsyourna.me
-  client-fingerprint: chrome
   alpn:
   - http/1.1
+  packet-encoding: xudp
+  servername: cdn.playremote.stream
+  client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /gateway/v1/ws/0b9a45f442be0384dc7d896585f0f588
+    path: /session-ws
     headers:
-      Host: eleven.local.whatsyourna.me
+      Host: cdn.playremote.stream
+  udp: true
   cipher: auto
-- name: '[RU] 14-peasoft | Telegram = · 9fb998'
-  obfs: salamander
-  obfs-password: 9bb2b3afa0f45b0a269b715272dfddf83fada486866b1d2f
-  password: '1798670539'
-  port: 443
-  server: 84.38.185.57
-  sni: nl3.lumacache.com
-  tls: false
-  type: hysteria2
-- alterId: '0'
-  cipher: auto
-  name: '[RU] 16-ermaozi | 俄罗斯 | RUS #1 · cac894'
-  network: tcp
-  port: 1270
-  server: 136.176.124.8
+- name: '[RU] 15-ripaojiedian | 俄罗斯 · 6c39bd'
+  server: prem-n1.go-cdn.dev
+  port: 34038
+  type: vless
+  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0223
   tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  servername: prem.pythoncdn.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  cipher: auto
+- name: '[RU] 16-ermaozi | 俄罗斯 | RUS · 1b9ecd'
+  server: cdn.playremote.stream
+  port: 443
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
+  tls: true
+  alpn:
+  - http/1.1
+  packet-encoding: xudp
+  servername: cdn.playremote.stream
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /session-ws
+    headers:
+      Host: cdn.playremote.stream
+  udp: true
+  cipher: auto
 - network: xhttp
   port: 8080
   server: 185.66.68.201
@@ -141,144 +167,22 @@ proxies:
   uuid: 669b15b9-a618-47a6-ab0b-6210767ba6fd
   name: '[RU] 17-anaer | 俄罗斯 001 · 913a93'
   cipher: auto
-- client-fingerprint: firefox
-  network: xhttp
+- network: ws
   port: 443
-  server: 185.138.90.170
-  servername: pl1.efv.me
+  server: hub.victoriamet.net
+  servername: hub.victoriamet.net
+  skip-cert-verify: false
+  tfo: false
   tls: true
   type: vless
   udp: true
-  uuid: 2a30e0a3-ec32-4524-b928-5a0d44da3b1e
-  xhttp-opts:
-    host: pl1.efv.me
-    mode: stream-one
-    path: /api/v2/upload/498aee2dc35eba90cf437ae8
-  name: '[RU] 17-anaer | 俄罗斯 001 · e859a9'
-  cipher: auto
-- alterId: '0'
-  cipher: auto
-  network: ws
-  port: 33026
-  server: socks5tobefree.ydns.eu
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 06053cbe-a299-4934-bca6-0707e1416dc7
+  uuid: 3825dcb0-bc7e-4c8a-832e-b6d74c98e219
   ws-opts:
     headers:
-      Host: socks5tobefree.ydns.eu
-    path: /dangerzone
-  name: '[RU] 17-anaer | 俄罗斯 002 · c20f5d'
-- client-fingerprint: edge
-  encryption: none
-  flow: xtls-rprx-vision
-  network: tcp
-  packet-encoding: xudp
-  port: 22231
-  server: 85.234.114.53
-  servername: r1.mizulina.top
-  skip-cert-verify: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: afcac633-0e1a-46c3-bef2-cc01cc0097c8
-  xudp: true
-  name: '[RU] 17-anaer | 俄罗斯 003 · c865bc'
+      Host: hub.victoriamet.net
+    path: /gateway/v1/ws/0b9a45f442be0384dc7d896585f0f588fp=chrome
+  name: '[RU] 17-anaer | 俄罗斯 001 · f235c1'
   cipher: auto
-- client-fingerprint: edge
-  encryption: none
-  flow: xtls-rprx-vision
-  network: tcp
-  packet-encoding: xudp
-  port: 443
-  server: 85.234.114.53
-  servername: r1.mizulina.top
-  skip-cert-verify: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: afcac633-0e1a-46c3-bef2-cc01cc0097c8
-  xudp: true
-  name: '[RU] 17-anaer | 俄罗斯 004 · 3aebc8'
-  cipher: auto
-- alterId: '0'
-  cipher: auto
-  client-fingerprint: chrome
-  network: tcp
-  port: 22324
-  server: 5.188.190.252
-  tls: false
-  type: vmess
-  uuid: 04621bae-ab36-11ec-b909-0242ac120002
-  name: '[RU] 17-anaer | 俄罗斯 005 · 08e0b4'
-- encryption: none
-  network: tcp
-  packet-encoding: xudp
-  port: 8888
-  server: 45.13.119.219
-  skip-cert-verify: false
-  type: vless
-  udp: true
-  uuid: eb77be10-9d9e-527b-a78d-8caaf58992d6
-  name: '[RU] 17-anaer | 俄罗斯 006 · 93e0c8'
-  cipher: auto
-- encryption: none
-  network: ws
-  packet-encoding: xudp
-  port: 443
-  server: 193.233.199.59
-  servername: wstg.datasynctrue.online
-  skip-cert-verify: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: ff0b6ba8-bed0-4c4d-bbc9-23af47582615
-  ws-opts:
-    headers:
-      Host: wstg.datasynctrue.online
-    path: /api/connect
-  name: '[RU] 17-anaer | 俄罗斯 007 · 9cf5d9'
-  cipher: auto
-- alterId: '0'
-  cipher: auto
-  network: ws
-  port: 2053
-  server: ssl.zorfel.ir
-  skip-cert-verify: true
-  type: vmess
-  uuid: 2dcd1d10-30f0-48a0-b618-534ccfb7d3ed
-  ws-opts:
-    headers:
-      Host: ssh.com
-    path: /ssh
-  name: '[RU] 17-anaer | 俄罗斯 008 · 1cde7a'
-- encryption: none
-  network: tcp
-  packet-encoding: xudp
-  port: 898
-  server: 45.144.221.20
-  skip-cert-verify: false
-  tls: false
-  type: vless
-  udp: true
-  uuid: e60bef09-24fe-4463-8e71-38fc669f57ed
-  name: '[RU] 17-anaer | 俄罗斯 009 · 0ece10'
-  cipher: auto
-- alterId: '64'
-  cipher: auto
-  network: ws
-  port: 30002
-  server: 185.173.94.1
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 418048af-a293-4b99-9b0c-98ca3580dd24
-  ws-opts:
-    headers:
-      Host: www.17336793.xyz
-    path: /path/191019072927
-  name: '[RU] 17-anaer | 俄罗斯 009 · ad96fe'
 - alterId: '0'
   cipher: auto
   network: ws
@@ -291,16 +195,7 @@ proxies:
     headers:
       Host: 195.54.174.18
     path: /
-  name: '[RU] 17-anaer | 俄罗斯 010 · 377919'
-- alterId: '0'
-  cipher: auto
-  network: http
-  port: 26743
-  server: 194.87.248.27
-  skip-cert-verify: true
-  type: vmess
-  uuid: 59952a8e-b712-4190-d85e-f9aadd65faa0
-  name: '[RU] 17-anaer | 俄罗斯 011 · 9939c9'
+  name: '[RU] 17-anaer | 俄罗斯 002 · 377919'
 - alterId: '64'
   cipher: auto
   network: http
@@ -309,32 +204,17 @@ proxies:
   skip-cert-verify: true
   type: vmess
   uuid: 86b4e35c-1061-47b3-8c6c-811d1853a477
-  name: '[RU] 17-anaer | 俄罗斯 012 · 79c2f6'
-- network: ws
-  port: 443
-  server: cdn.playremote.stream
-  servername: cdn.playremote.stream
-  skip-cert-verify: false
-  tfo: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: 00000000-0000-0001-0000-000000000000
-  ws-opts:
-    headers:
-      Host: cdn.playremote.stream
-    path: /session-wsfp=chrome
-  name: '[RU] 17-anaer | 俄罗斯 013 · ec1a94'
-  cipher: auto
+  name: '[RU] 17-anaer | 俄罗斯 003 · 79c2f6'
 - alterId: '0'
   cipher: auto
   network: tcp
-  port: 22324
-  server: 89.223.95.77
+  port: 1270
+  server: 185.164.175.89
   skip-cert-verify: true
+  tls: true
   type: vmess
-  uuid: 04621bae-ab36-11ec-b909-0242ac120002
-  name: '[RU] 17-anaer | 俄罗斯 017 · ce5f6b'
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  name: '[RU] 17-anaer | 俄罗斯 004 · 476844'
 - alterId: '0'
   cipher: auto
   network: tcp
@@ -344,7 +224,48 @@ proxies:
   tls: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  name: '[RU] 17-anaer | 俄罗斯 018 · 50f7f8'
+  name: '[RU] 17-anaer | 俄罗斯 006 · 50f7f8'
+- alterId: '0'
+  cipher: auto
+  network: tcp
+  port: 11371
+  server: 185.164.175.78
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  name: '[RU] 17-anaer | 俄罗斯 007 · 97a5c9'
+- alterId: '0'
+  cipher: auto
+  network: tcp
+  port: 22324
+  server: 5.188.190.252
+  skip-cert-verify: true
+  type: vmess
+  uuid: 04621bae-ab36-11ec-b909-0242ac120002
+  name: '[RU] 17-anaer | 俄罗斯 008 · cdddbc'
+- alterId: '0'
+  cipher: auto
+  network: tcp
+  port: 22324
+  server: 89.223.95.77
+  skip-cert-verify: true
+  type: vmess
+  uuid: 04621bae-ab36-11ec-b909-0242ac120002
+  name: '[RU] 17-anaer | 俄罗斯 009 · ce5f6b'
+- client-fingerprint: chrome
+  network: tcp
+  port: 443
+  server: 81.163.22.114
+  servername: oecxdhvdfbmwptoldi.fcloudservices.lat
+  skip-cert-verify: false
+  tfo: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: 00000000-0000-0001-0000-000000000000
+  name: '[RU] 17-anaer | 俄罗斯 010 · 01dd9a'
+  cipher: auto
 - client-fingerprint: chrome
   network: ws
   port: 443
@@ -360,7 +281,7 @@ proxies:
     headers:
       Host: cdn.dobrotogether.fun
     path: /session-ws
-  name: '[RU] 17-anaer | 俄罗斯 020 · fc800c'
+  name: '[RU] 17-anaer | 俄罗斯 011 · fc800c'
   cipher: auto
 - client-fingerprint: chrome
   network: xhttp
@@ -373,7 +294,7 @@ proxies:
   type: vless
   udp: true
   uuid: 2a30e0a3-ec32-4524-b928-5a0d44da3b1e
-  name: '[RU] 17-anaer | 俄罗斯 021 · 556445'
+  name: '[RU] 17-anaer | 俄罗斯 012 · 556445'
   cipher: auto
 - network: tcp
   port: 13423
@@ -384,7 +305,7 @@ proxies:
   type: vless
   udp: true
   uuid: 4a6013ef-36ed-4db7-9fde-f9a4f3171acf
-  name: '[RU] 17-anaer | 俄罗斯 022 · 46a052'
+  name: '[RU] 17-anaer | 俄罗斯 013 · 46a052'
   cipher: auto
 - network: ws
   port: 443
@@ -400,7 +321,7 @@ proxies:
     headers:
       Host: bbz1x6eau6gs.88bahpu62r.workers.dev
     path: /stream/PANEL_ZEUS/5a447647929f
-  name: '[RU] 17-anaer | 俄罗斯 023 · 2baa67'
+  name: '[RU] 17-anaer | 俄罗斯 014 · 2baa67'
   cipher: auto
 - client-fingerprint: chrome
   network: grpc
@@ -413,7 +334,7 @@ proxies:
   type: vless
   udp: true
   uuid: 5b1501f6-e7a5-4a36-b9bc-ee7c883d5c84
-  name: '[RU] 17-anaer | 俄罗斯 024 · ca0970'
+  name: '[RU] 17-anaer | 俄罗斯 015 · ca0970'
   cipher: auto
 - client-fingerprint: chrome
   network: grpc
@@ -426,7 +347,23 @@ proxies:
   type: vless
   udp: true
   uuid: 6b6611f8-dab3-4c06-957e-3a40527ae3e3
-  name: '[RU] 17-anaer | 俄罗斯 025 · 61225a'
+  name: '[RU] 17-anaer | 俄罗斯 016 · 61225a'
+  cipher: auto
+- network: ws
+  port: 2200
+  server: 194.26.229.207
+  servername: rzd.ru
+  skip-cert-verify: false
+  tfo: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: 026ecbd6-2838-40f6-b530-d2c303c4f629
+  ws-opts:
+    headers:
+      Host: rzd.ru
+    path: /v1
+  name: '[RU] 17-anaer | 俄罗斯 017 · 6ac8f0'
   cipher: auto
 - network: tcp
   port: 37291
@@ -437,7 +374,7 @@ proxies:
   type: vless
   udp: true
   uuid: 6ba9547a-855b-4f37-932a-91b965ddb224
-  name: '[RU] 17-anaer | 俄罗斯 026 · eb8236'
+  name: '[RU] 17-anaer | 俄罗斯 017 · eb8236'
   cipher: auto
 - flow: xtls-rprx-vision
   network: tcp
@@ -450,7 +387,7 @@ proxies:
   type: vless
   udp: true
   uuid: 7aa77858-f235-0003-9434-7ab060848b17
-  name: '[RU] 17-anaer | 俄罗斯 027 · 5b2b2b'
+  name: '[RU] 17-anaer | 俄罗斯 018 · 5b2b2b'
   cipher: auto
 - client-fingerprint: chrome
   flow: xtls-rprx-vision
@@ -464,20 +401,20 @@ proxies:
   type: vless
   udp: true
   uuid: 878df5a3-3743-433b-b8cf-8120fc62000b
-  name: '[RU] 17-anaer | 俄罗斯 028 · cc2679'
+  name: '[RU] 17-anaer | 俄罗斯 019 · cc2679'
   cipher: auto
 - client-fingerprint: chrome
-  network: xhttp
-  port: 8443
-  server: 95.129.234.113
-  servername: sorrel-gate.cdn.cachefleet.com
+  network: tcp
+  port: 433
+  server: Germany.traffic-tak.ir
+  servername: cdn.traffic-tak.ir
   skip-cert-verify: false
   tfo: false
   tls: true
   type: vless
   udp: true
-  uuid: 88281d02-b387-4fe3-918e-26ed331e6d08
-  name: '[RU] 17-anaer | 俄罗斯 029 · cf7060'
+  uuid: a154bc5a-9d52-4dc1-8df3-791913b13130
+  name: '[RU] 17-anaer | 俄罗斯 020 · 723230'
   cipher: auto
 - network: tcp
   port: 443
@@ -488,7 +425,7 @@ proxies:
   type: vless
   udp: true
   uuid: adce7c2a-3191-49ae-b61c-9b8258ea1b0e
-  name: '[RU] 17-anaer | 俄罗斯 030 · c59acd'
+  name: '[RU] 17-anaer | 俄罗斯 021 · c59acd'
   cipher: auto
 - client-fingerprint: chrome
   network: xhttp
@@ -501,7 +438,7 @@ proxies:
   type: vless
   udp: true
   uuid: b229d38c-35ec-4a0b-9c86-8fceba243d6c
-  name: '[RU] 17-anaer | 俄罗斯 031 · 14af48'
+  name: '[RU] 17-anaer | 俄罗斯 022 · 14af48'
   cipher: auto
 - network: tcp
   port: 8080
@@ -512,21 +449,19 @@ proxies:
   type: vless
   udp: true
   uuid: b3ee68a7-2685-4cb1-b178-ae8dde77988a
-  name: '[RU] 17-anaer | 俄罗斯 032 · 629109'
+  name: '[RU] 17-anaer | 俄罗斯 023 · 629109'
   cipher: auto
-- client-fingerprint: chrome
-  flow: ''
-  network: xhttp
-  port: 443
-  server: usir.vgs.net.tr
-  servername: digikala.vgs.net.tr
+- flow: xtls-rprx-vision
+  network: tcp
+  port: 42538
+  server: sv4.nonpath.ir
   skip-cert-verify: false
   tfo: false
   tls: true
   type: vless
   udp: true
-  uuid: b9e92e24-c983-4e6d-9b9f-f36fc8d29ee7
-  name: '[RU] 17-anaer | 俄罗斯 033 · 2aba7b'
+  uuid: b674832d-7d03-4758-ae33-7af083a1e40e
+  name: '[RU] 17-anaer | 俄罗斯 024 · 3db358'
   cipher: auto
 - network: tcp
   port: 443
@@ -538,7 +473,7 @@ proxies:
   type: vless
   udp: true
   uuid: ba9ddd0d-5ffd-4d40-b76d-df32ecb092a1
-  name: '[RU] 17-anaer | 俄罗斯 034 · 590ba8'
+  name: '[RU] 17-anaer | 俄罗斯 025 · 590ba8'
   cipher: auto
 - network: tcp
   port: 443
@@ -549,20 +484,7 @@ proxies:
   type: vless
   udp: true
   uuid: d5948eae-ef1b-45e4-81aa-d27076b56530
-  name: '[RU] 17-anaer | 俄罗斯 035 · 07f653'
-  cipher: auto
-- client-fingerprint: chrome
-  network: tcp
-  port: 3389
-  server: ntc.ydns.eu
-  servername: ntc.ydns.eu
-  skip-cert-verify: false
-  tfo: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: e708492a-328c-422d-b925-cc8a75c07a4f
-  name: '[RU] 17-anaer | 俄罗斯 036 · 68581a'
+  name: '[RU] 17-anaer | 俄罗斯 026 · 07f653'
   cipher: auto
 - client-fingerprint: chrome
   flow: xtls-rprx-vision
@@ -576,7 +498,18 @@ proxies:
   type: vless
   udp: true
   uuid: e76dc9ca-b09f-07d0-bd4f-316ee0dce041
-  name: '[RU] 17-anaer | 俄罗斯 037 · 00fb97'
+  name: '[RU] 17-anaer | 俄罗斯 027 · 00fb97'
+  cipher: auto
+- network: tcp
+  port: 42542
+  server: sv4.nonpath.ir
+  skip-cert-verify: false
+  tfo: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: fcbfb2a6-efa9-4d48-953b-f9bb9c4bd097
+  name: '[RU] 17-anaer | 俄罗斯 028 · de9205'
   cipher: auto
 - network: ws
   port: 443
@@ -592,7 +525,7 @@ proxies:
     headers:
       Host: wstg.datasynctrue.online
     path: /api/connect
-  name: '[RU] 17-anaer | 俄罗斯 038 · 1e0b63'
+  name: '[RU] 17-anaer | 俄罗斯 029 · 1e0b63'
   cipher: auto
 - network: xhttp
   port: 35551
@@ -603,7 +536,7 @@ proxies:
   type: vless
   udp: true
   uuid: 69794ea1-58df-4a7c-b41b-8e5d2f5ca6d6
-  name: '[RU] 17-anaer | 俄罗斯 039 · 2cf6b1'
+  name: '[RU] 17-anaer | 俄罗斯 034 · 2cf6b1'
   cipher: auto
 - client-fingerprint: chrome
   network: xhttp
@@ -616,15 +549,86 @@ proxies:
   type: vless
   udp: true
   uuid: d73e3cdc-a80b-4e73-a11b-cc467d7a84f8
-  name: '[RU] 17-anaer | 俄罗斯 051 · be9e6e'
+  name: '[RU] 17-anaer | 俄罗斯 047 · be9e6e'
   cipher: auto
-- cipher: chacha20-ietf-poly1305
-  password: wVLeGJNfDXwqQflLCSryq2
-  port: 41697
-  server: 31.77.143.194
-  type: ss
+- obfs: salamander
+  obfs-password: 9bb2b3afa0f45b0a269b715272dfddf83fada486866b1d2f
+  password: '1798670539'
+  port: 443
+  server: 84.38.185.57
+  skip-cert-verify: false
+  sni: nl3.lumacache.com
+  tls: false
+  type: hysteria2
+  name: '[RU] 17-anaer | 俄罗斯 · 5b38a1'
+- client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  network: tcp
+  port: 34038
+  server: prem-n1.go-cdn.dev
+  servername: prem.pythoncdn.com
+  skip-cert-verify: true
+  tfo: false
+  tls: true
+  type: vless
   udp: true
-  name: '[RU] 17-anaer | 俄罗斯 | RUS #1 · dd0f74'
+  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0223
+  name: '[RU] 17-anaer | 俄罗斯 · 6c39bd'
+  cipher: auto
+- name: '[RU] 19-hulibuld | ?? | vless · 34886b'
+  server: 201.24.113.15
+  port: 7443
+  udp: true
+  type: vless
+  uuid: 69d4ab17-6127-4dd2-a5da-b583f29c1993
+  tls: true
+  servername: rockdash113.argonaft2.online
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /api
+    headers:
+      Host: rockdash113.argonaft2.online
+  cipher: auto
+- name: '[RU] 19-hulibuld | ?? | vless · 631555'
+  server: 78.159.250.199
+  port: 443
+  udp: true
+  type: vless
+  uuid: 4054fdc2-ee80-4419-8a8e-d937df4719e2
+  flow: xtls-rprx-vision
+  tls: true
+  servername: free.nalumi.site
+  reality-opts:
+    public-key: drY21DHNOr6ezJLA2B10mzTExeJ9-gVBfTBNLwVBtWI
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[RU] 19-hulibuld | RU | vless · 1f00fd'
+  server: 157.22.192.233
+  port: 443
+  udp: true
+  type: vless
+  uuid: 235235d8-698d-4d1e-8174-f81d8ec0991d
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.wildberries.ru
+  reality-opts:
+    public-key: H-qLz5id6T1EZqkQfiLR4L313-UdNuNq30Dw5uT-sjI
+    short-id: 843f1527bf032568
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[RU] 19-hulibuld | RU | vless · c85ff7'
+  server: 81.163.22.114
+  port: 443
+  udp: true
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
+  tls: true
+  servername: oecxdhvdfbmwptoldi.fcloudservices.lat
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  cipher: auto
 - client-fingerprint: firefox
   encryption: none
   flow: xtls-rprx-vision
@@ -638,44 +642,6 @@ proxies:
   uuid: 379998c5-2a71-4202-9c74-522e0c3c5404
   xudp: true
   servername: user-6a917f32.noooo.win
-  cipher: auto
-- server: 45.88.182.244
-  port: 8443
-  type: vless
-  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
-  udp: true
-  tls: true
-  servername: stream.study.golangwikito.cfd
-  reality-opts:
-    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
-    short-id: ''
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: stream.study.golangwikito.cfd
-    mode: packet-up
-    x-padding-bytes: 100-500
-  name: '[RU] 28-hoooou | 俄罗斯02 | 机房 | 纯净度99.6% · 6ce82b'
-  cipher: auto
-- server: r9.pythonmakemigreat.wiki
-  port: 8443
-  type: vless
-  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
-  udp: true
-  tls: true
-  servername: stream.study.golangwikito.cfd
-  reality-opts:
-    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
-    short-id: ''
-  client-fingerprint: safari
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: stream.study.golangwikito.cfd
-    mode: packet-up
-    x-padding-bytes: 100-500
-  name: '[RU] 28-hoooou | 俄罗斯03 | 机房 | 纯净度99.6% · 6be741'
   cipher: auto
 - alpn:
   - http/1.1
@@ -693,7 +659,28 @@ proxies:
       Host: cdn.playremote.stream
     path: /session-ws
   cipher: auto
-- name: '[RU] 31-ghafas | 1102 · 06ced6'
+- name: '[RU] 31-ghafas | 10 · 8bb8fc'
+  type: vless
+  server: app-sh-1.worlds-aii-agents.com
+  port: 443
+  uuid: 2c6a3a26-6971-4011-8f09-3caa3338d775
+  network: tcp
+  tls: true
+  servername: assets-sh-1.worlds-aii-agents.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: dHi5I5cJwSA87A6dOgt5opttqpXudUDt1tg3JX98tE8
+    short-id: 546e8403f5ba85cc
+  flow: xtls-rprx-vision
+  cipher: auto
+- name: '[RU] 31-ghafas | 11 · 6019d5'
+  type: trojan
+  server: 48.102.218.118
+  port: 8443
+  password: BU4Sr6jWcc78Eh06srysDwhzc-Than
+  sni: ru.federal-usa.com
+  udp: true
+- name: '[RU] 31-ghafas | 13 · 06ced6'
   type: hysteria2
   server: 84.38.185.57
   port: 36117
@@ -702,7 +689,32 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: fbc3a41c559ee748addc954c9528734684c2235f486fed5d
-- name: '[RU] 31-ghafas | 1120 · d0b77b'
+- name: '[RU] 31-ghafas | 14 · b6f660'
+  type: hysteria2
+  server: 77.232.139.128
+  port: 11592
+  password: 033dc6b532
+  sni: srv-8718e6.frd21.ru
+- name: '[RU] 31-ghafas | 15 · 5b2caa'
+  type: hysteria2
+  server: 188.225.39.176
+  port: 443
+  password: 0xJ5rAQVkpnQxcwec26DWh
+  sni: www.godotengine.org
+  skip-cert-verify: true
+- name: '[RU] 31-ghafas | 16 · cc2f87'
+  type: hysteria2
+  server: 189.74.114.201
+  port: 54183
+  password: ce72a1ed-d74d-4e2c-9114-9633760a18a8
+  sni: api.willowferry.top
+- name: '[RU] 31-ghafas | 17 · b8fd64'
+  type: hysteria2
+  server: 189.74.114.170
+  port: 54183
+  password: 956be5ef-acf8-4597-8277-f503293df5be
+  sni: api.willowferry.top
+- name: '[RU] 31-ghafas | 18 · d0b77b'
   type: hysteria2
   server: 84.38.185.57
   port: 36109
@@ -710,32 +722,7 @@ proxies:
   sni: nl3.lumacache.com
   obfs: salamander
   obfs-password: 9bb2b3afa0f45b0a269b715272dfddf83fada486866b1d2f
-- name: '[RU] 31-ghafas | 1128 · b6f660'
-  type: hysteria2
-  server: 77.232.139.128
-  port: 11592
-  password: 033dc6b532
-  sni: srv-8718e6.frd21.ru
-- name: '[RU] 31-ghafas | 1155 · 5b2caa'
-  type: hysteria2
-  server: 188.225.39.176
-  port: 443
-  password: 0xJ5rAQVkpnQxcwec26DWh
-  sni: www.godotengine.org
-  skip-cert-verify: true
-- name: '[RU] 31-ghafas | 1163 · cc2f87'
-  type: hysteria2
-  server: 189.74.114.201
-  port: 54183
-  password: ce72a1ed-d74d-4e2c-9114-9633760a18a8
-  sni: api.willowferry.top
-- name: '[RU] 31-ghafas | 1169 · b8fd64'
-  type: hysteria2
-  server: 189.74.114.170
-  port: 54183
-  password: 956be5ef-acf8-4597-8277-f503293df5be
-  sni: api.willowferry.top
-- name: '[RU] 31-ghafas | 1200 · 7547ca'
+- name: '[RU] 31-ghafas | 19 · 7547ca'
   type: hysteria2
   server: 37.9.4.112
   port: 17701
@@ -743,55 +730,95 @@ proxies:
   sni: ru03.arpanet-cdn.com
   obfs: salamander
   obfs-password: 588c76723192f87cfe6d6786816177cd2bd9773acdc545928d7d1d5e8338d4ce
-- name: '[RU] 31-ghafas | 1228 · 2e5460'
+- name: '[RU] 31-ghafas | 20 · f4e033'
+  type: hysteria2
+  server: 84.38.185.57
+  port: 443
+  password: '1798449136'
+  sni: us3.lumacache.com
+  obfs: salamander
+  obfs-password: fbc3a41c559ee748addc954c9528734684c2235f486fed5d
+- name: '[RU] 31-ghafas | 21 · cd26c8'
   type: hysteria2
   server: 84.38.185.57
   port: 36115
-  password: 1798670539:4d35323b-a292-4fc3-b61d-2d9dc5b51cfe:WdVMOpamm8prwVC8MYnyGOWJj7LqgMCb3YXiJovkixo
+  password: '1798670539'
   sni: kz2.lumacache.com
   obfs: salamander
   obfs-password: aef2161e904b6499eb1f8dbe880f344f293f59dcb8ca667b
-- name: '[RU] 31-ghafas | 1288 · e119e3'
+- name: '[RU] 31-ghafas | 22 · 259a8e'
+  type: hysteria2
+  server: 144.31.49.138
+  port: 443
+  password: cd74c0a406664a5bc0bac098220a2468
+  sni: ru1.sferavpn.pro
+  obfs: salamander
+  obfs-password: 44f1c1e2f8b99e792ceed574627a1eb0
+- name: '[RU] 31-ghafas | 23 · e119e3'
   type: hysteria2
   server: hy2.u-xo.ru
   port: 25443
   password: BAB6yev8LDJAh6sRhyjSsAT5eXMt_bfsZ6CAM_bHTxPhLXnZRIYIGaq3RLHA9yOceCA
   sni: hy2.u-xo.ru
-- name: '[RU] 31-ghafas | 1294 · 9dbecf'
+- name: '[RU] 31-ghafas | 24 · 9dbecf'
   type: hysteria2
   server: 213.183.48.11
   port: 40443
   password: 64009609-40ca-4955-82b7-45ff8daeeb2c
   sni: speedtest.realityforus.com
-- name: '[RU] 31-ghafas | 1352 · 00ec21'
-  type: hysteria2
-  server: 136.148.83.69
-  port: 443
-  password: 87bb2ac4-b7a1-0001-b11d-2107709ea6cb
-  sni: szqbx-ru-77dc.my-fade.cloud
-  skip-cert-verify: true
-- name: '[RU] 31-ghafas | 1526 · 383e5c'
+- name: '[RU] 31-ghafas | 25 · 383e5c'
   type: socks5
   server: 147.45.146.97
   port: 1080
   username: Og
   password: ''
-- name: '[RU] 31-ghafas | 1545 · b647fe'
+- name: '[RU] 31-ghafas | 26 · b647fe'
   type: socks5
   server: 109.201.65.165
   port: 1080
   username: Og
   password: ''
-- name: '[RU] 31-ghafas | 18 · 511fe3'
+- name: '[RU] 31-ghafas | 俄罗斯 · 1b9ecd'
   type: vless
-  server: 136.148.83.70
+  server: cdn.playremote.stream
   port: 443
   uuid: 00000000-0000-0001-0000-000000000000
+  network: ws
+  tls: true
+  ws-opts:
+    path: /session-ws
+    headers:
+      Host: cdn.playremote.stream
+  servername: cdn.playremote.stream
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[RU] 31-ghafas | 俄罗斯 · 2dbe27'
+  type: vless
+  server: bridge.cxhub.su
+  port: 243
+  uuid: 9168f445-80c2-4f08-b907-4d33c11ee527
   network: tcp
   tls: true
-  servername: aszbk-ru-78dc.my-fade.cloud
+  servername: luxe.warsa.site
+  reality-opts:
+    public-key: u60VyvMtx43qZ4LXAax3MYpwCPIhmUJaCcCw4912Bk4
+    short-id: f30326a091ba43cd
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
   cipher: auto
-- name: '[RU] 31-ghafas | 34 · 4a929f'
+- name: '[RU] 31-ghafas | 俄罗斯 · 33dc81'
+  type: vless
+  server: 194.26.229.207
+  port: 2200
+  uuid: f2d2907c-1d74-43eb-8fd2-fc55dfd92427
+  network: ws
+  tls: false
+  ws-opts:
+    path: /v1
+  cipher: auto
+- name: '[RU] 31-ghafas | 俄罗斯 · 4a929f'
   type: vless
   server: 176.108.243.97
   port: 9881
@@ -806,7 +833,26 @@ proxies:
     short-id: aabb
   client-fingerprint: chrome
   cipher: auto
-- name: '[RU] 31-ghafas | 56 · 7092bb'
+- name: '[RU] 31-ghafas | 俄罗斯 · 511fe3'
+  type: vless
+  server: 136.148.83.70
+  port: 443
+  uuid: 00000000-0000-0001-0000-000000000000
+  network: tcp
+  tls: true
+  servername: aszbk-ru-78dc.my-fade.cloud
+  cipher: auto
+- name: '[RU] 31-ghafas | 俄罗斯 · 7058e5'
+  type: vless
+  server: 81.163.22.114
+  port: 443
+  uuid: 00000000-0000-0001-0000-000000000000
+  network: tcp
+  tls: true
+  servername: oecxdhvdfbmwptoldi.fcloudservices.lat
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[RU] 31-ghafas | 俄罗斯 · 7092bb'
   type: vless
   server: cdn.dobrotogether.fun
   port: 443
@@ -822,64 +868,61 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   cipher: auto
-- name: '[RU] 31-ghafas | 60 · 0138ab'
+- name: '[RU] 31-ghafas | 俄罗斯 · eb2caf'
   type: vless
-  server: 78.159.250.199
+  server: 45.91.52.139
   port: 443
-  uuid: 4054fdc2-ee80-4419-8a8e-d937df4719e2
+  uuid: b6728c51-d783-4d25-9590-435bd6c50e1d
   network: tcp
   tls: true
-  servername: free.nalumi.site
+  servername: ru1-selfsni-node.nekopass.ru
   client-fingerprint: firefox
   reality-opts:
-    public-key: drY21DHNOr6ezJLA2B10mzTExeJ9-gVBfTBNLwVBtWI
-    short-id: ''
+    public-key: WffXZ6ChfnJCCb3oL-dR8cZumdU8fl9MHBD5jspK00g
+    short-id: 157d7339554b3988
   flow: xtls-rprx-vision
   cipher: auto
-- name: '[RU] 31-ghafas | 77 · f5e900'
+- name: '[RU] 31-ghafas | 俄罗斯 · eb4d75'
   type: vless
-  server: 72.56.38.83
-  port: 443
-  uuid: 1e2b9c0c-4f9b-56f5-a062-1c4f2d2aa200
-  network: tcp
-  tls: true
-  servername: absolute-disaster.org
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: ZzIetLcQtENjIXQ9XZqFo8p3J81p8Emj0wi51Uy07n8
-    short-id: ''
-  flow: xtls-rprx-vision
+  server: 194.26.229.207
+  port: 4100
+  uuid: 026ecbd6-2838-40f6-b530-d2c303c4f629
+  network: ws
+  tls: false
+  ws-opts:
+    path: /v1
+    headers:
+      Host: live.ok.ru
   cipher: auto
-- name: '[RU] 31-ghafas | 778 · a02882'
-  type: trojan
-  server: 159.194.246.98
-  port: 2095
-  password: 5GLNLmNZFM
-  sni: 159.194.246.98
+- name: '[RU] 32-0xradikal | RU | 788DD7 · 954ca6'
+  server: 194.26.229.207
+  port: 4100
+  type: vless
+  uuid: 026ecbd6-2838-40f6-b530-d2c303c4f629
   udp: true
-- name: '[RU] 31-ghafas | 86 · 2dbe27'
-  type: vless
-  server: bridge.cxhub.su
-  port: 243
-  uuid: 9168f445-80c2-4f08-b907-4d33c11ee527
-  network: tcp
-  tls: true
-  servername: luxe.warsa.site
-  reality-opts:
-    public-key: u60VyvMtx43qZ4LXAax3MYpwCPIhmUJaCcCw4912Bk4
-    short-id: f30326a091ba43cd
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
+  tls: false
+  servername: live.ok.ru
+  network: ws
+  ws-opts:
+    path: /v1
+    headers:
+      Host: live.ok.ru
   cipher: auto
-- name: '[RU] 31-ghafas | 俄罗斯 · a4542d'
-  type: vless
-  server: 81.163.22.114
+- name: '[RU] 32-0xradikal | RU | 7A57D0 · 4c063e'
+  server: 83.166.236.29
   port: 443
-  uuid: 00000000-0000-0001-0000-000000000000
-  network: tcp
+  type: vless
+  uuid: 95425f57-e1f3-4389-987f-6a32599e5cfd
+  udp: true
   tls: true
-  servername: oecxdhvdfbmwptoldi.fcloudservices.lat
-  client-fingerprint: ios
+  flow: xtls-rprx-vision
+  servername: terrain.justext.space
+  reality-opts:
+    public-key: t8aH4xSec-bs7fAAeDT-zARIJO9XbFfqlUeA65IP-TE
+    short-id: 1b4606dfa74f3ab1
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
   cipher: auto
 - name: '[RU] 32-0xradikal | RU | D2E464 · 33dc81'
   server: 194.26.229.207
@@ -892,20 +935,19 @@ proxies:
   ws-opts:
     path: /v1
   cipher: auto
-- name: '[RU] 35-hamzawih0 | Russia #01 VLESS · a67a64'
+- name: '[RU] 35-hamzawih0 | Russia #01 VLESS · 6a048f'
   type: vless
-  server: 80.249.131.7
+  server: 138.16.185.27
   port: 443
-  uuid: d4e4c02a-d969-47a6-ba0f-3d433fdac206
+  uuid: Fluffy_VPN-31IiMnqX
   udp: true
   network: tcp
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: J_jQq9-SWQZjiMhuPaFV7V2MaJ4pkKgVRaz7x6tmvy8
-    short-id: 16895459a2c7768d
-  servername: wa.sfasti.ru
-  client-fingerprint: firefox
+    public-key: 879p0H6n4rszvZ0O_TAJ-I5qH24a2Wkm03wYIF_jqiI
+  servername: ya.ru
+  client-fingerprint: chrome
   cipher: auto
 - name: '[RU] 35-hamzawih0 | Russia #02 VLESS · 930db4'
   type: vless
@@ -922,25 +964,11 @@ proxies:
   servername: ru.sfasti.ru
   client-fingerprint: chrome
   cipher: auto
-- name: '[RU] 35-hamzawih0 | Russia #03 VLESS · ac725b'
+- name: '[RU] 35-hamzawih0 | Russia #03 VLESS · a67a64'
   type: vless
-  server: 87.242.95.122
+  server: 80.249.131.7
   port: 443
-  uuid: a88ea8bf-7001-4e29-a9bb-379f6778195c
-  udp: true
-  network: grpc
-  tls: true
-  reality-opts:
-    public-key: Ju_5v-rynUwHXyMxi6hW_mYtS6VhKVKXIS_hETsVVE4
-    short-id: 1a90ff47cb2e6d08
-  servername: 87.242.95.122
-  client-fingerprint: firefox
-  cipher: auto
-- name: '[RU] 35-hamzawih0 | Russia #04 VLESS · 980d5d'
-  type: vless
-  server: 212.41.11.152
-  port: 443
-  uuid: 1a6fe500-59da-4598-8576-256f06765ffb
+  uuid: d4e4c02a-d969-47a6-ba0f-3d433fdac206
   udp: true
   network: tcp
   flow: xtls-rprx-vision
@@ -948,40 +976,8 @@ proxies:
   reality-opts:
     public-key: J_jQq9-SWQZjiMhuPaFV7V2MaJ4pkKgVRaz7x6tmvy8
     short-id: 16895459a2c7768d
-  servername: ru.sfasti.ru
-  client-fingerprint: chrome
-  cipher: auto
-- type: vless
-  name: '[RU] 36-yugezhang27 | 俄罗斯_youtube@资源分享师_06 · f5af7e'
-  server: 171.22.130.152
-  port: 443
-  uuid: 91a840e8-f33e-42f4-8d82-1612ec893581
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: de.scalefou.quest
-  sni: de.scalefou.quest
-  skip-cert-verify: false
+  servername: wa.sfasti.ru
   client-fingerprint: firefox
-  reality-opts:
-    public-key: SG13umlgy97t1hbJLo1is7e8NrJEGccKk9KX0rkn8BY
-    short-id: 385c82e3d449cdc2
-  cipher: auto
-- type: vless
-  name: '[RU] 36-yugezhang27 | 俄罗斯_youtube@资源分享师_60 · 980999'
-  server: 129.101.103.243
-  port: 443
-  uuid: 187a5654-dea9-4637-b072-eb0580387ea6
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: media-69.antiviruses.cc
-  sni: media-69.antiviruses.cc
-  skip-cert-verify: false
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: WxGctlhIxPEjIbw1Y_Y39G7Ga-SirC2Zzj0tmKvGz1s
-    short-id: 2b5234ca3d680ea5
   cipher: auto
 - name: '[RU] 38-billow001 | 俄罗斯 011 · 50f7f8'
   type: vmess
@@ -992,4 +988,21 @@ proxies:
   skip-cert-verify: true
   tls: true
   alterId: '0'
+  cipher: auto
+- name: '[RU] 39-lanzm | 俄罗斯 | RU 俄罗斯 196872 · 0ef297'
+  server: 83.171.241.164
+  port: 443
+  type: vless
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  tls: true
+  udp: true
+  sni: da1c91t.es2.hopnode.icu
+  servername: da1c91t.es2.hopnode.icu
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  network: tcp
+  packet-encoding: xudp
+  reality-opts:
+    public-key: DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ
+    short-id: 495b02e4ce9bacd3
   cipher: auto

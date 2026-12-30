@@ -1,8 +1,19 @@
 proxies:
-- name: '[PA] 24-share-daily | UN-HTTP-16 · 36907a'
+- name: '[PA] 24-share-daily | UN-HTTP-12 · 36907a'
   type: http
   server: 138.186.142.202
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
+- name: '[PA] 32-0xradikal | PA | 6DD57B · 50f001'
+  server: 76.164.203.134
+  port: 5432
+  type: vless
+  uuid: 80939c26-a4b4-41be-a415-5b297d97676d
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: aerovault.cc
+  network: tcp
+  cipher: auto

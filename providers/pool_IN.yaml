@@ -1,4 +1,43 @@
 proxies:
+- name: '[IN] 21-auuuu4 | CAP-01 static #4 · 6dc4b8'
+  type: hysteria2
+  server: 194.61.31.126
+  port: 8445
+  password: capadmf1d2526a:kLv257VD0xaNnv8Zni55g7dC
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: 4Aq0dfygV4UbmCmN
+- name: '[IN] 21-auuuu4 | CAP-01 static #5 · 0f1983'
+  type: vless
+  server: 194.61.31.126
+  port: 2053
+  uuid: 3c523f54-704e-42b8-84e6-3bc23c1158d4
+  network: tcp
+  tls: true
+  servername: www.apple.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 5_-ncZs7cENEH51O_uM5YeF3psaKwQLoFNXjj5HztGI
+    short-id: 83877c9bc8b1934e
+  skip-cert-verify: false
+  cipher: auto
+- name: '[IN] 14-peasoft | 印度 | IND #1 · 6f8e1e'
+  password: 02e79dc6-40ed-41f6-b810-1c59980da3fe
+  port: 55619
+  server: 152.175.12.244
+  skip-cert-verify: true
+  sni: www.biliimg.com
+  type: trojan
+  udp: true
+- name: '[IN] 16-ermaozi | 印度 | IND #1 · 6f8e1e'
+  password: 02e79dc6-40ed-41f6-b810-1c59980da3fe
+  port: 55619
+  server: 152.175.12.244
+  skip-cert-verify: true
+  sni: www.biliimg.com
+  type: trojan
+  udp: true
 - alterId: '0'
   cipher: auto
   h2-opts: {}
@@ -36,7 +75,7 @@ proxies:
   network: ws
   port: 443
   server: 202.78.162.5
-  skip-cert-verify: true
+  skip-cert-verify: false
   tls: true
   type: vmess
   uuid: 2ff97c6d-8557-42a4-b43f-19c77c5959ea
@@ -44,7 +83,7 @@ proxies:
     headers:
       Host: irsoft.sytes.net
     path: /
-  name: '[IN] 17-anaer | 印度 001 · 72c03f'
+  name: '[IN] 17-anaer | 印度 001 · dea790'
 - alterId: '4'
   cipher: auto
   network: ws
@@ -102,71 +141,75 @@ proxies:
   uuid: 93761b91-be43-4f3f-af40-65ea34d3eae2
   name: '[IN] 17-anaer | 印度 005 · b9242d'
   cipher: auto
-- name: '[IN] 21-auuuu4 | CAP-01 static #5 · f22f5a'
-  type: vless
-  server: 194.61.31.126
-  port: 2053
-  uuid: 4c7f8e67-6271-48ae-abd5-751103efcd33
-  network: tcp
+- network: ws
+  port: 443
+  server: india-cf.ztjcloud.org
+  servername: india-cf.ztjcloud.org
   tls: true
-  servername: www.apple.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: 5_-ncZs7cENEH51O_uM5YeF3psaKwQLoFNXjj5HztGI
-    short-id: 83877c9bc8b1934e
-  skip-cert-verify: false
-  cipher: auto
-- name: '[IN] 30-yy1588133 | 印度 | IND 2 · 68299e'
-  password: 90040b1b-551a-4565-b14e-a18138cf08a6
-  port: 36779
-  server: 177.2.20.151
-  skip-cert-verify: true
-  sni: www.lamer.com
-  type: anytls
+  type: vless
   udp: true
-- name: '[IN] 30-yy1588133 | 印度 | IND · 91e458'
-  server: 103.227.210.196
+  uuid: 39a6a2e9-194b-44f0-ba08-b4b83b2c9024
+  ws-opts:
+    headers:
+      Host: india-cf.ztjcloud.org
+    path: /vlessws
+  name: '[IN] 17-anaer | 印度 | IND · 9d8a2a'
+  cipher: auto
+- name: '[IN] 21-auuuu4 | CAP-01 static #2 · 63ac2b'
+  type: hysteria2
+  server: 194.61.31.126
+  port: 8444
+  password: capadmf1d2526a:kLv257VD0xaNnv8Zni55g7dC
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: 4Aq0dfygV4UbmCmN
+- name: '[IN] 21-auuuu4 | CAP-01 static · c6b1e9'
+  type: hysteria2
+  server: 194.61.31.126
+  port: 8446
+  password: capadmf1d2526a:kLv257VD0xaNnv8Zni55g7dC
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: 4Aq0dfygV4UbmCmN
+- name: '[IN] 23-sunmiao4458 | 印度 | IND · 6f8e1e'
+  server: 152.175.12.244
+  port: 55619
+  type: trojan
+  password: 02e79dc6-40ed-41f6-b810-1c59980da3fe
+  sni: www.biliimg.com
+  skip-cert-verify: true
+  udp: true
+- name: '[IN] 30-yy1588133 | 印度 | IND #1 · 6f8e1e'
+  password: 02e79dc6-40ed-41f6-b810-1c59980da3fe
+  port: 55619
+  server: 152.175.12.244
+  skip-cert-verify: true
+  sni: www.biliimg.com
+  type: trojan
+  udp: true
+- name: '[IN] 30-yy1588133 | 印度 | IND · 9d8a2a'
+  server: india-cf.ztjcloud.org
   port: 443
   type: vless
-  uuid: 57baed4d-3d0b-450a-b146-593b7de22b72
+  uuid: 39a6a2e9-194b-44f0-ba08-b4b83b2c9024
   tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: sceGdYet7DJfauprVc8r8Rhj-9HLyajPEKi-OW6UmAs
-    short-id: 8a3e55808583dedd
-  servername: www.ubuntu.com
-  client-fingerprint: chrome
-  network: tcp
+  servername: india-cf.ztjcloud.org
+  network: ws
+  ws-opts:
+    path: /vlessws
+    headers:
+      Host: india-cf.ztjcloud.org
   udp: true
   cipher: auto
-- name: '[IN] 31-ghafas | 1159 · 9e8f15'
+- name: '[IN] 31-ghafas | 印度 · 9e8f15'
   type: hysteria2
   server: mumbai-3.nezhasu.com
   port: 443
   password: 2b195c17-5ff5-4b0d-a809-210b92212394
   sni: mumbai-3.nezhasu.com
   skip-cert-verify: true
-- name: '[IN] 31-ghafas | 261 · 314eeb'
-  type: vless
-  server: 65.20.69.97
-  port: 443
-  uuid: f650c47e-1039-4706-a9cd-773b75ec958d
-  network: tcp
-  tls: true
-  servername: www.iisc.ac.in
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: aP4772JA2ZngRbfk_IFwy2bufXXIMaGJHWgGxRfqL0Y
-    short-id: 8ab1d99d
-  flow: xtls-rprx-vision
-  cipher: auto
-- name: '[IN] 37-xifan001 | 个人 P8 | IN 个人 / · 5d94a7'
-  type: http
-  server: 103.1.100.17
-  port: 443
-  tls: true
-  skip-cert-verify: true
-  udp: true
 - name: '[IN] 37-xifan001 | 个人 P8 | IN 个人 · 56e47c'
   type: http
   server: 161.248.65.133
@@ -181,17 +224,3 @@ proxies:
   tls: true
   skip-cert-verify: true
   udp: true
-- name: '[IN] 39-lanzm | IN | 00E443 · 09486b'
-  server: 152.67.8.205
-  port: 80
-  type: vmess
-  uuid: 9db4c708-aef8-4359-821b-38e47990be0d
-  alterId: '0'
-  cipher: auto
-  network: ws
-  tls: false
-  udp: true
-  ws-opts:
-    path: /
-    headers:
-      Host: ''

@@ -1,4 +1,59 @@
 proxies:
+- name: '[CZ] 07-passionsu-su | [roosterkid] [ ] vless-CZ · af6a0a'
+  type: vless
+  server: arubcheck2.footballfantasyforum.com
+  port: 8443
+  uuid: 01446051-b2fc-4f3d-a85c-7c211e6d5da9
+  encryption: none
+  tls: true
+  servername: arubcheck2.footballfantasyforum.com
+  skip-cert-verify: true
+  cipher: auto
+- name: '[CZ] 29-hdyou | vless-CZ-1... · af6a0a'
+  type: vless
+  server: arubcheck2.footballfantasyforum.com
+  port: 8443
+  uuid: 01446051-b2fc-4f3d-a85c-7c211e6d5da9
+  udp: true
+  tls: true
+  servername: arubcheck2.footballfantasyforum.com
+  skip-cert-verify: true
+  cipher: auto
+- name: '[CZ] 31-ghafas | 捷克 · adf6e9'
+  type: vless
+  server: arubcheck2.footballfantasyforum.com
+  port: 8443
+  uuid: 01446051-b2fc-4f3d-a85c-7c211e6d5da9
+  network: tcp
+  tls: true
+  servername: arubcheck2.footballfantasyforum.com
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[CZ] 05-looomix | Hy2-003 · 332ad0'
+  type: hysteria2
+  server: 195.133.24.124
+  port: 443
+  password: OD6gGbGU9a
+  sni: hys26.wba-pn.ru
+- client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  name: '[CZ] 07-passionsu-su | C hos[ ] · a53266'
+  port: 443
+  reality-opts:
+    public-key: AYWmPXv5wk39DJWgeWDYrgcDRahsirUaLmyVYGS_qTY
+    short-id: 2c15383bd35ced09
+  server: 46.28.70.173
+  servername: www.ubuntu.com
+  skip-cert-verify: false
+  sni: www.ubuntu.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 2a32bb23-ba3c-4c61-a6ae-0a13bea2e347
+  cipher: auto
 - name: '[CZ] 07-passionsu-su | D hos[ ] · 899f43'
   password: ''
   port: 443
@@ -8,104 +63,20 @@ proxies:
   type: http
   udp: true
   username: ''
-- name: '[CZ] 07-passionsu-su | [ermaozi] CZ_2 · c556c1'
-  password: None
-  port: 9443
-  server: 152.233.16.174
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-- type: vless
-  name: '[CZ] 10-komeiji6 | 捷克 | 非代理·广播 | 01 · a53266'
-  server: 46.28.70.173
-  port: 443
-  uuid: 2a32bb23-ba3c-4c61-a6ae-0a13bea2e347
+- client-fingerprint: chrome
   flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: www.ubuntu.com
-  sni: www.ubuntu.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
+  port: 443
   reality-opts:
     public-key: AYWmPXv5wk39DJWgeWDYrgcDRahsirUaLmyVYGS_qTY
     short-id: 2c15383bd35ced09
-  cipher: auto
-- name: '[CZ] 12-nostalume | VLESS · shaoyouvip · a0e302'
+  server: 46.28.70.173
+  servername: www.ubuntu.com
+  skip-cert-verify: true
+  tls: true
   type: vless
-  server: 130.49.11.4
-  port: 8443
-  reality-opts:
-    public-key: skXBkyphBIt0TWVM0R5U3U-8UG0cuW00ONkaQpJ-OxU
-    short-id: ''
-  uuid: b9f79ce7-4e4e-9cb2-9e91-b72fbc347f7c
-  client-fingerprint: firefox
-  grpc-opts:
-    grpc-service-name: TunService
-  network: grpc
-  tls: true
-  udp: true
-  xudp: true
-  packet-encoding: xudp
-  servername: download.nvidia.com
+  uuid: 2a32bb23-ba3c-4c61-a6ae-0a13bea2e347
+  name: '[CZ] 17-anaer | CZ - zhuhai.uk · f3d2fa'
   cipher: auto
-- name: '[CZ] 14-peasoft | CZ_1 · a76e45'
-  port: 443
-  server: 185.216.35.66
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-- name: '[CZ] 16-ermaozi | CZ_1 · a76e45'
-  port: 443
-  server: 185.216.35.66
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-- alterId: '0'
-  cipher: auto
-  network: ws
-  port: 443
-  server: lu1.gogogoo.cyou
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: db5d1aa3-908b-44d1-be0a-4e6a8d4e4cda
-  ws-opts:
-    headers:
-      Host: lu1.gogogoo.cyou
-    path: /go
-  name: '[CZ] 17-anaer | 捷克 002 · 9ab0ac'
-- alterId: '0'
-  cipher: auto
-  network: ws
-  port: 443
-  server: us02.gogogoo.cyou
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: db5d1aa3-908b-44d1-be0a-4e6a8d4e4cda
-  ws-opts:
-    headers:
-      Host: us02.gogogoo.cyou
-    path: /go
-  name: '[CZ] 17-anaer | 捷克 003 · 48ca85'
-- alterId: '0'
-  cipher: auto
-  network: ws
-  port: 443
-  server: putihb.org
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
-  ws-opts:
-    headers:
-      Host: putihb.org
-    path: linkvws
-  name: '[CZ] 17-anaer | 捷克 005 · a14b0b'
 - alterId: '0'
   cipher: auto
   network: ws
@@ -116,9 +87,22 @@ proxies:
   uuid: 27c4d8dc-9676-4ac4-95bf-46a0e338f82e
   ws-opts:
     headers:
-      Host: pull.free.video.10010.com
+      Host: superstar.jp1.srayx.xyz
     path: /superstar
-  name: '[CZ] 17-anaer | 捷克 006 · b75b89'
+  name: '[CZ] 17-anaer | 捷克 002 · 06e878'
+- alterId: '0'
+  cipher: auto
+  network: ws
+  port: 80
+  server: de-v.sshmax.xyz
+  skip-cert-verify: true
+  type: vmess
+  uuid: 5668ff97-631f-4602-a13f-b56552c67abe
+  ws-opts:
+    headers:
+      Host: de-v.sshmax.xyz
+    path: /vmess
+  name: '[CZ] 17-anaer | 捷克 003 · 9d195d'
 - alterId: '10'
   cipher: auto
   network: ws
@@ -132,48 +116,7 @@ proxies:
     headers:
       Host: rntwo.laoban666.xyz
     path: /27353486f3a1d4f/
-  name: '[CZ] 17-anaer | 捷克 007 · 089a20'
-- alterId: '0'
-  cipher: auto
-  network: ws
-  port: 80
-  server: de-v.sshmax.xyz
-  skip-cert-verify: true
-  type: vmess
-  uuid: 5668ff97-631f-4602-a13f-b56552c67abe
-  ws-opts:
-    headers:
-      Host: de-v.sshmax.xyz
-    path: /vmess
-  name: '[CZ] 17-anaer | 捷克 008 · 9d195d'
-- alterId: '0'
-  cipher: auto
-  network: ws
-  port: 443
-  server: haxus3.janechiu.icu
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 0df258cb-a376-4b8e-a378-a556a4658aeb
-  ws-opts:
-    headers:
-      Host: haxus3.janechiu.icu
-    path: /
-  name: '[CZ] 17-anaer | 捷克 009 · 823218'
-- alterId: '0'
-  cipher: auto
-  network: ws
-  port: 443
-  server: sg1-v.sshmax.xyz
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: b655be0e-4b1a-4e3e-b63f-22a928a6e808
-  ws-opts:
-    headers:
-      Host: sg1-v.sshmax.xyz
-    path: /vmess
-  name: '[CZ] 17-anaer | 捷克 010 · 4bdffb'
+  name: '[CZ] 17-anaer | 捷克 004 · 089a20'
 - alterId: '0'
   cipher: auto
   network: ws
@@ -186,7 +129,21 @@ proxies:
     headers:
       Host: sg-v.sshmax.xyz
     path: /vmess
-  name: '[CZ] 17-anaer | 捷克 011 · 8f3828'
+  name: '[CZ] 17-anaer | 捷克 005 · 8f3828'
+- alterId: '0'
+  cipher: auto
+  network: ws
+  port: 443
+  server: us02.gogogoo.cyou
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: db5d1aa3-908b-44d1-be0a-4e6a8d4e4cda
+  ws-opts:
+    headers:
+      Host: us02.gogogoo.cyou
+    path: /go
+  name: '[CZ] 17-anaer | 捷克 006 · 48ca85'
 - alterId: '4'
   cipher: auto
   network: ws
@@ -200,29 +157,22 @@ proxies:
     headers:
       Host: aicoo6du.com
     path: /ws
-  name: '[CZ] 17-anaer | 捷克 012 · 86a088'
-- name: '[CZ] 20-kooker | CZ_1 · a76e45'
+  name: '[CZ] 17-anaer | 捷克 007 · 86a088'
+- alterId: '0'
+  cipher: auto
+  network: ws
   port: 443
-  server: 185.216.35.66
+  server: lu1.gogogoo.cyou
   skip-cert-verify: true
   tls: true
-  type: http
-  udp: true
-- name: '[CZ] 24-share-daily | CZ-HTTP-01 · a76e45'
-  type: http
-  server: 185.216.35.66
-  port: 443
-  udp: true
-  tls: true
-  skip-cert-verify: true
-- name: '[CZ] 24-share-daily | CZ-HTTP-02 · 194e23'
-  type: http
-  server: 185.216.35.130
-  port: 443
-  udp: true
-  tls: true
-  skip-cert-verify: true
-- name: '[CZ] 24-share-daily | CZ-HTTP-03 · 7361d8'
+  type: vmess
+  uuid: db5d1aa3-908b-44d1-be0a-4e6a8d4e4cda
+  ws-opts:
+    headers:
+      Host: lu1.gogogoo.cyou
+    path: /go
+  name: '[CZ] 17-anaer | 捷克 008 · 9ab0ac'
+- name: '[CZ] 24-share-daily | CZ-HTTP-01 · 7361d8'
   type: http
   server: 185.216.35.130
   port: 443
@@ -230,14 +180,21 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- name: '[CZ] 24-share-daily | CZ-HTTP-04 · a76e45'
+- name: '[CZ] 24-share-daily | CZ-HTTP-02 · a76e45'
   type: http
   server: 185.216.35.66
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[CZ] 24-share-daily | CZ-HTTP-05 · c556c1'
+- name: '[CZ] 24-share-daily | CZ-HTTP-03 · 194e23'
+  type: http
+  server: 185.216.35.130
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[CZ] 24-share-daily | CZ-HTTP-04 · c556c1'
   type: http
   server: 152.233.16.174
   port: 9443
@@ -245,29 +202,28 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
-- server: 46.28.70.173
+- name: '[CZ] 24-share-daily | CZ-HTTP-05 · a76e45'
+  type: http
+  server: 185.216.35.66
   port: 443
-  type: vless
-  uuid: 2a32bb23-ba3c-4c61-a6ae-0a13bea2e347
   udp: true
   tls: true
+  skip-cert-verify: true
+- client-fingerprint: chrome
   flow: xtls-rprx-vision
-  servername: www.ubuntu.com
+  name: '[CZ] 30-yy1588133 | C hos[ ] · 1f0cf1'
+  network: tcp
+  port: 443
   reality-opts:
     public-key: AYWmPXv5wk39DJWgeWDYrgcDRahsirUaLmyVYGS_qTY
     short-id: 2c15383bd35ced09
-  client-fingerprint: chrome
-  network: tcp
-  name: '[CZ] 28-hoooou | 捷克01 | 机房 | 纯净度100.0% · eed5c1'
-  cipher: auto
-- name: '[CZ] 30-yy1588133 | CZ_2 · c556c1'
-  password: None
-  port: 9443
-  server: 152.233.16.174
+  server: 46.28.70.173
+  servername: www.ubuntu.com
   skip-cert-verify: true
   tls: true
-  type: http
-  udp: true
+  type: vless
+  uuid: 2a32bb23-ba3c-4c61-a6ae-0a13bea2e347
+  cipher: auto
 - name: '[CZ] 30-yy1588133 | D hos[ ] · 899f43'
   password: ''
   port: 443
@@ -277,10 +233,60 @@ proxies:
   type: http
   udp: true
   username: ''
-- name: '[CZ] 31-ghafas | 818 · 41b3f3'
-  type: ss
-  server: 194.87.233.93
-  port: 46190
-  cipher: chacha20-ietf-poly1305
-  password: 2Ef8X21WALqK7H6N8A78j5WYtzZ999PP8rF8DaLsb5LLyDLQpf5dGVAjdA3mj1wudigKXTt5heYU9jmaBbfxXBJJAqhPHkxe
+- name: '[CZ] 31-ghafas | 捷克 · db1603'
+  type: vless
+  server: 46.28.70.173
+  port: 443
+  uuid: 2a32bb23-ba3c-4c61-a6ae-0a13bea2e347
+  network: tcp
+  tls: false
+  cipher: auto
+- name: '[CZ] 32-0xradikal | CZ | 1545C8 · 4e78ef'
+  server: 156.9.116.8
+  port: 443
+  type: vless
+  uuid: 5fbf2cbb-54cd-488a-a343-ccfd17eb556d
   udp: true
+  tls: true
+  servername: cdn.modkit.site
+  reality-opts:
+    public-key: FiuQgYIDbCD-XwIkJSRNRmzUAlxx2rhfeYgTQlE9mX4
+    short-id: ''
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: grpc
+  cipher: auto
+- name: '[CZ] 32-0xradikal | CZ | 捷克 CZ CB406A · a9f7ac'
+  server: 176.108.244.221
+  port: 443
+  type: vless
+  uuid: d1bf64e9-672c-4eae-9921-5e72aa8a2fed
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: thumbs.stream-book.com
+  reality-opts:
+    public-key: txmBYPHsg2BXg1J9-HokrNNO_sZh_Zl3N_cU46Ck5gs
+    short-id: 0d44312db16a14db
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[CZ] 32-0xradikal | CZ | 捷克1AFF · 581512'
+  server: 89.125.106.183
+  port: 443
+  type: vless
+  uuid: 965688fa-4f24-48d2-ac48-5597f777e6e3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: hotel-cz.fastlanehosting.ru
+  reality-opts:
+    public-key: wFFII_xAUvk4gpUNCyUuWwwFJZRvHHGHdlB2a9FyISE
+    short-id: 743dbb6e
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto

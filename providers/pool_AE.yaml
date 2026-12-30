@@ -1,28 +1,33 @@
 proxies:
-- name: '[AE] 04-haiwanai | 阿联酋 01 · f27729'
-  type: vless
-  server: 84.235.244.108
+- name: '[AE] 32-0xradikal | AE | 2B1阿拉伯联合酋长国9 · 10d21b'
+  server: uae.unixzone.us
   port: 22573
+  type: vless
   uuid: 39947382-3212-41c9-bc3a-589574ac8b23
   udp: true
+  tls: false
+  servername: uae.unixzone.us
   network: ws
   ws-opts:
     path: /
     headers:
       Host: uae.unixzone.us
   cipher: auto
-- name: '[AE] 07-passionsu-su | vless-AE-1... #1 · cda7bc'
-  network: ws
-  port: 22573
-  server: 84.235.244.108
-  servername: uae.unixzone.us
-  tls: false
+- name: '[AE] 32-0xradikal | AE | FDA6E6 · 518848'
+  server: 95.174.68.18
+  port: 443
   type: vless
-  uuid: 39947382-3212-41c9-bc3a-589574ac8b23
-  ws-opts:
-    headers:
-      Host: uae.unixzone.us
-    path: /
+  uuid: 495b36e0-5743-4223-bf64-c910c5d41a45
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.ubuntu.com
+  reality-opts:
+    public-key: xTLGeZ8bGEyKrtZayhufEZL3jnmmD6XQTkjL7A3TiGs
+    short-id: c074ddac9d44e25d
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
   cipher: auto
 - name: '[AE] 14-peasoft | #1 · 86b238'
   obfs: salamander
@@ -34,19 +39,16 @@ proxies:
   sni: hy2.aspidnet.xyz
   tls: false
   type: hysteria2
-- name: '[AE] 16-ermaozi | vless-AE-1... · cda7bc'
-  network: ws
-  port: 22573
-  server: 84.235.244.108
-  servername: uae.unixzone.us
+- name: '[AE] 16-ermaozi | #1 · 86b238'
+  obfs: salamander
+  obfs-password: rG07s3COMIEvdnQipRyWzx_H_2xygNC3
+  password: p7Q76LzlnS4hIzr1W3staBOnUe_WwSkR
+  port: 443
+  server: 130.49.161.70
+  skip-cert-verify: false
+  sni: hy2.aspidnet.xyz
   tls: false
-  type: vless
-  uuid: 39947382-3212-41c9-bc3a-589574ac8b23
-  ws-opts:
-    headers:
-      Host: uae.unixzone.us
-    path: /
-  cipher: auto
+  type: hysteria2
 - obfs: salamander
   obfs-password: rG07s3COMIEvdnQipRyWzx_H_2xygNC3
   password: p7Q76LzlnS4hIzr1W3staBOnUe_WwSkR
@@ -61,24 +63,18 @@ proxies:
   port: 14430
   server: 95.174.68.188
   servername: 95.174.68.188
-  tls: false
+  skip-cert-verify: false
+  tfo: false
+  tls: true
   type: vless
+  udp: true
   uuid: 965ffbbe-c6b6-4d5f-8dea-6d8abc55d9c0
   ws-opts:
     headers:
       Host: 95.174.68.188
     path: /vless
-  name: '[AE] 17-anaer | 阿拉伯联合酋长国 001 · 1a0e97'
+  name: '[AE] 17-anaer | 阿拉伯联合酋长国 041 · 4e8c2b'
   cipher: auto
-- alterId: '0'
-  cipher: auto
-  network: tcp
-  port: 11371
-  server: 151.244.213.24
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  name: '[AE] 17-anaer | 阿联酋 | ARE #1 · f03fad'
 - name: '[AE] 30-yy1588133 | #1 · 86b238'
   obfs: salamander
   obfs-password: rG07s3COMIEvdnQipRyWzx_H_2xygNC3
@@ -89,111 +85,18 @@ proxies:
   sni: hy2.aspidnet.xyz
   tls: false
   type: hysteria2
-- name: '[AE] 30-yy1588133 | vless-AE-1... #1 · cda7bc'
-  network: ws
-  port: 22573
-  server: 84.235.244.108
-  servername: uae.unixzone.us
-  tls: false
-  type: vless
-  uuid: 39947382-3212-41c9-bc3a-589574ac8b23
-  ws-opts:
-    headers:
-      Host: uae.unixzone.us
-    path: /
-  cipher: auto
-- name: '[AE] 30-yy1588133 | vless-AE-1... · 1a0e97'
-  network: ws
-  port: 14430
-  server: 95.174.68.188
-  servername: 95.174.68.188
-  tls: false
-  type: vless
-  uuid: 965ffbbe-c6b6-4d5f-8dea-6d8abc55d9c0
-  ws-opts:
-    headers:
-      Host: 95.174.68.188
-    path: /vless
-  cipher: auto
-- name: '[AE] 31-ghafas | 1130 · 3ed393'
+- name: '[AE] 31-ghafas | 阿拉伯联合酋长国 · 3ed393'
   type: hysteria2
   server: 128.254.186.222
   port: 13337
   password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
   sni: mother-earth.fyi
-- name: '[AE] 31-ghafas | 1145 · 9d5a58'
+- name: '[AE] 31-ghafas | 阿拉伯联合酋长国 · 9d5a58'
   type: hysteria2
   server: 128.254.186.146
   port: 13337
   password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
   skip-cert-verify: true
-- name: '[AE] 31-ghafas | 1305 · fef0ba'
-  type: hysteria2
-  server: 130.49.161.70
-  port: 443
-  password: p7Q76LzlnS4hIzr1W3staBOnUe_WwSkR
-  sni: hy2.aspidnet.xyz
-  obfs: salamander
-  obfs-password: rG07s3COMIEvdnQipRyWzx_H_2xygNC3
-- name: '[AE] 31-ghafas | 1308 · 0fc7d2'
-  type: hysteria2
-  server: 89.37.192.54
-  port: 443
-  password: 6345ee32-7b62-4584-902d-07cfe588a02e
-  sni: ro-87-58-205-146.sslip.io
-- name: '[AE] 31-ghafas | 1353 · 56740f'
-  type: hysteria2
-  server: hy2.aspidnet.xyz
-  port: 443
-  password: p7Q76LzlnS4hIzr1W3staBOnUe_WwSkR
-  sni: hy2.aspidnet.xyz
-  obfs: salamander
-  obfs-password: rG07s3COMIEvdnQipRyWzx_H_2xygNC3
-- name: '[AE] 31-ghafas | 1488 · bad753'
-  type: socks5
-  server: 87.236.208.153
-  port: 8081
-  username: Og
-  password: ''
-- name: '[AE] 31-ghafas | 248 · 9456b9'
-  type: vless
-  server: 31.59.169.173
-  port: 443
-  uuid: 400a9bd2-6399-46c6-9f53-8cb8ffb2ba81
-  network: grpc
-  tls: true
-  grpc-opts:
-    grpc-service-name: grpc
-  servername: 31-59-169-173.sslip.io
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: QVq6xjHAVdgdRojPFArpW13c1wnAm_GevlFzZPXCuz8
-    short-id: f3893dce87b95694
-  cipher: auto
-- name: '[AE] 31-ghafas | 650 · 5680cb'
-  type: trojan
-  server: 31.57.190.71
-  port: 443
-  password: humanity
-  sni: www.pleadcourt.org
-  udp: true
-  network: ws
-  ws-opts:
-    path: /assignment
-- name: '[AE] 32-0xradikal | AE | 134D04 · cda7bc'
-  server: 84.235.244.108
-  port: 22573
-  type: vless
-  uuid: 39947382-3212-41c9-bc3a-589574ac8b23
-  udp: true
-  tls: false
-  servername: uae.unixzone.us
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: uae.unixzone.us
-  cipher: auto
 - name: '[AE] 32-0xradikal | AE | 978D6C · ab3688'
   server: 185.253.116.84
   port: 443
@@ -209,19 +112,4 @@ proxies:
     support-x25519mlkem768: true
   client-fingerprint: chrome
   network: tcp
-  cipher: auto
-- name: '[AE] 39-lanzm | AE | A14EFE · 7e1ae1'
-  server: 84.235.244.108
-  port: 22573
-  type: vless
-  uuid: 39947382-3212-41c9-bc3a-589574ac8b23
-  tls: false
-  udp: true
-  sni: uae.unixzone.us
-  servername: uae.unixzone.us
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: uae.unixzone.us
   cipher: auto

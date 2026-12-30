@@ -1,50 +1,36 @@
 proxies:
-- ip: 172.16.0.2/32
-  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
-  mtu: 1280
-  name: '[CN] 14-peasoft | CN_1 · 267e61'
-  port: 908
-  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
-  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
-  reserved:
-  - 0
-  - 0
-  - 0
-  server: 8.6.112.58
-  type: wireguard
+- name: '[CN] 32-0xradikal | CN | 69AB65 · eb94e9'
+  server: 104.17.16.73
+  port: 8443
+  type: vless
+  uuid: 9983627b-bb13-483d-b789-05024496a239
   udp: true
-- ip: 172.16.0.2/32
-  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
-  mtu: 1280
-  name: '[CN] 14-peasoft | CN_2 · cd6ddf'
-  port: 8742
-  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
-  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
-  reserved:
-  - 0
-  - 0
-  - 0
-  server: 8.6.112.207
-  type: wireguard
+  tls: true
+  servername: tjc.ensf.top
+  network: ws
+  ws-opts:
+    path: /api/v1/tjc_payment_intent
+    headers:
+      Host: tjc.ensf.top
+  cipher: auto
+- name: '[CN] 32-0xradikal | CN | D95B28 · ed166b'
+  server: 190.93.244.215
+  port: 8443
+  type: vless
+  uuid: 9983627b-bb13-483d-b789-05024496a239
   udp: true
+  tls: true
+  servername: tjc.ensf.top
+  network: ws
+  ws-opts:
+    path: /api/v1/tjc_payment_intent
+    headers:
+      Host: tjc.ensf.top
+  cipher: auto
 - ip: 172.16.0.2/32
   ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
   mtu: 1280
-  name: '[CN] 14-peasoft | CN_3 · a3a4b7'
-  port: 4198
-  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
-  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
-  reserved:
-  - 0
-  - 0
-  - 0
-  server: 8.6.112.200
-  type: wireguard
-  udp: true
-- ip: 172.16.0.2/32
-  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
-  mtu: 1280
-  name: '[CN] 14-peasoft | CN_4 · 95285f'
+  name: '[CN] 14-peasoft | CN_1 · 95285f'
   port: 928
   private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
   public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
@@ -56,76 +42,33 @@ proxies:
   type: wireguard
   udp: true
 - ip: 172.16.0.2/32
-  keepalive: '5'
+  ipv6: 2606:4700:110:87d9:118e:a4cc:8d4d:f827/128
   mtu: 1280
-  name: '[CN] 14-peasoft | CN_5 · 21b1d9'
-  persistent-keepalive: '5'
-  port: 987
-  presharedkey: ''
-  private-key: GJTd46xB/fjfi6vyJmpxUiNrNdjZTW0Qhi7b0PkER1Y=
+  name: '[CN] 14-peasoft | CN_2 · 062f43'
+  port: 1387
+  private-key: x54c2sqnoNG/zWZxtShcWQqc9qMbPrp0bZw1TehnbaY=
   public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
   reserved:
-  - 175
-  - 93
-  - 41
+  - 0
+  - 0
+  - 0
+  server: 8.6.112.251
+  type: wireguard
+  udp: true
+- ip: 172.16.0.2/32
+  mtu: 1420
+  name: '[CN] 14-peasoft | CN_3 · 6d079e'
+  port: 7281
+  presharedkey: ''
+  private-key: mNL2pg8LMMi2bIjoSR0fRSL6QO1BMvfsr8/Zog6ZW0c=
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
   server: 188.114.97.6
   type: wireguard
   udp: true
-  wnoise: quic
-  wnoisecount: '15'
-  wnoisedelay: 1-2
-  wpayloadsize: 5-10
 - ip: 172.16.0.2/32
   keepalive: '5'
   mtu: 1280
-  name: '[CN] 14-peasoft | CN_6 · 5705c0'
-  persistent-keepalive: '5'
-  port: 500
-  private-key: mHj04J164X9hgzAVq4BlB0hc/SK3QPbgl7JF+/anXU0=
-  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
-  reserved:
-  - 99
-  - 166
-  - 252
-  server: 162.159.192.6
-  type: wireguard
-  udp: true
-  wnoise: quic
-  wnoisecount: '5'
-  wnoisedelay: '5'
-  wpayloadsize: 40-90
-- ip: 172.16.0.2/32
-  mtu: 1280
-  name: '[CN] 14-peasoft | CN_7 · 83ab85'
-  port: 500
-  presharedkey: ''
-  private-key: 2D+QMolgGWVRVGdJJvsQ4VBDCcZTym0c1sFN00PeMUs=
-  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
-  reserved:
-  - 213
-  - 74
-  - 19
-  server: 162.159.192.3
-  type: wireguard
-  udp: true
-- ip: 172.16.0.2/32
-  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
-  mtu: 1280
-  name: '[CN] 16-ermaozi | CN_1 · aee8d8'
-  port: 3854
-  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
-  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
-  reserved:
-  - 0
-  - 0
-  - 0
-  server: 8.6.112.134
-  type: wireguard
-  udp: true
-- ip: 172.16.0.2/32
-  keepalive: '5'
-  mtu: 1280
-  name: '[CN] 16-ermaozi | CN_2 · 612595'
+  name: '[CN] 14-peasoft | CN_4 · 612595'
   persistent-keepalive: '5'
   port: 2408
   private-key: GGdi0j+S7ypUOCm+Rj/h5R3ifRHRyQHcKkK8rZeE+Ho=
@@ -144,26 +87,139 @@ proxies:
 - ip: 172.16.0.2/32
   ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
   mtu: 1280
-  port: 908
+  name: '[CN] 16-ermaozi | CN_1 · 95285f'
+  port: 928
   private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
   public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
   reserved:
   - 0
   - 0
   - 0
-  server: 8.6.112.58
+  server: 8.6.112.23
   type: wireguard
   udp: true
-  name: '[CN] 17-anaer | CN_1 · 267e61'
+- ip: 172.16.0.2/32
+  ipv6: 2606:4700:110:87d9:118e:a4cc:8d4d:f827/128
+  mtu: 1280
+  name: '[CN] 16-ermaozi | CN_2 · 062f43'
+  port: 1387
+  private-key: x54c2sqnoNG/zWZxtShcWQqc9qMbPrp0bZw1TehnbaY=
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  reserved:
+  - 0
+  - 0
+  - 0
+  server: 8.6.112.251
+  type: wireguard
+  udp: true
+- ip: 172.16.0.2/32
+  mtu: 1420
+  name: '[CN] 16-ermaozi | CN_3 · 6d079e'
+  port: 7281
+  presharedkey: ''
+  private-key: mNL2pg8LMMi2bIjoSR0fRSL6QO1BMvfsr8/Zog6ZW0c=
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  server: 188.114.97.6
+  type: wireguard
+  udp: true
+- ip: 172.16.0.2/32
+  keepalive: '5'
+  mtu: 1280
+  name: '[CN] 16-ermaozi | CN_4 · 612595'
+  persistent-keepalive: '5'
+  port: 2408
+  private-key: GGdi0j+S7ypUOCm+Rj/h5R3ifRHRyQHcKkK8rZeE+Ho=
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  reserved:
+  - 247
+  - 153
+  - 203
+  server: 162.159.192.6
+  type: wireguard
+  udp: true
+  wnoise: quic
+  wnoisecount: '5'
+  wnoisedelay: '5'
+  wpayloadsize: 40-90
+- ip: 172.16.0.2/32
+  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
+  mtu: 1280
+  port: 8742
+  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  reserved:
+  - 0
+  - 0
+  - 0
+  server: 8.6.112.207
+  type: wireguard
+  udp: true
+  name: '[CN] 17-anaer | CN_1 · cd6ddf'
+- ip: 172.16.0.2/32
+  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
+  mtu: 1280
+  port: 4198
+  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  reserved:
+  - 0
+  - 0
+  - 0
+  server: 8.6.112.200
+  type: wireguard
+  udp: true
+  name: '[CN] 17-anaer | CN_2 · a3a4b7'
+- ip: 172.16.0.2/32
+  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
+  mtu: 1280
+  port: 928
+  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  reserved:
+  - 0
+  - 0
+  - 0
+  server: 8.6.112.23
+  type: wireguard
+  udp: true
+  name: '[CN] 17-anaer | CN_3 · 95285f'
+- ip: 172.16.0.2/32
+  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
+  mtu: 1280
+  port: 955
+  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  reserved:
+  - 0
+  - 0
+  - 0
+  server: 8.6.112.100
+  type: wireguard
+  udp: true
+  name: '[CN] 17-anaer | CN_4 · 0d1d95'
+- ip: 172.16.0.2/32
+  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
+  mtu: 1280
+  port: 3854
+  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  reserved:
+  - 0
+  - 0
+  - 0
+  server: 8.6.112.134
+  type: wireguard
+  udp: true
+  name: '[CN] 17-anaer | CN_5 · aee8d8'
 - alterId: '0'
   cipher: auto
-  network: http
-  port: 50797
-  server: 124.221.131.176
+  network: tcp
+  port: 56002
+  server: 39.103.165.178
   skip-cert-verify: true
   type: vmess
-  uuid: fa4b6f8f-1264-45ec-9651-6160c12cabc5
-  name: '[CN] 17-anaer | 中国 035 · 8675d7'
+  uuid: 418048af-a293-4b99-9b0c-98ca3580dd24
+  name: '[CN] 17-anaer | 中国 004 · effecb'
 - alterId: '0'
   cipher: auto
   network: ws
@@ -176,34 +232,25 @@ proxies:
     headers:
       Host: blog.voewl.com
     path: /abc
-  name: '[CN] 17-anaer | 中国 043 · cbdcaf'
-- alterId: '0'
-  cipher: auto
-  network: tcp
-  port: 56002
-  server: 39.103.165.178
-  skip-cert-verify: true
-  type: vmess
-  uuid: 418048af-a293-4b99-9b0c-98ca3580dd24
-  name: '[CN] 17-anaer | 中国 082 · effecb'
-- ip: 172.16.0.2
-  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c
+  name: '[CN] 17-anaer | 中国 008 · cbdcaf'
+- ip: 172.16.0.2/32
+  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
   mtu: 1280
-  name: '[CN] 30-yy1588133 | CN_1 | P002-260618 · 0d1d95'
-  port: 955
+  name: '[CN] 30-yy1588133 | CN_1 · cd6ddf'
+  port: 8742
   private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
   public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
   reserved:
   - 0
   - 0
   - 0
-  server: 8.6.112.100
+  server: 8.6.112.207
   type: wireguard
   udp: true
 - ip: 172.16.0.2/32
   ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
   mtu: 1280
-  name: '[CN] 30-yy1588133 | CN_1 · a3a4b7'
+  name: '[CN] 30-yy1588133 | CN_2 · a3a4b7'
   port: 4198
   private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
   public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
@@ -212,16 +259,6 @@ proxies:
   - 0
   - 0
   server: 8.6.112.200
-  type: wireguard
-  udp: true
-- ip: 172.16.0.2/32
-  ipv6: 2606:4700:110:8af2:447b:a9b9:b420:ebff/128
-  mtu: 1420
-  name: '[CN] 30-yy1588133 | CN_3 · 0cc5b3'
-  port: 1014
-  private-key: eGpcqvonUvA7/m1lcaERbf2opGESbp375ieSliLc3WU=
-  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
-  server: 8.6.112.30
   type: wireguard
   udp: true
 - ip: 172.16.0.2/32
@@ -239,62 +276,33 @@ proxies:
   type: wireguard
   udp: true
 - ip: 172.16.0.2/32
-  keepalive: '5'
+  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
   mtu: 1280
-  name: '[CN] 30-yy1588133 | CN_3 · d17b54'
-  persistent-keepalive: '5'
-  port: 2408
-  private-key: oDBa7PDoBqN5gYRO5pL59noH6dQpXt40AETlDNlNtl8=
+  name: '[CN] 30-yy1588133 | CN_4 · 0d1d95'
+  port: 955
+  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
   public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
   reserved:
-  - 121
-  - 1
-  - 112
-  server: 162.159.192.2
+  - 0
+  - 0
+  - 0
+  server: 8.6.112.100
   type: wireguard
   udp: true
-  wnoise: quic
-  wnoisecount: '5'
-  wnoisedelay: '5'
-  wpayloadsize: 40-90
 - ip: 172.16.0.2/32
-  keepalive: '5'
+  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
   mtu: 1280
-  name: '[CN] 30-yy1588133 | CN_4 · 8f6d5c'
-  persistent-keepalive: '5'
-  port: 4500
-  private-key: 2DpN1E4RZmiBm7x2vlr6vFcIkjixfcTYZtGMlKYPZEM=
+  name: '[CN] 30-yy1588133 | CN_5 · aee8d8'
+  port: 3854
+  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
   public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
   reserved:
-  - 125
-  - 168
-  - 120
-  server: 162.159.192.7
+  - 0
+  - 0
+  - 0
+  server: 8.6.112.134
   type: wireguard
   udp: true
-  wnoise: quic
-  wnoisecount: '5'
-  wnoisedelay: '5'
-  wpayloadsize: 40-90
-- ip: 172.16.0.2/32
-  keepalive: '5'
-  mtu: 1280
-  name: '[CN] 30-yy1588133 | CN_6 · 7bb208'
-  persistent-keepalive: '5'
-  port: 4500
-  private-key: QN9e//MZcXBdaz7vDo7hX6tY5xh2yFzlActftLGlA10=
-  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
-  reserved:
-  - 255
-  - 89
-  - 117
-  server: 162.159.192.1
-  type: wireguard
-  udp: true
-  wnoise: quic
-  wnoisecount: '5'
-  wnoisedelay: '5'
-  wpayloadsize: 40-90
 - ip: 172.16.0.2/32
   ipv6: 2606:4700:110:87d9:118e:a4cc:8d4d:f827/128
   mtu: 1280
@@ -333,7 +341,14 @@ proxies:
   server: 8.6.112.100
   type: wireguard
   udp: true
-- name: '[CN] 31-ghafas | 273 · 89cc0d'
+- name: '[CN] 31-ghafas | 中国 · 3e2739'
+  type: trojan
+  server: tyy129.magiclampcloud.com
+  port: 59443
+  password: 35d0b407d742f02e3aceaa9c28f60e15
+  sni: tyy129.magiclampcloud.com
+  udp: true
+- name: '[CN] 31-ghafas | 中国 · 89cc0d'
   type: vmess
   server: 120.48.133.162
   port: 10086
@@ -344,19 +359,12 @@ proxies:
   network: ws
   ws-opts:
     path: /
-- name: '[CN] 31-ghafas | 601 · 941c26'
+- name: '[CN] 31-ghafas | 中国 · 941c26'
   type: trojan
   server: ja262.magiclampcloud.cn
   port: 59443
   password: 43deb843e3f5da502d0b394995fc42d2
   sni: ja262.magiclampcloud.cn
-  udp: true
-- name: '[CN] 31-ghafas | 671 · 187565'
-  type: trojan
-  server: tyy129.magiclampcloud.com
-  port: 59443
-  password: 0255972f1b5cc33c6f87fbc561085684
-  sni: tyy129.magiclampcloud.com
   udp: true
 - name: '[CN] 39-lanzm | CN_中国 · 54db1b'
   type: vmess

@@ -1,4 +1,36 @@
 proxies:
+- name: '[ZA] 32-0xradikal | ZA | EBA772 · 093f35'
+  server: 217.217.207.16
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[ZA] 32-0xradikal | ZA | 6478D4 · 460fcc'
+  server: 102.209.116.7
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[ZA] 11-f0rc3run | ZA · Johannesburg · Shadowsocks · | 897 · 765e4b'
   type: ss
   server: 4.221.64.204
@@ -13,13 +45,6 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: dnAWs4XC0mC500Nn
   udp: true
-- password: 02bc16fa-86f3-4f12-8d83-132264bfd20d
-  port: 55619
-  server: 152.175.12.244
-  skip-cert-verify: true
-  sni: www.biliimg.com
-  type: trojan
-  name: '[ZA] 17-anaer | trojan-ZA-... · 642903'
 - alterId: '0'
   cipher: auto
   network: ws
@@ -34,23 +59,37 @@ proxies:
       Host: 4fc128ce-4845-11f0-a948-6a75f667b472.ShomaParvazRoYadetonNist-BypassIsHere.lat
     path: /4fc128ce-4845-11f0-a948-6a75f667b472?ed=2365
   name: '[ZA] 17-anaer | 南非 001 · 249134'
-- name: '[ZA] 24-share-daily | ZA-HTTP-01 · 820a07'
-  type: http
-  server: 108.181.120.26
-  port: 443
-  udp: true
-  tls: true
-  skip-cert-verify: true
-- name: '[ZA] 24-share-daily | ZA-HTTP-02 · 2eb10f'
+- name: '[ZA] 24-share-daily | ZA-HTTP-01 · 2eb10f'
   type: http
   server: 197.242.159.23
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[ZA] 24-share-daily | ZA-HTTP-03 · 1ebc5b'
+- name: '[ZA] 24-share-daily | ZA-HTTP-02 · 1ebc5b'
   type: http
   server: 165.73.248.90
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[ZA] 24-share-daily | ZA-HTTP-03 · 108073'
+  type: http
+  server: 197.242.155.133
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[ZA] 24-share-daily | ZA-HTTP-04 · 820a07'
+  type: http
+  server: 108.181.120.26
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[ZA] 24-share-daily | ZA-HTTP-05 · 063e25'
+  type: http
+  server: 197.242.155.197
   port: 443
   udp: true
   tls: true
@@ -64,24 +103,118 @@ proxies:
   skip-cert-verify: true
   type: anytls
   udp: true
-- name: '[ZA] 31-ghafas | 1041 · 9e2741'
+- name: '[ZA] 31-ghafas | 南非 · 765e4b'
+  type: ss
+  server: 4.221.64.204
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: hUkuHKtNk4EGWFfU
+  udp: true
+- name: '[ZA] 31-ghafas | 南非 · 8e15aa'
+  type: ss
+  server: 20.164.205.35
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: 0JtCfjPIHnLCzDia
+  udp: true
+- name: '[ZA] 31-ghafas | 南非 · 9e2741'
   type: ss
   server: 20.87.216.236
   port: 443
   cipher: chacha20-ietf-poly1305
   password: 2wzvVEJDjpMopRAk
   udp: true
-- name: '[ZA] 31-ghafas | 977 · a51e4f'
+- name: '[ZA] 31-ghafas | 南非 · bb3dcb'
   type: ss
-  server: 4.221.224.246
+  server: 20.164.213.197
   port: 443
   cipher: chacha20-ietf-poly1305
-  password: 3aN9XUwhvq1ujlsO
+  password: 0E3F5hVW1uUfNEVu
   udp: true
-- name: '[ZA] 37-xifan001 | 个人 P8 | ZA 机房 / 196.21.187.115:443 · c84657'
-  type: http
-  server: 196.21.187.115
+- name: '[ZA] 31-ghafas | 南非 · d1133e'
+  type: ss
+  server: 102.133.163.175
   port: 443
-  tls: true
-  skip-cert-verify: true
+  cipher: chacha20-ietf-poly1305
+  password: dnAWs4XC0mC500Nn
   udp: true
+- name: '[ZA] 32-0xradikal | ZA | 485402 · d1133e'
+  server: 102.133.163.175
+  port: 443
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: dnAWs4XC0mC500Nn
+  udp: true
+- name: '[ZA] 32-0xradikal | ZA | A5424B · 1e3973'
+  server: 102.130.127.217
+  port: 443
+  type: vless
+  uuid: 5fbf2cbb-54cd-488a-a343-ccfd17eb556d
+  udp: true
+  tls: true
+  servername: dl.google.com
+  reality-opts:
+    public-key: FiuQgYIDbCD-XwIkJSRNRmzUAlxx2rhfeYgTQlE9mX4
+    short-id: ''
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: grpc
+  cipher: auto
+- name: '[ZA] 32-0xradikal | ZA | 南非2DB8 · 765e4b'
+  server: 4.221.64.204
+  port: 443
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: hUkuHKtNk4EGWFfU
+  udp: true
+- name: '[ZA] 39-lanzm | ZA | 485402 · d1133e'
+  type: ss
+  server: 102.133.163.175
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: dnAWs4XC0mC500Nn
+  udp: true
+- name: '[ZA] 39-lanzm | ZA | 南非2DB8 · 765e4b'
+  type: ss
+  server: 4.221.64.204
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: hUkuHKtNk4EGWFfU
+  udp: true
+- name: '[ZA] 39-lanzm | 南非+ #2 · 6a9a3c'
+  server: 45.194.66.117
+  port: 9443
+  type: vless
+  uuid: 16390237-db45-4698-989e-51c12d9327ad
+  tls: true
+  udp: true
+  sni: sirnichki.online
+  servername: sirnichki.online
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  network: tcp
+  reality-opts:
+    public-key: t5LMUYAWTDKeQeWdxgmxJ5HxxxsYCLdo5SrnUay-OTo
+    short-id: 4de271fe8843f745
+  cipher: auto
+- name: '[ZA] 39-lanzm | 南非+ · fa337c'
+  server: 45.194.66.124
+  port: 10443
+  type: vless
+  uuid: a5073f2f-980e-4692-9228-2a9b9612641a
+  tls: true
+  udp: true
+  sni: sirnichki.online
+  servername: sirnichki.online
+  client-fingerprint: firefox
+  network: xhttp
+  ws-opts:
+    path: /5c38d3715a329fcb
+    headers:
+      Host: sirnichki.online
+  reality-opts:
+    public-key: WQhZMnljsxHuDLtQARxRT3PfjeUWeyGagb3iNpaEF0g
+    short-id: 5df35bd583ca9bb0
+  cipher: auto

@@ -1,133 +1,4 @@
 proxies:
-- name: '[LT] 05-looomix | SS-1178 · d85794'
-  type: ss
-  server: 87.86.208.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[LT] 11-f0rc3run | LT · Vilnius · Shadowsocks · | 286 · d85794'
-  type: ss
-  server: 87.86.208.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[LT] 13-snakem982 | 立陶宛 | LTU · acb18e'
-  server: 196.240.6.128
-  port: 443
-  type: vless
-  uuid: bc28780a-98a3-409f-9343-70bf2260f31e
-  tls: true
-  alpn:
-  - h2
-  servername: bc28780a.ferrin.uk
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /fi
-    host: bc28780a.ferrin.uk
-    mode: stream-one
-  udp: true
-  cipher: auto
-- alpn:
-  - h2
-  client-fingerprint: firefox
-  name: '[LT] 14-peasoft | 立陶宛 | LTU #1 · acb18e'
-  network: xhttp
-  port: 443
-  server: 196.240.6.128
-  servername: bc28780a.ferrin.uk
-  tls: true
-  type: vless
-  udp: true
-  uuid: bc28780a-98a3-409f-9343-70bf2260f31e
-  xhttp-opts:
-    host: bc28780a.ferrin.uk
-    mode: stream-one
-    path: /fi
-  cipher: auto
-- client-fingerprint: firefox
-  flow: xtls-rprx-vision
-  network: tcp
-  port: 443
-  server: app.streamru16.net
-  servername: app.streamru16.net
-  tls: true
-  type: vless
-  udp: true
-  uuid: 72bbc413-5e5a-4ccc-900e-6be220b0de03
-  xudp: true
-  name: '[LT] 17-anaer | 立陶宛 001 · 0376b9'
-  cipher: auto
-- network: ws
-  password: humanity
-  port: 443
-  server: 89.116.46.68
-  sni: www.calmloud.com
-  type: trojan
-  ws-opts:
-    headers:
-      Host: www.calmloud.com
-    path: /assignment
-  name: '[LT] 17-anaer | 立陶宛 002 · 3a57d8'
-- network: ws
-  password: humanity
-  port: 443
-  server: 86.38.214.205
-  skip-cert-verify: false
-  sni: www.ignitelimit.com
-  type: trojan
-  ws-opts:
-    headers:
-      Host: www.ignitelimit.com
-    path: /assignment
-  name: '[LT] 17-anaer | 立陶宛 003 · 0a7a4a'
-- encryption: none
-  http-opts:
-    headers:
-      Host:
-      - play.google.com
-    path:
-    - /
-  network: http
-  packet-encoding: xudp
-  port: 8080
-  server: 45.82.161.101
-  skip-cert-verify: false
-  type: vless
-  udp: true
-  uuid: a4548d7f-8e0f-4780-9f5a-30cbd2754550
-  name: '[LT] 17-anaer | 立陶宛 004 · 3ea2e5'
-  cipher: auto
-- alterId: '64'
-  cipher: auto
-  network: ws
-  port: 30000
-  server: 85.206.168.71
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 418048af-a293-4b99-9b0c-98ca3580dd24
-  ws-opts:
-    headers:
-      Host: www.93271626.xyz
-    path: /path/191019072927
-  name: '[LT] 17-anaer | 立陶宛 005 · 1a3fc0'
-- alterId: '0'
-  cipher: auto
-  network: ws
-  port: 443
-  server: mbt.ircf.space
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 79770a32-9607-4919-9483-0f1794559390
-  ws-opts:
-    headers:
-      Host: mbt.ircf.space
-    path: /juYLyvNBpY0LBOAommy2aJE
-  name: '[LT] 17-anaer | 立陶宛 006 · 373fda'
 - client-fingerprint: chrome
   network: grpc
   port: 443
@@ -139,7 +10,38 @@ proxies:
   type: vless
   udp: true
   uuid: 3f25b15b-1777-4c08-9ade-60336ac92a82
-  name: '[LT] 17-anaer | 立陶宛 007 · 87d743'
+  name: '[LT] 17-anaer | 立陶宛 001 · 87d743'
+  cipher: auto
+- client-fingerprint: unsafe
+  network: ws
+  port: 2083
+  server: 89.116.161.34
+  servername: amzihve0uvgs.l9z3peezungs.workers.dev
+  skip-cert-verify: false
+  tfo: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: 50414e45-4c5f-5a45-5553-2be88f1accda
+  ws-opts:
+    headers:
+      Host: amzihve0uvgs.l9z3peezungs.workers.dev
+    path: /stream/PANEL_ZEUS/2be88f1accda?TELEGRAM--B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub--TELEGRAM
+  name: '[LT] 17-anaer | 立陶宛 002 · 5ffa5c'
+  cipher: auto
+- client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  network: tcp
+  port: 443
+  server: app.streamru19.net
+  servername: app.streamru19.net
+  skip-cert-verify: false
+  tfo: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: 72bbc413-5e5a-4ccc-900e-6be220b0de03
+  name: '[LT] 17-anaer | 立陶宛 003 · 5a38d8'
   cipher: auto
 - client-fingerprint: chrome
   network: ws
@@ -156,51 +58,15 @@ proxies:
     headers:
       Host: o685y.save-node.com
     path: /api/se1k2rfxlsuer3ry4u6e84kl8rqp721p
-  name: '[LT] 17-anaer | 立陶宛 008 · 1656bf'
+  name: '[LT] 17-anaer | 立陶宛 004 · 1656bf'
   cipher: auto
-- name: '[LT] 23-sunmiao4458 | 立陶宛 | LTU · acb18e'
-  server: 196.240.6.128
-  port: 443
-  type: vless
-  uuid: bc28780a-98a3-409f-9343-70bf2260f31e
-  tls: true
-  alpn:
-  - h2
-  servername: bc28780a.ferrin.uk
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /fi
-    host: bc28780a.ferrin.uk
-    mode: stream-one
-  udp: true
-  cipher: auto
-- name: '[LT] 31-ghafas | 725 · 8f3b21'
+- name: '[LT] 31-ghafas | 立陶宛 · 0dbcf8'
   type: trojan
-  server: 89.116.180.49
+  server: 89.116.250.94
   port: 443
-  password: f18d6149-e214-8554-e737-f7523c8b2eea
-  sni: 89.116.180.49
+  password: bpb-trojan
+  sni: bpb.my79801.com
   udp: true
-  client-fingerprint: chrome
-- name: '[LT] 31-ghafas | 798 · a5dbe3'
-  type: ss
-  server: 45.87.175.199
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: 1RWwXhwfAB5gAEozU4G2Pg
-  udp: true
-- name: '[LT] 32-0xradikal | LT | 1D4819 · 16eb90'
-  server: 87.86.208.17
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
 - name: '[LT] 37-xifan001 | 机房 P78 | LT - zhuhai.uk · 8e2c1b'
   type: http
   server: 89.124.11.9
@@ -208,14 +74,3 @@ proxies:
   tls: true
   skip-cert-verify: true
   udp: true
-- alterId: '0'
-  cipher: auto
-  name: '[LT] 38-billow001 | 立陶宛 | LTU · 171afa'
-  port: 11371
-  server: 87.86.208.6
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735

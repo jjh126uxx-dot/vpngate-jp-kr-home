@@ -1,25 +1,64 @@
 proxies:
-- name: '[TR] 09-zhuhaiuk | TR - zhuhai.uk · 21927c'
+- name: '[TR] 32-0xradikal | TR | 8365C5 · 0e4c95'
+  server: 188.132.174.106
+  port: 443
   type: vless
-  server: 6eceedt.tr2.safetunn.shop
+  uuid: 45e66283-51ea-4184-8104-bef27b73b989
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: 6eceedt.tr2.safetunn.shop
+  reality-opts:
+    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
+    short-id: 35743ad235e9b7aa
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[TR] 32-0xradikal | TR | 51A8E9 · 07df67'
+  server: 38.17.64.196
+  port: 443
+  type: vless
+  uuid: 45e66283-51ea-4184-8104-bef27b73b989
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: 6eceedt.tr2.safetunn.shop
+  reality-opts:
+    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
+    short-id: 35743ad235e9b7aa
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[TR] 31-ghafas | 土耳其 · 1d0d9d'
+  type: vless
+  server: 38.17.64.132
   port: 443
   uuid: 45e66283-51ea-4184-8104-bef27b73b989
-  flow: xtls-rprx-vision
+  network: tcp
   tls: true
   servername: 6eceedt.tr2.safetunn.shop
-  skip-cert-verify: true
   client-fingerprint: firefox
   reality-opts:
     public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
     short-id: 35743ad235e9b7aa
+  flow: xtls-rprx-vision
   cipher: auto
-- name: '[TR] 11-f0rc3run | TR · Istanbul · Shadowsocks · | 658 · 3d160e'
-  type: ss
-  server: 168.222.66.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  port: 443
+  reality-opts:
+    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
+    short-id: 35743ad235e9b7aa
+  server: 6eceedt.tr2.safetunn.shop
+  servername: 6eceedt.tr2.safetunn.shop
+  tls: true
+  type: vless
   udp: true
+  uuid: 45e66283-51ea-4184-8104-bef27b73b989
+  name: '[TR] 17-anaer | 土耳其【高速节点： · 08e985'
+  cipher: auto
 - name: '[TR] 11-f0rc3run | TR · Istanbul · Vmess · | 455 · e4c2ca'
   type: vmess
   server: 185.255.94.206
@@ -42,26 +81,6 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: ''
-- password: 2c9c8720-b76c-4249-a4dc-612732d6a469
-  port: 55619
-  server: 152.175.12.244
-  skip-cert-verify: true
-  sni: www.biliimg.com
-  type: trojan
-  name: '[TR] 17-anaer | trojan-TR-... · d0d4bf'
-- alterId: '0'
-  cipher: auto
-  http-opts:
-    method: GET
-    path:
-    - /
-  network: http
-  port: 3389
-  server: 78.111.102.232
-  tls: false
-  type: vmess
-  uuid: 9c050a86-d612-48f1-ec32-e573df08a1b7
-  name: '[TR] 17-anaer | 土耳其 001 · 233c39'
 - alterId: '0'
   cipher: auto
   network: tcp
@@ -71,7 +90,7 @@ proxies:
   tls: true
   type: vmess
   uuid: 673a94f7-504e-43cc-8e4e-6c38086e696e
-  name: '[TR] 17-anaer | 土耳其 002 · 877326'
+  name: '[TR] 17-anaer | 土耳其 001 · 877326'
 - alterId: '0'
   cipher: auto
   network: tcp
@@ -80,19 +99,17 @@ proxies:
   skip-cert-verify: true
   type: vmess
   uuid: c9eab439-53bf-46e4-ba58-fc368ae1ee8c
-  name: '[TR] 17-anaer | 土耳其 003 · d39d77'
-- client-fingerprint: chrome
-  network: xhttp
-  port: 8443
-  server: de1.relaysurf.icu
-  servername: de1.relaysurf.icu
+  name: '[TR] 17-anaer | 土耳其 002 · d39d77'
+- network: tcp
+  port: 18306
+  server: 78.135.77.228
   skip-cert-verify: false
   tfo: false
   tls: true
   type: vless
   udp: true
-  uuid: 3a4a4cef-d1b9-4b7e-9f92-038208791fb9
-  name: '[TR] 17-anaer | 土耳其 004 · 9774a1'
+  uuid: 2644fa0b-14c1-433d-bf2b-fbf2fae7a4cc
+  name: '[TR] 17-anaer | 土耳其 003 · badf33'
   cipher: auto
 - client-fingerprint: chrome
   network: xhttp
@@ -105,31 +122,7 @@ proxies:
   type: vless
   udp: true
   uuid: 3a4a4cef-d1b9-4b7e-9f92-038208791fb9
-  name: '[TR] 17-anaer | 土耳其 005 · cf1cf3'
-  cipher: auto
-- client-fingerprint: chrome
-  network: xhttp
-  port: 8443
-  server: de3.relaysurf.icu
-  servername: de3.relaysurf.icu
-  skip-cert-verify: false
-  tfo: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: 3a4a4cef-d1b9-4b7e-9f92-038208791fb9
-  name: '[TR] 17-anaer | 土耳其 006 · f8ed39'
-  cipher: auto
-- network: tcp
-  port: 16400
-  server: laptop.samesung.tr
-  skip-cert-verify: false
-  tfo: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: 4eb6facf-58d3-4fd9-8fe7-e98f24e47c55
-  name: '[TR] 17-anaer | 土耳其 007 · c4e64c'
+  name: '[TR] 17-anaer | 土耳其 004 · cf1cf3'
   cipher: auto
 - network: tcp
   port: 24
@@ -140,18 +133,18 @@ proxies:
   type: vless
   udp: true
   uuid: 7d5cdbb1-9632-483a-9b50-27932cfa9390
-  name: '[TR] 17-anaer | 土耳其 008 · edb8a8'
+  name: '[TR] 17-anaer | 土耳其 005 · edb8a8'
   cipher: auto
 - network: tcp
   port: 8080
-  server: 185.71.219.107
+  server: 107.181.155.217
   skip-cert-verify: false
   tfo: false
   tls: true
   type: vless
   udp: true
-  uuid: deea9afb-4ea5-4ba4-96a7-9af4e4c5b03f
-  name: '[TR] 17-anaer | 土耳其 009 · ed10a0'
+  uuid: 015cc4a2-93f3-4577-98d9-16efaca6b61b
+  name: '[TR] 17-anaer | 土耳其 016 · 87c904'
   cipher: auto
 - network: ws
   port: 2087
@@ -167,7 +160,7 @@ proxies:
     headers:
       Host: cp.xelzano.ir
     path: /
-  name: '[TR] 17-anaer | 土耳其 026 · b0a934'
+  name: '[TR] 17-anaer | 土耳其 019 · b0a934'
   cipher: auto
 - network: tcp
   port: 8443
@@ -178,7 +171,7 @@ proxies:
   type: vless
   udp: true
   uuid: 1a7f0bc2-ffcd-4782-b340-d8495ebd9544
-  name: '[TR] 17-anaer | 土耳其 035 · 835ba4'
+  name: '[TR] 17-anaer | 土耳其 027 · 835ba4'
   cipher: auto
 - network: tcp
   port: 44030
@@ -189,7 +182,7 @@ proxies:
   type: vless
   udp: true
   uuid: 247396b2-12d9-4744-8203-9cd761a1117a
-  name: '[TR] 17-anaer | 土耳其 036 · ffffe5'
+  name: '[TR] 17-anaer | 土耳其 028 · ffffe5'
   cipher: auto
 - network: tcp
   port: 8443
@@ -200,114 +193,115 @@ proxies:
   type: vless
   udp: true
   uuid: 3e45751e-f658-4de4-a2da-66a2f0f18cee
-  name: '[TR] 17-anaer | 土耳其 037 · 605470'
+  name: '[TR] 17-anaer | 土耳其 030 · 605470'
   cipher: auto
 - network: xhttp
   port: 443
-  server: 185.132.55.146
-  servername: 185.132.55.146
+  server: 185.132.55.139
+  servername: 185.132.55.139
   skip-cert-verify: false
   tfo: false
   tls: true
   type: vless
   udp: true
   uuid: ec25f1e3-9a28-4222-ab0e-1f2d8ac8d426
-  name: '[TR] 17-anaer | 土耳其 053 · 84d687'
+  name: '[TR] 17-anaer | 土耳其 050 · a3dbe9'
   cipher: auto
-- client-fingerprint: firefox
-  flow: xtls-rprx-vision
-  network: tcp
-  packet-encoding: xudp
-  port: 443
-  reality-opts:
-    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
-    short-id: 35743ad235e9b7aa
-  server: 164.5.225.111
-  servername: 6eceedt.tr2.safetunn.shop
-  tls: true
-  type: vless
-  udp: true
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
-  name: '[TR] 17-anaer | 土耳其 | TUR · 57c5e4'
+- name: '[TR] 31-ghafas | 10 · 48f051'
+  type: vmess
+  server: 154.53.164.187
+  port: 5117
+  uuid: 4f7db265-b3df-4eee-982e-4d3e16afbb21
+  alterId: '0'
   cipher: auto
-- server: 104.17.148.22
-  port: 8443
-  type: vless
-  uuid: 06f8e342-d637-490e-9cb4-f47e2a53563e
-  udp: true
   tls: true
-  servername: tr63.msi-tech.ir
+  network: grpc
+  grpc-opts:
+    grpc-service-name: ''
   client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /?TELEGRAM--B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub--TELEGRAM
-    headers:
-      Host: tr63.msi-tech.ir
-  name: '[TR] 28-hoooou | 土耳其01 | 机房 | 纯净度100.0% · a38e79'
+- name: '[TR] 31-ghafas | 11 · 48d760'
+  type: vmess
+  server: 144.225.242.129
+  port: 15129
+  uuid: c17105ac-32e8-4a21-8e4c-71acc34653c2
+  alterId: '0'
   cipher: auto
-- server: 104.17.148.22
-  port: 8443
-  type: vless
-  uuid: 06f8e342-d637-490e-9cb4-f47e2a53563e
-  udp: true
   tls: true
-  servername: tr63.msi-tech.ir
   client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: tr63.msi-tech.ir
-  name: '[TR] 28-hoooou | 土耳其02 | 机房 | 纯净度100.0% · 40af6c'
+- name: '[TR] 31-ghafas | 12 · f7a75e'
+  type: vmess
+  server: 144.225.242.128
+  port: 32812
+  uuid: fb9280a7-aac0-4f08-bd0b-9533bbc88a9a
+  alterId: '0'
   cipher: auto
-- name: '[TR] 30-yy1588133 | 土耳其 | TUR · 57c5e4'
-  server: 164.5.225.111
-  port: 443
-  type: vless
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
-    short-id: 35743ad235e9b7aa
-  servername: 6eceedt.tr2.safetunn.shop
-  client-fingerprint: firefox
-  network: tcp
-  udp: true
-  cipher: auto
-- name: '[TR] 31-ghafas | 114 · 06be13'
-  type: vless
-  server: ahbvoltnet.ahbpanel.ir
-  port: 8080
-  uuid: 486161ba-79d2-466c-84cf-67b1aa004e23
-  network: ws
   tls: false
-  ws-opts:
-    path: /ws
-    headers:
-      Host: ahbvoltnet.ahbpanel.ir
-  cipher: auto
-- name: '[TR] 31-ghafas | 1182 · ea2f94'
+  network: grpc
+  grpc-opts:
+    grpc-service-name: ''
+- name: '[TR] 31-ghafas | 13 · 5722ea'
+  type: ss
+  server: 77.92.151.89
+  port: 1080
+  cipher: aes-128-gcm
+  password: tqz_vt9U9nn_JFS-0gxHkWiF7WWxoB3H
+  udp: true
+- name: '[TR] 31-ghafas | 14 · ea2f94'
   type: hysteria2
   server: me17.msjia8844.site
   port: 7443
   password: M8LP9DztTr3znqCkmf-r08CQLBLLFK1r
   sni: me17.msjia8844.site
-- name: '[TR] 31-ghafas | 29 · 738ec3'
+- name: '[TR] 31-ghafas | 土耳其 · 1bdd72'
+  type: vmess
+  server: 144.225.242.130
+  port: 47833
+  uuid: b4fbb1c6-fd41-43da-8ab2-4e14570dfe09
+  alterId: '0'
+  cipher: auto
+  tls: false
+  network: grpc
+  grpc-opts:
+    grpc-service-name: ''
+- name: '[TR] 31-ghafas | 土耳其 · 2227ea'
   type: vless
-  server: sawyers-debrief.sports-streams.org
+  server: 206.1.98.213
   port: 443
-  uuid: c26ad11c-958d-427c-a027-89fbe073e84c
+  uuid: 4be71a5d-e218-4eff-9c03-314744957519
   network: tcp
   tls: true
-  servername: play.google.com
-  client-fingerprint: chrome
+  servername: tr01.importmsk.org
+  client-fingerprint: firefox
   reality-opts:
-    public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
+    public-key: vmfBYuIZJyp4UALCypVQObv91pn1NfkpYnOePp4JyDI
     short-id: ''
   flow: xtls-rprx-vision
   cipher: auto
-- name: '[TR] 31-ghafas | 465 · 8530cb'
+- name: '[TR] 31-ghafas | 土耳其 · 54939e'
+  type: vless
+  server: tr-ip.voidnetmono.com
+  port: 1111
+  uuid: e96e2c94-1bab-4a64-b213-af18019a8930
+  network: tcp
+  tls: true
+  servername: in.tradingview.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: hBT0ZkEYCoq0UIJKHXiwOmZdM1E6pJN1Mx4-HbDqoTI
+    short-id: d1cf57ee3590058d
+  cipher: auto
+- name: '[TR] 31-ghafas | 土耳其 · 6b2b38'
+  type: vmess
+  server: 185.255.94.206
+  port: 64208
+  uuid: 73b02ddf-75c5-4692-86b0-3255375bd938
+  alterId: '0'
+  cipher: auto
+  tls: false
+  network: grpc
+  grpc-opts:
+    grpc-service-name: ''
+- name: '[TR] 31-ghafas | 土耳其 · 8530cb'
   type: vmess
   server: 212.87.198.79
   port: 45255
@@ -315,18 +309,11 @@ proxies:
   alterId: '0'
   cipher: auto
   tls: false
-- name: '[TR] 31-ghafas | 964 · d243f2'
-  type: ss
-  server: turkeygaming.panelstan.ir
-  port: 1080
-  cipher: chacha20-ietf-poly1305
-  password: 3Rh09ZJjnRCwphIy5K9aTT16vR9Lt5dF
-  udp: true
-- name: '[TR] 32-0xradikal | TR | 14D0C3 · 82fef5'
-  server: 206.1.96.242
+- name: '[TR] 32-0xradikal | TR | 430058 · 8349f0'
+  server: trtn.fusetea.ir
   port: 4545
   type: vless
-  uuid: cc7d7117-bfcc-447a-a985-90549ba4ddb6
+  uuid: 7b501c3b-e31f-4659-ace1-8137bf539703
   udp: true
   tls: true
   servername: www.aparat.com
@@ -339,9 +326,49 @@ proxies:
   xhttp-opts:
     path: /
     host: www.aparat.com
-    mode: auto
   cipher: auto
-- name: '[TR] 35-hamzawih0 | Türkiye #01 VLESS · c03c8d'
+- name: '[TR] 35-hamzawih0 | Türkiye #01 VLESS · 3af10e'
+  type: vless
+  server: 130.49.11.5
+  port: 8443
+  uuid: 6eb14340-a12c-fa34-bfac-12544f895c79
+  udp: true
+  network: grpc
+  tls: true
+  reality-opts:
+    public-key: FOQzn10eHqu4F5xOxiXW2bTDG8lH4TdOXP6A5rDqKFk
+  servername: download.nvidia.com
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[TR] 35-hamzawih0 | Türkiye #02 VLESS · 2d6202'
+  type: vless
+  server: 130.49.11.5
+  port: 443
+  uuid: 6eb14340-a12c-fa34-bfac-12544f895c79
+  udp: true
+  network: xhttp
+  tls: true
+  reality-opts:
+    public-key: 4g8R0-Acc1LjppgvUopldH0Wg3JA2tPXvYB96aJnigo
+  servername: res.cdn.office.net
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[TR] 35-hamzawih0 | Türkiye #03 VLESS · 3c6ec9'
+  type: vless
+  server: trn33.mobileemdad.top
+  port: 443
+  uuid: b674832d-7d03-4758-ae33-7af083a1e40e
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: PjR-SM4fOm2fY4mTqWoqZDRyxontvpailM0gBqUxlUQ
+    short-id: f88610dd
+  servername: delivery.mp.microsoft.com
+  client-fingerprint: ios
+  cipher: auto
+- name: '[TR] 35-hamzawih0 | Türkiye #04 VLESS · c03c8d'
   type: vless
   server: trn14.mobileemdad.top
   port: 443
@@ -356,21 +383,30 @@ proxies:
   servername: delivery.mp.microsoft.com
   client-fingerprint: firefox
   cipher: auto
-- name: '[TR] 35-hamzawih0 | Türkiye #02 VLESS · be4109'
-  type: vless
-  server: trn33.mobileemdad.top
-  port: 443
-  uuid: d8dae5bb-3e09-43d4-a04f-da224cb80486
-  udp: true
-  network: tcp
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: PjR-SM4fOm2fY4mTqWoqZDRyxontvpailM0gBqUxlUQ
-    short-id: cbe2503ffd040d
-  servername: delivery.mp.microsoft.com
-  client-fingerprint: ios
+- type: vmess
+  name: '[TR] 36-yugezhang27 | 土耳其_youtube@资源分享师_33 · 86faa3'
+  server: 144.225.242.130
+  port: 47833
+  uuid: b4fbb1c6-fd41-43da-8ab2-4e14570dfe09
   cipher: auto
+  alterId: '0'
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  network: grpc
+  grpc-opts: {}
+- type: vmess
+  name: '[TR] 36-yugezhang27 | 土耳其_youtube@资源分享师_36 · 847ba4'
+  server: 144.225.242.98
+  port: 38199
+  uuid: bb8ace6a-a3ed-4f85-b507-147476c312e0
+  cipher: auto
+  alterId: '0'
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  network: grpc
+  grpc-opts: {}
 - name: '[TR] 39-lanzm | TR_土耳其-> _土耳其_土耳其 · 214008'
   type: vless
   server: 104.143.204.23

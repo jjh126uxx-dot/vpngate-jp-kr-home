@@ -1,21 +1,21 @@
 proxies:
-- name: '[PE] 05-looomix | SS-1045 · e81fd3'
+- name: '[PE] 11-f0rc3run | PE · Lima · Shadowsocks · | 680 · 4a1ff8'
   type: ss
-  server: 79.127.176.65
+  server: 82.47.13.18
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[PE] 11-f0rc3run | PE · Lima · Shadowsocks · | 767 · e81fd3'
+- name: '[PE] 22-longyang1233 | SS-53-82.47.13.18 · 4a1ff8'
   type: ss
-  server: 79.127.176.65
+  server: 82.47.13.18
   port: 19999
-  cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
   udp: true
-- name: '[PE] 32-0xradikal | PE | 9095AC · c276d1'
-  server: 82.47.13.17
-  port: 1270
+- name: '[PE] 32-0xradikal | PE | DCF176 · 45bbba'
+  server: 82.47.13.15
+  port: 11371
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
@@ -24,27 +24,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[PE] 05-looomix | SS-1162 · 4a1ff8'
-  type: ss
-  server: 82.47.13.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[PE] 11-f0rc3run | PE · Lima · Shadowsocks · | 680 · 4a1ff8'
-  type: ss
-  server: 82.47.13.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[PE] 39-lanzm | 982 · 4a1ff8'
-  server: 82.47.13.18
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - name: '[PE] 11-f0rc3run | PE · Lima · Shadowsocks · | 681 · eae11e'
   type: ss
   server: 82.47.13.9
@@ -59,33 +38,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[PE] 39-lanzm | 1206 · eae11e'
-  server: 82.47.13.9
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[PE] 11-f0rc3run | PE · Lima · Vmess · | 802 · b63dd9'
-  type: vmess
-  server: 82.47.13.15
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: '[PE] 11-f0rc3run | PE · Lima · Vmess · | 800 · b98225'
-  type: vmess
-  server: 82.47.13.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
 - name: '[PE] 38-billow001 | PE | 9AFD98 · 9728d0'
   type: vmess
   server: 82.47.13.17
@@ -96,17 +48,6 @@ proxies:
   tls: true
   servername: ''
   skip-cert-verify: true
-- name: '[PE] 32-0xradikal | PE | DCF176 · 45bbba'
-  server: 82.47.13.15
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
 - name: '[PE] 38-billow001 | PE | DCF176 · 66e556'
   type: vmess
   server: 82.47.13.15
@@ -117,22 +58,44 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
-- name: '[PE] 32-0xradikal | PE | 秘鲁13FC · 080222'
-  server: 82.47.13.16
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+- name: '[PE] 32-0xradikal | PE | 9095AC · c276d1'
+  server: 82.47.13.17
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
   udp: true
   tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
+  servername: xmfhlpy.com
   network: tcp
+- name: '[PE] 11-f0rc3run | PE · Lima · Vmess · | 800 · b98225'
+  type: vmess
+  server: 82.47.13.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
   cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[PE] 11-f0rc3run | PE · Lima · Vmess · | 802 · b63dd9'
+  type: vmess
+  server: 82.47.13.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[PE] 11-f0rc3run | PE · Lima · Shadowsocks · | 767 · e81fd3'
+  type: ss
+  server: 79.127.176.65
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 - name: '[PE] 32-0xradikal | PE | E23AB9 · 9d7833'
   server: 82.47.13.7
   port: 52014

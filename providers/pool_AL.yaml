@@ -1,26 +1,26 @@
 proxies:
-- name: '[AL] 24-share-daily | UN-HTTP-05 · 9f75c6'
+- name: '[AL] 24-share-daily | UN-HTTP-06 · 9f75c6'
   type: http
   server: 87.120.103.226
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[AL] 24-share-daily | UN-HTTP-06 · 07403a'
+- name: '[AL] 24-share-daily | UN-HTTP-07 · 07403a'
   type: http
   server: 87.120.103.242
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[AL] 24-share-daily | UN-HTTP-15 · 9f75c6'
+- name: '[AL] 24-share-daily | UN-HTTP-11 · 9f75c6'
   type: http
   server: 87.120.103.226
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[AL] 24-share-daily | UN-HTTP-17 · 07403a'
+- name: '[AL] 24-share-daily | UN-HTTP-13 · 07403a'
   type: http
   server: 87.120.103.242
   port: 443
@@ -43,7 +43,7 @@ proxies:
   xudp: true
   servername: proxy11.h1guro.ovh
   cipher: auto
-- name: '[AL] 31-ghafas | 57 · 4bcc62'
+- name: '[AL] 31-ghafas | 阿尔巴尼亚 · 4bcc62'
   type: vless
   server: 144.31.129.48
   port: 443
@@ -56,4 +56,32 @@ proxies:
     public-key: Eu9Z6KZECXrwDMXBiNritZRaAR-O62AyOEh5_w-8xHE
     short-id: e5853a24e1dcb789
   flow: xtls-rprx-vision
+  cipher: auto
+- name: '[AL] 32-0xradikal | AL | 阿尔巴尼亚 AL F52300 · 9eabdb'
+  server: 91.220.109.3
+  port: 454
+  type: vless
+  uuid: 09d12273-9d6b-4f6a-8083-3523004f7291
+  udp: true
+  tls: true
+  servername: s4.24buratino.ru
+  client-fingerprint: edge
+  network: grpc
+  grpc-opts:
+    grpc-service-name: buratino
+  cipher: auto
+- name: '[AL] 35-hamzawih0 | Albania #01 VLESS · 112bd2'
+  type: vless
+  server: 144.31.129.48
+  port: 443
+  uuid: 991a2857-4944-42d7-b5da-cd62e102efee
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: Eu9Z6KZECXrwDMXBiNritZRaAR-O62AyOEh5_w-8xHE
+    short-id: e5853a24e1dcb789
+  servername: fi1.s812331.shop
+  client-fingerprint: firefox
   cipher: auto
