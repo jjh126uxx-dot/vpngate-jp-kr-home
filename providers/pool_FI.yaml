@@ -1,89 +1,13 @@
 proxies:
-- name: '[FI] 32-0xradikal | FI | 44774A · 1cb01e'
-  server: 31.77.248.223
-  port: 8443
-  type: vless
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  udp: true
-  tls: true
-  servername: fi1.relaysurf.icu
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /connect
-    host: fi1.relaysurf.icu
-    mode: packet-up
-  cipher: auto
-- name: '[FI] 32-0xradikal | FI | 201B63 · 17100a'
-  server: 79.176.49.3
-  port: 443
-  type: vless
-  uuid: e96767b4-d169-4f7b-89e1-625e72619c11
-  udp: true
-  tls: true
-  servername: fil2.angelsleep9.com
-  reality-opts:
-    public-key: mX-zMW75zRecpduGWxjX9CBpSBcPDkSWZ4rclDYxkjs
-    short-id: da9aa6f484b7c5f2
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /api/v1/sync
-    host: fil2.angelsleep9.com
-    mode: packet-up
-    x-padding-bytes: 150-850
-  cipher: auto
-- name: '[FI] 32-0xradikal | FI | 芬兰 FI 885250 · 52fc39'
-  server: 45.88.182.244
-  port: 8443
-  type: vless
-  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
-  udp: true
-  tls: true
-  servername: stream.study.golangwikito.cfd
-  reality-opts:
-    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
-    short-id: ''
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: stream.study.golangwikito.cfd
-    mode: packet-up
-    x-padding-bytes: 100-500
-  cipher: auto
-- name: '[FI] 21-auuuu4 | CAP-01 static #5 · 02d968'
-  type: vless
+- name: '[FI] 21-auuuu4 | CAP-01 static · 56a139'
+  type: hysteria2
   server: 95.216.27.15
-  port: 2054
-  uuid: 2c647b3a-fc63-4b86-bddc-9450a4fd9f09
-  network: tcp
-  tls: true
-  servername: www.google.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: Tkkg6_NdththGNMt1e0fPoXL7Fp4N2EvZQST4yarBCM
-    short-id: abc0f18b2c98bc7e
-  skip-cert-verify: false
-  cipher: auto
-- name: '[FI] 32-0xradikal | FI | 芬兰4EDE · 03a009'
-  server: 96.62.103.78
-  port: 443
-  type: vless
-  uuid: a4256f93-bffe-43e0-81ee-58139264e67f
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: fina.amanservice.online
-  reality-opts:
-    public-key: k16dvNMhghjEQUOxqFhNctjGuk3U6vM_0crE5SyiAkw
-    short-id: ''
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
+  port: 8445
+  password: capadm258b1ab7:8RdoQaU08L9NVHgURjbzIxER
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: DWDmNNRqwYLowEfP
 - alpn:
   - h2
   - http/1.1
@@ -372,6 +296,16 @@ proxies:
   xudp: true
   servername: bc28780a.ferrin.uk
   cipher: auto
+- name: '[FI] 29-hdyou | 芬兰 · a66c46'
+  type: vless
+  server: f-input-1.kryvento.ir
+  port: 443
+  uuid: f45a9021-3ce4-419b-9c43-c1f1703ee168
+  udp: true
+  tls: true
+  servername: f-output-1.kryvento.ir
+  skip-cert-verify: true
+  cipher: auto
 - alpn:
   - http/1.1
   client-fingerprint: chrome
@@ -611,6 +545,20 @@ proxies:
   flow: xtls-rprx-vision
   client-fingerprint: chrome
   cipher: auto
+- name: '[FI] 31-ghafas | 芬兰 · 8da36c'
+  type: vless
+  server: 77.83.247.149
+  port: 443
+  uuid: 22ddd10f-c3c9-5f31-a315-1b8928b4a38c
+  network: tcp
+  tls: true
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA
+    short-id: 1b430b2d
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  cipher: auto
 - name: '[FI] 31-ghafas | 芬兰 · b8b3b9'
   type: trojan
   server: 132.243.223.7
@@ -704,6 +652,71 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[FI] 32-0xradikal | FI | 1B3100 · f6b61e'
+  server: 179.43.176.213
+  port: 20486
+  type: vless
+  uuid: d7ab16e8-3322-444d-b3c7-9ddc7f286215
+  udp: true
+  tls: true
+  servername: lainaaheti.fi
+  reality-opts:
+    public-key: tAaUWU60-RUu_fbZWUGBYgg0VZElR3wU5dCBjct0lw0
+    short-id: 3f26b281834791c4
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[FI] 32-0xradikal | FI | 201B63 · 17100a'
+  server: 79.176.49.3
+  port: 443
+  type: vless
+  uuid: e96767b4-d169-4f7b-89e1-625e72619c11
+  udp: true
+  tls: true
+  servername: fil2.angelsleep9.com
+  reality-opts:
+    public-key: mX-zMW75zRecpduGWxjX9CBpSBcPDkSWZ4rclDYxkjs
+    short-id: da9aa6f484b7c5f2
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /api/v1/sync
+    host: fil2.angelsleep9.com
+    mode: packet-up
+    x-padding-bytes: 150-850
+  cipher: auto
+- name: '[FI] 32-0xradikal | FI | 3A94C7 · 6995fa'
+  server: 185.212.149.7
+  port: 52080
+  type: vmess
+  uuid: ec3c8b97-f308-4fee-aa16-95e2c7595acd
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: false
+  network: http
+  http-opts:
+    method: GET
+    path:
+    - /3x
+- name: '[FI] 32-0xradikal | FI | 85328C · 594059'
+  server: 45.149.147.133
+  port: 443
+  type: vless
+  uuid: 56e139e2-0092-4a80-8a78-95f1935121ca
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: planer.grani-gaming.shop
+  reality-opts:
+    public-key: S76D6vTB7XBnRZszmjM_KDD4XM42oYA98H4034HNhkY
+    short-id: 91b7c3a4e6d2f058
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[FI] 32-0xradikal | FI | 91芬兰04 · 3ffb10'
   server: 145.225.93.146
   port: 443
@@ -768,6 +781,20 @@ proxies:
     headers:
       Host: encoderviolet.bezl-self.co.uk
   cipher: auto
+- name: '[FI] 32-0xradikal | FI | D149FC · 0d191d'
+  server: 185.212.149.7
+  port: 2053
+  type: vmess
+  uuid: aeb3c019-ae83-4677-af97-846baa787ad5
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: false
+  network: http
+  http-opts:
+    method: GET
+    path:
+    - /3x
 - name: '[FI] 32-0xradikal | FI | F0FAF3 · fbe017'
   server: cbcaae9f.fernarchive.online
   port: 443

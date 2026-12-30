@@ -1,27 +1,15 @@
 proxies:
-- name: '[IN] 21-auuuu4 | CAP-01 static #4 · 6dc4b8'
-  type: hysteria2
-  server: 194.61.31.126
-  port: 8445
-  password: capadmf1d2526a:kLv257VD0xaNnv8Zni55g7dC
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: 4Aq0dfygV4UbmCmN
-- name: '[IN] 21-auuuu4 | CAP-01 static #5 · 0f1983'
-  type: vless
-  server: 194.61.31.126
-  port: 2053
-  uuid: 3c523f54-704e-42b8-84e6-3bc23c1158d4
-  network: tcp
-  tls: true
-  servername: www.apple.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: 5_-ncZs7cENEH51O_uM5YeF3psaKwQLoFNXjj5HztGI
-    short-id: 83877c9bc8b1934e
-  skip-cert-verify: false
+- name: '[IN] 11-f0rc3run | IN · Mumbai · Vmess · | 959 · d122e4'
+  type: vmess
+  server: 152.67.8.205
+  port: 80
+  uuid: 9db4c708-aef8-4359-821b-38e47990be0d
+  alterId: '0'
   cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
 - name: '[IN] 14-peasoft | 印度 | IND #1 · 6f8e1e'
   password: 02e79dc6-40ed-41f6-b810-1c59980da3fe
   port: 55619
@@ -210,6 +198,13 @@ proxies:
   password: 2b195c17-5ff5-4b0d-a809-210b92212394
   sni: mumbai-3.nezhasu.com
   skip-cert-verify: true
+- name: '[IN] 37-xifan001 | 个人 P8 | IN 个人 / · 5d94a7'
+  type: http
+  server: 103.1.100.17
+  port: 443
+  tls: true
+  skip-cert-verify: true
+  udp: true
 - name: '[IN] 37-xifan001 | 个人 P8 | IN 个人 · 56e47c'
   type: http
   server: 161.248.65.133

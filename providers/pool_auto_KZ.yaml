@@ -1,15 +1,4 @@
 proxies:
-- name: '[KZ] 11-f0rc3run | KZ · Almaty · Vmess · | 976 · c6b74f'
-  type: vmess
-  server: 3h-kazakhstan1.09vpn.com
-  port: 80
-  uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
-  alterId: '0'
-  cipher: auto
-  udp: true
-  network: ws
-  ws-opts:
-    path: /vmess/
 - client-fingerprint: firefox
   flow: xtls-rprx-vision
   name: '[KZ] 07-passionsu-su | A res[ ] · a14230'
@@ -38,6 +27,22 @@ proxies:
   type: vless
   uuid: be0b86c7-0784-4f34-8776-10f8410d9220
   cipher: auto
+- name: '[KZ] 32-0xradikal | KZ | 3D793F · 7887f2'
+  server: 5.180.20.205
+  port: 10443
+  type: vless
+  uuid: be0b86c7-0784-4f34-8776-10f8410d9220
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: kz1.myspeedytest.org
+  reality-opts:
+    public-key: 3iQcZzGuajRuGh2aR9Px1mRUQ7jQ7PU_5e_gZOaK7kY
+    short-id: 34dcdcbf662be8f8
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[KZ] 32-0xradikal | KZ | CFEE11 · aa81e9'
   server: 5.180.52.135
   port: 443
@@ -49,20 +54,6 @@ proxies:
   servername: kz1.yndx-game.com
   client-fingerprint: chrome
   network: tcp
-  cipher: auto
-- client-fingerprint: chrome
-  flow: xtls-rprx-vision
-  network: tcp
-  port: 443
-  server: 5.180.52.135
-  servername: kz1.yndx-game.com
-  skip-cert-verify: false
-  tfo: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: b7ee2aa5-f439-4de9-8cda-17bf5c01155d
-  name: '[KZ] 17-anaer | 哈萨克斯坦 684 · 504eae'
   cipher: auto
 - name: '[KZ] 32-0xradikal | KZ | 9ED2CE · fd3949'
   server: 3h-kazakhstan1.09vpn.com
@@ -79,14 +70,41 @@ proxies:
     path: /vmess/
     headers:
       Host: wrmelmwxlf.gktevlrqznwqqozy.fabpfs66gizmnojhcvqxwl.kytrcfzqla87gvgvs6c7kjnrubuh.cc
-- name: '[KZ] 39-lanzm | KZ | 796哈萨克斯坦0 · d27557'
+- client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  network: tcp
+  port: 443
+  server: 5.180.52.135
+  servername: kz1.yndx-game.com
+  skip-cert-verify: false
+  tfo: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: b7ee2aa5-f439-4de9-8cda-17bf5c01155d
+  name: '[KZ] 17-anaer | 哈萨克斯坦 684 · 504eae'
+  cipher: auto
+- name: '[KZ] 31-ghafas | 哈萨克斯坦 · 7fa0d6'
+  type: vless
+  server: 38.107.234.57
+  port: 8443
+  uuid: 2424febb-43cb-488d-bdd1-401e923c8e48
+  network: ws
+  tls: true
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: 3h-kazakhstan1.09vpn.com
+  servername: 3h-kazakhstan1.09vpn.com
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[KZ] 32-0xradikal | KZ | 796哈萨克斯坦0 · 7fa0d6'
   server: 38.107.234.57
   port: 8443
   type: vless
   uuid: 2424febb-43cb-488d-bdd1-401e923c8e48
-  tls: true
   udp: true
-  sni: 3h-kazakhstan1.09vpn.com
+  tls: true
   servername: 3h-kazakhstan1.09vpn.com
   client-fingerprint: chrome
   network: ws
@@ -94,20 +112,4 @@ proxies:
     path: /vless/
     headers:
       Host: 3h-kazakhstan1.09vpn.com
-  cipher: auto
-- name: '[KZ] 32-0xradikal | KZ | 3D793F · 7887f2'
-  server: 5.180.20.205
-  port: 10443
-  type: vless
-  uuid: be0b86c7-0784-4f34-8776-10f8410d9220
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: kz1.myspeedytest.org
-  reality-opts:
-    public-key: 3iQcZzGuajRuGh2aR9Px1mRUQ7jQ7PU_5e_gZOaK7kY
-    short-id: 34dcdcbf662be8f8
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
   cipher: auto

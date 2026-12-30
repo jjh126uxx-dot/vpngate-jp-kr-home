@@ -1,20 +1,4 @@
 proxies:
-- name: '[LV] 32-0xradikal | LV | 85958C · 437e4d'
-  server: 195.123.208.230
-  port: 443
-  type: vless
-  uuid: 703403ba-a2e8-48b4-9bb2-1afaa39694a6
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: www.ubuntu.com
-  reality-opts:
-    public-key: AeXSoF7BJ5RmBfZ7VMvR1RbjFMDTR4cflSTTEiis5WM
-    short-id: 0487227ce0c90d69
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
 - name: '[LV] 32-0xradikal | LV | 3E6C8A · e4a8b7'
   server: 46.28.64.160
   port: 443
@@ -31,24 +15,21 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[LV] 32-0xradikal | LV | 147327 · 273e4b'
-  server: c77a4fx.lv2.velvetoak.icu
+- name: '[LV] 32-0xradikal | LV | 85958C · 437e4d'
+  server: 195.123.208.230
   port: 443
   type: vless
-  uuid: 98bf19ec-4054-47ad-96e0-f129ad5c994e
+  uuid: 703403ba-a2e8-48b4-9bb2-1afaa39694a6
   udp: true
   tls: true
-  servername: c77a4fx.lv2.velvetoak.icu
+  flow: xtls-rprx-vision
+  servername: www.ubuntu.com
   reality-opts:
-    public-key: 44EqSKDl3LRlL3ltMm6tZA7X2HVGKzHP0zSsMztwdkk
-    short-id: 4da863c443954194
+    public-key: AeXSoF7BJ5RmBfZ7VMvR1RbjFMDTR4cflSTTEiis5WM
+    short-id: 0487227ce0c90d69
     support-x25519mlkem768: true
   client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: c77a4fx.lv2.velvetoak.icu
-    mode: auto
+  network: tcp
   cipher: auto
 - name: '[LV] 32-0xradikal | LV | 4230E0 · ea3ae4'
   server: lv.bloody-vpn.fun
@@ -64,20 +45,18 @@ proxies:
     headers:
       Host: lv.bloody-vpn.fun
   cipher: auto
-- name: '[LV] 32-0xradikal | LV | 557554 · 4035a5'
+- name: '[LV] 29-hdyou | 拉脱维亚 | LVA · 4ae474'
+  type: vless
   server: 31.76.104.19
   port: 2083
-  type: vless
   uuid: c41d4411-a8d7-4ac4-83ed-4f0398f171ed
   udp: true
   tls: true
   servername: onecloudstream.com
-  client-fingerprint: firefox
+  skip-cert-verify: true
   network: ws
   ws-opts:
     path: /vless-ws
-    headers:
-      Host: onecloudstream.com
   cipher: auto
 - client-fingerprint: firefox
   name: '[LV] 14-peasoft | 拉脱维亚 | LVA #1 · 47e51d'
@@ -156,16 +135,18 @@ proxies:
   servername: onecloudstream.com
   client-fingerprint: firefox
   cipher: auto
-- name: '[LV] 29-hdyou | 拉脱维亚 | LVA · 4ae474'
-  type: vless
+- name: '[LV] 32-0xradikal | LV | 557554 · 4035a5'
   server: 31.76.104.19
   port: 2083
+  type: vless
   uuid: c41d4411-a8d7-4ac4-83ed-4f0398f171ed
   udp: true
   tls: true
   servername: onecloudstream.com
-  skip-cert-verify: true
+  client-fingerprint: firefox
   network: ws
   ws-opts:
     path: /vless-ws
+    headers:
+      Host: onecloudstream.com
   cipher: auto
