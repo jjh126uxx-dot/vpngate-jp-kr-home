@@ -224,27 +224,6 @@ proxies:
   tls: true
   servername: ''
   skip-cert-verify: true
-- name: '[PL] 03-nodesradar | Poland 03 · d3847c'
-  type: ss
-  server: 178.95.224.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[PL] 11-f0rc3run | PL · Warsaw · Shadowsocks · | 512 · d3847c'
-  type: ss
-  server: 178.95.224.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[PL] 32-0xradikal | PL | E8405D · d3847c'
-  server: 178.95.224.18
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - name: '[PL] 32-0xradikal | PL | 10D724 · 7a51b7'
   server: 178.95.224.8
   port: 1270
@@ -672,4 +651,50 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
+  cipher: auto
+- client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  network: tcp
+  port: 7298
+  reality-opts:
+    public-key: jGmjU0vrRXCnIwn0rVatYKf5ihWZhMvqidp2ceY1QAM
+    short-id: 8c01e365
+  server: 151.115.90.48
+  servername: velitkm.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 859b7d71-a9fc-4234-8e03-42eb876a170a
+  name: '[PL] 17-anaer | 波兰 | POL 4 · 803ab4'
+  cipher: auto
+- name: '[PL] 30-yy1588133 | 波兰 | POL 4 · 803ab4'
+  server: 151.115.90.48
+  port: 7298
+  type: vless
+  uuid: 859b7d71-a9fc-4234-8e03-42eb876a170a
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: jGmjU0vrRXCnIwn0rVatYKf5ihWZhMvqidp2ceY1QAM
+    short-id: 8c01e365
+  servername: velitkm.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  cipher: auto
+- name: '[PL] 32-0xradikal | PL | A9C03D · 803ab4'
+  server: 151.115.90.48
+  port: 7298
+  type: vless
+  uuid: 859b7d71-a9fc-4234-8e03-42eb876a170a
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: velitkm.com
+  reality-opts:
+    public-key: jGmjU0vrRXCnIwn0rVatYKf5ihWZhMvqidp2ceY1QAM
+    short-id: 8c01e365
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
   cipher: auto
