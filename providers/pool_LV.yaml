@@ -1,4 +1,18 @@
 proxies:
+- name: '[LV] 11-f0rc3run | LV · Riga · Vless · | 930 · 5d2923'
+  type: vless
+  server: 195.123.208.230
+  port: 443
+  uuid: 703403ba-a2e8-48b4-9bb2-1afaa39694a6
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.ubuntu.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: AeXSoF7BJ5RmBfZ7VMvR1RbjFMDTR4cflSTTEiis5WM
+    short-id: 0487227ce0c90d69
+  cipher: auto
 - name: '[LV] 11-f0rc3run | LV · Riga · Vmess · | 707 · 54a3df'
   type: vmess
   server: 87.82.206.15
@@ -48,6 +62,22 @@ proxies:
   skip-cert-verify: false
   alpn:
   - h3
+- name: '[LV] 32-0xradikal | LV | 997788 · 085d0d'
+  server: 195.123.213.218
+  port: 443
+  type: vless
+  uuid: d59ebc9b-7dbb-4794-a033-c6688b986d70
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: yPYdZ8v0Sq9aIWHXPQHzmYPLCCJEc4AHFC5FJrNzKSw
+    short-id: 3893b2c91ed5b2e3
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[LV] 32-0xradikal | LV | 拉脱维亚 LV 355C72 · 2f7c57'
   server: 179.254.174.154
   port: 9471

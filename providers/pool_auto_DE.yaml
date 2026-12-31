@@ -1,22 +1,4 @@
 proxies:
-- name: '[DE] 21-auuuu4 | CAP-01 static #5 · 15c7d8'
-  type: hysteria2
-  server: 89.163.239.238
-  port: 8446
-  password: capadm541bb988:fWmRfOcUWJW7wS1SGhbAI1wv
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: 3EVwb0oCVHdstdqF
-- name: '[DE] 21-auuuu4 | CAP-01 static · 4a8f39'
-  type: hysteria2
-  server: 89.163.239.238
-  port: 8444
-  password: capadm541bb988:fWmRfOcUWJW7wS1SGhbAI1wv
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: 3EVwb0oCVHdstdqF
 - name: '[DE] 11-f0rc3run | DE · Frankfurt am Main · Shadowsocks · | 1 · a7d811'
   type: ss
   server: 34.241.106.94
@@ -37,13 +19,6 @@ proxies:
   type: ss
   cipher: 2022-blake3-chacha20-poly1305
   password: X3BKGcxUgHYKThDsyocjD2kSDROVnl2/RH69/uzLH58=
-  udp: true
-- name: '[DE] 31-ghafas | 796 · 220fcb'
-  type: ss
-  server: 3.9.170.144
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=
   udp: true
 - name: '[DE] 11-f0rc3run | DE · Frankfurt am Main · Shadowsocks · | 1 · 16fa91'
   type: ss
@@ -85,6 +60,19 @@ proxies:
   sni: 31.76.27.151
   tls: false
   type: hysteria2
+- name: '[DE] 11-f0rc3run | DE · Frankfurt am Main · Vless · | 146 · f91ded'
+  type: vless
+  server: 179.254.166.3
+  port: 443
+  uuid: 1c8a8bf6-f6a6-40a4-a573-4db5010b2bd2
+  udp: true
+  tls: true
+  servername: graphregion.cleanfoodshop.org
+  client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
+  cipher: auto
 - name: '[DE] 14-peasoft | vpnbaz · 0aa89e'
   obfs: salamander
   obfs-password: 141bykif4148rtll
@@ -143,68 +131,6 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: 3EVwb0oCVHdstdqF
-- name: '[DE] 11-f0rc3run | DE · Frankfurt am Main · Vless · | 146 · f91ded'
-  type: vless
-  server: 179.254.166.3
-  port: 443
-  uuid: 1c8a8bf6-f6a6-40a4-a573-4db5010b2bd2
-  udp: true
-  tls: true
-  servername: graphregion.cleanfoodshop.org
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
-  cipher: auto
-- name: '[DE] 11-f0rc3run | DE · Frankfurt am Main · Shadowsocks · | 1 · 0da40c'
-  type: ss
-  server: 108.129.248.177
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 7AzUzgElI3AdOBdWqALZ8iUzJHSxGHBx3lr3MH32CFk=
-  udp: true
-- name: '[DE] 31-ghafas | 864 · 0da40c'
-  type: ss
-  server: 108.129.248.177
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 7AzUzgElI3AdOBdWqALZ8iUzJHSxGHBx3lr3MH32CFk=
-  udp: true
-- name: '[DE] 32-0xradikal | DE | 6E29德国 · 0da40c'
-  server: 108.129.248.177
-  port: 443
-  type: ss
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 7AzUzgElI3AdOBdWqALZ8iUzJHSxGHBx3lr3MH32CFk=
-  udp: true
-- name: '[DE] 31-ghafas | 815 · 2575cc'
-  type: ss
-  server: 108.129.251.196
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: EPtcvS7bapHc9outEx40+em4XrfUNve+bNoKXkzenqY=
-  udp: true
-- type: ss
-  server: 13.38.35.1
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
-  udp: true
-  name: '[DE] 02-lemonnova | 德国 1- 6d379a · 9decb6'
-- name: '[DE] 32-0xradikal | DE | 048FC1 · 9decb6'
-  server: 13.38.35.1
-  port: 443
-  type: ss
-  cipher: 2022-blake3-chacha20-poly1305
-  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
-  udp: true
-- name: '[DE] 39-lanzm | DE | 048FC1 · 9decb6'
-  type: ss
-  server: 13.38.35.1
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
-  udp: true
 - name: '[DE] 31-ghafas | 1008 · a89c59'
   type: ss
   server: 13.37.226.36
@@ -239,6 +165,34 @@ proxies:
   type: ss
   cipher: 2022-blake3-chacha20-poly1305
   password: crQ/u2yhYOftKw1W41dny4lMF2Zhsb31kBK3OgaNCd8=
+  udp: true
+- name: '[DE] 11-f0rc3run | DE · Frankfurt am Main · Shadowsocks · | 2 · 6978e0'
+  type: ss
+  server: 15.237.50.148
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
+  udp: true
+- name: '[DE] 31-ghafas | 980 · 6978e0'
+  type: ss
+  server: 15.237.50.148
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
+  udp: true
+- name: '[DE] 32-0xradikal | DE | 3775A6 · 6978e0'
+  server: 15.237.50.148
+  port: 443
+  type: ss
+  cipher: 2022-blake3-chacha20-poly1305
+  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
+  udp: true
+- name: '[DE] 31-ghafas | 997 · c55ca7'
+  type: ss
+  server: 18.175.244.213
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=
   udp: true
 - name: '[DE] 03-nodesradar | Germany 006 · a4e8ab'
   type: ss
@@ -285,6 +239,13 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[DE] 32-0xradikal | DE | 71525E · e26e2a'
+  server: 57.129.76.106
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 - name: '[DE] 03-nodesradar | Germany 045 · 993546'
   type: ss
   server: 64.204.147.243
@@ -393,6 +354,37 @@ proxies:
   type: ss
   server: 151.242.31.117
   port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[DE] 29-hdyou | 德国 · 42f55d'
+  type: ss
+  server: 151.242.31.18
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+- name: '[DE] 29-hdyou | 德国 · b8d19d'
+  type: ss
+  server: 151.242.31.117
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+- name: '[DE] 30-yy1588133 | DE-151.242.31.117-0251 · b8d19d'
+  server: 151.242.31.117
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[DE] 30-yy1588133 | DE-151.242.31.18-5234 · 42f55d'
+  server: 151.242.31.18
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[DE] 32-0xradikal | DE | 38E869 · b8d19d'
+  server: 151.242.31.117
+  port: 19999
+  type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true

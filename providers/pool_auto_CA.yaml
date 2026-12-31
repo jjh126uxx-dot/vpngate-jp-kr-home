@@ -27,61 +27,6 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: PmCqK98WqhSC
   udp: true
-- name: '[CA] 07-passionsu-su | [zhuhaiuk] CA - zhuhai.uk 03 · 005aec'
-  type: hysteria2
-  server: 66.70.179.198
-  port: 8444
-  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: KCxd7iT2uwrrWvLM
-- name: '[CA] 12-nostalume | HYSTERIA2 · clashstair · 005aec'
-  type: hysteria2
-  server: 66.70.179.198
-  port: 8444
-  udp: true
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: KCxd7iT2uwrrWvLM
-  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
-- name: '[CA] 12-nostalume | HYSTERIA2 · wzmwayne · 005aec'
-  type: hysteria2
-  server: 66.70.179.198
-  port: 8444
-  obfs: salamander
-  obfs-password: KCxd7iT2uwrrWvLM
-  skip-cert-verify: true
-  sni: vpn.local
-  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
-- obfs: salamander
-  obfs-password: KCxd7iT2uwrrWvLM
-  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
-  port: 8444
-  server: 66.70.179.198
-  skip-cert-verify: true
-  sni: vpn.local
-  type: hysteria2
-  name: '[CA] 17-anaer | CA_1 · 005aec'
-- name: '[CA] 21-auuuu4 | CAP-01 static #2 · 005aec'
-  type: hysteria2
-  server: 66.70.179.198
-  port: 8444
-  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: KCxd7iT2uwrrWvLM
-- name: '[CA] 31-ghafas | 1122 · 005aec'
-  type: hysteria2
-  server: 66.70.179.198
-  port: 8444
-  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: KCxd7iT2uwrrWvLM
 - name: '[CA] 03-nodesradar | Canada 02 · 965b00'
   type: ss
   server: 138.197.141.58
@@ -243,10 +188,10 @@ proxies:
   port: 445
   server: 51.222.12.127
   type: ss
-- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 117 · 335e2f'
+- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 104 · 03e65e'
   type: vmess
-  server: 178.93.212.35
-  port: 1270
+  server: 178.93.212.213
+  port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
@@ -274,16 +219,6 @@ proxies:
   cipher: aes-256-gcm
   password: Y6R9pAtvxxzmGC
   udp: true
-- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 113 · aeea3c'
-  type: vmess
-  server: 178.93.212.42
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
 - name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 115 · b693eb'
   type: vmess
   server: 178.93.212.141
@@ -357,6 +292,16 @@ proxies:
   server: 178.93.212.117
   type: ss
   name: '[CA] 17-anaer | ss-CA-1625... #3 · c84256'
+- alterId: '0'
+  cipher: auto
+  network: tcp
+  port: 11371
+  server: 178.93.212.177
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  name: '[CA] 17-anaer | 加拿大 005 · c39423'
 - name: '[CA] 29-hdyou | ss-CA-1625... #3 · c84256'
   type: ss
   server: 178.93.212.117
@@ -420,6 +365,16 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 112 · ff73cb'
+  type: vmess
+  server: 178.93.212.224
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
 - name: '[CA] 12-nostalume | VMESS · wzmwayne · a81cb3'
   type: vmess
   server: 134.195.196.211
@@ -463,6 +418,30 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[CA] 12-nostalume | VMESS · wzmwayne · ecdf0c'
+  type: vmess
+  server: 134.195.196.211
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  skip-cert-verify: false
+  tls: false
+  udp: true
+  xudp: true
+  packet-encoding: xudp
+  servername: /?telegram---evay_vpn---evay_vpn---evay_vpn---evay_vpn
+- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 108 · 6c0aa0'
+  type: vmess
+  server: 178.93.212.233
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
 - name: '[CA] 05-looomix | CA-SS-565 · cd1e68'
   type: ss
   server: 178.93.212.108
@@ -480,6 +459,25 @@ proxies:
   type: ss
   server: 178.93.212.108
   port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 29-hdyou | 加拿大 · cd1e68'
+  type: ss
+  server: 178.93.212.108
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+- name: '[CA] 30-yy1588133 | CA-178.93.212.108-0178 · cd1e68'
+  server: 178.93.212.108
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[CA] 32-0xradikal | CA | 259670 · cd1e68'
+  server: 178.93.212.108
+  port: 19999
+  type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true

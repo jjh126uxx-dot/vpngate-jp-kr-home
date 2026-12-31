@@ -1,16 +1,6 @@
 proxies:
 - alterId: '0'
   cipher: auto
-  network: tcp
-  port: 11371
-  server: 178.94.237.6
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  name: '[UA] 17-anaer | 乌克兰 009 · d913a3'
-- alterId: '0'
-  cipher: auto
   network: ws
   port: 2082
   server: 94.131.14.177
@@ -67,9 +57,39 @@ proxies:
   type: vmess
   uuid: 00abfc28-d7d2-4787-f2a3-da1c2f38d7b8
   name: '[UA] 17-anaer | 乌克兰 013 · 16698a'
+- name: '[UA] 19-hulibuld | ?? | vless · 6cf538'
+  server: 91.196.163.185
+  port: 443
+  udp: true
+  type: vless
+  uuid: fda89998-7e9a-4494-857a-cd0d00661b58
+  tls: true
+  servername: uk1.connectsuite.org
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /cdn-cgi/ws
+    headers:
+      Host: uk1.connectsuite.org
+  cipher: auto
 - name: '[UA] 31-ghafas | 1555 · 5a5fca'
   type: socks5
   server: 194.44.255.112
   port: 8090
   username: Og
   password: ''
+- name: '[UA] 31-ghafas | 212 · 374378'
+  type: vless
+  server: 217.12.210.29
+  port: 443
+  uuid: ea536de8-b654-44f4-b5f4-64f21d4c74a4
+  network: tcp
+  tls: true
+  servername: www.cloudflare.com
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: J9jGr8C3jYAzAhv1gdV_W5TVwgSKvIJxJYhzNqG4c0I
+    short-id: 7c6ddbd9d5a814ad
+  flow: xtls-rprx-vision
+  cipher: auto

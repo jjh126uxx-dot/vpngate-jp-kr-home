@@ -186,6 +186,22 @@ proxies:
   tls: true
   servername: ''
   skip-cert-verify: true
+- name: '[HK] 32-0xradikal | HK | 6A4859 · f9b33b'
+  server: 151.247.44.16
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[HK] 12-nostalume | VMESS · clashstair · e23506'
   type: vmess
   server: 47.86.198.75
@@ -231,20 +247,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
-- name: '[HK] 32-0xradikal | HK | A6B275 · 48b3c5'
-  server: 202.85.53.7
-  port: 48826
-  type: vless
-  uuid: c190fa36-269d-4de8-9a34-79125242f061
-  udp: true
-  tls: false
-  servername: 202.85.53.7
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: 202.85.53.7
-  cipher: auto
 - name: '[HK] 38-billow001 | HK | F73285 · 7ef902'
   type: vmess
   server: 151.247.44.6
@@ -274,26 +276,10 @@ proxies:
   cipher: auto
   tls: true
   servername: xmfhlpy.com
-- name: '[HK] 32-0xradikal | HK | 6A4859 · f9b33b'
-  server: 151.247.44.16
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
-- name: '[HK] 11-f0rc3run | HK · Hong Kong · Vmess · | 658 · 4e019f'
+- name: '[HK] 11-f0rc3run | HK · Hong Kong · Vmess · | 647 · d6a364'
   type: vmess
-  server: 151.247.44.8
-  port: 1270
+  server: 151.247.44.6
+  port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
@@ -311,18 +297,19 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[HK] 31-ghafas | 162 · eeedfb'
-  type: vless
-  server: 202.85.53.7
-  port: 48826
-  uuid: c190fa36-269d-4de8-9a34-79125242f061
-  network: ws
-  tls: false
-  ws-opts:
-    path: /?ed
-    headers:
-      Host: 202.85.53.7
+- alterId: '0'
   cipher: auto
+  network: ws
+  port: 80
+  server: 47.86.198.75
+  skip-cert-verify: true
+  type: vmess
+  uuid: f0d3987f-84f5-417d-95ad-2a2f3df2a00c
+  ws-opts:
+    headers:
+      Host: realname.chinatelecomhk.com
+    path: /spn.html
+  name: '[HK] 17-anaer | 香港 028 · 6b3fca'
 - name: '[HK] 32-0xradikal | HK | 442A15 · a512cb'
   server: 156.226.169.36
   port: 12753
@@ -338,34 +325,17 @@ proxies:
     path: /adfavvawd
     headers:
       Host: hk2.kkgezi.cloudns.be
-- name: '[HK] 11-f0rc3run | HK · Hong Kong · Vmess · | 647 · d6a364'
-  type: vmess
-  server: 151.247.44.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
+- name: '[HK] 07-passionsu-su | [zhuhaiuk] HK - zhuhai.uk · bc7e4d'
+  type: http
+  server: 151.242.183.28
+  port: 443
   tls: true
-  servername: xmfhlpy.com
+  skip-cert-verify: true
 - name: '[HK] 34-mhmdxahmd | HK香港 · 6bfc7e'
   type: http
   server: fan.240104.xyz
   port: 443
   tls: true
-- alterId: '0'
-  cipher: auto
-  network: ws
-  port: 80
-  server: 47.86.198.75
-  skip-cert-verify: true
-  type: vmess
-  uuid: f0d3987f-84f5-417d-95ad-2a2f3df2a00c
-  ws-opts:
-    headers:
-      Host: realname.chinatelecomhk.com
-    path: /spn.html
-  name: '[HK] 17-anaer | 香港 028 · 6b3fca'
 - name: '[HK] 11-f0rc3run | HK · Hong Kong · Vmess · | 645 · 2c292a'
   type: vmess
   server: 151.247.44.17
@@ -376,6 +346,18 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
+- name: '[HK] 31-ghafas | 162 · eeedfb'
+  type: vless
+  server: 202.85.53.7
+  port: 48826
+  uuid: c190fa36-269d-4de8-9a34-79125242f061
+  network: ws
+  tls: false
+  ws-opts:
+    path: /?ed
+    headers:
+      Host: 202.85.53.7
+  cipher: auto
 - name: '[HK] 37-xifan001 | 机房 P78 | HK - zhuhai.uk · c5af1e'
   type: http
   server: fan.240104.xyz
@@ -395,6 +377,16 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
+- name: '[HK] 11-f0rc3run | HK · Hong Kong · Vmess · | 658 · 4e019f'
+  type: vmess
+  server: 151.247.44.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
 - name: '[HK] 32-0xradikal | HK | 4F7BFE · 4b3055'
   server: 181.215.18.22
   port: 443
@@ -422,6 +414,20 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
+- name: '[HK] 32-0xradikal | HK | A6B275 · 48b3c5'
+  server: 202.85.53.7
+  port: 48826
+  type: vless
+  uuid: c190fa36-269d-4de8-9a34-79125242f061
+  udp: true
+  tls: false
+  servername: 202.85.53.7
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 202.85.53.7
+  cipher: auto
 - name: '[HK] 32-0xradikal | HK | 14096C · 173650'
   server: 42.200.230.114
   port: 443
@@ -446,6 +452,17 @@ proxies:
   tls: true
   type: http
   username: 'null'
+- name: '[HK] 11-f0rc3run | HK · Hong Kong · Vmess · | 1045 · dd4ee2'
+  type: vmess
+  server: 156.245.232.239
+  port: 35043
+  uuid: b15e481d-17e4-41a8-84c2-23d4f0514d9a
+  alterId: '0'
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
 - name: '[HK] 37-xifan001 | 机房 P78 | HK - zhuhai.uk 02 · 757fb5'
   type: http
   server: 202.85.53.25
@@ -481,23 +498,3 @@ proxies:
   type: http
   udp: true
   name: '[HK] 17-anaer | 香港_speednode_0034 · 6a6e74'
-- name: '[HK] 30-yy1588133 | D hos[ ] · 6a6e74'
-  port: 443
-  server: fan.240104.xyz
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-- alterId: '0'
-  cipher: auto
-  network: ws
-  port: 56780
-  server: 103.225.22.54
-  skip-cert-verify: true
-  type: vmess
-  uuid: 17e42a50-debe-461d-91ea-0fca3b99fb9f
-  ws-opts:
-    headers:
-      Host: www.bing.com
-    path: /17e42a50-debe-461d-91ea-0fca3b99fb9f-vm
-  name: '[HK] 17-anaer | 香港 058 · 796b9a'
