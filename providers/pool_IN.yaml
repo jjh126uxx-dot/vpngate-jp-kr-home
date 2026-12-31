@@ -1,19 +1,20 @@
 proxies:
-- name: '[IN] 21-auuuu4 | CAP-01 static #3 · 6dc4b8'
-  type: hysteria2
-  server: 194.61.31.126
-  port: 8445
-  password: capadmf1d2526a:kLv257VD0xaNnv8Zni55g7dC
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: 4Aq0dfygV4UbmCmN
-- name: '[IN] 31-ghafas | 1550 · 80a5cf'
-  type: socks5
-  server: 139.59.1.14
-  port: 1080
-  username: Og
-  password: ''
+- name: '[IN] 12-nostalume | VLESS · wzmwayne · 0cbe2c'
+  type: vless
+  server: 217.217.250.170
+  port: 443
+  reality-opts:
+    public-key: wzyuVMzVnJzVqc-3JTjMNq_Rzpr4HnOTQmPofxuM_Ro
+    short-id: 79ce32eef8138ae8
+  uuid: 0fcaa241-ef61-41a2-89b8-55e8e668ead8
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.ubuntu.com
+  sni: www.ubuntu.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  cipher: auto
 - name: '[IN] 11-f0rc3run | IN · Mumbai · Vmess · | 1029 · d122e4'
   type: vmess
   server: 152.67.8.205

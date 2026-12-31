@@ -1,8 +1,29 @@
 proxies:
-- name: '[UA] 11-f0rc3run | UA · Kyiv · Shadowsocks · | 858 · 19b58e'
+- name: '[UA] 11-f0rc3run | UA · Dnipro · Shadowsocks · | 1028 · f15eac'
   type: ss
-  server: 143.244.46.241
+  server: 194.38.23.137
+  port: 51348
+  cipher: chacha20-ietf-poly1305
+  password: QYJcu51mjvGy20DYyGj9RPWcXKw0FNYTDWNU3e
+  udp: true
+- name: '[UA] 32-0xradikal | UA | 1FCA8C · f15eac'
+  server: 194.38.23.137
+  port: 51348
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: QYJcu51mjvGy20DYyGj9RPWcXKw0FNYTDWNU3e
+  udp: true
+- name: '[UA] 11-f0rc3run | UA · Kyiv · Shadowsocks · | 798 · 79e5a8'
+  type: ss
+  server: 178.94.237.18
   port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[UA] 32-0xradikal | UA | 19乌克兰12 · 79e5a8'
+  server: 178.94.237.18
+  port: 19999
+  type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
@@ -27,20 +48,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[UA] 11-f0rc3run | UA · Dnipro · Shadowsocks · | 1028 · f15eac'
-  type: ss
-  server: 194.38.23.137
-  port: 51348
-  cipher: chacha20-ietf-poly1305
-  password: QYJcu51mjvGy20DYyGj9RPWcXKw0FNYTDWNU3e
-  udp: true
-- name: '[UA] 32-0xradikal | UA | 1FCA8C · f15eac'
-  server: 194.38.23.137
-  port: 51348
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: QYJcu51mjvGy20DYyGj9RPWcXKw0FNYTDWNU3e
-  udp: true
 - name: '[UA] 11-f0rc3run | UA · Kyiv · Vmess · | 1020 · a02023'
   type: vmess
   server: 178.94.237.8
@@ -51,6 +58,26 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
+- alterId: '0'
+  cipher: auto
+  network: tcp
+  port: 11371
+  server: 178.94.237.6
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  name: '[UA] 17-anaer | 乌克兰 009 · d913a3'
+- name: '[UA] 38-billow001 | UA | 6F7DA8 · 181ac4'
+  type: vmess
+  server: 178.94.237.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
 - name: '[UA] 32-0xradikal | UA | F47751 · a869d4'
   server: 178.94.237.7
   port: 52014
@@ -67,53 +94,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[UA] 38-billow001 | UA | 6F7DA8 · 181ac4'
-  type: vmess
-  server: 178.94.237.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[UA] 32-0xradikal | UA | 1F1EF2 · c8128e'
-  server: 178.94.237.16
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
-- name: '[UA] 32-0xradikal | UA | 7CBC17 · a7e0ea'
-  server: 178.94.237.6
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- alterId: '0'
-  cipher: auto
-  network: tcp
-  port: 11371
-  server: 178.94.237.6
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  name: '[UA] 17-anaer | 乌克兰 009 · d913a3'
 - name: '[UA] 32-0xradikal | UA | 55ED91 · 9a4c00'
   server: 178.94.237.8
   port: 1270
@@ -125,17 +105,14 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[UA] 11-f0rc3run | UA · Kyiv · Shadowsocks · | 798 · 79e5a8'
-  type: ss
-  server: 178.94.237.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[UA] 32-0xradikal | UA | 7CBC17 · a7e0ea'
+  server: 178.94.237.6
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
   udp: true
-- name: '[UA] 32-0xradikal | UA | 19乌克兰12 · 79e5a8'
-  server: 178.94.237.18
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp

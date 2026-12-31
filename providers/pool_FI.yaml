@@ -1,15 +1,123 @@
 proxies:
-- name: '[FI] 19-hulibuld | ?? | vless · 0930c9'
-  server: f-input-1.kryvento.ir
-  port: 443
+- name: '[FI] 11-f0rc3run | FI · Helsinki · Vmess · | 572 · 6641be'
+  type: vmess
+  server: 185.212.149.7
+  port: 52080
+  uuid: ec3c8b97-f308-4fee-aa16-95e2c7595acd
+  alterId: '0'
+  cipher: auto
   udp: true
+  network: http
+  http-opts:
+    method: GET
+    path:
+    - /3x
+- name: '[FI] 32-0xradikal | FI | 69芬兰08 · 9bd99d'
+  server: 2.26.52.146
+  port: 2053
   type: vless
-  uuid: f45a9021-3ce4-419b-9c43-c1f1703ee168
+  uuid: 6cc640c4-6c30-47a0-92bb-e9b8251d188e
+  udp: true
   tls: true
-  servername: f-output-1.kryvento.ir
-  skip-cert-verify: true
+  servername: www.asus.com
+  reality-opts:
+    public-key: tPQRefXOJunsTsqgywAqflGivA-7fjxLEXHCY37UgSI
+    short-id: a1b2c3d4e5f6a7b8
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: grpc
+  cipher: auto
+- name: '[FI] 31-ghafas | 1250 · 407c24'
+  type: hysteria2
+  server: 31.76.19.245
+  port: 24446
+  password: 2fdf0aa3-2133-471b-a20e-c1abcf3fee74
+  sni: zerovpnn.duckdns.org
+- name: '[FI] 32-0xradikal | FI | E73895 · 7ccdde'
+  server: 31.76.30.224
+  port: 8010
+  type: vless
+  uuid: 43875cea-4940-4e9c-8362-b3858171968f
+  udp: true
+  tls: true
+  servername: fi1.detectivegame.world
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /xh
+    host: fi1.detectivegame.world
+    mode: auto
+  cipher: auto
+- name: '[FI] 32-0xradikal | FI | 44774A · 1cb01e'
+  server: 31.77.248.223
+  port: 8443
+  type: vless
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  udp: true
+  tls: true
+  servername: fi1.relaysurf.icu
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /connect
+    host: fi1.relaysurf.icu
+    mode: packet-up
+  cipher: auto
+- name: '[FI] 39-lanzm | FI | 249B46 · 51df79'
+  server: fi-outgress.cdn.msemse.ru
+  port: 443
+  type: vless
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  tls: true
+  udp: true
+  sni: fi-outgress.cdn.msemse.ru
+  servername: fi-outgress.cdn.msemse.ru
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  network: tcp
+  reality-opts:
+    public-key: 9wwyOpRPvpdPCyzLiV_6HQNG8gJdpFkrw0oyS0FcCww
+    short-id: 56cf3d9448b626bf
+  cipher: auto
+- name: '[FI] 03-nodesradar | Finland 02 · de2b0d'
+  type: ss
+  server: 213.176.92.148
+  port: 40647
+  cipher: aes-256-gcm
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+  udp: true
+- name: '[FI] 04-haiwanai | 芬兰 01 · de2b0d'
+  type: ss
+  server: 213.176.92.148
+  port: 40647
+  cipher: aes-256-gcm
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+  udp: true
+- name: '[FI] 04-haiwanai | 芬兰 02 · 3aa803'
+  type: vless
+  server: s.vnexjet.ir
+  port: 9443
+  uuid: VnexVpn
+  udp: true
+  tls: true
+  servername: s.vnexjet.ir
   client-fingerprint: chrome
   cipher: auto
+- cipher: aes-256-gcm
+  name: '[FI] 07-passionsu-su | [ermaozi] ss-FI-1621... · de2b0d'
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+  port: 40647
+  server: 213.176.92.148
+  type: ss
+- name: '[FI] 11-f0rc3run | FI · Helsinki · Shadowsocks · | 621 · de2b0d'
+  type: ss
+  server: 213.176.92.148
+  port: 40647
+  cipher: aes-256-gcm
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+  udp: true
 - alpn:
   - h3
   name: '[FI] 14-peasoft | Join ->[Telegram:tik7net_vp... · f6dc68'
@@ -32,6 +140,12 @@ proxies:
   sni: fiproxy1.lockdwn.com
   tls: false
   type: hysteria2
+- cipher: aes-256-gcm
+  name: '[FI] 14-peasoft | ss- #6 · de2b0d'
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+  port: 40647
+  server: 213.176.92.148
+  type: ss
 - client-fingerprint: chrome
   name: '[FI] 14-peasoft | vless-FI-1... #1 · 8964c2'
   port: 9443
@@ -91,6 +205,12 @@ proxies:
   sni: fiproxy1.lockdwn.com
   tls: false
   type: hysteria2
+- cipher: aes-256-gcm
+  name: '[FI] 16-ermaozi | ss- #6 · de2b0d'
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+  port: 40647
+  server: 213.176.92.148
+  type: ss
 - client-fingerprint: chrome
   name: '[FI] 16-ermaozi | vless-FI-1... #1 · 8964c2'
   port: 9443
@@ -150,6 +270,12 @@ proxies:
   tls: false
   type: hysteria2
   name: '[FI] 17-anaer | Telegram: · 064a81'
+- cipher: aes-256-gcm
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+  port: 40647
+  server: 213.176.92.148
+  type: ss
+  name: '[FI] 17-anaer | ss-FI-1621... · de2b0d'
 - alpn:
   - h2
   - http/1.1
@@ -355,6 +481,13 @@ proxies:
     grpc-service-name: www_grpc
   name: '[FI] 28-hoooou | 芬兰06 | 机房 | 纯净度100.0% · e852b8'
   cipher: auto
+- name: '[FI] 29-hdyou | ss-FI-1621... · de2b0d'
+  type: ss
+  server: 213.176.92.148
+  port: 40647
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+  cipher: aes-256-gcm
+  udp: true
 - alpn:
   - h3
   name: '[FI] 30-yy1588133 | Join ->[Telegram:tik7net_vp... · f6dc68'
@@ -377,6 +510,12 @@ proxies:
   sni: fiproxy1.lockdwn.com
   tls: false
   type: hysteria2
+- cipher: aes-256-gcm
+  name: '[FI] 30-yy1588133 | ss-FI-1621... · de2b0d'
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+  port: 40647
+  server: 213.176.92.148
+  type: ss
 - alpn:
   - h2
   - http/1.1
@@ -631,6 +770,31 @@ proxies:
   sni: fi.zhabulik.ru
   udp: true
   client-fingerprint: firefox
+- name: '[FI] 31-ghafas | 981 · de2b0d'
+  type: ss
+  server: 213.176.92.148
+  port: 40647
+  cipher: aes-256-gcm
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+  udp: true
+- name: '[FI] 32-0xradikal | FI | 00FE9D · ce9062'
+  server: zerovpnn.duckdns.org
+  port: 24445
+  type: vless
+  uuid: 64f59576-d568-4ef5-a041-83aad7f48f99
+  udp: true
+  tls: true
+  servername: www.microsoft.com
+  reality-opts:
+    public-key: RNizoSeyTZa_4I0s2AxO651rITsFVK9BoAA9fvOorXA
+    short-id: 5643afdd2793a08c
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /20bc1d07aa38
+    host: www.microsoft.com
+  cipher: auto
 - name: '[FI] 32-0xradikal | FI | 168AAF · f37973'
   server: 31.76.30.253
   port: 8010
@@ -729,6 +893,13 @@ proxies:
     host: www.wikipedia.org
     mode: auto
   cipher: auto
+- name: '[FI] 32-0xradikal | FI | E71624 · de2b0d'
+  server: 213.176.92.148
+  port: 40647
+  type: ss
+  cipher: aes-256-gcm
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+  udp: true
 - name: '[FI] 32-0xradikal | FI | FD006F · bd4ec2'
   server: 78.40.209.238
   port: 443
@@ -747,6 +918,28 @@ proxies:
     path: /
     host: sempre.moscow
     mode: auto
+  cipher: auto
+- cipher: aes-256-gcm
+  name: '[FI] 38-billow001 | ss- #2 · de2b0d'
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+  port: 40647
+  server: 213.176.92.148
+  type: ss
+- name: '[FI] 39-lanzm | FI | D4芬兰11 · 695453'
+  server: 95.129.236.176
+  port: 443
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
+  tls: true
+  udp: true
+  sni: cdn.playremote.stream
+  servername: cdn.playremote.stream
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /session-ws
+    headers:
+      Host: cdn.playremote.stream
   cipher: auto
 - name: '[FI] 39-lanzm | FI_1 · e60a2d'
   server: ona.cryo-networks.com
