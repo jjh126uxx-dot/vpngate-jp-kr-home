@@ -1,11 +1,114 @@
 proxies:
-- name: '[IN] 37-xifan001 | 个人 P8 | IN 个人 / · 5d94a7'
-  type: http
-  server: 103.1.100.17
-  port: 443
-  tls: true
+- name: '[IN] 21-auuuu4 | CAP-01 static #3 · 6dc4b8'
+  type: hysteria2
+  server: 194.61.31.126
+  port: 8445
+  password: capadmf1d2526a:kLv257VD0xaNnv8Zni55g7dC
+  sni: vpn.local
   skip-cert-verify: true
+  obfs: salamander
+  obfs-password: 4Aq0dfygV4UbmCmN
+- name: '[IN] 21-auuuu4 | CAP-01 static #2 · 63ac2b'
+  type: hysteria2
+  server: 194.61.31.126
+  port: 8444
+  password: capadmf1d2526a:kLv257VD0xaNnv8Zni55g7dC
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: 4Aq0dfygV4UbmCmN
+- name: '[IN] 21-auuuu4 | CAP-01 static · c95803'
+  type: hysteria2
+  server: 194.61.31.126
+  port: 8447
+  password: capadmf1d2526a:kLv257VD0xaNnv8Zni55g7dC
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: 4Aq0dfygV4UbmCmN
+- name: '[IN] 32-0xradikal | 印度 | 203ACA · 55dc7e'
+  server: 217.217.250.170
+  port: 443
+  type: vless
+  uuid: 0fcaa241-ef61-41a2-89b8-55e8e668ead8
   udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.ubuntu.com
+  reality-opts:
+    public-key: wzyuVMzVnJzVqc-3JTjMNq_Rzpr4HnOTQmPofxuM_Ro
+    short-id: 79ce32eef8138ae8
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[IN] 32-0xradikal | 印度 | 98A919 · c049ec'
+  server: 194.61.31.126
+  port: 2053
+  type: vless
+  uuid: 3c523f54-704e-42b8-84e6-3bc23c1158d4
+  udp: true
+  tls: true
+  servername: www.apple.com
+  reality-opts:
+    public-key: 5_-ncZs7cENEH51O_uM5YeF3psaKwQLoFNXjj5HztGI
+    short-id: 83877c9bc8b1934e
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[IN] 32-0xradikal | 印度 | 446B3B · 91e458'
+  server: 103.227.210.196
+  port: 443
+  type: vless
+  uuid: 57baed4d-3d0b-450a-b146-593b7de22b72
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.ubuntu.com
+  reality-opts:
+    public-key: sceGdYet7DJfauprVc8r8Rhj-9HLyajPEKi-OW6UmAs
+    short-id: 8a3e55808583dedd
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[IN] 12-nostalume | VLESS · wzmwayne · 0cbe2c'
+  type: vless
+  server: 217.217.250.170
+  port: 443
+  reality-opts:
+    public-key: wzyuVMzVnJzVqc-3JTjMNq_Rzpr4HnOTQmPofxuM_Ro
+    short-id: 79ce32eef8138ae8
+  uuid: 0fcaa241-ef61-41a2-89b8-55e8e668ead8
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.ubuntu.com
+  sni: www.ubuntu.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[IN] 11-f0rc3run | IN · Mumbai · Vmess · | 1029 · d122e4'
+  type: vmess
+  server: 152.67.8.205
+  port: 80
+  uuid: 9db4c708-aef8-4359-821b-38e47990be0d
+  alterId: '0'
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+- name: '[IN] 21-auuuu4 | CAP-01 static #4 · c6b1e9'
+  type: hysteria2
+  server: 194.61.31.126
+  port: 8446
+  password: capadmf1d2526a:kLv257VD0xaNnv8Zni55g7dC
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: 4Aq0dfygV4UbmCmN
 - name: '[IN] 32-0xradikal | IN | 08E338 · e2554d'
   server: 107.181.139.171
   port: 443
@@ -22,6 +125,27 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[IN] 21-auuuu4 | CAP-01 static #5 · 0f1983'
+  type: vless
+  server: 194.61.31.126
+  port: 2053
+  uuid: 3c523f54-704e-42b8-84e6-3bc23c1158d4
+  network: tcp
+  tls: true
+  servername: www.apple.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 5_-ncZs7cENEH51O_uM5YeF3psaKwQLoFNXjj5HztGI
+    short-id: 83877c9bc8b1934e
+  skip-cert-verify: false
+  cipher: auto
+- name: '[IN] 37-xifan001 | 个人 P8 | IN 个人 / · 5d94a7'
+  type: http
+  server: 103.1.100.17
+  port: 443
+  tls: true
+  skip-cert-verify: true
+  udp: true
 - name: '[IN] 13-snakem982 | 印度 | HKG 3 · 6f8e1e'
   server: 152.175.12.244
   port: 55619

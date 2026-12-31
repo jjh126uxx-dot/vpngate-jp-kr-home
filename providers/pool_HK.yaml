@@ -1,24 +1,35 @@
 proxies:
-- name: '[HK] 30-yy1588133 | D hos[ ] · 6a6e74'
-  port: 443
-  server: fan.240104.xyz
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-- alterId: '0'
-  cipher: auto
-  network: ws
-  port: 56780
-  server: 103.225.22.54
-  skip-cert-verify: true
+- name: '[HK] 11-f0rc3run | HK · Hong Kong · Vmess · | 1045 · dd4ee2'
   type: vmess
-  uuid: 17e42a50-debe-461d-91ea-0fca3b99fb9f
+  server: 156.245.232.239
+  port: 35043
+  uuid: b15e481d-17e4-41a8-84c2-23d4f0514d9a
+  alterId: '0'
+  cipher: auto
+  udp: true
+  network: ws
   ws-opts:
+    path: /
+- name: '[HK] 11-f0rc3run | HK · Ho Man Tin · Vmess · | 974 · dfe7c3'
+  type: vmess
+  server: 103.225.22.54
+  port: 56780
+  uuid: 17e42a50-debe-461d-91ea-0fca3b99fb9f
+  alterId: '0'
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /17e42a50-debe-461d-91ea-0fca3b99fb9f-vm
     headers:
       Host: www.bing.com
-    path: /17e42a50-debe-461d-91ea-0fca3b99fb9f-vm
-  name: '[HK] 17-anaer | 香港 058 · 796b9a'
+- name: '[HK] 37-xifan001 | 机房 P78 | HK - zhuhai.uk 02 · 757fb5'
+  type: http
+  server: 202.85.53.25
+  port: 443
+  tls: true
+  skip-cert-verify: true
+  udp: true
 - name: '[HK] 01-source | 香港 高速 01 · 20aef9'
   type: anytls
   server: dnsjp.85s.me
@@ -93,19 +104,6 @@ proxies:
   server: 2.26.204.46
   type: socks5
   username: socks
-- name: '[HK] 11-f0rc3run | HK · Ho Man Tin · Vmess · | 974 · dfe7c3'
-  type: vmess
-  server: 103.225.22.54
-  port: 56780
-  uuid: 17e42a50-debe-461d-91ea-0fca3b99fb9f
-  alterId: '0'
-  cipher: auto
-  udp: true
-  network: ws
-  ws-opts:
-    path: /17e42a50-debe-461d-91ea-0fca3b99fb9f-vm
-    headers:
-      Host: www.bing.com
 - name: '[HK] 18-jiedianshouce | node-006 · 4f3037'
   type: vmess
   server: ven.spread-dev.com
@@ -144,37 +142,29 @@ proxies:
   port: 6666
   username: '6666'
   password: '6666'
-- name: '[HK] 32-0xradikal | HK | 570F14 · 40438c'
+- name: '[HK] 09-zhuhaiuk | HK - zhuhai.uk 02 · 360ac6'
+  type: socks5
+  server: 8.217.208.190
+  port: 3060
+  username: '123'
+  password: '123'
+- name: '[HK] 22-longyang1233 | SOCKS5-34-8.217.208.190 · 360ac6'
+  type: socks5
+  server: 8.217.208.190
+  port: 3060
+  username: '123'
+  password: '123'
+- name: '[HK] 31-ghafas | 348 · 4ced54'
+  type: vmess
   server: 156.245.232.239
   port: 35043
-  type: vmess
   uuid: b15e481d-17e4-41a8-84c2-23d4f0514d9a
   alterId: '0'
   cipher: auto
-  udp: true
   tls: false
-  servername: www.pubgmobile.com
   network: ws
   ws-opts:
     path: /
-    headers:
-      Host: www.pubgmobile.com
-- name: '[HK] 32-0xradikal | HK | 2A6D06 · 2defc8'
-  server: 85.155.149.171
-  port: 443
-  type: vless
-  uuid: 9285b55d-ad50-4908-a1ad-9be28427c462
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: www.ubuntu.com
-  reality-opts:
-    public-key: TA40HnnTC91oXccGREVMJzWD_eOUbD2ZNeCowk6oOh0
-    short-id: 131762b75bb6de0e
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
 - name: '[HK] 09-zhuhaiuk | HK - zhuhai.uk · 08c9aa'
   type: socks5
   server: 47.242.19.215
@@ -336,17 +326,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[HK] 31-ghafas | 348 · 4ced54'
-  type: vmess
-  server: 156.245.232.239
-  port: 35043
-  uuid: b15e481d-17e4-41a8-84c2-23d4f0514d9a
-  alterId: '0'
-  cipher: auto
-  tls: false
-  network: ws
-  ws-opts:
-    path: /
 - name: '[HK] 38-billow001 | HK | F125F6 · 6f4872'
   type: vmess
   server: 156.245.232.239
@@ -359,18 +338,37 @@ proxies:
     path: /
     headers:
       Host: 156.245.232.239
-- name: '[HK] 09-zhuhaiuk | HK - zhuhai.uk 02 · 360ac6'
-  type: socks5
-  server: 8.217.208.190
-  port: 3060
-  username: '123'
-  password: '123'
-- name: '[HK] 22-longyang1233 | SOCKS5-34-8.217.208.190 · 360ac6'
-  type: socks5
-  server: 8.217.208.190
-  port: 3060
-  username: '123'
-  password: '123'
+- name: '[HK] 32-0xradikal | HK | 570F14 · 40438c'
+  server: 156.245.232.239
+  port: 35043
+  type: vmess
+  uuid: b15e481d-17e4-41a8-84c2-23d4f0514d9a
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: false
+  servername: www.pubgmobile.com
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: www.pubgmobile.com
+- name: '[HK] 32-0xradikal | HK | 2A6D06 · 2defc8'
+  server: 85.155.149.171
+  port: 443
+  type: vless
+  uuid: 9285b55d-ad50-4908-a1ad-9be28427c462
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.ubuntu.com
+  reality-opts:
+    public-key: TA40HnnTC91oXccGREVMJzWD_eOUbD2ZNeCowk6oOh0
+    short-id: 131762b75bb6de0e
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[HK] 12-nostalume | HYSTERIA2 · wzmwayne · 380b62'
   type: hysteria2
   server: 202.146.222.29
@@ -451,6 +449,24 @@ proxies:
   servername: www.17173.com
   client-fingerprint: chrome
   network: tcp
+  udp: true
+  cipher: auto
+- name: '[HK] 15-ripaojiedian | 香港2 · ff7b83'
+  server: 104.17.182.135
+  port: 443
+  type: vless
+  uuid: 3ff2178b-ac5f-481c-b579-4552afc79399
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  servername: firefly04.pages.dev
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /FireflyIsTrue
+    headers:
+      Host: firefly04.pages.dev
+    v2ray-http-upgrade: false
   udp: true
   cipher: auto
 - alpn:

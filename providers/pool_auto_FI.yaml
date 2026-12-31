@@ -1,38 +1,4 @@
 proxies:
-- server: 193.233.23.187
-  port: 8443
-  type: vless
-  uuid: f3fc37d0-262c-4545-bfb6-89905405ed14
-  udp: true
-  tls: true
-  servername: www.wikipedia.org
-  reality-opts:
-    public-key: dY1BlEfqsT3LNPjCkXoPL81jXjR3Pw7x0d6V4J-_bzk
-    short-id: 8c2a1950542261ee
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: grpc
-  grpc-opts:
-    grpc-service-name: www_grpc
-  name: '[FI] 28-hoooou | 芬兰06 | 机房 | 纯净度100.0% · e852b8'
-  cipher: auto
-- name: '[FI] 32-0xradikal | FI | 3ED634 · e852b8'
-  server: 193.233.23.187
-  port: 8443
-  type: vless
-  uuid: f3fc37d0-262c-4545-bfb6-89905405ed14
-  udp: true
-  tls: true
-  servername: www.wikipedia.org
-  reality-opts:
-    public-key: dY1BlEfqsT3LNPjCkXoPL81jXjR3Pw7x0d6V4J-_bzk
-    short-id: 8c2a1950542261ee
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: grpc
-  grpc-opts:
-    grpc-service-name: www_grpc
-  cipher: auto
 - name: '[FI] 32-0xradikal | FI | 69芬兰08 · 9bd99d'
   server: 2.26.52.146
   port: 2053
@@ -63,20 +29,6 @@ proxies:
     method: GET
     path:
     - /3x
-- name: '[FI] 32-0xradikal | FI | 3A94C7 · 6995fa'
-  server: 185.212.149.7
-  port: 52080
-  type: vmess
-  uuid: ec3c8b97-f308-4fee-aa16-95e2c7595acd
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: false
-  network: http
-  http-opts:
-    method: GET
-    path:
-    - /3x
 - name: '[FI] 03-nodesradar | Finland 01 · 2fa17d'
   type: ss
   server: 107.149.35.18
@@ -91,6 +43,20 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- name: '[FI] 32-0xradikal | FI | 3A94C7 · 6995fa'
+  server: 185.212.149.7
+  port: 52080
+  type: vmess
+  uuid: ec3c8b97-f308-4fee-aa16-95e2c7595acd
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: false
+  network: http
+  http-opts:
+    method: GET
+    path:
+    - /3x
 - name: '[FI] 31-ghafas | 1250 · 407c24'
   type: hysteria2
   server: 31.76.19.245
@@ -118,84 +84,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[FI] 03-nodesradar | Finland 02 · de2b0d'
-  type: ss
-  server: 213.176.92.148
-  port: 40647
-  cipher: aes-256-gcm
-  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
-  udp: true
-- name: '[FI] 04-haiwanai | 芬兰 01 · de2b0d'
-  type: ss
-  server: 213.176.92.148
-  port: 40647
-  cipher: aes-256-gcm
-  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
-  udp: true
-- cipher: aes-256-gcm
-  name: '[FI] 07-passionsu-su | [ermaozi] ss-FI-1621... · de2b0d'
-  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
-  port: 40647
-  server: 213.176.92.148
-  type: ss
-- name: '[FI] 11-f0rc3run | FI · Helsinki · Shadowsocks · | 621 · de2b0d'
-  type: ss
-  server: 213.176.92.148
-  port: 40647
-  cipher: aes-256-gcm
-  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
-  udp: true
-- cipher: aes-256-gcm
-  name: '[FI] 14-peasoft | ss- #6 · de2b0d'
-  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
-  port: 40647
-  server: 213.176.92.148
-  type: ss
-- cipher: aes-256-gcm
-  name: '[FI] 16-ermaozi | ss- #6 · de2b0d'
-  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
-  port: 40647
-  server: 213.176.92.148
-  type: ss
-- cipher: aes-256-gcm
-  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
-  port: 40647
-  server: 213.176.92.148
-  type: ss
-  name: '[FI] 17-anaer | ss-FI-1621... · de2b0d'
-- name: '[FI] 29-hdyou | ss-FI-1621... · de2b0d'
-  type: ss
-  server: 213.176.92.148
-  port: 40647
-  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
-  cipher: aes-256-gcm
-  udp: true
-- cipher: aes-256-gcm
-  name: '[FI] 30-yy1588133 | ss-FI-1621... · de2b0d'
-  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
-  port: 40647
-  server: 213.176.92.148
-  type: ss
-- name: '[FI] 31-ghafas | 981 · de2b0d'
-  type: ss
-  server: 213.176.92.148
-  port: 40647
-  cipher: aes-256-gcm
-  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
-  udp: true
-- name: '[FI] 32-0xradikal | FI | E71624 · de2b0d'
-  server: 213.176.92.148
-  port: 40647
-  type: ss
-  cipher: aes-256-gcm
-  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
-  udp: true
-- cipher: aes-256-gcm
-  name: '[FI] 38-billow001 | ss- #2 · de2b0d'
-  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
-  port: 40647
-  server: 213.176.92.148
-  type: ss
 - name: '[FI] 32-0xradikal | FI | 9D8DEE · 82b9e3'
   server: 107.149.35.6
   port: 11371
@@ -207,16 +95,16 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[FI] 11-f0rc3run | FI · Helsinki · Vmess · | 889 · d9df9b'
+- name: '[FI] 38-billow001 | 芬兰 419 · af45e6'
   type: vmess
-  server: 107.149.35.6
+  network: tcp
+  server: 107.149.35.15
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
   alterId: '0'
   cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
 - alterId: '0'
   cipher: auto
   network: tcp
@@ -253,9 +141,9 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[FI] 32-0xradikal | FI | F9芬兰10 · ab4353'
-  server: 107.149.35.17
-  port: 1270
+- name: '[FI] 32-0xradikal | FI | B917芬兰 · b3485d'
+  server: 107.149.35.15
+  port: 11371
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
@@ -264,16 +152,16 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[FI] 11-f0rc3run | FI · Helsinki · Vmess · | 901 · 56a5bb'
+- name: '[FI] 38-billow001 | FI | 0230芬兰 · f85056'
   type: vmess
-  server: 107.149.35.15
-  port: 11371
+  server: 107.149.35.17
+  port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
-  udp: true
   tls: true
-  servername: xmfhlpy.com
+  servername: ''
+  skip-cert-verify: true
 - name: '[FI] 32-0xradikal | FI | 343B11 · 8da36c'
   server: 77.83.247.149
   port: 443
@@ -290,17 +178,16 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[FI] 32-0xradikal | FI | B917芬兰 · b3485d'
+- name: '[FI] 11-f0rc3run | FI · Helsinki · Vmess · | 901 · 56a5bb'
+  type: vmess
   server: 107.149.35.15
   port: 11371
-  type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
   udp: true
   tls: true
   servername: xmfhlpy.com
-  network: tcp
 - name: '[FI] 32-0xradikal | FI | 23887A · 1c1711'
   server: 107.149.35.7
   port: 52014
@@ -333,63 +220,17 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- server: fi-outgress.cdn.msemse.ru
-  port: 443
-  type: vless
-  uuid: 06285b43-b428-4512-9e49-715154406d4a
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: fi-outgress.cdn.msemse.ru
-  reality-opts:
-    public-key: 9wwyOpRPvpdPCyzLiV_6HQNG8gJdpFkrw0oyS0FcCww
-    short-id: 56cf3d9448b626bf
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  name: '[FI] 28-hoooou | 芬兰05 | 机房 | 纯净度99.2% · 47d4f1'
-  cipher: auto
-- name: '[FI] 32-0xradikal | FI | 249B46 · 47d4f1'
-  server: fi-outgress.cdn.msemse.ru
-  port: 443
-  type: vless
-  uuid: 06285b43-b428-4512-9e49-715154406d4a
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: fi-outgress.cdn.msemse.ru
-  reality-opts:
-    public-key: 9wwyOpRPvpdPCyzLiV_6HQNG8gJdpFkrw0oyS0FcCww
-    short-id: 56cf3d9448b626bf
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
-- name: '[FI] 38-billow001 | 芬兰 419 · af45e6'
+- name: '[FI] 32-0xradikal | FI | F9芬兰10 · ab4353'
+  server: 107.149.35.17
+  port: 1270
   type: vmess
-  network: tcp
-  server: 107.149.35.15
-  port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
   alterId: '0'
   cipher: auto
-- name: '[FI] 32-0xradikal | FI | 44774A · 1cb01e'
-  server: 31.77.248.223
-  port: 8443
-  type: vless
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
   udp: true
   tls: true
-  servername: fi1.relaysurf.icu
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /connect
-    host: fi1.relaysurf.icu
-    mode: packet-up
-  cipher: auto
+  servername: xmfhlpy.com
+  network: tcp
 - name: '[FI] 13-snakem982 | 芬兰 | DEU 13 · 86a471'
   server: 31.77.248.237
   port: 8443
@@ -475,22 +316,6 @@ proxies:
     mode: packet-up
     path: /connect
   cipher: auto
-- name: '[FI] 39-lanzm | FI | 249B46 · 51df79'
-  server: fi-outgress.cdn.msemse.ru
-  port: 443
-  type: vless
-  uuid: 06285b43-b428-4512-9e49-715154406d4a
-  tls: true
-  udp: true
-  sni: fi-outgress.cdn.msemse.ru
-  servername: fi-outgress.cdn.msemse.ru
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  network: tcp
-  reality-opts:
-    public-key: 9wwyOpRPvpdPCyzLiV_6HQNG8gJdpFkrw0oyS0FcCww
-    short-id: 56cf3d9448b626bf
-  cipher: auto
 - server: 31.77.248.237
   port: 8443
   type: vless
@@ -536,6 +361,130 @@ proxies:
     host: fi1.relaysurf.icu
     mode: packet-up
   cipher: auto
+- name: '[FI] 39-lanzm | FI | 249B46 · 51df79'
+  server: fi-outgress.cdn.msemse.ru
+  port: 443
+  type: vless
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  tls: true
+  udp: true
+  sni: fi-outgress.cdn.msemse.ru
+  servername: fi-outgress.cdn.msemse.ru
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  network: tcp
+  reality-opts:
+    public-key: 9wwyOpRPvpdPCyzLiV_6HQNG8gJdpFkrw0oyS0FcCww
+    short-id: 56cf3d9448b626bf
+  cipher: auto
+- name: '[FI] 32-0xradikal | FI | 168AAF · f37973'
+  server: 31.76.30.253
+  port: 8010
+  type: vless
+  uuid: 43875cea-4940-4e9c-8362-b3858171968f
+  udp: true
+  tls: true
+  servername: fi2.detectivegame.world
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /xh
+    host: fi2.detectivegame.world
+    mode: auto
+  cipher: auto
+- name: '[FI] 32-0xradikal | FI | 44774A · 1cb01e'
+  server: 31.77.248.223
+  port: 8443
+  type: vless
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  udp: true
+  tls: true
+  servername: fi1.relaysurf.icu
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /connect
+    host: fi1.relaysurf.icu
+    mode: packet-up
+  cipher: auto
+- name: '[FI] 03-nodesradar | Finland 02 · de2b0d'
+  type: ss
+  server: 213.176.92.148
+  port: 40647
+  cipher: aes-256-gcm
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+  udp: true
+- name: '[FI] 04-haiwanai | 芬兰 01 · de2b0d'
+  type: ss
+  server: 213.176.92.148
+  port: 40647
+  cipher: aes-256-gcm
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+  udp: true
+- cipher: aes-256-gcm
+  name: '[FI] 07-passionsu-su | [ermaozi] ss-FI-1621... · de2b0d'
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+  port: 40647
+  server: 213.176.92.148
+  type: ss
+- name: '[FI] 11-f0rc3run | FI · Helsinki · Shadowsocks · | 621 · de2b0d'
+  type: ss
+  server: 213.176.92.148
+  port: 40647
+  cipher: aes-256-gcm
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+  udp: true
+- cipher: aes-256-gcm
+  name: '[FI] 14-peasoft | ss- #6 · de2b0d'
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+  port: 40647
+  server: 213.176.92.148
+  type: ss
+- cipher: aes-256-gcm
+  name: '[FI] 16-ermaozi | ss- #6 · de2b0d'
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+  port: 40647
+  server: 213.176.92.148
+  type: ss
+- cipher: aes-256-gcm
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+  port: 40647
+  server: 213.176.92.148
+  type: ss
+  name: '[FI] 17-anaer | ss-FI-1621... · de2b0d'
+- name: '[FI] 29-hdyou | ss-FI-1621... · de2b0d'
+  type: ss
+  server: 213.176.92.148
+  port: 40647
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+  cipher: aes-256-gcm
+  udp: true
+- cipher: aes-256-gcm
+  name: '[FI] 30-yy1588133 | ss-FI-1621... · de2b0d'
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+  port: 40647
+  server: 213.176.92.148
+  type: ss
+- name: '[FI] 31-ghafas | 981 · de2b0d'
+  type: ss
+  server: 213.176.92.148
+  port: 40647
+  cipher: aes-256-gcm
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+  udp: true
+- name: '[FI] 32-0xradikal | FI | E71624 · de2b0d'
+  server: 213.176.92.148
+  port: 40647
+  type: ss
+  cipher: aes-256-gcm
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+  udp: true
+- cipher: aes-256-gcm
+  name: '[FI] 38-billow001 | ss- #2 · de2b0d'
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+  port: 40647
+  server: 213.176.92.148
+  type: ss
 - name: '[FI] 32-0xradikal | FI | E73895 · 7ccdde'
   server: 31.76.30.224
   port: 8010
@@ -551,16 +500,82 @@ proxies:
     host: fi1.detectivegame.world
     mode: auto
   cipher: auto
-- name: '[FI] 38-billow001 | FI | 0230芬兰 · f85056'
-  type: vmess
-  server: 107.149.35.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
+- name: '[FI] 31-ghafas | 25 · d3523a'
+  type: vless
+  server: fi-outgress.cdn.msemse.ru
+  port: 443
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  network: tcp
   tls: true
-  servername: ''
-  skip-cert-verify: true
+  servername: fi-outgress.cdn.msemse.ru
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: 9wwyOpRPvpdPCyzLiV_6HQNG8gJdpFkrw0oyS0FcCww
+    short-id: 56cf3d9448b626bf
+  flow: xtls-rprx-vision
+  cipher: auto
+- name: '[FI] 35-hamzawih0 | 芬兰 #06 VLESS · d3523a'
+  type: vless
+  server: fi-outgress.cdn.msemse.ru
+  port: 443
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  udp: true
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 9wwyOpRPvpdPCyzLiV_6HQNG8gJdpFkrw0oyS0FcCww
+    short-id: 56cf3d9448b626bf
+  servername: fi-outgress.cdn.msemse.ru
+  client-fingerprint: firefox
+  cipher: auto
+- server: fi-outgress.cdn.msemse.ru
+  port: 443
+  type: vless
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: fi-outgress.cdn.msemse.ru
+  reality-opts:
+    public-key: 9wwyOpRPvpdPCyzLiV_6HQNG8gJdpFkrw0oyS0FcCww
+    short-id: 56cf3d9448b626bf
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  name: '[FI] 28-hoooou | 芬兰05 | 机房 | 纯净度99.2% · 47d4f1'
+  cipher: auto
+- name: '[FI] 32-0xradikal | FI | 249B46 · 47d4f1'
+  server: fi-outgress.cdn.msemse.ru
+  port: 443
+  type: vless
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: fi-outgress.cdn.msemse.ru
+  reality-opts:
+    public-key: 9wwyOpRPvpdPCyzLiV_6HQNG8gJdpFkrw0oyS0FcCww
+    short-id: 56cf3d9448b626bf
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[FI] 32-0xradikal | FI | 29芬兰18 · 8dda6c'
+  server: 66.151.34.234
+  port: 443
+  type: vless
+  uuid: c5499b59-f1f5-4245-83b7-dcc057ca4971
+  udp: true
+  tls: true
+  servername: 5post-gate.x5.ru
+  reality-opts:
+    public-key: 4eQItUpygXb5-K6w56pQXpYshFZs8TPSsSZhT_AA3VY
+    short-id: '92'
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[FI] 07-passionsu-su | [ermaozi] 芬兰 | DEU 12 · 7ce76a'
   server: 144.31.150.19
   port: 443
@@ -681,104 +696,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[FI] 32-0xradikal | FI | 168AAF · f37973'
-  server: 31.76.30.253
-  port: 8010
-  type: vless
-  uuid: 43875cea-4940-4e9c-8362-b3858171968f
-  udp: true
-  tls: true
-  servername: fi2.detectivegame.world
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /xh
-    host: fi2.detectivegame.world
-    mode: auto
-  cipher: auto
-- server: 193.233.23.187
-  port: 4443
-  type: vless
-  uuid: f3fc37d0-262c-4545-bfb6-89905405ed14
-  udp: true
-  tls: true
-  servername: www.wikipedia.org
-  reality-opts:
-    public-key: dY1BlEfqsT3LNPjCkXoPL81jXjR3Pw7x0d6V4J-_bzk
-    short-id: 8c2a1950542261ee
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: www.wikipedia.org
-    mode: auto
-  name: '[FI] 28-hoooou | 芬兰04 | 机房 | 纯净度100.0% · 0364aa'
-  cipher: auto
-- name: '[FI] 31-ghafas | 25 · d3523a'
-  type: vless
-  server: fi-outgress.cdn.msemse.ru
-  port: 443
-  uuid: 06285b43-b428-4512-9e49-715154406d4a
-  network: tcp
-  tls: true
-  servername: fi-outgress.cdn.msemse.ru
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: 9wwyOpRPvpdPCyzLiV_6HQNG8gJdpFkrw0oyS0FcCww
-    short-id: 56cf3d9448b626bf
-  flow: xtls-rprx-vision
-  cipher: auto
-- name: '[FI] 32-0xradikal | FI | C97F35 · 0364aa'
-  server: 193.233.23.187
-  port: 4443
-  type: vless
-  uuid: f3fc37d0-262c-4545-bfb6-89905405ed14
-  udp: true
-  tls: true
-  servername: www.wikipedia.org
-  reality-opts:
-    public-key: dY1BlEfqsT3LNPjCkXoPL81jXjR3Pw7x0d6V4J-_bzk
-    short-id: 8c2a1950542261ee
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: www.wikipedia.org
-    mode: auto
-  cipher: auto
-- name: '[FI] 35-hamzawih0 | 芬兰 #06 VLESS · d3523a'
-  type: vless
-  server: fi-outgress.cdn.msemse.ru
-  port: 443
-  uuid: 06285b43-b428-4512-9e49-715154406d4a
-  udp: true
-  network: tcp
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: 9wwyOpRPvpdPCyzLiV_6HQNG8gJdpFkrw0oyS0FcCww
-    short-id: 56cf3d9448b626bf
-  servername: fi-outgress.cdn.msemse.ru
-  client-fingerprint: firefox
-  cipher: auto
-- name: '[FI] 32-0xradikal | FI | 4486FE · e39a43'
-  server: 193.233.23.187
-  port: 443
-  type: vless
-  uuid: f3fc37d0-262c-4545-bfb6-89905405ed14
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: www.wikipedia.org
-  reality-opts:
-    public-key: dY1BlEfqsT3LNPjCkXoPL81jXjR3Pw7x0d6V4J-_bzk
-    short-id: 8c2a1950542261ee
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
 - name: '[FI] 32-0xradikal | FI | B586芬兰 · efb37e'
   server: 78.17.39.27
   port: 9443
@@ -798,23 +715,111 @@ proxies:
     host: www.cloudflare.com
     mode: packet-up
   cipher: auto
-- name: '[FI] 32-0xradikal | FI | 芬兰 FI 885250 · 52fc39'
-  server: 45.88.182.244
+- name: '[FI] 07-passionsu-su | [ermaozi] 芬兰 | DEU 13 · 6be741'
+  server: r9.pythonmakemigreat.wiki
   port: 8443
   type: vless
   uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
-  udp: true
   tls: true
-  servername: stream.study.golangwikito.cfd
   reality-opts:
     public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
-    short-id: ''
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
+  servername: stream.study.golangwikito.cfd
+  client-fingerprint: safari
   network: xhttp
   xhttp-opts:
     path: /
     host: stream.study.golangwikito.cfd
     mode: packet-up
     x-padding-bytes: 100-500
+  udp: true
+  cipher: auto
+- name: '[FI] 13-snakem982 | 芬兰 | DEU 16 · 6be741'
+  server: r9.pythonmakemigreat.wiki
+  port: 8443
+  type: vless
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  tls: true
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+  servername: stream.study.golangwikito.cfd
+  client-fingerprint: safari
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: stream.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  udp: true
+  cipher: auto
+- name: '[FI] 16-ermaozi | 芬兰 | DEU 16 · 6be741'
+  server: r9.pythonmakemigreat.wiki
+  port: 8443
+  type: vless
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  tls: true
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+  servername: stream.study.golangwikito.cfd
+  client-fingerprint: safari
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: stream.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  udp: true
+  cipher: auto
+- client-fingerprint: safari
+  network: xhttp
+  port: 8443
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+  server: r9.pythonmakemigreat.wiki
+  servername: stream.study.golangwikito.cfd
+  tls: true
+  type: vless
+  udp: true
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  xhttp-opts:
+    host: stream.study.golangwikito.cfd
+    mode: packet-up
+    path: /
+    x-padding-bytes: 100-500
+  name: '[FI] 17-anaer | 芬兰 | DEU 13 · 6be741'
+  cipher: auto
+- name: '[FI] 23-sunmiao4458 | 芬兰 | DEU 16 · 6be741'
+  server: r9.pythonmakemigreat.wiki
+  port: 8443
+  type: vless
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  tls: true
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+  servername: stream.study.golangwikito.cfd
+  client-fingerprint: safari
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: stream.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  udp: true
+  cipher: auto
+- name: '[FI] 30-yy1588133 | 芬兰 | DEU 13 · 6be741'
+  server: r9.pythonmakemigreat.wiki
+  port: 8443
+  type: vless
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  tls: true
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+  servername: stream.study.golangwikito.cfd
+  client-fingerprint: safari
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: stream.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  udp: true
   cipher: auto
