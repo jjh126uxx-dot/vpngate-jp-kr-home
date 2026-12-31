@@ -1427,16 +1427,16 @@ proxy-providers:
       interval: 0
       timeout: 5000
       lazy: false
-  pool_auto_CW:
+  pool_CW:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_CW.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_CW.yaml
     interval: 3600
     proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://cp.cloudflare.com/generate_204
       expected-status: '204'
-      interval: 60
+      interval: 0
       timeout: 5000
       lazy: false
   pool_GL:
@@ -2229,7 +2229,7 @@ proxy-groups:
   - pool_CR
   - pool_PA
   - pool_DO
-  - pool_auto_CW
+  - pool_CW
   - pool_GL
   - pool_auto_BR
   - pool_BR
@@ -2678,6 +2678,7 @@ proxy-groups:
 - name: 🇮🇳 印度 · 自动选择
   type: url-test
   use:
+  - pool_top
   - pool_auto_IN
   url: https://cp.cloudflare.com/generate_204
   expected-status: '204'
@@ -2697,8 +2698,8 @@ proxy-groups:
   timeout: 5000
   lazy: true
   use:
-  - pool_auto_IN
   - pool_top
+  - pool_auto_IN
   - pool_IN
   - pool_all_rest
   filter: '^\[IN\]\ '
@@ -3890,7 +3891,6 @@ proxy-groups:
 - name: 🇺🇸 美国 · 自动选择
   type: url-test
   use:
-  - pool_top
   - pool_auto_US
   url: https://cp.cloudflare.com/generate_204
   expected-status: '204'
@@ -3910,8 +3910,8 @@ proxy-groups:
   timeout: 5000
   lazy: true
   use:
-  - pool_top
   - pool_auto_US
+  - pool_top
   - pool_US
   - pool_all_rest
   filter: '^\[US\]\ '
@@ -4046,19 +4046,12 @@ proxy-groups:
   - pool_all_rest
   filter: '^\[DO\]\ '
 - name: 🇨🇼 库拉索 · 自动选择
-  type: url-test
-  use:
-  - pool_auto_CW
-  url: https://cp.cloudflare.com/generate_204
-  expected-status: '204'
-  interval: 60
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
   timeout: 5000
-  tolerance: 0
-  max-failed-times: 100
-  lazy: false
-  empty-fallback: REJECT
-  filter: '^\[CW\]\ '
-  hidden: true
+  lazy: true
 - name: 🇨🇼 库拉索
   type: select
   proxies:
@@ -4067,8 +4060,8 @@ proxy-groups:
   timeout: 5000
   lazy: true
   use:
-  - pool_auto_CW
   - pool_top
+  - pool_CW
   - pool_all_rest
   filter: '^\[CW\]\ '
 - name: 🇬🇱 格陵兰 · 自动选择

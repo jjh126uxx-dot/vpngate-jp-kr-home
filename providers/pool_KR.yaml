@@ -9,26 +9,44 @@ proxies:
   ech-opts:
     enable: true
     config: AEb+DQBCogAgACDhjhoq67zw/1K3V819qRokerr4iGkZySEUkwjmDH2jMAAIAAEAAQABAAMAD2VjaC5leGFtcGxlLmNvbQAA
-- network: ws
-  port: 25555
-  server: 152.69.226.63
-  tls: false
-  type: vless
-  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
-  ws-opts:
-    path: /
-  name: '[KR] 17-anaer | vless-KR-1... · d57d7e'
+- name: '[KR] 11-f0rc3run | KR · Seoul · Vmess · | 783 · e83431'
+  type: vmess
+  server: 217.142.138.61
+  port: 80
+  uuid: ac1b933d-afff-4487-93ef-f57130a55dff
+  alterId: '0'
   cipher: auto
-- name: '[KR] 30-yy1588133 | vless-KR-1... · d57d7e'
+  udp: true
+  network: http
+  http-opts:
+    method: GET
+    path:
+    - /
+- name: '[KR] 11-f0rc3run | KR · Seoul · Vmess · | 1010 · 0fa5b7'
+  type: vmess
+  server: 132.145.80.230
+  port: 80
+  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
+  alterId: '0'
+  cipher: auto
+  udp: true
   network: ws
-  port: 25555
-  server: 152.69.226.63
-  tls: false
-  type: vless
-  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
   ws-opts:
-    path: /
+    path: /cctv13.m3u8
+    headers:
+      Host: 132.145.80.230
+- name: '[KR] 12-nostalume | VMESS · radikal · 0fa5b7'
+  type: vmess
+  server: 132.145.80.230
+  port: 80
+  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
+  alterId: '0'
   cipher: auto
+  network: ws
+  ws-opts:
+    path: /cctv13.m3u8
+    headers:
+      Host: 132.145.80.230
 - name: '[KR] 38-billow001 | vless-KR-1... · d57d7e'
   network: ws
   port: 25555
@@ -99,20 +117,19 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[KR] 32-0xradikal | KR | E3B6韩国 · 893986'
-  server: 152.69.226.63
-  port: 25555
-  type: vless
-  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+- name: '[KR] 11-f0rc3run | KR · Seoul · Vmess · | 1018 · 0afe7b'
+  type: vmess
+  server: 140.238.2.81
+  port: 39892
+  uuid: 2f05e358-0758-45ef-98c0-23e975ad2c46
+  alterId: '0'
+  cipher: auto
   udp: true
-  tls: false
-  servername: 152.69.226.63
   network: ws
   ws-opts:
-    path: /
+    path: /2f05e358-0758-45ef-98c0-23e975ad2c46-vm
     headers:
-      Host: 152.69.226.63
-  cipher: auto
+      Host: www.bing.com
 - name: '[KR] 31-ghafas | 288 · 8aba73'
   type: vmess
   server: 132.145.80.230
@@ -147,28 +164,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- cipher: chacha20-ietf-poly1305
-  name: '[KR] 14-peasoft | ss-KR-1126... · 712da3'
-  password: '12242'
-  port: 10099
-  server: 115.161.136.145
-  type: ss
-- cipher: chacha20-ietf-poly1305
-  name: '[KR] 16-ermaozi | ss-KR-1126... · 712da3'
-  password: '12242'
-  port: 10099
-  server: 115.161.136.145
-  type: ss
-- name: '[KR] 11-f0rc3run | KR · Seoul · Vmess · | 924 · bf8626'
-  type: vmess
-  server: 141.164.34.105
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
 - name: '[KR] 32-0xradikal | KR | 509C35 · 6deb39'
   server: 141.164.34.105
   port: 8443
@@ -273,6 +268,12 @@ proxies:
   fingerprint: 89:61:86:FE:B2:0C:B7:40:31:87:A4:5F:F3:BD:5D:DC:8B:FB:DD:41:9D:77:9D:55:D7:86:18:9D:36:73:1A:69
   sni: www.bing.com
   skip-cert-verify: true
+- cipher: chacha20-ietf-poly1305
+  name: '[KR] 14-peasoft | ss-KR-1126... · 712da3'
+  password: '12242'
+  port: 10099
+  server: 115.161.136.145
+  type: ss
 - auth: 7e68e32f-8015-4f37-9082-70e8b0b58043
   fingerprint: 89:61:86:FE:B2:0C:B7:40:31:87:A4:5F:F3:BD:5D:DC:8B:FB:DD:41:9D:77:9D:55:D7:86:18:9D:36:73:1A:69
   name: '[KR] 14-peasoft | 韩国 | KOR #1 · 0b0744'
@@ -319,6 +320,12 @@ proxies:
     v2ray-http-upgrade: false
   udp: true
   cipher: auto
+- cipher: chacha20-ietf-poly1305
+  name: '[KR] 16-ermaozi | ss-KR-1126... · 712da3'
+  password: '12242'
+  port: 10099
+  server: 115.161.136.145
+  type: ss
 - auth: 7e68e32f-8015-4f37-9082-70e8b0b58043
   fingerprint: 89:61:86:FE:B2:0C:B7:40:31:87:A4:5F:F3:BD:5D:DC:8B:FB:DD:41:9D:77:9D:55:D7:86:18:9D:36:73:1A:69
   name: '[KR] 16-ermaozi | 韩国 | KOR #1 · 0b0744'
