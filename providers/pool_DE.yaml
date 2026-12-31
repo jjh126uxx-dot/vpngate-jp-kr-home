@@ -7292,20 +7292,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[DE] 24-share-daily | DE-HTTP-03 · ff5ef1'
-  type: http
-  server: 149.36.50.157
-  port: 443
-  udp: true
-  tls: true
-  skip-cert-verify: true
-- name: '[DE] 24-share-daily | DE-HTTP-23 · ff5ef1'
-  type: http
-  server: 149.36.50.157
-  port: 443
-  udp: true
-  tls: true
-  skip-cert-verify: true
 - name: '[DE] 03-nodesradar | Germany 071 · 021528'
   type: vmess
   server: 185.176.204.15
@@ -7797,6 +7783,23 @@ proxies:
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   name: '[DE] 17-anaer | 德国 514 · 667df4'
+- name: '[DE] 32-0xradikal | DE | 054FA9 · 662663'
+  server: 91.107.191.57
+  port: 443
+  type: vless
+  uuid: d0b92962-b469-47df-845d-2488b7eea9b7
+  udp: true
+  tls: false
+  servername: fast.com
+  network: http
+  http-opts:
+    method: GET
+    path:
+    - /
+    headers:
+      Host:
+      - fast.com
+  cipher: auto
 - name: '[DE] 32-0xradikal | DE | F82E11 · 10508e'
   server: 64.204.147.142
   port: 52014
@@ -8328,6 +8331,125 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- encryption: mlkem768x25519plus.native.0rtt.pm7ViVtIHt3CBajw2BBghBgNIHHC8F8AWxKSOVD0eUM
+  http-opts:
+    headers:
+      Host:
+      - tgju.org
+    method: GET
+    path:
+    - /api/v1/stream
+  name: '[DE] 07-passionsu-su | C hos[ ] · 6ec76c'
+  network: http
+  port: 80
+  server: grs2.camellora1.ir
+  tls: false
+  type: vless
+  udp: true
+  uuid: f45a9021-3ce4-419b-9c43-c1f1703ee168
+  cipher: auto
+- name: '[DE] 12-nostalume | VLESS · shaoyouvip · 6ec76c'
+  type: vless
+  server: grs2.camellora1.ir
+  port: 80
+  uuid: f45a9021-3ce4-419b-9c43-c1f1703ee168
+  encryption: mlkem768x25519plus.native.0rtt.pm7ViVtIHt3CBajw2BBghBgNIHHC8F8AWxKSOVD0eUM
+  http-opts:
+    headers:
+      Host:
+      - tgju.org
+    method: GET
+    path:
+    - /api/v1/stream
+  network: http
+  tls: false
+  udp: true
+  cipher: auto
+- name: '[DE] 13-snakem982 | 德国 | DEU 14 · 6ec76c'
+  server: grs2.camellora1.ir
+  port: 80
+  type: vless
+  uuid: f45a9021-3ce4-419b-9c43-c1f1703ee168
+  tls: false
+  encryption: mlkem768x25519plus.native.0rtt.pm7ViVtIHt3CBajw2BBghBgNIHHC8F8AWxKSOVD0eUM
+  network: http
+  http-opts:
+    method: GET
+    path:
+    - /api/v1/stream
+    headers:
+      Host:
+      - tgju.org
+  udp: true
+  cipher: auto
+- encryption: mlkem768x25519plus.native.0rtt.pm7ViVtIHt3CBajw2BBghBgNIHHC8F8AWxKSOVD0eUM
+  http-opts:
+    headers:
+      Host:
+      - tgju.org
+    method: GET
+    path:
+    - /api/v1/stream
+  name: '[DE] 14-peasoft | 德国 | DEU #14 · 6ec76c'
+  network: http
+  port: 80
+  server: grs2.camellora1.ir
+  tls: false
+  type: vless
+  udp: true
+  uuid: f45a9021-3ce4-419b-9c43-c1f1703ee168
+  cipher: auto
+- encryption: mlkem768x25519plus.native.0rtt.pm7ViVtIHt3CBajw2BBghBgNIHHC8F8AWxKSOVD0eUM
+  http-opts:
+    headers:
+      Host:
+      - tgju.org
+    method: GET
+    path:
+    - /api/v1/stream
+  name: '[DE] 16-ermaozi | 德国 | DEU #14 · 6ec76c'
+  network: http
+  port: 80
+  server: grs2.camellora1.ir
+  tls: false
+  type: vless
+  udp: true
+  uuid: f45a9021-3ce4-419b-9c43-c1f1703ee168
+  cipher: auto
+- name: '[DE] 23-sunmiao4458 | 德国 | DEU 14 · 6ec76c'
+  server: grs2.camellora1.ir
+  port: 80
+  type: vless
+  uuid: f45a9021-3ce4-419b-9c43-c1f1703ee168
+  tls: false
+  encryption: mlkem768x25519plus.native.0rtt.pm7ViVtIHt3CBajw2BBghBgNIHHC8F8AWxKSOVD0eUM
+  network: http
+  http-opts:
+    method: GET
+    path:
+    - /api/v1/stream
+    headers:
+      Host:
+      - tgju.org
+  udp: true
+  cipher: auto
+- encryption: mlkem768x25519plus.native.0rtt.pm7ViVtIHt3CBajw2BBghBgNIHHC8F8AWxKSOVD0eUM
+  http-opts:
+    headers:
+      Host:
+      - tgju.org
+    method: GET
+    path:
+    - /api/v1/stream
+  name: '[DE] 30-yy1588133 | C hos[ ] · 6ec76c'
+  network: http
+  port: 80
+  server: grs2.camellora1.ir
+  tls: false
+  type: vless
+  udp: true
+  uuid: f45a9021-3ce4-419b-9c43-c1f1703ee168
+  cipher: auto
 - name: '[DE] 32-0xradikal | DE | CE1C1A · c3e17b'
   server: 64.204.147.151
   port: 52014
@@ -8735,23 +8857,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[DE] 32-0xradikal | DE | 00302A · 10a49c'
-  server: 91.107.169.224
-  port: 80
-  type: vmess
-  uuid: 014f8bf6-9221-4f99-838f-4c16ca90334f
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: false
-  servername: google.whatsapp.snapp.torob.basalam.dns-look.space
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: google.whatsapp.snapp.torob.basalam.dns-look.space.
-    v2ray-http-upgrade: true
-    v2ray-http-upgrade-fast-open: true
 - name: '[DE] 11-f0rc3run | DE · Frankfurt am Main · Shadowsocks · | 2 · 6978e0'
   type: ss
   server: 15.237.50.148
@@ -8818,54 +8923,6 @@ proxies:
     support-x25519mlkem768: true
   client-fingerprint: chrome
   network: tcp
-  cipher: auto
-- encryption: mlkem768x25519plus.native.0rtt.pm7ViVtIHt3CBajw2BBghBgNIHHC8F8AWxKSOVD0eUM
-  http-opts:
-    headers:
-      Host:
-      - tgju.org
-    method: GET
-    path:
-    - /api/v1/stream
-  name: '[DE] 10-komeiji6 | 德国 | 非代理·原生 | 01 · 035ee2'
-  network: http
-  port: 80
-  server: grs2.camellora1.ir
-  type: vless
-  udp: true
-  uuid: f45a9021-3ce4-419b-9c43-c1f1703ee168
-  cipher: auto
-- name: '[DE] 12-nostalume | VLESS · kooker · 035ee2'
-  type: vless
-  server: grs2.camellora1.ir
-  port: 80
-  uuid: f45a9021-3ce4-419b-9c43-c1f1703ee168
-  encryption: mlkem768x25519plus.native.0rtt.pm7ViVtIHt3CBajw2BBghBgNIHHC8F8AWxKSOVD0eUM
-  http-opts:
-    headers:
-      Host:
-      - tgju.org
-    method: GET
-    path:
-    - /api/v1/stream
-  network: http
-  udp: true
-  cipher: auto
-- encryption: mlkem768x25519plus.native.0rtt.pm7ViVtIHt3CBajw2BBghBgNIHHC8F8AWxKSOVD0eUM
-  http-opts:
-    headers:
-      Host:
-      - tgju.org
-    method: GET
-    path:
-    - /api/v1/stream
-  name: '[DE] 20-kooker | DE_1 · 035ee2'
-  network: http
-  port: 80
-  server: grs2.camellora1.ir
-  type: vless
-  udp: true
-  uuid: f45a9021-3ce4-419b-9c43-c1f1703ee168
   cipher: auto
 - name: '[DE] 32-0xradikal | DE | 3FB21C · 501b6a'
   server: 64.204.147.52
@@ -9015,6 +9072,25 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[DE] 39-lanzm | DE | 德国 DE 52210C · 4479c0'
+  server: 65.9.95.124
+  port: 443
+  type: vless
+  uuid: 8b2768b4-6568-4bb5-a8eb-4f854e811447
+  tls: true
+  udp: true
+  sni: d23br0fn2cyr09.cloudfront.net
+  servername: d23br0fn2cyr09.cloudfront.net
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: httpupgrade
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /
+    headers:
+      Host: d23br0fn2cyr09.cloudfront.net
+  cipher: auto
 - name: '[DE] 32-0xradikal | DE | 3FDD38 · 420aee'
   server: 152.53.239.182
   port: 443
@@ -9027,6 +9103,22 @@ proxies:
   reality-opts:
     public-key: HyVSZ2OyySwXT-xRhTAqoiuYflIaj_b0Jxm7S1Iq9hs
     short-id: 7a76f3c4b9dd
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[DE] 32-0xradikal | DE | F6056A · 87a80d'
+  server: 151.241.173.79
+  port: 443
+  type: vless
+  uuid: 9be4a83d-3717-418d-a845-e49147cf7d63
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.apple.com
+  reality-opts:
+    public-key: 2xM5VDhb-h96TPPJ68J9oTt8PI6bBPGT7Alz0N60qlw
+    short-id: c0129ed0f372d951
     support-x25519mlkem768: true
   client-fingerprint: chrome
   network: tcp
@@ -9336,6 +9428,11 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[DE] 22-longyang1233 | SOCKS5-01-91.107.179.68 · 7736b0'
+  port: 10809
+  server: 91.107.179.68
+  type: socks5
+  udp: true
 - name: '[DE] 32-0xradikal | DE | 50D873 · 00939b'
   server: 57.129.76.106
   port: 52014
@@ -9400,27 +9497,6 @@ proxies:
   tls: true
   type: http
   name: '[DE] 17-anaer | DE - zhuhai.uk 03 · 83f1b8'
-- name: '[DE] 22-longyang1233 | SOCKS5-01-91.107.179.68 · 7736b0'
-  port: 10809
-  server: 91.107.179.68
-  type: socks5
-  udp: true
-- name: '[DE] 32-0xradikal | DE | F6056A · 87a80d'
-  server: 151.241.173.79
-  port: 443
-  type: vless
-  uuid: 9be4a83d-3717-418d-a845-e49147cf7d63
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: www.apple.com
-  reality-opts:
-    public-key: 2xM5VDhb-h96TPPJ68J9oTt8PI6bBPGT7Alz0N60qlw
-    short-id: c0129ed0f372d951
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
 - name: '[DE] 32-0xradikal | DE | 1BABDC · 8d79b3'
   server: 85d7c15fb5b2.xorvia.ir
   port: 443
@@ -9463,6 +9539,18 @@ proxies:
   network: ws
   ws-opts:
     path: /pilot-ws
+  cipher: auto
+- name: '[DE] 32-0xradikal | DE | 8DF43E · e81e36'
+  server: 194.77.69.247
+  port: 443
+  type: vless
+  uuid: d3ef4b75-1bd6-4e0f-9c85-f30acd846006
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: de11.hagrid-connected.com
+  client-fingerprint: firefox
+  network: tcp
   cipher: auto
 - server: 104.21.46.87
   port: 443
@@ -9619,22 +9707,6 @@ proxies:
   network: tcp
   servername: 159.195.207.238
   cipher: auto
-- name: '[DE] 12-nostalume | VMESS · ts-sf-v2ray · 9480a9'
-  type: vmess
-  server: 178.105.180.142
-  port: 4443
-  uuid: b99e21ea-def6-4645-ae5b-a304f906f32b
-  alterId: '0'
-  cipher: auto
-  network: tcp
-- name: '[DE] 31-ghafas | 425 · 317f8f'
-  type: vmess
-  server: 178.105.180.142
-  port: 4443
-  uuid: b99e21ea-def6-4645-ae5b-a304f906f32b
-  alterId: '0'
-  cipher: auto
-  tls: false
 - type: ss
   server: 13.38.35.1
   port: 443
@@ -9642,6 +9714,20 @@ proxies:
   password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
   udp: true
   name: '[DE] 02-lemonnova | 德国 1- 6d379a · 9decb6'
+- name: '[DE] 03-nodesradar | Germany 029 · 3701a1'
+  type: vmess
+  server: 91.107.169.224
+  port: 80
+  uuid: 014f8bf6-9221-4f99-838f-4c16ca90334f
+  alterId: '0'
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: google.whatsapp.snapp.torob.basalam.dns-look.space.
+    v2ray-http-upgrade: true
 - name: '[DE] 03-nodesradar | Germany 056 · a19808'
   type: ss
   server: 82.153.62.36
@@ -9761,6 +9847,24 @@ proxies:
   server: 8.211.49.41
   type: ss
   udp: true
+- name: '[DE] 07-passionsu-su | [ermaozi] 德国 | DEU 13 · 6be741'
+  server: r9.pythonmakemigreat.wiki
+  port: 8443
+  type: vless
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  tls: true
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+  servername: stream.study.golangwikito.cfd
+  client-fingerprint: safari
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: stream.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  udp: true
+  cipher: auto
 - name: '[DE] 07-passionsu-su | [ermaozi] 德国 | DEU 7 · 4901c1'
   server: 47.87.184.48
   port: 443
@@ -9960,6 +10064,13 @@ proxies:
   cipher: 2022-blake3-chacha20-poly1305
   password: qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=
   udp: true
+- name: '[DE] 12-nostalume | HTTP · shaoyouvip · 2df495'
+  type: http
+  server: 172.64.69.89
+  port: 443
+  skip-cert-verify: true
+  tls: true
+  udp: true
 - name: '[DE] 12-nostalume | SS · clashstair · 4901c1'
   type: ss
   server: 47.87.184.48
@@ -9967,6 +10078,14 @@ proxies:
   cipher: 2022-blake3-chacha20-poly1305
   udp: true
   password: qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=
+- name: '[DE] 12-nostalume | VMESS · ts-sf-v2ray · 9480a9'
+  type: vmess
+  server: 178.105.180.142
+  port: 4443
+  uuid: b99e21ea-def6-4645-ae5b-a304f906f32b
+  alterId: '0'
+  cipher: auto
+  network: tcp
 - name: '[DE] 13-snakem982 | 德国 | DEU 10 · e79202'
   server: 178.214.109.32
   port: 443
@@ -10014,6 +10133,24 @@ proxies:
   cipher: 2022-blake3-chacha20-poly1305
   password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
   udp: true
+- name: '[DE] 13-snakem982 | 德国 | DEU 16 · 6be741'
+  server: r9.pythonmakemigreat.wiki
+  port: 8443
+  type: vless
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  tls: true
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+  servername: stream.study.golangwikito.cfd
+  client-fingerprint: safari
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: stream.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  udp: true
+  cipher: auto
 - name: '[DE] 13-snakem982 | 德国 | DEU 17 · 3e296f'
   server: 8.211.51.189
   port: 443
@@ -10854,6 +10991,24 @@ proxies:
   network: tcp
   udp: true
   cipher: auto
+- name: '[DE] 16-ermaozi | 德国 | DEU 16 · 6be741'
+  server: r9.pythonmakemigreat.wiki
+  port: 8443
+  type: vless
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  tls: true
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+  servername: stream.study.golangwikito.cfd
+  client-fingerprint: safari
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: stream.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  udp: true
+  cipher: auto
 - name: '[DE] 16-ermaozi | 德国 | DEU 2 · 8fe578'
   server: starling.antiviruses.cc
   port: 443
@@ -11087,6 +11242,14 @@ proxies:
   type: http
   udp: true
   name: '[DE] 17-anaer | DE_21 · c3d2be'
+- password: 'null'
+  port: 443
+  server: 172.64.69.89
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: 'null'
+  name: '[DE] 17-anaer | DE_4 · eef1cf'
 - port: 443
   server: 159.69.94.125
   skip-cert-verify: true
@@ -12716,6 +12879,24 @@ proxies:
   type: ss
   udp: true
   name: '[DE] 17-anaer | 德国 | DEU 11 · e29835'
+- client-fingerprint: safari
+  network: xhttp
+  port: 8443
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+  server: r9.pythonmakemigreat.wiki
+  servername: stream.study.golangwikito.cfd
+  tls: true
+  type: vless
+  udp: true
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  xhttp-opts:
+    host: stream.study.golangwikito.cfd
+    mode: packet-up
+    path: /
+    x-padding-bytes: 100-500
+  name: '[DE] 17-anaer | 德国 | DEU 13 · 6be741'
+  cipher: auto
 - client-fingerprint: firefox
   flow: xtls-rprx-vision
   network: tcp
@@ -12882,6 +13063,24 @@ proxies:
   udp: false
   tls: false
   skip-cert-verify: true
+- name: '[DE] 23-sunmiao4458 | 德国 | DEU 16 · 6be741'
+  server: r9.pythonmakemigreat.wiki
+  port: 8443
+  type: vless
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  tls: true
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+  servername: stream.study.golangwikito.cfd
+  client-fingerprint: safari
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: stream.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  udp: true
+  cipher: auto
 - name: '[DE] 23-sunmiao4458 | 德国 | DEU 2 · 8fe578'
   server: starling.antiviruses.cc
   port: 443
@@ -12956,6 +13155,13 @@ proxies:
   tls: true
   skip-cert-verify: true
   password: None
+- name: '[DE] 24-share-daily | DE-HTTP-03 · ff5ef1'
+  type: http
+  server: 149.36.50.157
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
 - name: '[DE] 24-share-daily | DE-HTTP-06 · 42b488'
   type: http
   server: 87.249.132.97
@@ -12980,6 +13186,13 @@ proxies:
 - name: '[DE] 24-share-daily | DE-HTTP-22 · ad12b1'
   type: http
   server: 87.249.132.97
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[DE] 24-share-daily | DE-HTTP-23 · ff5ef1'
+  type: http
+  server: 149.36.50.157
   port: 443
   udp: true
   tls: true
@@ -13827,6 +14040,24 @@ proxies:
   type: vmess
   udp: true
   uuid: 38c5f7a1-c8bf-423f-b817-efb9b4f65180
+- name: '[DE] 30-yy1588133 | 德国 | DEU 13 · 6be741'
+  server: r9.pythonmakemigreat.wiki
+  port: 8443
+  type: vless
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  tls: true
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+  servername: stream.study.golangwikito.cfd
+  client-fingerprint: safari
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: stream.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
+  udp: true
+  cipher: auto
 - name: '[DE] 30-yy1588133 | 德国 | DEU 3 · 53fb9a'
   server: s.vnexjet.ir
   port: 9443
@@ -13909,13 +14140,6 @@ proxies:
   port: 443
   cipher: 2022-blake3-chacha20-poly1305
   password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  udp: true
-- name: '[DE] 31-ghafas | 1010 · ada6bb'
-  type: ss
-  server: 156.67.120.205
-  port: 51628
-  cipher: chacha20-ietf-poly1305
-  password: 29ZZXVa34x7sC48w9FKQ54UKHiJJGTVgKFppBRgviLrVCAYVVyKZdD3obbpjCyk31V5b2G2d7xzqmaPBFdcheCVB9UQ4ZghF
   udp: true
 - name: '[DE] 31-ghafas | 1013 · e319cf'
   type: ss
@@ -14657,6 +14881,14 @@ proxies:
   flow: xtls-rprx-vision
   client-fingerprint: chrome
   cipher: auto
+- name: '[DE] 31-ghafas | 425 · 317f8f'
+  type: vmess
+  server: 178.105.180.142
+  port: 4443
+  uuid: b99e21ea-def6-4645-ae5b-a304f906f32b
+  alterId: '0'
+  cipher: auto
+  tls: false
 - name: '[DE] 31-ghafas | 427 · 3b5bde'
   type: vmess
   server: de5.taskflowhub.org
@@ -14952,23 +15184,6 @@ proxies:
   cipher: 2022-blake3-chacha20-poly1305
   password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
   udp: true
-- name: '[DE] 32-0xradikal | DE | 054FA9 · 662663'
-  server: 91.107.191.57
-  port: 443
-  type: vless
-  uuid: d0b92962-b469-47df-845d-2488b7eea9b7
-  udp: true
-  tls: false
-  servername: fast.com
-  network: http
-  http-opts:
-    method: GET
-    path:
-    - /
-    headers:
-      Host:
-      - fast.com
-  cipher: auto
 - name: '[DE] 32-0xradikal | DE | 0722D8 · a19808'
   server: 82.153.62.36
   port: 19999
@@ -16025,6 +16240,13 @@ proxies:
   tls: true
   type: http
   udp: true
+- name: '[DE] 37-xifan001 | 机房 P78 | DE_2/ · fb78c1'
+  port: 443
+  server: 172.64.68.89
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
 - name: '[DE] 37-xifan001 | 机房 P78 | ProxyPool / 德国 / DEU · 204f15'
   server: 170.62.194.101
   port: 443
@@ -16206,22 +16428,6 @@ proxies:
     headers:
       Host: wet.edgesim.site
   cipher: auto
-- name: '[DE] 39-lanzm | DE | 536206 · 55998b'
-  server: 188.114.97.6
-  port: 2083
-  type: vless
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  tls: true
-  udp: true
-  sni: site.check-looks.space
-  servername: site.check-looks.space
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    headers:
-      Host: site.check-looks.space
-  cipher: auto
 - name: '[DE] 39-lanzm | DE | 62FD58 · ab450f'
   server: 13.33.53.50
   port: 443
@@ -16343,25 +16549,6 @@ proxies:
   ws-opts:
     headers:
       Host: site.check-looks.space
-  cipher: auto
-- name: '[DE] 39-lanzm | DE | 德国 DE 52210C · 4479c0'
-  server: 65.9.95.124
-  port: 443
-  type: vless
-  uuid: 8b2768b4-6568-4bb5-a8eb-4f854e811447
-  tls: true
-  udp: true
-  sni: d23br0fn2cyr09.cloudfront.net
-  servername: d23br0fn2cyr09.cloudfront.net
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: httpupgrade
-  alpn:
-  - http/1.1
-  ws-opts:
-    path: /
-    headers:
-      Host: d23br0fn2cyr09.cloudfront.net
   cipher: auto
 - name: '[DE] 39-lanzm | DE | 德国 DE 91100C · b6ad00'
   server: r8.pythonmakemigreat.wiki

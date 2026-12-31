@@ -1391,13 +1391,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[SG] 24-share-daily | SG-HTTP-49 · 2904df'
-  type: http
-  server: 156.146.56.110
-  port: 443
-  udp: true
-  tls: true
-  skip-cert-verify: true
 - name: '[SG] 11-f0rc3run | SG · Singapore · Shadowsocks · | 649 · 44fe8b'
   type: ss
   server: 149.88.107.37
@@ -1909,6 +1902,24 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
     headers:
       Host: specialforces.asia
+  cipher: auto
+- name: '[SG] 19-hulibuld | ?? | vless · ad5b6b'
+  server: 188.114.98.0
+  port: 443
+  udp: true
+  type: vless
+  uuid: 54b0b6d1-c378-47ae-b4f7-b1755bd6c63a
+  tls: true
+  servername: orc.a56.me
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /cdnws
+    headers:
+      Host: orc.a56.me
   cipher: auto
 - port: 443
   server: 154.26.138.233
@@ -2487,19 +2498,6 @@ proxies:
   type: vless
   uuid: 08e8f802-15b1-4874-8ed5-724a869a359e
   cipher: auto
-- name: '[SG] 14-peasoft | vless-SG-1... #5 · 9583f3'
-  network: ws
-  port: 443
-  server: 104.19.0.1
-  servername: orc.a56.me
-  tls: true
-  type: vless
-  uuid: 54b0b6d1-c378-47ae-b4f7-b1755bd6c63a
-  ws-opts:
-    headers:
-      Host: orc.a56.me
-    path: /cdnws
-  cipher: auto
 - name: '[SG] 14-peasoft | vless-SG-1... #7 · 8bb811'
   port: 443
   server: 5.34.177.164
@@ -2799,19 +2797,6 @@ proxies:
   tls: false
   type: vless
   uuid: 08e8f802-15b1-4874-8ed5-724a869a359e
-  cipher: auto
-- name: '[SG] 16-ermaozi | vless-SG-1... #5 · 9583f3'
-  network: ws
-  port: 443
-  server: 104.19.0.1
-  servername: orc.a56.me
-  tls: true
-  type: vless
-  uuid: 54b0b6d1-c378-47ae-b4f7-b1755bd6c63a
-  ws-opts:
-    headers:
-      Host: orc.a56.me
-    path: /cdnws
   cipher: auto
 - name: '[SG] 16-ermaozi | vless-SG-1... #7 · 8bb811'
   port: 443
@@ -3733,6 +3718,13 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
+- name: '[SG] 24-share-daily | SG-HTTP-49 · 2904df'
+  type: http
+  server: 156.146.56.110
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
 - cipher: aes-256-cfb
   name: '[SG] 25-shuaidaoya | SG²_1 | X | History · b3c7c9'
   password: Xn8jKdmDM00IeO%#$#fJAMtsEAEUOpH/YWYtYqDFnT0SV
@@ -4429,19 +4421,6 @@ proxies:
   tls: false
   type: vless
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  cipher: auto
-- name: '[SG] 30-yy1588133 | vless-SG-1... #6 · 9583f3'
-  network: ws
-  port: 443
-  server: 104.19.0.1
-  servername: orc.a56.me
-  tls: true
-  type: vless
-  uuid: 54b0b6d1-c378-47ae-b4f7-b1755bd6c63a
-  ws-opts:
-    headers:
-      Host: orc.a56.me
-    path: /cdnws
   cipher: auto
 - name: '[SG] 30-yy1588133 | vless-SG-1... #8 · 8bb811'
   port: 443

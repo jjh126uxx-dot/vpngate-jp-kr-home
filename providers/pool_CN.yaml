@@ -1,34 +1,6 @@
 proxies:
-- name: '[CN] 32-0xradikal | CN | 080A7F · 8ebe8d'
-  server: 104.17.208.207
-  port: 8443
-  type: vless
-  uuid: 9983627b-bb13-483d-b789-05024496a239
-  udp: true
-  tls: true
-  servername: tjc.ensf.top
-  network: ws
-  ws-opts:
-    path: /api/v1/tjc_payment_intent
-    headers:
-      Host: tjc.ensf.top
-  cipher: auto
 - name: '[CN] 32-0xradikal | CN | 0F3A84 · 6b837a'
   server: 104.17.233.186
-  port: 8443
-  type: vless
-  uuid: 9983627b-bb13-483d-b789-05024496a239
-  udp: true
-  tls: true
-  servername: tjc.ensf.top
-  network: ws
-  ws-opts:
-    path: /api/v1/tjc_payment_intent
-    headers:
-      Host: tjc.ensf.top
-  cipher: auto
-- name: '[CN] 32-0xradikal | CN | 69AB65 · eb94e9'
-  server: 104.17.16.73
   port: 8443
   type: vless
   uuid: 9983627b-bb13-483d-b789-05024496a239
@@ -56,17 +28,34 @@ proxies:
   alpn:
   - h2
   cipher: auto
-- name: '[CN] 31-ghafas | 273 · 89cc0d'
-  type: vmess
-  server: 120.48.133.162
-  port: 10086
-  uuid: 44e4b174-fc3d-44da-94c5-4ef12ddedd33
-  alterId: '0'
-  cipher: auto
-  tls: false
+- name: '[CN] 32-0xradikal | CN | 080A7F · 8ebe8d'
+  server: 104.17.208.207
+  port: 8443
+  type: vless
+  uuid: 9983627b-bb13-483d-b789-05024496a239
+  udp: true
+  tls: true
+  servername: tjc.ensf.top
   network: ws
   ws-opts:
-    path: /
+    path: /api/v1/tjc_payment_intent
+    headers:
+      Host: tjc.ensf.top
+  cipher: auto
+- name: '[CN] 32-0xradikal | CN | 69AB65 · eb94e9'
+  server: 104.17.16.73
+  port: 8443
+  type: vless
+  uuid: 9983627b-bb13-483d-b789-05024496a239
+  udp: true
+  tls: true
+  servername: tjc.ensf.top
+  network: ws
+  ws-opts:
+    path: /api/v1/tjc_payment_intent
+    headers:
+      Host: tjc.ensf.top
+  cipher: auto
 - alterId: '0'
   cipher: auto
   network: http
