@@ -1,28 +1,28 @@
 proxies:
-- name: '[HK] 11-f0rc3run | HK · Hong Kong · Vmess · | 1045 · dd4ee2'
+- name: '[HK] 12-nostalume | VMESS · clashstair · e23506'
   type: vmess
-  server: 156.245.232.239
-  port: 35043
-  uuid: b15e481d-17e4-41a8-84c2-23d4f0514d9a
+  server: 47.86.198.75
+  port: 80
+  uuid: f0d3987f-84f5-417d-95ad-2a2f3df2a00c
   alterId: '0'
   cipher: auto
-  udp: true
   network: ws
   ws-opts:
-    path: /
-- name: '[HK] 11-f0rc3run | HK · Ho Man Tin · Vmess · | 974 · dfe7c3'
-  type: vmess
-  server: 103.225.22.54
-  port: 56780
-  uuid: 17e42a50-debe-461d-91ea-0fca3b99fb9f
-  alterId: '0'
-  cipher: auto
-  udp: true
-  network: ws
-  ws-opts:
-    path: /17e42a50-debe-461d-91ea-0fca3b99fb9f-vm
+    path: /spn.html
     headers:
-      Host: www.bing.com
+      Host: realname.chinatelecomhk.com
+- name: '[HK] 12-nostalume | VMESS · clashstair · e23506 (2)'
+  type: vmess
+  server: 47.86.198.75
+  port: 80
+  uuid: f0d3987f-84f5-417d-95ad-2a2f3df2a00c
+  alterId: '0'
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /spn.html
+    headers:
+      Host: realname.chinatelecomhk.com
 - name: '[HK] 37-xifan001 | 机房 P78 | HK - zhuhai.uk 02 · 757fb5'
   type: http
   server: 202.85.53.25
@@ -154,6 +154,22 @@ proxies:
   port: 3060
   username: '123'
   password: '123'
+- name: '[HK] 32-0xradikal | HK | 2A6D06 · 2defc8'
+  server: 85.155.149.171
+  port: 443
+  type: vless
+  uuid: 9285b55d-ad50-4908-a1ad-9be28427c462
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.ubuntu.com
+  reality-opts:
+    public-key: TA40HnnTC91oXccGREVMJzWD_eOUbD2ZNeCowk6oOh0
+    short-id: 131762b75bb6de0e
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[HK] 31-ghafas | 348 · 4ced54'
   type: vmess
   server: 156.245.232.239
@@ -165,31 +181,17 @@ proxies:
   network: ws
   ws-opts:
     path: /
-- name: '[HK] 09-zhuhaiuk | HK - zhuhai.uk · 08c9aa'
-  type: socks5
-  server: 47.242.19.215
-  port: 8899
-  username: admin
-  password: admin
-- name: '[HK] 22-longyang1233 | SOCKS5-06-47.242.19.215 · 08c9aa'
-  password: admin
-  port: 8899
-  server: 47.242.19.215
-  type: socks5
-  username: admin
-- name: '[HK] 30-yy1588133 | C hos · 08c9aa'
-  password: admin
-  port: 8899
-  server: 47.242.19.215
-  type: socks5
-  username: admin
-- name: '[HK] 37-xifan001 | 机房 P42 | HK - zhuhai.uk · 08c9aa'
-  type: socks5
-  server: 47.242.19.215
-  port: 8899
-  username: admin
-  password: admin
-  udp: true
+- name: '[HK] 31-ghafas | 376 · bd90d7'
+  type: vmess
+  server: 38.55.96.246
+  port: 2082
+  uuid: e8d0f1ad-1b9c-4d92-a334-449dc4c38ff8
+  alterId: '0'
+  cipher: auto
+  tls: false
+  network: ws
+  ws-opts:
+    path: /vmess
 - name: '[HK] 13-snakem982 | 香港 | HKG · e5bde5'
   server: 8.210.92.38
   port: 443
@@ -326,6 +328,31 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[HK] 09-zhuhaiuk | HK - zhuhai.uk · 08c9aa'
+  type: socks5
+  server: 47.242.19.215
+  port: 8899
+  username: admin
+  password: admin
+- name: '[HK] 22-longyang1233 | SOCKS5-06-47.242.19.215 · 08c9aa'
+  password: admin
+  port: 8899
+  server: 47.242.19.215
+  type: socks5
+  username: admin
+- name: '[HK] 30-yy1588133 | C hos · 08c9aa'
+  password: admin
+  port: 8899
+  server: 47.242.19.215
+  type: socks5
+  username: admin
+- name: '[HK] 37-xifan001 | 机房 P42 | HK - zhuhai.uk · 08c9aa'
+  type: socks5
+  server: 47.242.19.215
+  port: 8899
+  username: admin
+  password: admin
+  udp: true
 - name: '[HK] 38-billow001 | HK | F125F6 · 6f4872'
   type: vmess
   server: 156.245.232.239
@@ -353,22 +380,6 @@ proxies:
     path: /
     headers:
       Host: www.pubgmobile.com
-- name: '[HK] 32-0xradikal | HK | 2A6D06 · 2defc8'
-  server: 85.155.149.171
-  port: 443
-  type: vless
-  uuid: 9285b55d-ad50-4908-a1ad-9be28427c462
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: www.ubuntu.com
-  reality-opts:
-    public-key: TA40HnnTC91oXccGREVMJzWD_eOUbD2ZNeCowk6oOh0
-    short-id: 131762b75bb6de0e
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
 - name: '[HK] 12-nostalume | HYSTERIA2 · wzmwayne · 380b62'
   type: hysteria2
   server: 202.146.222.29
@@ -411,6 +422,14 @@ proxies:
   skip-cert-verify: true
   sni: https%3a%2f%2ft.me%2fclashv8%5cu0001f1e8%5cu0001f1f3
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+- name: '[HK] 13-snakem982 | 香港 | HKG 3 · 6f8e1e'
+  server: 152.175.12.244
+  port: 55619
+  type: trojan
+  password: 02e79dc6-40ed-41f6-b810-1c59980da3fe
+  sni: www.biliimg.com
+  skip-cert-verify: true
+  udp: true
 - alpn:
   - http/1.1
   client-fingerprint: chrome
@@ -427,6 +446,14 @@ proxies:
       Host: tool.toolfable.com
     path: /70079ed6b1a3
   cipher: auto
+- name: '[HK] 14-peasoft | 香港 | HKG #3 · 6f8e1e'
+  password: 02e79dc6-40ed-41f6-b810-1c59980da3fe
+  port: 55619
+  server: 152.175.12.244
+  skip-cert-verify: true
+  sni: www.biliimg.com
+  type: trojan
+  udp: true
 - cipher: chacha20-ietf-poly1305
   name: '[HK] 14-peasoft | 香港 · 0e3898'
   password: '428873705822'
@@ -485,6 +512,14 @@ proxies:
       Host: tool.toolfable.com
     path: /70079ed6b1a3
   cipher: auto
+- name: '[HK] 16-ermaozi | 香港 | HKG #3 · 6f8e1e'
+  password: 02e79dc6-40ed-41f6-b810-1c59980da3fe
+  port: 55619
+  server: 152.175.12.244
+  skip-cert-verify: true
+  sni: www.biliimg.com
+  type: trojan
+  udp: true
 - cipher: chacha20-ietf-poly1305
   name: '[HK] 16-ermaozi | 香港 · 0e3898'
   password: '428873705822'
@@ -975,6 +1010,14 @@ proxies:
   uuid: afad8e36-5e33-4bc3-85c9-ae5d56d38fb7
   name: '[HK] 17-anaer | 香港3 · f083dd'
   cipher: auto
+- name: '[HK] 19-hulibuld | HK | trojan · 6f8e1e'
+  server: 152.175.12.244
+  port: 55619
+  udp: true
+  type: trojan
+  password: 02e79dc6-40ed-41f6-b810-1c59980da3fe
+  sni: www.biliimg.com
+  skip-cert-verify: true
 - name: '[HK] 21-auuuu4 | e2-HK · 78bed9'
   type: http
   server: global.rotgb.trustsource.live
@@ -984,6 +1027,14 @@ proxies:
   udp: false
   tls: false
   skip-cert-verify: true
+- name: '[HK] 23-sunmiao4458 | 香港 | HKG 3 · 6f8e1e'
+  server: 152.175.12.244
+  port: 55619
+  type: trojan
+  password: 02e79dc6-40ed-41f6-b810-1c59980da3fe
+  sni: www.biliimg.com
+  skip-cert-verify: true
+  udp: true
 - name: '[HK] 24-share-daily | HK-HTTP-01 · 1c9ee7'
   type: http
   server: 146.70.9.242
@@ -1280,6 +1331,14 @@ proxies:
       Host: tool.toolfable.com
     path: /70079ed6b1a3
   cipher: auto
+- name: '[HK] 30-yy1588133 | 香港 | HKG #3 · 6f8e1e'
+  password: 02e79dc6-40ed-41f6-b810-1c59980da3fe
+  port: 55619
+  server: 152.175.12.244
+  skip-cert-verify: true
+  sni: www.biliimg.com
+  type: trojan
+  udp: true
 - cipher: chacha20-ietf-poly1305
   name: '[HK] 30-yy1588133 | 香港 · 0e3898'
   password: '428873705822'
@@ -1437,17 +1496,6 @@ proxies:
   network: ws
   ws-opts:
     path: /blue
-- name: '[HK] 31-ghafas | 376 · bd90d7'
-  type: vmess
-  server: 38.55.96.246
-  port: 2082
-  uuid: e8d0f1ad-1b9c-4d92-a334-449dc4c38ff8
-  alterId: '0'
-  cipher: auto
-  tls: false
-  network: ws
-  ws-opts:
-    path: /vmess
 - name: '[HK] 31-ghafas | 408 · eaed59'
   type: vmess
   server: 154.92.9.214

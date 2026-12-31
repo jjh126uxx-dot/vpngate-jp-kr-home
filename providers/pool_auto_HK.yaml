@@ -184,22 +184,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[HK] 32-0xradikal | HK | 4F7BFE · 4b3055'
-  server: 181.215.18.22
-  port: 443
-  type: vless
-  uuid: b0f584cf-d5a1-41db-92a5-aa5b22b24bed
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: www.ubuntu.com
-  reality-opts:
-    public-key: nN-dapb9wZH7U5qxQ4PyJUnftMJO1KQK6pUqA_1feHE
-    short-id: fac2b6838ebd77f9
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
 - name: '[HK] 38-billow001 | HK | F73285 · 7ef902'
   type: vmess
   server: 151.247.44.6
@@ -260,30 +244,6 @@ proxies:
       Host: realname.chinatelecomhk.com
     path: /spn.html
   name: '[HK] 17-anaer | 香港 028 · 6b3fca'
-- name: '[HK] 12-nostalume | VMESS · clashstair · e23506'
-  type: vmess
-  server: 47.86.198.75
-  port: 80
-  uuid: f0d3987f-84f5-417d-95ad-2a2f3df2a00c
-  alterId: '0'
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /spn.html
-    headers:
-      Host: realname.chinatelecomhk.com
-- name: '[HK] 12-nostalume | VMESS · clashstair · e23506 (2)'
-  type: vmess
-  server: 47.86.198.75
-  port: 80
-  uuid: f0d3987f-84f5-417d-95ad-2a2f3df2a00c
-  alterId: '0'
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /spn.html
-    headers:
-      Host: realname.chinatelecomhk.com
 - name: '[HK] 32-0xradikal | HK | 8香港0BC · 89514e'
   server: 151.247.44.6
   port: 11371
@@ -471,6 +431,22 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[HK] 32-0xradikal | HK | 4F7BFE · 4b3055'
+  server: 181.215.18.22
+  port: 443
+  type: vless
+  uuid: b0f584cf-d5a1-41db-92a5-aa5b22b24bed
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.ubuntu.com
+  reality-opts:
+    public-key: nN-dapb9wZH7U5qxQ4PyJUnftMJO1KQK6pUqA_1feHE
+    short-id: fac2b6838ebd77f9
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[HK] 32-0xradikal | HK | A6B275 · 48b3c5'
   server: 202.85.53.7
   port: 48826
@@ -500,3 +476,27 @@ proxies:
   server: fan.240104.xyz
   port: 443
   tls: true
+- name: '[HK] 11-f0rc3run | HK · Hong Kong · Vmess · | 1045 · dd4ee2'
+  type: vmess
+  server: 156.245.232.239
+  port: 35043
+  uuid: b15e481d-17e4-41a8-84c2-23d4f0514d9a
+  alterId: '0'
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+- name: '[HK] 11-f0rc3run | HK · Ho Man Tin · Vmess · | 974 · dfe7c3'
+  type: vmess
+  server: 103.225.22.54
+  port: 56780
+  uuid: 17e42a50-debe-461d-91ea-0fca3b99fb9f
+  alterId: '0'
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /17e42a50-debe-461d-91ea-0fca3b99fb9f-vm
+    headers:
+      Host: www.bing.com

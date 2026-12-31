@@ -20,21 +20,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[KR] 11-f0rc3run | KR · Chuncheon · Vmess · | 564 · 838ed1'
-  type: vmess
-  server: 129.154.61.196
-  port: 800
-  uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
-  alterId: '0'
-  cipher: auto
-  udp: true
-- name: '[KR] 38-billow001 | KR | 7E8798 · 838ed1'
-  type: vmess
-  server: 129.154.61.196
-  port: 800
-  uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
-  alterId: '0'
-  cipher: auto
 - name: '[KR] 11-f0rc3run | KR · Seoul · Shadowsocks · | 635 · 5a169d'
   type: ss
   server: 141.164.34.105
@@ -42,14 +27,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[KR] 31-ghafas | 357 · e62013'
-  type: vmess
-  server: 146.56.112.110
-  port: 8888
-  uuid: e7c302f3-90d6-42dd-9d7d-94a3683a3707
-  alterId: '0'
-  cipher: auto
-  tls: false
 - name: '[KR] 32-0xradikal | KR | 07A735 · e7591d'
   server: 89.19.49.175
   port: 443
@@ -66,30 +43,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[KR] 32-0xradikal | KR | 168118 · 71b0e4'
-  server: 217.142.138.61
-  port: 80
-  type: vmess
-  uuid: ac1b933d-afff-4487-93ef-f57130a55dff
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: false
-  network: http
-  http-opts:
-    method: GET
-    path:
-    - /
-- name: '[KR] 32-0xradikal | KR | 7E8798 · d685f6'
-  server: 129.154.61.196
-  port: 800
-  type: vmess
-  uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: false
-  network: tcp
 - name: '[KR] 38-billow001 | KR | 3韩国2F0 · c29c4a'
   type: vmess
   server: 141.164.34.105
@@ -280,6 +233,16 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
+- name: '[KR] 32-0xradikal | KR | 7E8798 · d685f6'
+  server: 129.154.61.196
+  port: 800
+  type: vmess
+  uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: false
+  network: tcp
 - name: '[KR] 32-0xradikal | KR | 93C4EA · 51aad7'
   server: 141.164.54.56
   port: 1270
@@ -358,6 +321,14 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[KR] 31-ghafas | 357 · e62013'
+  type: vmess
+  server: 146.56.112.110
+  port: 8888
+  uuid: e7c302f3-90d6-42dd-9d7d-94a3683a3707
+  alterId: '0'
+  cipher: auto
+  tls: false
 - name: '[KR] 32-0xradikal | KR | 5C22韩国 · 21e9f9'
   server: 141.164.54.56
   port: 11371
@@ -467,17 +438,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[KR] 29-hdyou | vless-KR-1... · b4136c'
-  type: vless
-  server: 152.69.226.63
-  port: 25555
-  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
-  udp: true
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /
-  cipher: auto
 - name: '[KR] 32-0xradikal | KR | 517099 · a6021a'
   server: 158.247.233.85
   port: 52014
@@ -505,6 +465,14 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
+- name: '[KR] 11-f0rc3run | KR · Chuncheon · Vmess · | 564 · 838ed1'
+  type: vmess
+  server: 129.154.61.196
+  port: 800
+  uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
+  alterId: '0'
+  cipher: auto
+  udp: true
 - name: '[KR] 32-0xradikal | KR | D688D6 · e6e5bb'
   server: 203.227.191.97
   port: 443
@@ -520,6 +488,13 @@ proxies:
     support-x25519mlkem768: true
   client-fingerprint: chrome
   network: tcp
+  cipher: auto
+- name: '[KR] 38-billow001 | KR | 7E8798 · 838ed1'
+  type: vmess
+  server: 129.154.61.196
+  port: 800
+  uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
+  alterId: '0'
   cipher: auto
 - name: '[KR] 38-billow001 | KR | 5C22韩国 · bdb88e'
   type: vmess
@@ -601,3 +576,26 @@ proxies:
     path: /2f05e358-0758-45ef-98c0-23e975ad2c46-vm
     headers:
       Host: www.bing.com
+- name: '[KR] 32-0xradikal | KR | DCBEC5 · 5112ca'
+  server: 140.238.2.81
+  port: 39892
+  type: vmess
+  uuid: 2f05e358-0758-45ef-98c0-23e975ad2c46
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: false
+  network: ws
+  ws-opts:
+    path: /2f05e358-0758-45ef-98c0-23e975ad2c46-vm
+- name: '[KR] 04-haiwanai | 韩国 01 · 5376a0'
+  type: vless
+  server: 152.69.226.63
+  port: 25555
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+    headers: {}
+  cipher: auto

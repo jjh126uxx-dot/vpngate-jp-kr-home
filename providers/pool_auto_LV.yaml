@@ -15,6 +15,20 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[LV] 32-0xradikal | LV | 4230E0 · ea3ae4'
+  server: lv.bloody-vpn.fun
+  port: 443
+  type: vless
+  uuid: 2ac8e704-85c5-4253-9a49-669fa5a102f7
+  udp: true
+  tls: true
+  servername: lv.bloody-vpn.fun
+  network: ws
+  ws-opts:
+    path: /vpn
+    headers:
+      Host: lv.bloody-vpn.fun
+  cipher: auto
 - name: '[LV] 32-0xradikal | LV | 85958C · 437e4d'
   server: 195.123.208.230
   port: 443
@@ -30,20 +44,6 @@ proxies:
     support-x25519mlkem768: true
   client-fingerprint: chrome
   network: tcp
-  cipher: auto
-- name: '[LV] 32-0xradikal | LV | 4230E0 · ea3ae4'
-  server: lv.bloody-vpn.fun
-  port: 443
-  type: vless
-  uuid: 2ac8e704-85c5-4253-9a49-669fa5a102f7
-  udp: true
-  tls: true
-  servername: lv.bloody-vpn.fun
-  network: ws
-  ws-opts:
-    path: /vpn
-    headers:
-      Host: lv.bloody-vpn.fun
   cipher: auto
 - name: '[LV] 09-zhuhaiuk | LV - zhuhai.uk 01 · 47e51d'
   type: vless
