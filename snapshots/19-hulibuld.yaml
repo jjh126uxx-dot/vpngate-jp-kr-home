@@ -1,22 +1,45 @@
 proxies:
-- name: 01 | 🇺🇸US | 83ms | vmess
-  server: 172.64.154.211
+- name: 01 | 🇭🇰HK | 66ms | trojan
+  server: 152.175.12.244
+  port: 55619
+  udp: true
+  type: trojan
+  password: 02e79dc6-40ed-41f6-b810-1c59980da3fe
+  sni: www.biliimg.com
+  skip-cert-verify: true
+- name: 02 | 🇭🇰HK | 113ms | vless
+  server: 45.129.8.204
   port: 443
   udp: true
-  type: vmess
-  uuid: e6b39bae-ee37-4565-b8af-8bb35189013b
-  alterId: '0'
-  cipher: auto
+  type: vless
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
   tls: true
-  servername: raising-brunette-pointing-orbit.trycloudflare.com
+  servername: jp3.yohototo.top
   skip-cert-verify: true
   network: ws
   ws-opts:
-    path: /e6b39bae-ee37-4565-b8af-8bb35189013b-vmess
+    path: /tyxyws
     headers:
-      Host: raising-brunette-pointing-orbit.trycloudflare.com
-- name: 02 | 🇺🇸US | 151ms | vmess
-  server: 104.17.135.117
+      Host: jp3.yohototo.top
+  cipher: auto
+- name: 03 | 🇬🇧GB | 142ms | vless
+  server: 13.33.53.41
+  port: 443
+  udp: true
+  type: vless
+  uuid: 81c00a21-0f6f-4de0-949c-2a119f7f1635
+  tls: true
+  servername: wet.edgesim.site
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: wet.edgesim.site
+  cipher: auto
+- name: 04 | 🌐?? | 144ms | vmess
+  server: 104.26.0.1
   port: 443
   udp: true
   type: vmess
@@ -31,8 +54,24 @@ proxies:
     path: /ws
     headers:
       Host: vmess.lbw666.dpdns.org
-- name: 03 | 🇺🇸US | 152ms | vmess
-  server: 104.27.0.1
+- name: 05 | 🇺🇸US | 148ms | vmess
+  server: 104.25.157.90
+  port: 8443
+  udp: true
+  type: vmess
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: v2ray1.dozapp.xyz
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 06 | 🌐?? | 149ms | vmess
+  server: 104.24.0.1
   port: 443
   udp: true
   type: vmess
@@ -42,12 +81,24 @@ proxies:
   tls: true
   servername: vmess.lbw666.dpdns.org
   skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /ws
     headers:
       Host: vmess.lbw666.dpdns.org
-- name: 04 | 🇺🇸US | 153ms | vless
+- name: 07 | 🌐?? | 151ms | hysteria2
+  server: 31.76.27.151
+  port: 48295
+  udp: true
+  type: hysteria2
+  password: 5wnfo81jw35128k0
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: 141bykif4148rtll
+- name: 08 | 🇺🇸US | 151ms | vless
   server: news.zoom.us
   port: 2096
   udp: true
@@ -63,62 +114,8 @@ proxies:
     headers:
       Host: specialforces.asia
   cipher: auto
-- name: 05 | 🇺🇸US | 154ms | vmess
-  server: 104.17.215.148
-  port: 443
-  udp: true
-  type: vmess
-  uuid: e6b39bae-ee37-4565-b8af-8bb35189013b
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: raising-brunette-pointing-orbit.trycloudflare.com
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /e6b39bae-ee37-4565-b8af-8bb35189013b-vmess
-    headers:
-      Host: raising-brunette-pointing-orbit.trycloudflare.com
-- name: 06 | 🇳🇱NL | 160ms | vless
-  server: 48.102.246.83
-  port: 443
-  udp: true
-  type: vless
-  uuid: 22b84ed8-729d-4adf-9eda-034a3a695451
-  flow: xtls-rprx-vision
-  tls: true
-  servername: watch.step2freedom.com
-  reality-opts:
-    public-key: p2EglrQp-8eb4DTjpQQmt7NDMV1nq6O4-gzEHuWSlik
-    short-id: 1e58d6d449e22949
-  client-fingerprint: firefox
-  cipher: auto
-- name: 07 | 🌐?? | 162ms | vmess
-  server: 45.131.4.255
-  port: 8443
-  udp: true
-  type: vmess
-  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: v2ray1.dozapp.xyz
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /lMnsZUN4/
-    headers:
-      Host: v2ray1.dozapp.xyz
-- name: 08 | 🌐?? | 164ms | trojan
-  server: 13.143.171.36
-  port: 8443
-  udp: true
-  type: trojan
-  password: hgjkkjk66-vpnjantit.com
-  sni: be1.vpnjantit.com
-  skip-cert-verify: true
-- name: 09 | 🌐?? | 166ms | vless
-  server: 162.159.249.219
+- name: 09 | 🌐?? | 152ms | vless
+  server: 8.6.112.4
   port: 443
   udp: true
   type: vless
@@ -129,66 +126,27 @@ proxies:
   client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /usJ7vui
+    path: /usiHjIz
     headers:
       Host: shazam.wbciran.com
   cipher: auto
-- name: 10 | 🇷🇺RU | 178ms | vless
-  server: 178.20.46.61
-  port: 2053
-  udp: true
-  type: vless
-  uuid: ec25f1e3-9a28-4222-ab0e-1f2d8ac8d426
-  flow: xtls-rprx-vision
-  tls: true
-  servername: spbu.ru
-  reality-opts:
-    public-key: e-PWE_TTSNjorZpA48yifjGLdzNnlo04IVDOzVHKNnQ
-    short-id: be6f7f3b9e3a816c
-  client-fingerprint: qq
-  cipher: auto
-- name: 11 | 🇷🇺RU | 181ms | vless
-  server: 81.163.22.114
+- name: 10 | 🌐?? | 153ms | vless
+  server: 104.18.21.69
   port: 443
   udp: true
   type: vless
-  uuid: 00000000-0000-0001-0000-000000000000
+  uuid: b538377e-c372-414d-bd02-becfed21852f
   tls: true
-  servername: oecxdhvdfbmwptoldi.fcloudservices.lat
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  cipher: auto
-- name: 12 | 🇺🇸US | 188ms | vless
-  server: 104.17.74.134
-  port: 443
-  udp: true
-  type: vless
-  uuid: d812bb31-0b21-4fb8-8c61-4034f6f42a74
-  tls: true
-  servername: s2.subs.ccwu.cc
+  servername: shazam.wbciran.com
   skip-cert-verify: true
   client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /?ed=2048
+    path: /usiHjIz
     headers:
-      Host: s2.subs.ccwu.cc
+      Host: shazam.wbciran.com
   cipher: auto
-- name: 13 | 🌐?? | 188ms | vless
-  server: 95.85.253.199
-  port: 443
-  udp: true
-  type: vless
-  uuid: 180f01b2-629a-475b-ac36-080e0155b44a
-  flow: xtls-rprx-vision
-  tls: true
-  servername: lt.recloud.top
-  reality-opts:
-    public-key: zli_pfX8mw7Eiu2w7EjQ8IYQ1oVcTWxPZRmGJ_Fhals
-    short-id: 295cbd241c
-  client-fingerprint: firefox
-  cipher: auto
-- name: 14 | 🇺🇸US | 188ms | vless
+- name: 11 | 🇺🇸US | 154ms | vless
   server: 141.193.213.20
   port: 2096
   udp: true
@@ -204,46 +162,98 @@ proxies:
     headers:
       Host: specialforces.asia
   cipher: auto
-- name: 15 | 🌐?? | 198ms | hysteria2
-  server: 31.76.27.151
-  port: 48295
-  udp: true
-  type: hysteria2
-  password: 5wnfo81jw35128k0
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: 141bykif4148rtll
-- name: 16 | 🌐?? | 199ms | vless
-  server: 104.21.34.106
-  port: 443
+- name: 12 | 🌐?? | 191ms | vless
+  server: ggggoods.brand-netprime.com
+  port: 17197
   udp: true
   type: vless
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  uuid: 09599649-4ba3-44b2-8ab7-05079a4add13
   tls: true
-  servername: jp3.yohototo.top
+  servername: b5.dl-netprime.com
   skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /tyxyws
+    path: /ws-tls
     headers:
-      Host: jp3.yohototo.top
+      Host: b5.dl-netprime.com
   cipher: auto
-- name: 17 | 🇺🇸US | 200ms | vless
-  server: 45.8.146.172
+- name: 13 | 🇩🇪DE | 196ms | vless
+  server: 95.135.125.222
   port: 443
   udp: true
   type: vless
-  uuid: 75c597e2-f34e-41b0-acf9-5b6bc05f7ec7
+  uuid: 6a13953a-ddec-431f-8e0e-d184e80a8087
   flow: xtls-rprx-vision
   tls: true
-  servername: www.logitech.com
+  servername: www.samsung.com
   reality-opts:
-    public-key: RPpZBgbYec03gpZKXBxGFfUnyufczcEsMwi_OFXCiDg
-    short-id: f78bf48629ccc913
+    public-key: JHhSFq3bnjrXzmWdjCssqFoOc6Qqov9K14OIoVoTK2Y
+    short-id: 144e8d0828689308
   client-fingerprint: chrome
   cipher: auto
-- name: 18 | 🌐?? | 200ms | vmess
-  server: 104.24.200.94
+- name: 14 | 🇩🇪DE | 198ms | vless
+  server: 91.132.190.191
+  port: 443
+  udp: true
+  type: vless
+  uuid: 86fc90d5-67de-46cb-b1b9-c98067c80df9
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.wildberries.ru
+  reality-opts:
+    public-key: vWMmS5PpMYt2jF5Y8b2pABi0tkCUvN5SaHMOi8uMHjs
+    short-id: 793396d68d218397
+  client-fingerprint: firefox
+  cipher: auto
+- name: 15 | 🌐?? | 202ms | trojan
+  server: 172.67.155.224
+  port: 443
+  udp: true
+  type: trojan
+  password: SvCfTrojanbcdd0a945ddc
+  sni: proxy.csctvawtfagent.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /trojan-cf
+    headers:
+      Host: proxy.csctvawtfagent.com
+- name: 16 | 🇬🇧GB | 203ms | vless
+  server: 57.128.159.177
+  port: 443
+  udp: true
+  type: vless
+  uuid: 0574bf4a-8d71-4eb0-898c-e0505d2bcd06
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: ZxEUAHeyhwAY6Pd_mYrDmXvLLpIWYrDreKMRoEa6A3k
+    short-id: 91caff7495c0
+  client-fingerprint: chrome
+  cipher: auto
+- name: 17 | 🌐?? | 204ms | vless
+  server: 188.114.99.137
+  port: 2083
+  udp: true
+  type: vless
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  tls: true
+  servername: site.check-looks.space
+  skip-cert-verify: true
+  client-fingerprint: qq
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+  cipher: auto
+- name: 18 | 🌐?? | 204ms | vmess
+  server: 104.25.0.1
   port: 8443
   udp: true
   type: vmess
@@ -258,52 +268,8 @@ proxies:
     path: /lMnsZUN4/
     headers:
       Host: v2ray1.dozapp.xyz
-- name: 19 | 🇷🇺RU | 206ms | vless
-  server: 157.22.192.233
-  port: 443
-  udp: true
-  type: vless
-  uuid: 235235d8-698d-4d1e-8174-f81d8ec0991d
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.wildberries.ru
-  reality-opts:
-    public-key: H-qLz5id6T1EZqkQfiLR4L313-UdNuNq30Dw5uT-sjI
-    short-id: 843f1527bf032568
-  client-fingerprint: chrome
-  cipher: auto
-- name: 20 | 🌐?? | 210ms | vless
-  server: 188.114.99.137
-  port: 2083
-  udp: true
-  type: vless
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  tls: true
-  servername: site.check-looks.space
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-  cipher: auto
-- name: 21 | 🌐?? | 210ms | trojan
-  server: 172.67.155.224
-  port: 443
-  udp: true
-  type: trojan
-  password: SvCfTrojanbcdd0a945ddc
-  sni: proxy.csctvawtfagent.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /trojan-cf
-    headers:
-      Host: proxy.csctvawtfagent.com
-- name: 22 | 🌐?? | 211ms | vless
-  server: 104.21.6.186
+- name: 19 | 🌐?? | 208ms | vless
+  server: 104.21.34.106
   port: 443
   udp: true
   type: vless
@@ -318,7 +284,37 @@ proxies:
     headers:
       Host: jp3.yohototo.top
   cipher: auto
-- name: 23 | 🇺🇸US | 211ms | vless
+- name: 20 | 🌐?? | 208ms | vless
+  server: 91.196.163.185
+  port: 443
+  udp: true
+  type: vless
+  uuid: fda89998-7e9a-4494-857a-cd0d00661b58
+  tls: true
+  servername: uk1.connectsuite.org
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /cdn-cgi/ws
+    headers:
+      Host: uk1.connectsuite.org
+  cipher: auto
+- name: 21 | 🌐?? | 215ms | vmess
+  server: guanwang.awsno.com
+  port: 443
+  udp: true
+  type: vmess
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: guanwang.awsno.com
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+- name: 22 | 🇩🇪DE | 217ms | vless
   server: 104.21.46.87
   port: 443
   udp: true
@@ -327,32 +323,38 @@ proxies:
   tls: true
   servername: lunex.zonexbest.xyz
   skip-cert-verify: true
-  alpn:
-  - h3
-  client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /Lunex
     headers:
       Host: lunex.zonexbest.xyz
   cipher: auto
-- name: 24 | 🇨🇦CA | 211ms | trojan
-  server: 188.114.98.0
+- name: 23 | 🇷🇺RU | 221ms | vless
+  server: 157.22.192.233
+  port: 443
+  udp: true
+  type: vless
+  uuid: 235235d8-698d-4d1e-8174-f81d8ec0991d
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.wildberries.ru
+  reality-opts:
+    public-key: H-qLz5id6T1EZqkQfiLR4L313-UdNuNq30Dw5uT-sjI
+    short-id: 843f1527bf032568
+  client-fingerprint: chrome
+  cipher: auto
+- name: 24 | 🌐?? | 222ms | trojan
+  server: proxy.csctvawtfagent.com
   port: 443
   udp: true
   type: trojan
   password: SvCfTrojanbcdd0a945ddc
   sni: proxy.csctvawtfagent.com
   skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /trojan-cf
-    headers:
-      Host: proxy.csctvawtfagent.com
-- name: 25 | 🌐?? | 213ms | vless
+- name: 25 | 🌐?? | 226ms | vless
   server: 188.114.97.6
   port: 2083
   udp: true
@@ -368,7 +370,166 @@ proxies:
     headers:
       Host: site.check-looks.space
   cipher: auto
-- name: 26 | 🌐?? | 217ms | vless
+- name: 26 | 🌐?? | 227ms | vless
+  server: plcdn-a1.msemse.ru
+  port: 443
+  udp: true
+  type: vless
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  flow: xtls-rprx-vision
+  tls: true
+  servername: plcdn-a1.msemse.ru
+  reality-opts:
+    public-key: 0pHfu_qLUW9ZwWoc-XD86zA3eunem5_xCptVmBs3lTA
+    short-id: 58b281371fb21d07
+  client-fingerprint: firefox
+  cipher: auto
+- name: 27 | 🇷🇺RU | 227ms | vless
+  server: 94.228.173.228
+  port: 443
+  udp: true
+  type: vless
+  uuid: 70dbe40d-1974-49ab-a293-cf6063298321
+  tls: true
+  servername: 90ac46t.msk1.safetunn.shop
+  reality-opts:
+    public-key: Xvy11cxX-uOLKEGpc7l-UMGuyNDPqh7xfknjsurMs24
+    short-id: ec25ece1e3a2ca63
+  client-fingerprint: firefox
+  cipher: auto
+- name: 28 | 🌐?? | 231ms | vless
+  server: 81.180.93.162
+  port: 858
+  udp: true
+  type: vless
+  uuid: fd2d497a-8aa5-4786-a0ef-5ac778d249f3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: mobile.telekom.ro
+  reality-opts:
+    public-key: pkXw-bIo_cCG58wzJX_U2IDxnLnrevJk3Zdo4ft2eTE
+    short-id: b25fad35f7a026d8
+  client-fingerprint: chrome
+  cipher: auto
+- name: 29 | 🌐?? | 232ms | vless
+  server: 82.41.162.192
+  port: 443
+  udp: true
+  type: vless
+  uuid: 2fdf0aa3-2133-471b-a20e-c1abcf3fee74
+  flow: xtls-rprx-vision
+  tls: true
+  servername: ad3b88t.se5.h1clayd.shop
+  reality-opts:
+    public-key: 9sETnOcz2p5pbH57mEmUWYbW6iKx9efc9ScWZjhBLgM
+    short-id: 72970fffa25bc747
+  client-fingerprint: firefox
+  cipher: auto
+- name: 30 | 🌐?? | 233ms | vless
+  server: 188.114.98.0
+  port: 443
+  udp: true
+  type: vless
+  uuid: 54b0b6d1-c378-47ae-b4f7-b1755bd6c63a
+  tls: true
+  servername: orc.a56.me
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /cdnws
+    headers:
+      Host: orc.a56.me
+  cipher: auto
+- name: 31 | 🌐?? | 233ms | vmess
+  server: 172.67.190.164
+  port: 443
+  udp: true
+  type: vmess
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: guanwang.awsno.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+- name: 32 | 🌐?? | 234ms | vless
+  server: 95.85.253.199
+  port: 443
+  udp: true
+  type: vless
+  uuid: 180f01b2-629a-475b-ac36-080e0155b44a
+  flow: xtls-rprx-vision
+  tls: true
+  servername: lt.recloud.top
+  reality-opts:
+    public-key: zli_pfX8mw7Eiu2w7EjQ8IYQ1oVcTWxPZRmGJ_Fhals
+    short-id: 295cbd241c
+  client-fingerprint: firefox
+  cipher: auto
+- name: 33 | 🌐?? | 234ms | vless
+  server: 177.202.71.170
+  port: 443
+  udp: true
+  type: vless
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  flow: xtls-rprx-vision
+  tls: true
+  servername: plcdn-a1.msemse.ru
+  reality-opts:
+    public-key: 0pHfu_qLUW9ZwWoc-XD86zA3eunem5_xCptVmBs3lTA
+    short-id: 58b281371fb21d07
+  client-fingerprint: firefox
+  cipher: auto
+- name: 34 | 🌐?? | 239ms | vless
+  server: 81.163.22.114
+  port: 443
+  udp: true
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
+  tls: true
+  servername: oecxdhvdfbmwptoldi.fcloudservices.lat
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  cipher: auto
+- name: 35 | 🇩🇪DE | 244ms | vless
+  server: 94.103.90.148
+  port: 8111
+  udp: true
+  type: vless
+  uuid: 368f7f2a-6d52-44ad-88a4-da5a8f6c29f7
+  tls: true
+  servername: cascade-va304.axolab.org
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: android
+  network: ws
+  ws-opts:
+    path: /pilot-ws
+  cipher: auto
+- name: 36 | 🇩🇪DE | 254ms | vless
+  server: 178.214.109.32
+  port: 443
+  udp: true
+  type: vless
+  uuid: 76e47424-5ecc-49ec-a257-b9ded7d6b214
+  flow: xtls-rprx-vision
+  tls: true
+  servername: s4z21lap4a.mail.ru
+  reality-opts:
+    public-key: B-JchlqvX3kQ-08nQYXIaoeWogVWeKY_QGKFkigChBA
+    short-id: 0ed870f4132c246b
+  client-fingerprint: firefox
+  cipher: auto
+- name: 37 | 🇬🇧GB | 261ms | vless
   server: 201.24.113.15
   port: 7443
   udp: true
@@ -384,89 +545,7 @@ proxies:
     headers:
       Host: rockdash113.argonaft2.online
   cipher: auto
-- name: 27 | 🇨🇦CA | 226ms | hysteria2
-  server: 66.70.179.198
-  port: 8444
-  udp: true
-  type: hysteria2
-  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
-  skip-cert-verify: true
-  sni: vpn.local
-  obfs: salamander
-  obfs-password: KCxd7iT2uwrrWvLM
-- name: 28 | 🇺🇸US | 240ms | vless
-  server: 84.75.64.238
-  port: 443
-  udp: true
-  type: vless
-  uuid: 2572194e-39b2-4c45-a0a5-a29d3fb4c722
-  tls: true
-  servername: 3642abt.pl4.fernpath.top
-  reality-opts:
-    public-key: oazeMWo_lIaz0vLo2S6it1rBCangfIW6Rw3c3O-LAAo
-    short-id: 1fd40b10222db7e5
-  client-fingerprint: firefox
-  cipher: auto
-- name: 29 | 🌐?? | 249ms | vless
-  server: 78.159.250.199
-  port: 443
-  udp: true
-  type: vless
-  uuid: 4054fdc2-ee80-4419-8a8e-d937df4719e2
-  flow: xtls-rprx-vision
-  tls: true
-  servername: free.nalumi.site
-  reality-opts:
-    public-key: drY21DHNOr6ezJLA2B10mzTExeJ9-gVBfTBNLwVBtWI
-  client-fingerprint: chrome
-  cipher: auto
-- name: 30 | 🌐?? | 328ms | vless
-  server: 151.243.137.69
-  port: 443
-  udp: true
-  type: vless
-  uuid: 93cd0a98-d0f4-4d4b-87af-e026bdf3d131
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.ubuntu.com
-  reality-opts:
-    public-key: N4ym-y5_K6P6Uza5pW9G7EORhpWce4glDJ_T4uI72BI
-    short-id: 6e2db02bd362b772
-  client-fingerprint: chrome
-  cipher: auto
-- name: 31 | 🇷🇺RU | 1183ms | vless
-  server: 95.129.236.176
-  port: 443
-  udp: true
-  type: vless
-  uuid: 00000000-0000-0001-0000-000000000000
-  tls: true
-  servername: cdn.playremote.stream
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /session-ws
-    headers:
-      Host: cdn.playremote.stream
-  cipher: auto
-- name: 32 | 🇺🇸US | 1443ms | vless
-  server: 62.146.230.40
-  port: 443
-  udp: true
-  type: vless
-  uuid: e36f1245-150f-41bb-a3ec-01c662c98994
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.ubuntu.com
-  reality-opts:
-    public-key: XZVFWDs8_LVsmAsqRQxosqasifEKa7ckuc_7V6r9kkU
-    short-id: 3da6a1221cab7b2f
-  client-fingerprint: chrome
-  cipher: auto
-- name: 33 | 🌐?? | 1836ms | vless
+- name: 38 | 🌐?? | 274ms | vless
   server: 179.253.81.232
   port: 443
   udp: true
@@ -480,9 +559,34 @@ proxies:
   - http/1.1
   client-fingerprint: firefox
   cipher: auto
-- name: 34 | 🇺🇸US | 23ms | vmess
-  server: 173.232.182.15
-  port: 11371
+- name: 39 | 🌐?? | 569ms | vless
+  server: f-input-1.kryvento.ir
+  port: 443
+  udp: true
+  type: vless
+  uuid: f45a9021-3ce4-419b-9c43-c1f1703ee168
+  tls: true
+  servername: f-output-1.kryvento.ir
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  cipher: auto
+- name: 40 | 🌐?? | 891ms | vless
+  server: 46.28.70.173
+  port: 443
+  udp: true
+  type: vless
+  uuid: 2a32bb23-ba3c-4c61-a6ae-0a13bea2e347
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.ubuntu.com
+  reality-opts:
+    public-key: AYWmPXv5wk39DJWgeWDYrgcDRahsirUaLmyVYGS_qTY
+    short-id: 2c15383bd35ced09
+  client-fingerprint: chrome
+  cipher: auto
+- name: 41 | 🇺🇸US | 31ms | vmess
+  server: 162.251.60.97
+  port: 1270
   udp: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -491,8 +595,8 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
-- name: 35 | 🇺🇸US | 23ms | vmess
-  server: 173.232.182.161
+- name: 42 | 🇺🇸US | 33ms | vmess
+  server: 162.251.61.46
   port: 1270
   udp: true
   type: vmess
@@ -500,82 +604,51 @@ proxies:
   alterId: '0'
   cipher: auto
   tls: true
+  servername: xmfhlpy.com
   skip-cert-verify: true
-- name: 36 | 🌐?? | 45ms | vless
-  server: 98.142.251.115
+- name: 43 | 🇺🇸US | 40ms | vless
+  server: 195.211.98.43
   port: 443
   udp: true
   type: vless
-  uuid: 2beff321-b4f8-43f9-ad90-a78833749406
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.ubuntu.com
-  reality-opts:
-    public-key: ZvC8yC7lAmp7WPwUhcy6LLauM8O-gMmUpBh6kJQO8QA
-    short-id: f7f234377cf6af72
-  client-fingerprint: chrome
-  cipher: auto
-- name: 37 | 🇺🇸US | 61ms | vless
-  server: 176.126.194.43
-  port: 52014
-  udp: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  cipher: auto
-- name: 38 | 🇺🇸US | 61ms | vless
-  server: 176.126.194.25
-  port: 52014
-  udp: true
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  cipher: auto
-- name: 39 | 🇺🇸US | 62ms | hysteria2
-  server: 129.153.202.120
-  port: 443
-  udp: true
-  type: hysteria2
-  password: 7afc60e328294e377a62701d4678e4d0
-  skip-cert-verify: true
-  sni: www.bing.com
-- name: 40 | 🇺🇸US | 62ms | hysteria2
-  server: 129.153.220.80
-  port: 443
-  udp: true
-  type: hysteria2
-  password: a1af96a453698e684a4837a5112cb1b2
-  skip-cert-verify: true
-  sni: www.bing.com
-- name: 41 | 🇺🇸US | 67ms | vless
-  server: 38.145.220.193
-  port: 443
-  udp: true
-  type: vless
-  uuid: 07a4351f-f5c8-4739-b70a-f76c08c9c9a0
+  uuid: 1b4b11d5-4c2d-4533-9a55-636757cdee94
   flow: xtls-rprx-vision
   tls: true
   servername: www.cloudflare.com
-  alpn:
-  - h3
   reality-opts:
-    public-key: vVI2d7f6Kor_qq5G9dj9Mgl3uzN0aN9EVndPbP3y5GY
-    short-id: 446efed1ff571486
-  client-fingerprint: chrome
+    public-key: xPnpkXu5qfwIArlHKvJsqKJnGdGbJK1tT2GzWMyLohA
+    short-id: 9c56fddf237e8eaf
+  client-fingerprint: random
   cipher: auto
-- name: 42 | 🇫🇷FR | 78ms | vless
+- name: 44 | 🇺🇸US | 44ms | vless
+  server: 216.152.155.73
+  port: 52014
+  udp: true
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: random
+  cipher: auto
+- name: 45 | 🇺🇸US | 46ms | vless
+  server: 162.251.60.67
+  port: 52014
+  udp: true
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: random
+  cipher: auto
+- name: 46 | 🇫🇷FR | 48ms | vless
   server: 34.31.250.243
   port: 49202
   udp: true
@@ -589,48 +662,80 @@ proxies:
     short-id: 404101ae
   client-fingerprint: chrome
   cipher: auto
-- name: 43 | 🇺🇸US | 79ms | vless
-  server: 23.238.110.6
+- name: 47 | 🇺🇸US | 62ms | vless
+  server: 47.253.226.114
   port: 443
   udp: true
   type: vless
-  uuid: 052ff513-0ecd-42cd-b724-190fb42c67b4
+  uuid: 055a1ce8-2a16-4a0d-a2c2-22826c9b2413
   flow: xtls-rprx-vision
-  tls: true
-  servername: apple.com
-  reality-opts:
-    public-key: 1_CSS7nA3U8kSSv58ByLZ00QiWviEabgHdH6KpjwBTs
-    short-id: b53f8b8c
-  client-fingerprint: chrome
-  cipher: auto
-- name: 44 | 🇺🇸US | 80ms | vless
-  server: 140.174.60.5
-  port: 443
-  udp: true
-  type: vless
-  uuid: 1fc77a9a-def5-4dd1-8700-d588f630190a
   tls: true
   servername: www.cloudflare.com
   reality-opts:
-    public-key: yDDYTYtkbUzQX8ednwVfTzTr82b4ZyAumHxXO9rHRRI
-    short-id: 203a26ad1f416a64
+    public-key: Svl81isn16RPAFnjtmYw7A6TPnsEPLHuYYaJht65Rzc
   client-fingerprint: chrome
   cipher: auto
-- name: 45 | 🇬🇧GB | 81ms | vless
-  server: 38.65.92.161
-  port: 22707
+- name: 48 | 🇨🇦CA | 70ms | vless
+  server: 98.142.251.115
+  port: 443
   udp: true
   type: vless
-  uuid: 469739d2-5bac-4955-86b2-08d48b810441
+  uuid: 2beff321-b4f8-43f9-ad90-a78833749406
   flow: xtls-rprx-vision
   tls: true
-  servername: apple.com
+  servername: www.ubuntu.com
   reality-opts:
-    public-key: R_CCwN5zf2CiYJ3QvrysK8eukBNiRTTpbzw-KzPYAE4
-    short-id: 2bec4cf2
+    public-key: ZvC8yC7lAmp7WPwUhcy6LLauM8O-gMmUpBh6kJQO8QA
+    short-id: f7f234377cf6af72
   client-fingerprint: chrome
   cipher: auto
-- name: 46 | 🇺🇸US | 82ms | vless
+- name: 49 | 🇺🇸US | 70ms | hysteria2
+  server: 209.50.228.248
+  port: 2443
+  udp: true
+  type: hysteria2
+  password: b652305a-0c63-4527-8cb3-0ea582076124
+  skip-cert-verify: true
+  sni: ma2.freeguard.org
+- name: 50 | 🇺🇸US | 71ms | vless
+  server: aws26-31bb.ir-learn.com
+  port: 443
+  udp: true
+  type: vless
+  uuid: 61d7b154-0477-475c-9a3c-bb5947ffad55
+  tls: true
+  servername: aws26-31bb.ir-learn.com
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /Cpanel/Api/Logs/key=liodfjh5z6sct8q5vtfstmyphcbpugn4luykgiyf4c9sah378e4egolt19xu3o5g
+  cipher: auto
+- name: 51 | 🇺🇸US | 71ms | vless
+  server: 185.95.231.156
+  port: 443
+  udp: true
+  type: vless
+  uuid: 1f8cf47a-b66a-4916-979f-26edfcf44eea
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.apple.com
+  reality-opts:
+    public-key: 8eXftARun6KH38UZhuqIfPR1VF2DLS9RMBZEnF5k6To
+    short-id: a3a578ab
+  client-fingerprint: chrome
+  cipher: auto
+- name: 52 | 🌐?? | 71ms | hysteria2
+  server: 51.81.87.73
+  port: 2443
+  udp: true
+  type: hysteria2
+  password: b652305a-0c63-4527-8cb3-0ea582076124
+  skip-cert-verify: true
+  sni: rs6.freeguard.org
+- name: 53 | 🇺🇸US | 73ms | vless
   server: 100.62.176.71
   port: 443
   udp: true
@@ -646,78 +751,21 @@ proxies:
   ws-opts:
     path: /Cpanel/Api/Logs/key=liodfjh5z6sct8q5vtfstmyphcbpugn4luykgiyf4c9sah378e4egolt19xu3o5g
   cipher: auto
-- name: 47 | 🇺🇸US | 82ms | vless
-  server: 47.253.226.114
+- name: 54 | 🇺🇸US | 76ms | vless
+  server: 38.180.90.30
   port: 443
   udp: true
   type: vless
-  uuid: 055a1ce8-2a16-4a0d-a2c2-22826c9b2413
+  uuid: d2f54800-2f9d-47e8-b358-823db05b6fb4
   flow: xtls-rprx-vision
   tls: true
-  servername: www.cloudflare.com
+  servername: www.ubuntu.com
   reality-opts:
-    public-key: Svl81isn16RPAFnjtmYw7A6TPnsEPLHuYYaJht65Rzc
+    public-key: 8Z0uSEL6CB7SD8HA6wcWo5g5aFugYwaeO2E8uDA4mGU
+    short-id: 1f0edd3675488f96
   client-fingerprint: chrome
   cipher: auto
-- name: 48 | 🇺🇸US | 83ms | vless
-  server: 216.167.97.183
-  port: 40410
-  udp: true
-  type: vless
-  uuid: 0ef50eb6-5115-4809-8092-ae42e254aa83
-  flow: xtls-rprx-vision
-  tls: true
-  servername: explore.amd.com
-  reality-opts:
-    public-key: wjtEpjV0phpqGgcRiq6B4ReVdJfCxaVW-SHCQVBi4mw
-    short-id: d24288ca
-  client-fingerprint: chrome
-  cipher: auto
-- name: 49 | 🇺🇸US | 88ms | vless
-  server: 195.211.98.43
-  port: 443
-  udp: true
-  type: vless
-  uuid: 1b4b11d5-4c2d-4533-9a55-636757cdee94
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.cloudflare.com
-  reality-opts:
-    public-key: xPnpkXu5qfwIArlHKvJsqKJnGdGbJK1tT2GzWMyLohA
-    short-id: 9c56fddf237e8eaf
-  client-fingerprint: chrome
-  cipher: auto
-- name: 50 | 🇺🇸US | 89ms | vless
-  server: 5.34.178.120
-  port: 443
-  udp: true
-  type: vless
-  uuid: 23b848b7-93e5-4d96-b36d-ed704912e5b7
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.cloudflare.com
-  reality-opts:
-    public-key: 4RaNuv9yehmcfpdzvRxCWWzEWERWzZSIHqcgg3l35Cw
-    short-id: e16bbf1a5bee2321
-  client-fingerprint: firefox
-  cipher: auto
-- name: 51 | 🇺🇸US | 90ms | vless
-  server: 185.95.231.156
-  port: 443
-  udp: true
-  type: vless
-  uuid: 1f8cf47a-b66a-4916-979f-26edfcf44eea
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.apple.com
-  alpn:
-  - h3
-  reality-opts:
-    public-key: 8eXftARun6KH38UZhuqIfPR1VF2DLS9RMBZEnF5k6To
-    short-id: a3a578ab
-  client-fingerprint: chrome
-  cipher: auto
-- name: 52 | 🇺🇸US | 92ms | vless
+- name: 55 | 🇺🇸US | 77ms | vless
   server: 159.89.87.21
   port: 28190
   udp: true
@@ -730,87 +778,33 @@ proxies:
     public-key: ZJRnFU-1s1JOnO8E9uZ7b00l1fPEh63fGRbdBANFRno
   client-fingerprint: chrome
   cipher: auto
-- name: 53 | 🇺🇸US | 92ms | hysteria2
-  server: 209.50.228.248
-  port: 2443
-  udp: true
-  type: hysteria2
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  skip-cert-verify: true
-  sni: ma2.freeguard.org
-- name: 54 | 🌐?? | 99ms | hysteria2
-  server: 51.81.87.73
-  port: 2443
-  udp: true
-  type: hysteria2
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  skip-cert-verify: true
-  sni: rs6.freeguard.org
-- name: 55 | 🇺🇸US | 103ms | hysteria2
-  server: 47.89.232.46
-  port: 8443
-  udp: true
-  type: hysteria2
-  password: 4afd4e1b1b0edd429b10d800a1cf64a7
-  skip-cert-verify: true
-  sni: hysteria2.local,us
-- name: 56 | 🇺🇸US | 104ms | hysteria2
-  server: 16.216.65.131
-  port: 8443
-  udp: true
-  type: hysteria2
-  password: 2EeD-bWmZtzgHNfxBnUGWwwBOhPym0NjGkYVqOn8dvEIuTy6
-  skip-cert-verify: true
-  sni: maps.google.com
-- name: 57 | 🇺🇸US | 105ms | hysteria2
-  server: 179.254.94.184
-  port: 8443
-  udp: true
-  type: hysteria2
-  password: 0b396097d052915ef304b40d2bda6a2d
-  skip-cert-verify: true
-  sni: maps.google.com
-- name: 58 | 🇺🇸US | 112ms | vless
-  server: xray1-direct-mci1-fs-ce.freesocks.work
+- name: 56 | 🇨🇦CA | 83ms | vless
+  server: 3.96.230.43
   port: 443
   udp: true
   type: vless
-  uuid: 094b1f17-49e6-43a2-a5ee-414dac3c0bb6
-  flow: xtls-rprx-vision
+  uuid: 01a020fd-22a3-4684-9022-3df41b6b17ef
   tls: true
-  servername: dl.google.com
-  reality-opts:
-    public-key: 7j3hmlHrEDk3Kjx-dFG3E3jf0c6PZF45trIPFsuKWmI
+  servername: aws93-89e0.ir-learn.com
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
   client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /Cpanel/Api/Logs/key=tb3icqwbp0sb5edcfc6u6ggbsvq4hlzpfearwptb5u5gzjkzkvtc2qqd9ymsnftc
   cipher: auto
-- name: 59 | 🇺🇸US | 115ms | vless
-  server: 216.167.96.231
-  port: 40410
-  udp: true
-  type: vless
-  uuid: 0ef50eb6-5115-4809-8092-ae42e254aa83
-  flow: xtls-rprx-vision
-  tls: true
-  servername: explore.amd.com
-  reality-opts:
-    public-key: wjtEpjV0phpqGgcRiq6B4ReVdJfCxaVW-SHCQVBi4mw
-    short-id: d24288ca
-  client-fingerprint: firefox
-  cipher: auto
-- name: 60 | 🇺🇸US | 118ms | vless
-  server: 23.191.200.207
+- name: 57 | 🇺🇸US | 83ms | vless
+  server: 66.163.113.9
   port: 443
   udp: true
   type: vless
-  uuid: 1a5bb8a8-183e-4c69-8771-0cbdbc4bc8fc
-  flow: xtls-rprx-vision
+  uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
   tls: true
-  servername: dl.google.com
-  reality-opts:
-    public-key: 7j3hmlHrEDk3Kjx-dFG3E3jf0c6PZF45trIPFsuKWmI
-  client-fingerprint: firefox
+  servername: kuruish.org
+  skip-cert-verify: true
   cipher: auto
-- name: 61 | 🇺🇸US | 119ms | vless
+- name: 58 | 🇺🇸US | 86ms | vless
   server: 209.200.246.148
   port: 443
   udp: true
@@ -819,12 +813,39 @@ proxies:
   flow: xtls-rprx-vision
   tls: true
   servername: www.cloudflare.com
+  alpn:
+  - h2
+  - http/1.1
   reality-opts:
     public-key: uTmb-ytXsx8p0fkBz7A76SHpWk7_oVutIA4LGTE8BQk
     short-id: f98843107912e782
-  client-fingerprint: random
+  client-fingerprint: chrome
   cipher: auto
-- name: 62 | 🇨🇦CA | 120ms | vless
+- name: 59 | 🇨🇦CA | 86ms | hysteria2
+  server: 66.70.179.198
+  port: 8445
+  udp: true
+  type: hysteria2
+  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
+  skip-cert-verify: true
+  sni: vpn.local
+  obfs: salamander
+  obfs-password: KCxd7iT2uwrrWvLM
+- name: 60 | 🇺🇸US | 87ms | vless
+  server: 38.145.220.193
+  port: 443
+  udp: true
+  type: vless
+  uuid: 07a4351f-f5c8-4739-b70a-f76c08c9c9a0
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: vVI2d7f6Kor_qq5G9dj9Mgl3uzN0aN9EVndPbP3y5GY
+    short-id: 446efed1ff571486
+  client-fingerprint: chrome
+  cipher: auto
+- name: 61 | 🇨🇦CA | 89ms | vless
   server: aws21-d83b.ir-learn.com
   port: 443
   udp: true
@@ -840,51 +861,93 @@ proxies:
   ws-opts:
     path: /Cpanel/Api/Logs/key=42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2
   cipher: auto
-- name: 63 | 🇺🇸US | 120ms | vless
-  server: 77.112.179.209
-  port: 443
+- name: 62 | 🇺🇸US | 91ms | vless
+  server: 32.199.225.88
+  port: 52784
   udp: true
   type: vless
-  uuid: a3a26b69-84b3-4355-af99-64962794f5e3
+  uuid: 04fa7947-c1e9-4739-898b-1c5236851277
   tls: true
-  servername: aws25-1c33.ir-learn.com
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
+  servername: wwwqa.microsoft.com
+  reality-opts:
+    public-key: TXRffrRQbk-exwQVs4VfI686Hj9-ILd8m5japIazLn8
+    short-id: 972f
   client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /Cpanel/Api/Logs/key=k8cw23t17jcly5pszjw7f1uf073k8cvpihnbfbxftsvaludehjobffxeuqnebd9s
   cipher: auto
-- name: 64 | 🇩🇪DE | 120ms | vless
-  server: 38.125.120.177
+- name: 63 | 🇺🇸US | 92ms | vless
+  server: 23.238.110.6
   port: 443
   udp: true
   type: vless
-  uuid: 58c71bfc-ec29-4b4a-b255-b32d9bc4b125
+  uuid: 052ff513-0ecd-42cd-b724-190fb42c67b4
   flow: xtls-rprx-vision
+  tls: true
+  servername: apple.com
+  reality-opts:
+    public-key: 1_CSS7nA3U8kSSv58ByLZ00QiWviEabgHdH6KpjwBTs
+    short-id: b53f8b8c
+  client-fingerprint: chrome
+  cipher: auto
+- name: 64 | 🇺🇸US | 92ms | vless
+  server: xray1-direct-mci1-fs-ce.freesocks.work
+  port: 443
+  udp: true
+  type: vless
+  uuid: 12c50958-0f3e-413a-8aaa-cbb268fe448c
+  flow: xtls-rprx-vision
+  tls: true
+  servername: dl.google.com
+  reality-opts:
+    public-key: 7j3hmlHrEDk3Kjx-dFG3E3jf0c6PZF45trIPFsuKWmI
+  client-fingerprint: chrome
+  cipher: auto
+- name: 65 | 🇺🇸US | 94ms | vless
+  server: 23.191.200.207
+  port: 443
+  udp: true
+  type: vless
+  uuid: 1a5bb8a8-183e-4c69-8771-0cbdbc4bc8fc
+  flow: xtls-rprx-vision
+  tls: true
+  servername: dl.google.com
+  reality-opts:
+    public-key: 7j3hmlHrEDk3Kjx-dFG3E3jf0c6PZF45trIPFsuKWmI
+  client-fingerprint: firefox
+  cipher: auto
+- name: 66 | 🇺🇸US | 98ms | vless
+  server: 74.208.55.79
+  port: 2053
+  udp: true
+  type: vless
+  uuid: 0e7dac83-381e-45d7-8029-a016b4023581
   tls: true
   servername: www.apple.com
   reality-opts:
-    public-key: LgR1YOZUolFwgJp_c3lUldgcriz9W0-7bwiC0o_owl8
-    short-id: 472c65f5eb2cec18
-  client-fingerprint: safari
+    public-key: uJFFIQoLQDAx8qUhwptf0Z1ZyO6qukNTo9b1asj1Wk0
+    short-id: 792f4a18f25a3fdb
+  client-fingerprint: chrome
   cipher: auto
-- name: 65 | 🇺🇸US | 120ms | vless
-  server: 47.251.108.158
+- name: 67 | 🇺🇸US | 99ms | hysteria2
+  server: 179.254.94.184
+  port: 8443
+  udp: true
+  type: hysteria2
+  password: 0b396097d052915ef304b40d2bda6a2d
+  skip-cert-verify: true
+- name: 68 | 🌐?? | 101ms | vless
+  server: 108.181.14.35
   port: 443
   udp: true
   type: vless
-  uuid: 975fc322-6e38-434b-a53c-d39fed49b9a9
-  flow: xtls-rprx-vision
+  uuid: 0c537c79-8bf2-450b-a713-6cbe938df91c
   tls: true
   servername: www.cloudflare.com
   reality-opts:
-    public-key: SmgYcFIvvFXW3xh4gvGhIJuQsaZvWkAylcjB6TEddEs
-    short-id: 896f52ba2cfca903
-  client-fingerprint: qq
+    public-key: grv-cXqC1lkiff7RHIdylDZXBFowubLzG7i9CndZjgg
+    short-id: f31e089fd01a4285
+  client-fingerprint: chrome
   cipher: auto
-- name: 66 | 🇨🇦CA | 122ms | vless
+- name: 69 | 🇨🇦CA | 105ms | vless
   server: 3.97.54.16
   port: 443
   udp: true
@@ -900,21 +963,38 @@ proxies:
   ws-opts:
     path: /Cpanel/Api/Logs/key=42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2
   cipher: auto
-- name: 67 | 🇬🇧GB | 124ms | vless
-  server: 23.191.200.206
+- name: 70 | 🇺🇸US | 114ms | vless
+  server: 38.125.120.177
   port: 443
   udp: true
   type: vless
-  uuid: eccd70d1-ee28-4123-a1dd-4cac94c7139c
+  uuid: 58c71bfc-ec29-4b4a-b255-b32d9bc4b125
   flow: xtls-rprx-vision
   tls: true
-  servername: dl.google.com
+  servername: www.apple.com
   reality-opts:
-    public-key: 7j3hmlHrEDk3Kjx-dFG3E3jf0c6PZF45trIPFsuKWmI
-  client-fingerprint: firefox
+    public-key: LgR1YOZUolFwgJp_c3lUldgcriz9W0-7bwiC0o_owl8
+    short-id: 472c65f5eb2cec18
+  client-fingerprint: chrome
   cipher: auto
-- name: 68 | 🇺🇸US | 127ms | vless
-  server: aws25-1c33.ir-learn.com
+- name: 71 | 🇺🇸US | 114ms | hysteria2
+  server: 129.153.202.120
+  port: 443
+  udp: true
+  type: hysteria2
+  password: 7afc60e328294e377a62701d4678e4d0
+  skip-cert-verify: true
+  sni: www.bing.com
+- name: 72 | 🇺🇸US | 115ms | hysteria2
+  server: 129.153.220.80
+  port: 443
+  udp: true
+  type: hysteria2
+  password: a1af96a453698e684a4837a5112cb1b2
+  skip-cert-verify: true
+  sni: www.bing.com
+- name: 73 | 🇺🇸US | 120ms | vless
+  server: 77.112.179.209
   port: 443
   udp: true
   type: vless
@@ -928,75 +1008,4 @@ proxies:
   network: ws
   ws-opts:
     path: /Cpanel/Api/Logs/key=k8cw23t17jcly5pszjw7f1uf073k8cvpihnbfbxftsvaludehjobffxeuqnebd9s
-  cipher: auto
-- name: 69 | 🇨🇦CA | 129ms | vless
-  server: 3.96.230.43
-  port: 443
-  udp: true
-  type: vless
-  uuid: 01a020fd-22a3-4684-9022-3df41b6b17ef
-  tls: true
-  servername: aws93-89e0.ir-learn.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /Cpanel/Api/Logs/key=tb3icqwbp0sb5edcfc6u6ggbsvq4hlzpfearwptb5u5gzjkzkvtc2qqd9ymsnftc
-    headers:
-      Host: aws93-89e0.ir-learn.com
-  cipher: auto
-- name: 70 | 🇺🇸US | 129ms | vless
-  server: 15.204.97.219
-  port: 23576
-  udp: true
-  type: vless
-  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
-  flow: xtls-rprx-vision
-  tls: true
-  servername: fuck.rkn
-  reality-opts:
-    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
-  client-fingerprint: chrome
-  cipher: auto
-- name: 71 | 🇺🇸US | 130ms | vless
-  server: 66.163.113.9
-  port: 443
-  udp: true
-  type: vless
-  uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
-  tls: true
-  servername: kuruish.org
-  skip-cert-verify: true
-  cipher: auto
-- name: 72 | 🇺🇸US | 130ms | vless
-  server: 44.227.253.200
-  port: 443
-  udp: true
-  type: vless
-  uuid: 1439cc9b-8906-45fc-aff0-205df9826cdf
-  tls: true
-  servername: aws99-11a7.ir-learn.com
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /Cpanel/Api/Logs/key=lnspu70n21dxyww3i8ka654tpw7fl9i5u5fwsx585nm1fg7m3ndp60rnobzbqgl0
-  cipher: auto
-- name: 73 | 🇺🇸US | 130ms | vless
-  server: 54.148.89.32
-  port: 443
-  udp: true
-  type: vless
-  uuid: 535dc4e2-6a46-423e-9dd8-256fbd31d1c6
-  tls: true
-  servername: aws27-a0b2.ir-learn.com
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /Cpanel/Api/Logs/key=qy790m4udxr3zizd2jr4b3wit3n2cvwa7oqpyvn4a43sojmxeggxy1s1m0x1si60
   cipher: auto
