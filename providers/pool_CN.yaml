@@ -13,21 +13,6 @@ proxies:
     headers:
       Host: tjc.ensf.top
   cipher: auto
-- name: '[CN] 31-ghafas | 210 · aa5b8a'
-  type: vless
-  server: 190.93.244.215
-  port: 8443
-  uuid: 9983627b-bb13-483d-b789-05024496a239
-  network: ws
-  tls: true
-  ws-opts:
-    path: /api/v1/tjc_payment_intent
-    headers:
-      Host: tjc.ensf.top
-  servername: tjc.ensf.top
-  alpn:
-  - h2
-  cipher: auto
 - name: '[CN] 32-0xradikal | CN | 080A7F · 8ebe8d'
   server: 104.17.208.207
   port: 8443
@@ -55,6 +40,21 @@ proxies:
     path: /api/v1/tjc_payment_intent
     headers:
       Host: tjc.ensf.top
+  cipher: auto
+- name: '[CN] 31-ghafas | 210 · aa5b8a'
+  type: vless
+  server: 190.93.244.215
+  port: 8443
+  uuid: 9983627b-bb13-483d-b789-05024496a239
+  network: ws
+  tls: true
+  ws-opts:
+    path: /api/v1/tjc_payment_intent
+    headers:
+      Host: tjc.ensf.top
+  servername: tjc.ensf.top
+  alpn:
+  - h2
   cipher: auto
 - alterId: '0'
   cipher: auto

@@ -806,20 +806,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[PL] 21-auuuu4 | CAP-01 static #2 · c88804'
-  type: vless
-  server: 54.37.136.194
-  port: 2053
-  uuid: 371e3b92-fffd-425f-9184-4da999e4d87f
-  network: tcp
-  tls: true
-  servername: www.apple.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: pm3ipyg_kGjvoIz3_y1nm4BnrknM6JevsjKPv9kgWw8
-    short-id: c11f8da39d01266b
-  skip-cert-verify: false
-  cipher: auto
 - name: '[PL] 32-0xradikal | PL | 0C0E34 · 9f1cdc'
   server: 82.41.162.194
   port: 443
@@ -984,6 +970,22 @@ proxies:
   reality-opts:
     public-key: W0A9iauLYjm7HQDPBG0HyAkWIZ45vZiSMKbkOhwr5xQ
     short-id: f6a7b8c9
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[PL] 32-0xradikal | PL | 21B4波兰 · ac6e2a'
+  server: anycast-download.msemse.ru
+  port: 9443
+  type: vless
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: anycast-download.msemse.ru
+  reality-opts:
+    public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
+    short-id: 089727d3
     support-x25519mlkem768: true
   client-fingerprint: chrome
   network: tcp

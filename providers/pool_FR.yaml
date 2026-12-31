@@ -1,22 +1,4 @@
 proxies:
-- name: '[FR] 21-auuuu4 | CAP-01 static #3 · 816db1'
-  type: hysteria2
-  server: 51.77.217.70
-  port: 8447
-  password: capadma26f24cf:3ZtQ1zDfeljXsFWQUWI0y5Bi
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: f60kKHxrdcf8Ic4W
-- name: '[FR] 21-auuuu4 | CAP-01 static #2 · 4ca013'
-  type: hysteria2
-  server: 51.77.217.70
-  port: 8444
-  password: capadma26f24cf:3ZtQ1zDfeljXsFWQUWI0y5Bi
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: f60kKHxrdcf8Ic4W
 - name: '[FR] 03-nodesradar | France 02 · b65fb7'
   type: ss
   server: 172.99.189.49
@@ -266,13 +248,6 @@ proxies:
   server: 172.99.189.179
   port: 19999
   type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[FR] 05-looomix | SS-821 · 8d9778'
-  type: ss
-  server: 23.162.152.55
-  port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
@@ -1317,6 +1292,13 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- name: '[FR] 05-looomix | SS-821 · 8d9778'
+  type: ss
+  server: 23.162.152.55
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 - name: '[FR] 03-nodesradar | France 36 · 7e01d7'
   type: ss
   server: 79.127.169.139
@@ -2002,6 +1984,15 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[FR] 21-auuuu4 | CAP-01 static #3 · 816db1'
+  type: hysteria2
+  server: 51.77.217.70
+  port: 8447
+  password: capadma26f24cf:3ZtQ1zDfeljXsFWQUWI0y5Bi
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: f60kKHxrdcf8Ic4W
 - name: '[FR] 32-0xradikal | FR | 1C6975 · db8fd1'
   server: 172.99.189.71
   port: 52014
@@ -3348,22 +3339,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[FR] 32-0xradikal | FR | 910F53 · 4749a5'
-  server: 38.109.228.88
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
 - name: '[FR] 32-0xradikal | FR | 17889D · 2485a8'
   server: 46.105.222.155
   port: 52014
@@ -4255,22 +4230,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[FR] 32-0xradikal | FR | EEE936 · d4e64b'
-  server: 38.109.228.232
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
 - name: '[FR] 32-0xradikal | FR | D6C9E4 · 1ef59e'
   server: 167.17.64.129
   port: 52014
@@ -4520,6 +4479,22 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
+- name: '[FR] 32-0xradikal | FR | EEE936 · d4e64b'
+  server: 38.109.228.232
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[FR] 32-0xradikal | FR | AA35法国 · 386729'
   server: 46.105.222.153
   port: 8443
@@ -4777,6 +4752,22 @@ proxies:
   network: tcp
 - name: '[FR] 32-0xradikal | FR | 69524D · ad1e84'
   server: 38.109.228.110
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[FR] 32-0xradikal | FR | 910F53 · 4749a5'
+  server: 38.109.228.88
   port: 52014
   type: vless
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3

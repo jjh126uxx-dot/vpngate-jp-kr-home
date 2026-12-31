@@ -1,19 +1,19 @@
 proxies:
+- name: '[GB] 21-auuuu4 | CAP-01 static #3 · 483e9b'
+  type: hysteria2
+  server: 51.89.194.151
+  port: 8445
+  password: capadm402393c2:uk15uClm0Ae650GD90o5vUPU
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: z7p1VKRZWIVDbzXl
 - name: '[GB] 31-ghafas | 1128 · b2359c'
   type: hysteria2
   server: 23.81.37.216
   port: 2443
   password: b652305a-0c63-4527-8cb3-0ea582076124
   sni: wa.freeguard.org
-- name: '[GB] 21-auuuu4 | CAP-01 static · 688e66'
-  type: hysteria2
-  server: 51.89.194.151
-  port: 8444
-  password: capadm402393c2:uk15uClm0Ae650GD90o5vUPU
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: z7p1VKRZWIVDbzXl
 - name: '[GB] 11-f0rc3run | GB · London · Shadowsocks · | 263 · 678a7e'
   type: ss
   server: 142.202.51.62
@@ -1224,6 +1224,15 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
+- name: '[GB] 21-auuuu4 | CAP-01 static #10 · b1f787'
+  type: hysteria2
+  server: 51.89.194.151
+  port: 8447
+  password: capadm402393c2:uk15uClm0Ae650GD90o5vUPU
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: z7p1VKRZWIVDbzXl
 - name: '[GB] 32-0xradikal | GB | 70B6C9 · 0a9268'
   server: 87.82.61.78
   port: 11371
@@ -3684,22 +3693,32 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[GB] 32-0xradikal | 英国 | 90FF99 · cf3790'
-  server: 92.243.66.100
+- name: '[GB] 39-lanzm | GB | 英国9464 · 0f7479'
+  server: 57.129.132.223
+  port: 80
+  type: vless
+  uuid: dbb78c94-9f87-4d7d-b945-2000b60352fd
+  tls: false
+  udp: true
+  network: ws
+  ws-opts:
+    path: /vless/
+  cipher: auto
+- name: '[GB] 32-0xradikal | GB | 7B6641 · 019236'
+  server: 185.223.57.104
   port: 443
   type: vless
   uuid: 45e66283-51ea-4184-8104-bef27b73b989
   udp: true
   tls: true
-  servername: 3ac64dg.msk5.hopnode.icu
+  flow: xtls-rprx-vision
+  servername: 9a7c6ct.msk5.hopnode.icu
   reality-opts:
-    public-key: 4nhF89BIEKCqs1qhHMVjYYh-cxtyd1_OlSQ43szlLn0
-    short-id: 36042356472229fd
+    public-key: lVM40OLZvRWajtVCTFyPY7fZpy0xtAO_w39kNS52Wj4
+    short-id: 2c88f347d4db6b6c
     support-x25519mlkem768: true
   client-fingerprint: chrome
-  network: grpc
-  grpc-opts:
-    grpc-service-name: df15f9ab7ee1
+  network: tcp
   cipher: auto
 - name: '[GB] 32-0xradikal | GB | BCE2F8 · 5cb30d'
   server: 38.114.120.170
@@ -3716,17 +3735,6 @@ proxies:
     support-x25519mlkem768: true
   client-fingerprint: chrome
   network: tcp
-  cipher: auto
-- name: '[GB] 39-lanzm | GB | 英国9464 · 0f7479'
-  server: 57.129.132.223
-  port: 80
-  type: vless
-  uuid: dbb78c94-9f87-4d7d-b945-2000b60352fd
-  tls: false
-  udp: true
-  network: ws
-  ws-opts:
-    path: /vless/
   cipher: auto
 - name: '[GB] 32-0xradikal | GB | 0087E4 · baedbb'
   server: 172.99.190.19
@@ -3780,13 +3788,6 @@ proxies:
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[GB] 05-looomix | SS-1380 · 7ae445'
-  type: ss
-  server: 82.38.31.176
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
 - name: '[GB] 05-looomix | SS-1391 · 79831e'
   type: ss
@@ -5510,13 +5511,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[GB] 31-ghafas | 930 · 7ae445'
-  type: ss
-  server: 82.38.31.176
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
 - name: '[GB] 31-ghafas | 932 · 55e7f8'
   type: ss
   server: 129.151.86.83
@@ -5704,22 +5698,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[GB] 32-0xradikal | GB | 7B6641 · 019236'
-  server: 185.223.57.104
-  port: 443
-  type: vless
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: 9a7c6ct.msk5.hopnode.icu
-  reality-opts:
-    public-key: lVM40OLZvRWajtVCTFyPY7fZpy0xtAO_w39kNS52Wj4
-    short-id: 2c88f347d4db6b6c
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
 - name: '[GB] 32-0xradikal | GB | 828FB9 · d1d4c6'
   server: 198.244.212.134
   port: 19999

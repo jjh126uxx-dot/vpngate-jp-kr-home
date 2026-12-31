@@ -407,18 +407,6 @@ proxy-providers:
       interval: 0
       timeout: 5000
       lazy: false
-  pool_TM:
-    type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_TM.yaml
-    interval: 3600
-    proxy: DIRECT
-    health-check:
-      enable: false
-      url: https://cp.cloudflare.com/generate_204
-      expected-status: '204'
-      interval: 0
-      timeout: 5000
-      lazy: false
   pool_UZ:
     type: http
     url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_UZ.yaml
@@ -1876,7 +1864,6 @@ proxy-groups:
   - 🇲🇳 蒙古
   - 🇰🇿 哈萨克斯坦
   - 🇰🇬 吉尔吉斯斯坦
-  - 🇹🇲 土库曼斯坦
   - 🇺🇿 乌兹别克斯坦
   - 🇦🇺 澳大利亚
   - 🇳🇿 新西兰
@@ -1999,7 +1986,6 @@ proxy-groups:
   - 🇲🇳 蒙古
   - 🇰🇿 哈萨克斯坦
   - 🇰🇬 吉尔吉斯斯坦
-  - 🇹🇲 土库曼斯坦
   - 🇺🇿 乌兹别克斯坦
   - 🇦🇺 澳大利亚
   - 🇳🇿 新西兰
@@ -2118,7 +2104,6 @@ proxy-groups:
   - pool_auto_KZ
   - pool_KZ
   - pool_KG
-  - pool_TM
   - pool_UZ
   - pool_auto_AU
   - pool_AU
@@ -2298,7 +2283,6 @@ proxy-groups:
 - name: 🇹🇼 台灣 · 自动选择
   type: url-test
   use:
-  - pool_top
   - pool_auto_TW
   url: https://cp.cloudflare.com/generate_204
   expected-status: '204'
@@ -2318,8 +2302,8 @@ proxy-groups:
   timeout: 5000
   lazy: true
   use:
-  - pool_top
   - pool_auto_TW
+  - pool_top
   - pool_TW
   - pool_all_rest
   filter: '^\[TW\]\ '
@@ -2778,25 +2762,6 @@ proxy-groups:
   - pool_KG
   - pool_all_rest
   filter: '^\[KG\]\ '
-- name: 🇹🇲 土库曼斯坦 · 自动选择
-  type: select
-  proxies:
-  - REJECT
-  interval: 0
-  timeout: 5000
-  lazy: true
-- name: 🇹🇲 土库曼斯坦
-  type: select
-  proxies:
-  - 🇹🇲 土库曼斯坦 · 自动选择
-  interval: 0
-  timeout: 5000
-  lazy: true
-  use:
-  - pool_top
-  - pool_TM
-  - pool_all_rest
-  filter: '^\[TM\]\ '
 - name: 🇺🇿 乌兹别克斯坦 · 自动选择
   type: select
   proxies:
@@ -2957,6 +2922,7 @@ proxy-groups:
 - name: 🇩🇪 德国 · 自动选择
   type: url-test
   use:
+  - pool_top
   - pool_auto_DE
   url: https://cp.cloudflare.com/generate_204
   expected-status: '204'
@@ -2976,8 +2942,8 @@ proxy-groups:
   timeout: 5000
   lazy: true
   use:
-  - pool_auto_DE
   - pool_top
+  - pool_auto_DE
   - pool_DE
   - pool_all_rest
   filter: '^\[DE\]\ '
