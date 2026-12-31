@@ -1,4 +1,115 @@
 proxies:
+- client-fingerprint: chrome
+  network: ws
+  port: 443
+  server: cdn.dobrotogether.fun
+  servername: cdn.dobrotogether.fun
+  skip-cert-verify: false
+  tfo: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: 00000000-0000-0001-0000-000000000000
+  ws-opts:
+    headers:
+      Host: cdn.dobrotogether.fun
+    path: /session-ws
+  name: '[RU] 17-anaer | 俄罗斯 012 · fc800c'
+  cipher: auto
+- name: '[RU] 31-ghafas | 51 · 7092bb'
+  type: vless
+  server: cdn.dobrotogether.fun
+  port: 443
+  uuid: 00000000-0000-0001-0000-000000000000
+  network: ws
+  tls: true
+  ws-opts:
+    path: /session-ws
+    headers:
+      Host: cdn.dobrotogether.fun
+  servername: cdn.dobrotogether.fun
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[RU] 18-jiedianshouce | node-139 · ab6a60'
+  server: cdn.playremote.stream
+  port: 443
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
+  udp: true
+  tls: true
+  servername: cdn.playremote.stream
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /session-ws
+    headers:
+      Host: cdn.playremote.stream
+  cipher: auto
+- name: '[RU] 32-0xradikal | 俄罗斯 | D01626 · ab6a60'
+  server: cdn.playremote.stream
+  port: 443
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
+  udp: true
+  tls: true
+  servername: cdn.playremote.stream
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /session-ws
+    headers:
+      Host: cdn.playremote.stream
+  cipher: auto
+- alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  name: '[RU] 07-passionsu-su | U ukn[ ] · e35c9c'
+  network: ws
+  port: 443
+  server: 95.129.236.176
+  servername: cdn.playremote.stream
+  tls: true
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
+  ws-opts:
+    headers:
+      Host: cdn.playremote.stream
+    path: /session-ws
+  cipher: auto
+- alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  name: '[RU] 30-yy1588133 | U ukn[ ] · e35c9c'
+  network: ws
+  port: 443
+  server: 95.129.236.176
+  servername: cdn.playremote.stream
+  tls: true
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
+  ws-opts:
+    headers:
+      Host: cdn.playremote.stream
+    path: /session-ws
+  cipher: auto
+- name: '[RU] 39-lanzm | 俄罗斯 | D4俄罗斯11 · 695453'
+  server: 95.129.236.176
+  port: 443
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
+  tls: true
+  udp: true
+  sni: cdn.playremote.stream
+  servername: cdn.playremote.stream
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /session-ws
+    headers:
+      Host: cdn.playremote.stream
+  cipher: auto
 - alpn:
   - http/1.1
   client-fingerprint: chrome
@@ -64,23 +175,6 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   cipher: auto
-- client-fingerprint: chrome
-  network: ws
-  port: 443
-  server: cdn.dobrotogether.fun
-  servername: cdn.dobrotogether.fun
-  skip-cert-verify: false
-  tfo: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: 00000000-0000-0001-0000-000000000000
-  ws-opts:
-    headers:
-      Host: cdn.dobrotogether.fun
-    path: /session-ws
-  name: '[RU] 17-anaer | 俄罗斯 012 · fc800c'
-  cipher: auto
 - name: '[RU] 32-0xradikal | 俄罗斯 | 8028FB · 56b96d'
   server: cdn.dobrotogether.fun
   port: 443
@@ -95,67 +189,6 @@ proxies:
     path: /session-ws
     headers:
       Host: cdn.dobrotogether.fun
-  cipher: auto
-- name: '[RU] 29-hdyou | 俄罗斯 · 9e0fc6'
-  type: vless
-  server: cdn.playremote.stream
-  port: 443
-  uuid: 00000000-0000-0001-0000-000000000000
-  udp: true
-  tls: true
-  servername: cdn.playremote.stream
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /session-ws
-    headers:
-      Host: cdn.playremote.stream
-  cipher: auto
-- name: '[RU] 39-lanzm | 俄罗斯 | D4俄罗斯11 · 695453'
-  server: 95.129.236.176
-  port: 443
-  type: vless
-  uuid: 00000000-0000-0001-0000-000000000000
-  tls: true
-  udp: true
-  sni: cdn.playremote.stream
-  servername: cdn.playremote.stream
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /session-ws
-    headers:
-      Host: cdn.playremote.stream
-  cipher: auto
-- name: '[RU] 18-jiedianshouce | node-139 · ab6a60'
-  server: cdn.playremote.stream
-  port: 443
-  type: vless
-  uuid: 00000000-0000-0001-0000-000000000000
-  udp: true
-  tls: true
-  servername: cdn.playremote.stream
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /session-ws
-    headers:
-      Host: cdn.playremote.stream
-  cipher: auto
-- name: '[RU] 32-0xradikal | 俄罗斯 | D01626 · ab6a60'
-  server: cdn.playremote.stream
-  port: 443
-  type: vless
-  uuid: 00000000-0000-0001-0000-000000000000
-  udp: true
-  tls: true
-  servername: cdn.playremote.stream
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /session-ws
-    headers:
-      Host: cdn.playremote.stream
   cipher: auto
 - client-fingerprint: chrome
   flow: ''
@@ -175,53 +208,20 @@ proxies:
     path: /session-ws
   name: '[RU] 17-anaer | 俄罗斯 013 · 100f0b'
   cipher: auto
-- alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  name: '[RU] 07-passionsu-su | U ukn[ ] · e35c9c'
-  network: ws
-  port: 443
-  server: 95.129.236.176
-  servername: cdn.playremote.stream
-  tls: true
+- name: '[RU] 29-hdyou | 俄罗斯 · 9e0fc6'
   type: vless
+  server: cdn.playremote.stream
+  port: 443
   uuid: 00000000-0000-0001-0000-000000000000
+  udp: true
+  tls: true
+  servername: cdn.playremote.stream
+  skip-cert-verify: true
+  network: ws
   ws-opts:
+    path: /session-ws
     headers:
       Host: cdn.playremote.stream
-    path: /session-ws
-  cipher: auto
-- alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  name: '[RU] 30-yy1588133 | U ukn[ ] · e35c9c'
-  network: ws
-  port: 443
-  server: 95.129.236.176
-  servername: cdn.playremote.stream
-  tls: true
-  type: vless
-  uuid: 00000000-0000-0001-0000-000000000000
-  ws-opts:
-    headers:
-      Host: cdn.playremote.stream
-    path: /session-ws
-  cipher: auto
-- name: '[RU] 31-ghafas | 51 · 7092bb'
-  type: vless
-  server: cdn.dobrotogether.fun
-  port: 443
-  uuid: 00000000-0000-0001-0000-000000000000
-  network: ws
-  tls: true
-  ws-opts:
-    path: /session-ws
-    headers:
-      Host: cdn.dobrotogether.fun
-  servername: cdn.dobrotogether.fun
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
   cipher: auto
 - name: '[RU] 31-ghafas | 172 · eb4d75'
   type: vless
@@ -1165,22 +1165,6 @@ proxies:
   reality-opts:
     public-key: JAnDjHKuc2biWdqqXD9nPtARVsR2oJ8DgqpTljhcfUM
     short-id: 5483a67ef2a63f1a
-  cipher: auto
-- type: vless
-  name: '[RU] 36-yugezhang27 | 俄罗斯_youtube@资源分享师_36 · f77377'
-  server: 178.20.46.61
-  port: 2053
-  uuid: ec25f1e3-9a28-4222-ab0e-1f2d8ac8d426
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: spbu.ru
-  sni: spbu.ru
-  skip-cert-verify: false
-  client-fingerprint: qq
-  reality-opts:
-    public-key: e-PWE_TTSNjorZpA48yifjGLdzNnlo04IVDOzVHKNnQ
-    short-id: be6f7f3b9e3a816c
   cipher: auto
 - name: '[RU] 39-lanzm | RU | 6B5俄罗斯7 · 6ce50b'
   server: 193.233.89.39

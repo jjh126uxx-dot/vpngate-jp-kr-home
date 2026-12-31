@@ -27,20 +27,6 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: PmCqK98WqhSC
   udp: true
-- name: '[CA] 05-looomix | CA-SS-1117 · 06ec64'
-  type: ss
-  server: 51.79.49.116
-  port: 8882
-  cipher: aes-256-gcm
-  password: kDWvXYZoTBcGkC4
-  udp: true
-- name: '[CA] 32-0xradikal | CA | BEBFBB · 06ec64'
-  server: 51.79.49.116
-  port: 8882
-  type: ss
-  cipher: aes-256-gcm
-  password: kDWvXYZoTBcGkC4
-  udp: true
 - name: '[CA] 03-nodesradar | Canada 02 · 965b00'
   type: ss
   server: 138.197.141.58
@@ -177,6 +163,17 @@ proxies:
   skip-cert-verify: true
   sni: vpn.local
   type: hysteria2
+- name: '[CA] 30-yy1588133 | D hos[ ] · d10dab'
+  obfs: salamander
+  obfs-password: KCxd7iT2uwrrWvLM
+  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
+  port: 8444
+  server: 66.70.179.198
+  servername: vpn.local
+  skip-cert-verify: true
+  sni: vpn.local
+  tls: true
+  type: hysteria2
 - name: '[CA] 07-passionsu-su | CA-137.184.174.93-5426 · bef7a0'
   server: 137.184.174.93
   port: 8080
@@ -246,41 +243,6 @@ proxies:
   port: 445
   server: 51.222.12.127
   type: ss
-- cipher: aes-256-gcm
-  name: '[CA] 14-peasoft | ss-CA-1559... · a70ef6'
-  password: cdBIDV42DCwnfIN
-  port: 8118
-  server: 51.79.85.185
-  type: ss
-- cipher: aes-256-gcm
-  name: '[CA] 16-ermaozi | ss-CA-1559... · a70ef6'
-  password: cdBIDV42DCwnfIN
-  port: 8118
-  server: 51.79.85.185
-  type: ss
-- cipher: aes-256-gcm
-  password: cdBIDV42DCwnfIN
-  port: 8118
-  server: 51.79.85.185
-  type: ss
-  name: '[CA] 17-anaer | ss-CA-1559... · a70ef6'
-- cipher: aes-256-gcm
-  name: '[CA] 30-yy1588133 | ss-CA-1559... · a70ef6'
-  password: cdBIDV42DCwnfIN
-  port: 8118
-  server: 51.79.85.185
-  type: ss
-- name: '[CA] 32-0xradikal | CA | F9CAF7 · 5535b5'
-  server: 23.162.200.198
-  port: 18000
-  type: vmess
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: false
-  servername: guanwang.awsno.com
-  network: tcp
 - name: '[CA] 05-looomix | CA-SS-1116 · c748b1'
   type: ss
   server: 51.222.200.165
@@ -302,6 +264,25 @@ proxies:
   cipher: aes-256-gcm
   password: Y6R9pAtvxxzmGC
   udp: true
+- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 115 · b693eb'
+  type: vmess
+  server: 178.93.212.141
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[CA] 31-ghafas | 318 · b693eb'
+  type: vmess
+  server: 178.93.212.141
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
 - name: '[CA] 04-haiwanai | 加拿大 01 · c84256'
   type: ss
   server: 178.93.212.117
@@ -455,17 +436,38 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[CA] 12-nostalume | VMESS · clashmeta · ad603c'
+- name: '[CA] 29-hdyou | 加拿大 · cd1e68'
+  type: ss
+  server: 178.93.212.108
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+- name: '[CA] 30-yy1588133 | CA-178.93.212.108-0178 · cd1e68'
+  server: 178.93.212.108
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[CA] 32-0xradikal | CA | 259670 · cd1e68'
+  server: 178.93.212.108
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 38-billow001 | 加拿大 · cd1e68'
+  server: 178.93.212.108
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[CA] 11-f0rc3run | CA · Toronto · Vmess · | 121 · 35eec7'
   type: vmess
-  server: 23.162.200.198
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  server: 178.93.212.33
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: '0'
   cipher: auto
-  network: tcp
-  skip-cert-verify: false
-  tls: false
   udp: true
-  xudp: true
-  packet-encoding: xudp
-  servername: /?telegram---@pirozi_argap---@pirozi_argap---@pirozi_argap---@pirozi_argap
+  tls: true
+  servername: xmfhlpy.com

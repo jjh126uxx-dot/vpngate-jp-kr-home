@@ -1,19 +1,33 @@
 proxies:
-- name: '[LV] 32-0xradikal | LV | 3E6C8A · e4a8b7'
-  server: 46.28.64.160
+- name: '[LV] 32-0xradikal | LV | 85958C · 437e4d'
+  server: 195.123.208.230
   port: 443
   type: vless
-  uuid: 351955cd-fcd8-437a-85fa-1e8f223aa662
+  uuid: 703403ba-a2e8-48b4-9bb2-1afaa39694a6
   udp: true
   tls: true
   flow: xtls-rprx-vision
   servername: www.ubuntu.com
   reality-opts:
-    public-key: UdORWupnFMb9iXNe961xx4QrCuVwuEg9XCkLOE5eRSg
-    short-id: 532e18d89700dc9b
+    public-key: AeXSoF7BJ5RmBfZ7VMvR1RbjFMDTR4cflSTTEiis5WM
+    short-id: 0487227ce0c90d69
     support-x25519mlkem768: true
   client-fingerprint: chrome
   network: tcp
+  cipher: auto
+- name: '[LV] 32-0xradikal | LV | 4230E0 · ea3ae4'
+  server: lv.bloody-vpn.fun
+  port: 443
+  type: vless
+  uuid: 2ac8e704-85c5-4253-9a49-669fa5a102f7
+  udp: true
+  tls: true
+  servername: lv.bloody-vpn.fun
+  network: ws
+  ws-opts:
+    path: /vpn
+    headers:
+      Host: lv.bloody-vpn.fun
   cipher: auto
 - name: '[LV] 11-f0rc3run | LV · Riga · Vmess · | 707 · 54a3df'
   type: vmess
@@ -64,22 +78,6 @@ proxies:
   skip-cert-verify: false
   alpn:
   - h3
-- name: '[LV] 32-0xradikal | LV | 85958C · 437e4d'
-  server: 195.123.208.230
-  port: 443
-  type: vless
-  uuid: 703403ba-a2e8-48b4-9bb2-1afaa39694a6
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: www.ubuntu.com
-  reality-opts:
-    public-key: AeXSoF7BJ5RmBfZ7VMvR1RbjFMDTR4cflSTTEiis5WM
-    short-id: 0487227ce0c90d69
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
 - name: '[LV] 32-0xradikal | LV | 拉脱维亚 LV 355C72 · 2f7c57'
   server: 179.254.174.154
   port: 9471

@@ -1,30 +1,73 @@
 proxies:
-- name: '[IN] 21-auuuu4 | CAP-01 static #5 · 0f1983'
-  type: vless
+- name: '[IN] 21-auuuu4 | CAP-01 static #3 · 6dc4b8'
+  type: hysteria2
   server: 194.61.31.126
-  port: 2053
-  uuid: 3c523f54-704e-42b8-84e6-3bc23c1158d4
-  network: tcp
-  tls: true
-  servername: www.apple.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: 5_-ncZs7cENEH51O_uM5YeF3psaKwQLoFNXjj5HztGI
-    short-id: 83877c9bc8b1934e
-  skip-cert-verify: false
-  cipher: auto
-- name: '[IN] 32-0xradikal | IN | 08E338 · e2554d'
-  server: 107.181.139.171
+  port: 8445
+  password: capadmf1d2526a:kLv257VD0xaNnv8Zni55g7dC
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: 4Aq0dfygV4UbmCmN
+- name: '[IN] 13-snakem982 | 印度 | HKG 3 · 6f8e1e'
+  server: 152.175.12.244
+  port: 55619
+  type: trojan
+  password: 02e79dc6-40ed-41f6-b810-1c59980da3fe
+  sni: www.biliimg.com
+  skip-cert-verify: true
+  udp: true
+- name: '[IN] 14-peasoft | 印度 | HKG #3 · 6f8e1e'
+  password: 02e79dc6-40ed-41f6-b810-1c59980da3fe
+  port: 55619
+  server: 152.175.12.244
+  skip-cert-verify: true
+  sni: www.biliimg.com
+  type: trojan
+  udp: true
+- name: '[IN] 16-ermaozi | 印度 | HKG #3 · 6f8e1e'
+  password: 02e79dc6-40ed-41f6-b810-1c59980da3fe
+  port: 55619
+  server: 152.175.12.244
+  skip-cert-verify: true
+  sni: www.biliimg.com
+  type: trojan
+  udp: true
+- name: '[IN] 19-hulibuld | 印度 | trojan · 6f8e1e'
+  server: 152.175.12.244
+  port: 55619
+  udp: true
+  type: trojan
+  password: 02e79dc6-40ed-41f6-b810-1c59980da3fe
+  sni: www.biliimg.com
+  skip-cert-verify: true
+- name: '[IN] 23-sunmiao4458 | 印度 | HKG 3 · 6f8e1e'
+  server: 152.175.12.244
+  port: 55619
+  type: trojan
+  password: 02e79dc6-40ed-41f6-b810-1c59980da3fe
+  sni: www.biliimg.com
+  skip-cert-verify: true
+  udp: true
+- name: '[IN] 30-yy1588133 | 印度 | HKG #3 · 6f8e1e'
+  password: 02e79dc6-40ed-41f6-b810-1c59980da3fe
+  port: 55619
+  server: 152.175.12.244
+  skip-cert-verify: true
+  sni: www.biliimg.com
+  type: trojan
+  udp: true
+- name: '[IN] 32-0xradikal | 印度 | 446B3B · 91e458'
+  server: 103.227.210.196
   port: 443
   type: vless
-  uuid: 78ea4c6f-83ea-4140-889f-5e37287c8325
+  uuid: 57baed4d-3d0b-450a-b146-593b7de22b72
   udp: true
   tls: true
   flow: xtls-rprx-vision
   servername: www.ubuntu.com
   reality-opts:
-    public-key: bYWQEASj7rrUvsNWYzY_J50yc1RaafLYKKHHK8rhJy4
-    short-id: 11b0a75d9423e3c6
+    public-key: sceGdYet7DJfauprVc8r8Rhj-9HLyajPEKi-OW6UmAs
+    short-id: 8a3e55808583dedd
     support-x25519mlkem768: true
   client-fingerprint: chrome
   network: tcp
@@ -134,6 +177,17 @@ proxies:
   port: 1080
   username: Og
   password: ''
+- name: '[IN] 31-ghafas | 292 · 04270c'
+  type: vmess
+  server: 152.67.8.205
+  port: 80
+  uuid: 9db4c708-aef8-4359-821b-38e47990be0d
+  alterId: '0'
+  cipher: auto
+  tls: false
+  network: ws
+  ws-opts:
+    path: /
 - name: '[IN] 37-xifan001 | 个人 P8 | IN 个人 · 56e47c'
   type: http
   server: 161.248.65.133

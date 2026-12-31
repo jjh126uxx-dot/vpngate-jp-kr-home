@@ -2574,13 +2574,6 @@ proxies:
   type: http
   udp: true
   username: ''
-- name: '🌐 07-passionsu-su | [ermaozi] #6 · 0e4fc4'
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  port: 2443
-  server: 51.81.87.73
-  sni: rs6.freeguard.org
-  tls: false
-  type: hysteria2
 - name: 🌐 07-passionsu-su | UA-178.93.231.18-5295 · d362c7
   server: 178.93.231.18
   port: 19999
@@ -2735,6 +2728,13 @@ proxies:
   udp: true
   uuid: f45a9021-3ce4-419b-9c43-c1f1703ee168
   cipher: auto
+- name: 🌐 07-passionsu-su | U ukn[ ] · 6bf971
+  port: 8443
+  server: 77.221.136.60
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
 - cipher: aes-256-gcm
   name: 🌐 07-passionsu-su | [ermaozi] ss-LK-1626... · ed746f
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -2768,13 +2768,6 @@ proxies:
   port: 443
   tls: true
   skip-cert-verify: true
-- name: '🌐 08-passionsu-su-2 | [ermaozi] #6 · 0e4fc4'
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  port: 2443
-  server: 51.81.87.73
-  sni: rs6.freeguard.org
-  tls: false
-  type: hysteria2
 - name: 🌐 08-passionsu-su-2 | US-158.173.4.9-0212 · c05e23
   server: 158.173.4.9
   port: 19999
@@ -4145,6 +4138,13 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
+- name: 🌐 12-nostalume | HTTP · shaoyouvip · 6bf971
+  type: http
+  server: 77.221.136.60
+  port: 8443
+  skip-cert-verify: true
+  tls: true
+  udp: true
 - name: 🌐 12-nostalume | VLESS · wzmwayne · 6fd6f1
   type: vless
   server: 147.136.86.16
@@ -4160,6 +4160,20 @@ proxies:
   tls: true
   udp: true
   cipher: auto
+- name: 🌐 12-nostalume | VMESS · clashmeta · 71b3ac
+  type: vmess
+  server: 134.195.196.211
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: '0'
+  cipher: auto
+  network: raw
+  skip-cert-verify: false
+  tls: false
+  udp: true
+  xudp: true
+  packet-encoding: xudp
+  servername: /?telegram---planb_net---planb_net---planb_net---planb_net
 - name: 🌐 12-nostalume | VMESS · radikal · 81d655
   type: vmess
   server: 217.119.143.8
@@ -4410,13 +4424,6 @@ proxies:
   tls: false
   type: vmess
   uuid: 88888888-8888-8888-8888-888888888888
-- name: '🌐 14-peasoft | #6 · 0e4fc4'
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  port: 2443
-  server: 51.81.87.73
-  sni: rs6.freeguard.org
-  tls: false
-  type: hysteria2
 - cipher: chacha20-ietf-poly1305
   name: 🌐 14-peasoft | ss · 36e91a
   password: LNc9h/4NA9Q6ZHNeYHoT5X/fR9aoE9KQR1SWhVDHBog=
@@ -4502,6 +4509,13 @@ proxies:
   tls: true
   type: http
   udp: true
+- name: 🌐 14-peasoft | SE_speednode_0124 · 6bf971
+  port: 8443
+  server: 77.221.136.60
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
 - client-fingerprint: chrome
   name: '🌐 14-peasoft | 德国 | DEU #5 · 3b1bdc'
   network: xhttp
@@ -4569,59 +4583,6 @@ proxies:
     path: /FireflyIsTrue
     headers:
       Host: firefly04.pages.dev
-    v2ray-http-upgrade: false
-  udp: true
-  cipher: auto
-- name: 🌐 15-ripaojiedian | 韩国 · 181ed8
-  server: 152.67.211.114
-  port: 58337
-  type: vless
-  uuid: 92ab1244-9730-48d4-a899-2eb0619bd04f
-  tls: true
-  tfo: false
-  skip-cert-verify: true
-  servername: firefly-free-nodes-91k.pages.dev
-  client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: firefly-free-nodes-91k.pages.dev
-    v2ray-http-upgrade: false
-  udp: true
-  cipher: auto
-- name: 🌐 15-ripaojiedian | 新加坡 · c26ae0
-  server: 107.149.188.208
-  port: 443
-  type: vless
-  uuid: 8f296f33-0652-42ac-aaa3-a44966f3b782
-  tls: true
-  tfo: false
-  flow: xtls-rprx-vision
-  skip-cert-verify: true
-  reality-opts:
-    public-key: 8-mXzYkKz20Ky5o_BWYYvFDBiFn6jPgG37dJ9A8c51g
-    short-id: d775f62d2182fd20
-  servername: www.17173.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-  cipher: auto
-- name: 🌐 15-ripaojiedian | 美国5 · d5e41a
-  server: 47.77.185.194
-  port: 443
-  type: vless
-  uuid: 92ab1244-9730-48d4-a899-2eb0619bd04f
-  tls: true
-  tfo: false
-  skip-cert-verify: true
-  servername: firefly-free-nodes-91k.pages.dev
-  client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: firefly-free-nodes-91k.pages.dev
     v2ray-http-upgrade: false
   udp: true
   cipher: auto
@@ -4715,13 +4676,6 @@ proxies:
   tls: false
   type: vmess
   uuid: 88888888-8888-8888-8888-888888888888
-- name: '🌐 16-ermaozi | #6 · 0e4fc4'
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  port: 2443
-  server: 51.81.87.73
-  sni: rs6.freeguard.org
-  tls: false
-  type: hysteria2
 - cipher: chacha20-ietf-poly1305
   name: 🌐 16-ermaozi | ss · 36e91a
   password: LNc9h/4NA9Q6ZHNeYHoT5X/fR9aoE9KQR1SWhVDHBog=
@@ -4803,6 +4757,13 @@ proxies:
 - name: 🌐 16-ermaozi | US_speednode_0170 · 2df495
   port: 443
   server: 172.64.69.89
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: 🌐 16-ermaozi | SE_speednode_0124 · 6bf971
+  port: 8443
+  server: 77.221.136.60
   skip-cert-verify: true
   tls: true
   type: http
@@ -4903,13 +4864,6 @@ proxies:
     host: cloudflarestatus.com
   udp: true
   cipher: auto
-- password: b652305a-0c63-4527-8cb3-0ea582076124
-  port: 2443
-  server: 51.81.87.73
-  sni: rs6.freeguard.org
-  tls: false
-  type: hysteria2
-  name: '🌐 17-anaer | #6 · 0e4fc4'
 - client-fingerprint: chrome
   flow: xtls-rprx-vision
   port: 2083
@@ -4928,6 +4882,13 @@ proxies:
   tls: true
   type: http
   name: 🌐 17-anaer | MK - zhuhai.uk · 42252d
+- port: 8443
+  server: 77.221.136.60
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 🌐 17-anaer | SE_speednode_0124 · 6bf971
 - port: 443
   server: 3.224.225.34
   skip-cert-verify: true
@@ -5621,6 +5582,23 @@ proxies:
   name: 🌐 17-anaer | 罗马尼亚 004 · 7a7c29
 - client-fingerprint: chrome
   network: ws
+  port: 443
+  server: 104.24.242.168
+  servername: cf.volvo.de5.net
+  tls: true
+  type: vless
+  udp: true
+  uuid: 7cfed3f6-64a9-4047-b361-e8f46a3e0480
+  ws-opts:
+    headers:
+      Host: cf.volvo.de5.net
+      User-Agent: Mozilla/5.0 (Linux; Android 7.0; BLL-L22 Build/HUAWEIBLL-L22) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/55.0.2883.91 Mobile Safari/537.36
+    path: /?ed=2048
+  xudp: true
+  name: 🌐 17-anaer | 美国 011 · e4d701
+  cipher: auto
+- client-fingerprint: chrome
+  network: ws
   port: 2053
   server: sg-edge-01.pages.dev
   servername: sg-edge-01.pages.dev
@@ -5660,23 +5638,6 @@ proxies:
 - client-fingerprint: chrome
   network: ws
   port: 443
-  server: 104.16.106.32
-  servername: worker3.notoj58234.workers.dev
-  skip-cert-verify: false
-  tfo: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: 08038e90-7fe9-49c9-bbdc-b7044d6bd348
-  ws-opts:
-    headers:
-      Host: worker3.notoj58234.workers.dev
-    path: /fp=chrome
-  name: 🌐 17-anaer | 美国 574 · a2f43f
-  cipher: auto
-- client-fingerprint: chrome
-  network: ws
-  port: 443
   server: 8.6.112.0
   servername: worker3.laneje8316.workers.dev
   skip-cert-verify: false
@@ -5690,40 +5651,6 @@ proxies:
       Host: worker3.laneje8316.workers.dev
     path: /
   name: 🌐 17-anaer | 美国 647 · 5264bf
-  cipher: auto
-- client-fingerprint: chrome
-  network: ws
-  port: 443
-  server: 162.159.130.234
-  servername: vp22.1145678.xyz
-  skip-cert-verify: false
-  tfo: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
-  ws-opts:
-    headers:
-      Host: vp22.1145678.xyz
-    path: /playlist
-  name: 🌐 17-anaer | 美国 722 · 91c951
-  cipher: auto
-- client-fingerprint: chrome
-  network: ws
-  port: 443
-  server: saas.sin.fan
-  servername: vp22.1145678.xyz
-  skip-cert-verify: false
-  tfo: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
-  ws-opts:
-    headers:
-      Host: vp22.1145678.xyz
-    path: /playlist
-  name: 🌐 17-anaer | 美国 723 · a861f4
   cipher: auto
 - network: ws
   port: 443
@@ -5740,39 +5667,6 @@ proxies:
       Host: aws92-a1f3.ir-learn.com
     path: /Cpanel/Api/Logs/key=u8zmbhdn7zk43f552yzlxctyfd50wgzy5g0hp8amn01wxgymuu39vsvqvvpdot3n
   name: 🌐 17-anaer | 美国 730 · c008a5
-  cipher: auto
-- client-fingerprint: chrome
-  network: ws
-  port: 443
-  server: ld.235231.xyz
-  servername: ld.235231.xyz
-  skip-cert-verify: false
-  tfo: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: 65d3f9b3-d289-4a8e-9c87-90bba156de30
-  ws-opts:
-    headers:
-      Host: ld.235231.xyz
-  name: 🌐 17-anaer | 美国 733 · 52c33e
-  cipher: auto
-- client-fingerprint: chrome
-  network: ws
-  port: 443
-  server: 162.159.152.4
-  servername: rAyAn-007.mAxImA.DpDnS.OrG
-  skip-cert-verify: false
-  tfo: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: f2a73750-3087-48ff-a763-1348c15dce68
-  ws-opts:
-    headers:
-      Host: rAyAn-007.mAxImA.DpDnS.OrG
-    path: /fp=chrome
-  name: 🌐 17-anaer | 美国 962 · 0c024b
   cipher: auto
 - alterId: '0'
   cipher: auto
@@ -6020,21 +5914,6 @@ proxies:
   server: 156.67.120.205
   type: ss
   name: 🌐 17-anaer | ss-NL-1618... · ada6bb
-- client-fingerprint: chrome
-  network: ws
-  port: 443
-  server: 162.159.152.4
-  servername: rAyAn-007.mAxImA.DpDnS.OrG
-  tls: true
-  type: vless
-  udp: true
-  uuid: f2a73750-3087-48ff-a763-1348c15dce68
-  ws-opts:
-    headers:
-      Host: rAyAn-007.mAxImA.DpDnS.OrG
-    path: /fp=chrome
-  name: '🌐 17-anaer | 美国 | USA #8 · 9a6192'
-  cipher: auto
 - cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
@@ -6121,14 +6000,6 @@ proxies:
     short-id: a3a578ab
   client-fingerprint: chrome
   cipher: auto
-- name: 🌐 19-hulibuld | ?? | hysteria2 · e704c7
-  server: 51.81.87.73
-  port: 2443
-  udp: true
-  type: hysteria2
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  skip-cert-verify: true
-  sni: rs6.freeguard.org
 - name: 🌐 19-hulibuld | US | vless · 437b50
   server: 100.62.176.71
   port: 443
@@ -6280,15 +6151,6 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: 85ec8yqtBiHTqcaf
-- name: '🌐 21-auuuu4 | CAP-01 static #3 · 483e9b'
-  type: hysteria2
-  server: 51.89.194.151
-  port: 8445
-  password: capadm402393c2:uk15uClm0Ae650GD90o5vUPU
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: z7p1VKRZWIVDbzXl
 - name: 🌐 21-auuuu4 | CAP-01 static · 56a139
   type: hysteria2
   server: 95.216.27.15
@@ -6321,15 +6183,6 @@ proxies:
     short-id: 1ae3e2a180b2e0f8
   skip-cert-verify: false
   cipher: auto
-- name: '🌐 21-auuuu4 | CAP-01 static #2 · 4ca013'
-  type: hysteria2
-  server: 51.77.217.70
-  port: 8444
-  password: capadma26f24cf:3ZtQ1zDfeljXsFWQUWI0y5Bi
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: f60kKHxrdcf8Ic4W
 - name: '🌐 21-auuuu4 | CAP-01 static #2 · 107273'
   type: hysteria2
   server: 95.216.27.15
@@ -6375,15 +6228,6 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: DWDmNNRqwYLowEfP
-- name: '🌐 21-auuuu4 | CAP-01 static #2 · 6a5bb2'
-  type: hysteria2
-  server: 57.131.38.163
-  port: 8444
-  password: capadm7792ee98:F0N5vY8ihGmvjBd8hEKJcuEt
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: XeOkp8byYwmJn2rw
 - name: '🌐 21-auuuu4 | CAP-01 static #11 · afd6d1'
   type: hysteria2
   server: 46.250.240.80
@@ -6393,6 +6237,15 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: 85ec8yqtBiHTqcaf
+- name: '🌐 21-auuuu4 | CAP-01 static #4 · c6b1e9'
+  type: hysteria2
+  server: 194.61.31.126
+  port: 8446
+  password: capadmf1d2526a:kLv257VD0xaNnv8Zni55g7dC
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: 4Aq0dfygV4UbmCmN
 - name: '🌐 21-auuuu4 | CAP-01 static #2 · c88804'
   type: vless
   server: 54.37.136.194
@@ -6582,6 +6435,13 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
+- name: 🌐 24-share-daily | GB-HTTP-10 · 6bf971
+  type: http
+  server: 77.221.136.60
+  port: 8443
+  udp: true
+  tls: true
+  skip-cert-verify: true
 - name: 🌐 24-share-daily | DE-SS-01 · 2c5ae3
   type: ss
   server: a-3f5364904830.cuivert.ir
@@ -6589,13 +6449,12 @@ proxies:
   udp: true
   cipher: chacha20-ietf-poly1305
   password: gAw6IR1oWX52SIqv3kQJPl3pOWcBI-Z20F3YpXYsADo
-- name: 🌐 26-awesome-vpn | United States [美国:ermaozi/get_subscribe] · 4305fd
-  type: hysteria2
-  server: 51.81.87.73
-  port: 2443
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  udp: true
-  sni: rs6.freeguard.org
+- server: 77.221.136.60
+  port: 8443
+  type: http
+  tls: true
+  skip-cert-verify: true
+  name: 🌐 02-lemonnova | 英国 1- eea57d · 6bf971
 - server: 85.190.233.247
   port: 443
   type: vless
@@ -6622,21 +6481,6 @@ proxies:
   type: ss
   udp: true
   name: 🌐 02-lemonnova | ZZ 1- bccdd2 · 2c5ae3
-- server: pnldir.connectads.ir
-  port: 2054
-  type: vless
-  uuid: 37d5517c-c793-4d5b-a0d4-52b7f0fc3d56
-  udp: true
-  tls: true
-  servername: www.microsoft.com
-  reality-opts:
-    public-key: urYWV1N_c9XDL_B6Ji2sGJcDsOtBlTR_gsIlL5DYYVE
-    short-id: c3d4e5f6
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  name: 🌐 02-lemonnova | 意大利 1- 5ec9c4 · 7ff89b
-  cipher: auto
 - port: 443
   server: 3.224.225.34
   skip-cert-verify: true
@@ -6775,13 +6619,6 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-  skip-cert-verify: true
-- name: '🌐 29-hdyou | #6 · e704c7'
-  type: hysteria2
-  server: 51.81.87.73
-  port: 2443
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  sni: rs6.freeguard.org
   skip-cert-verify: true
 - name: 🌐 29-hdyou | ss-EE-1626... · a3d216
   type: ss
@@ -6937,6 +6774,19 @@ proxies:
   server: 06h5j1dp1r0fut5csato7vtsfa1i21qvepb58bbuomp1pb8thdkdpmkjuo.by-us-fmt-5-edge-4.bringyour.com
   tls: true
   type: http
+- name: 🌐 30-yy1588133 | U ukn[ ] · 6bf971
+  port: 8443
+  server: 77.221.136.60
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: 🌐 30-yy1588133 | D hos · 30594b
+  password: zdnivBaI
+  port: 62000
+  server: 109.66.136.194
+  type: socks5
+  username: r3ZzP8WW
 - name: 🌐 30-yy1588133 | U ukn[ ] · 6b4fb6
   obfs: salamander
   obfs-password: sk5qeik477no18ep
@@ -7036,13 +6886,6 @@ proxies:
   tls: false
   type: vmess
   uuid: 88888888-8888-8888-8888-888888888888
-- name: '🌐 30-yy1588133 | #6 · 0e4fc4'
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  port: 2443
-  server: 51.81.87.73
-  sni: rs6.freeguard.org
-  tls: false
-  type: hysteria2
 - cipher: chacha20-ietf-poly1305
   name: 🌐 30-yy1588133 | ss-AL-1490... · 36e91a
   password: LNc9h/4NA9Q6ZHNeYHoT5X/fR9aoE9KQR1SWhVDHBog=
@@ -7104,6 +6947,23 @@ proxies:
   server: a-3f5364904830.cuivert.ir
   type: ss
   udp: true
+- client-fingerprint: chrome
+  name: 🌐 30-yy1588133 | DE_6 · e4d701
+  network: ws
+  port: 443
+  server: 104.24.242.168
+  servername: cf.volvo.de5.net
+  tls: true
+  type: vless
+  udp: true
+  uuid: 7cfed3f6-64a9-4047-b361-e8f46a3e0480
+  ws-opts:
+    headers:
+      Host: cf.volvo.de5.net
+      User-Agent: Mozilla/5.0 (Linux; Android 7.0; BLL-L22 Build/HUAWEIBLL-L22) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/55.0.2883.91 Mobile Safari/537.36
+    path: /?ed=2048
+  xudp: true
+  cipher: auto
 - client-fingerprint: chrome
   name: '🌐 30-yy1588133 | 德国 | DEU #5 · 3b1bdc'
   network: xhttp
@@ -7182,21 +7042,6 @@ proxies:
   type: vmess
   udp: true
   uuid: 38c5f7a1-c8bf-423f-b817-efb9b4f65180
-- client-fingerprint: chrome
-  name: '🌐 30-yy1588133 | 美国 | USA #8 · 9a6192'
-  network: ws
-  port: 443
-  server: 162.159.152.4
-  servername: rAyAn-007.mAxImA.DpDnS.OrG
-  tls: true
-  type: vless
-  udp: true
-  uuid: f2a73750-3087-48ff-a763-1348c15dce68
-  ws-opts:
-    headers:
-      Host: rAyAn-007.mAxImA.DpDnS.OrG
-    path: /fp=chrome
-  cipher: auto
 - name: 🌐 30-yy1588133 | 意大利 | ITA · de28fb
   server: bl2-mwscloud.msemse.ru
   port: 443
@@ -7268,20 +7113,6 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🌐 31-ghafas | ZZ · 14f4f3
-  type: vless
-  server: saas.sin.fan
-  port: 2083
-  uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
-  network: ws
-  tls: true
-  ws-opts:
-    path: /comics/ads/thread
-    headers:
-      Host: vp25.1145678.xyz
-  servername: vp25.1145678.xyz
-  client-fingerprint: chrome
-  cipher: auto
 - name: 🌐 31-ghafas | ZZ · 540e41
   type: vless
   server: 57.128.159.177
@@ -7295,22 +7126,6 @@ proxies:
     public-key: ZxEUAHeyhwAY6Pd_mYrDmXvLLpIWYrDreKMRoEa6A3k
     short-id: 91caff7495c0
   flow: xtls-rprx-vision
-  cipher: auto
-- name: 🌐 31-ghafas | 10 · f4f7e1
-  type: vless
-  server: 188.114.99.0
-  port: 443
-  uuid: bfbcca95-0a46-458b-8544-278c14f28cfc
-  network: ws
-  tls: true
-  ws-opts:
-    path: /
-    headers:
-      Host: CdErmP372e9sb.KqBI5003cA.WorKers.DEv
-  servername: CdErmP372e9sb.KqBI5003cA.WorKers.DEv
-  alpn:
-  - http/1.1
-  client-fingerprint: unsafe
   cipher: auto
 - name: 🌐 31-ghafas | 27 · afcbd2
   type: vless
@@ -7382,6 +7197,20 @@ proxies:
     headers:
       Host: wet.edgesim.site
   servername: wet.edgesim.site
+  client-fingerprint: chrome
+  cipher: auto
+- name: 🌐 31-ghafas | 68 · 777bbb
+  type: vless
+  server: 63.180.94.47
+  port: 443
+  uuid: 7105fc6b-928b-4526-936b-1ee8eb154796
+  network: ws
+  tls: true
+  ws-opts:
+    path: /Cpanel/Api/Logs/key=m2tf7i63ju60i14jva3f8c2eofa3481j2ai7gpwxx3dihnqrvli1xyrqx181g4u8
+  servername: aws28-0cb6.ir-learn.com
+  alpn:
+  - http/1.1
   client-fingerprint: chrome
   cipher: auto
 - name: 🌐 31-ghafas | 71 · e6488b
@@ -7585,19 +7414,6 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   flow: xtls-rprx-vision
   cipher: auto
-- name: 🌐 31-ghafas | 175 · 7ff89b
-  type: vless
-  server: pnldir.connectads.ir
-  port: 2054
-  uuid: 37d5517c-c793-4d5b-a0d4-52b7f0fc3d56
-  network: tcp
-  tls: true
-  servername: www.microsoft.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: urYWV1N_c9XDL_B6Ji2sGJcDsOtBlTR_gsIlL5DYYVE
-    short-id: c3d4e5f6
-  cipher: auto
 - name: 🌐 31-ghafas | 179 · aae106
   type: vless
   server: 13.33.53.47
@@ -7783,20 +7599,6 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   flow: xtls-rprx-vision
-  cipher: auto
-- name: 🌐 31-ghafas | 242 · 6d2209
-  type: vless
-  server: 162.159.130.234
-  port: 443
-  uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
-  network: ws
-  tls: true
-  ws-opts:
-    path: /playlist
-    headers:
-      Host: vp22.1145678.xyz
-  servername: vp22.1145678.xyz
-  client-fingerprint: chrome
   cipher: auto
 - name: 🌐 31-ghafas | 248 · 7f3c39
   type: vless
@@ -8043,30 +7845,6 @@ proxies:
   password: 63db084a-e2ce-46db-9dd6-d4ed2c3d2663
   sni: sg01.freeflyingcloud.xyz
   udp: true
-- name: 🌐 31-ghafas | 555 · 205c41
-  type: trojan
-  server: 171.22.114.64
-  port: 8443
-  password: 0c075281-23c1-4e73-b52f-86e6991a537c
-  sni: k5acb.jtpy.bwj.8g.edush.ccwu.cc
-  udp: true
-  network: ws
-  ws-opts:
-    path: /pg/li8571-f86256e9bb5299f2
-    headers:
-      Host: k5acb.jtpy.bwj.8g.edush.ccwu.cc
-- name: 🌐 31-ghafas | 561 · a1f07c
-  type: trojan
-  server: 178.105.105.182
-  port: 8443
-  password: 0c075281-23c1-4e73-b52f-86e6991a537c
-  sni: k5acb.jtpy.bwj.8g.edush.ccwu.cc
-  udp: true
-  network: ws
-  ws-opts:
-    path: /pg/li8571-f86256e9bb5299f2
-    headers:
-      Host: k5acb.jtpy.bwj.8g.edush.ccwu.cc
 - name: 🌐 31-ghafas | 576 · 87ceb1
   type: trojan
   server: vless.herogoing.top
@@ -8083,19 +7861,6 @@ proxies:
   sni: dl.google.com
   udp: true
   client-fingerprint: chrome
-- name: 🌐 31-ghafas | 607 · 6c8a76
-  type: trojan
-  server: begof-qua3.shsshbssvsb.workers.dev
-  port: 443
-  password: 22705007-a023-4356-a056-19b2817e44f8
-  sni: begof-qua3.shsshbssvsb.workers.dev
-  udp: true
-  network: ws
-  ws-opts:
-    path: /stream/DEVCOP/19b2817e44f8/loc-0?ed=2048
-    headers:
-      Host: begof-qua3.shsshbssvsb.workers.dev
-  client-fingerprint: safari
 - name: 🌐 31-ghafas | 631 · 5efe42
   type: trojan
   server: shazira.app
@@ -8398,12 +8163,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🌐 31-ghafas | 1096 · 4305fd
-  type: hysteria2
-  server: 51.81.87.73
-  port: 2443
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  sni: rs6.freeguard.org
 - name: 🌐 31-ghafas | 1105 · 8d830e
   type: hysteria2
   server: 50.7.38.243
@@ -8416,6 +8175,12 @@ proxies:
   port: 443
   password: d4ca9415f0eac7897472e1e5b86d2e96
   sni: promo.betust.net
+- name: 🌐 31-ghafas | 1165 · 43f79a
+  type: hysteria2
+  server: 15.204.243.106
+  port: 2443
+  password: b652305a-0c63-4527-8cb3-0ea582076124
+  sni: rs5.freeguard.org
 - name: 🌐 31-ghafas | 1203 · 846033
   type: hysteria2
   server: nas.aizhzo.com
@@ -8510,21 +8275,6 @@ proxies:
     headers:
       Host: aws22-55f9.ir-learn.com
   cipher: auto
-- name: 🌐 32-0xradikal | US | 584FFA · 7ff89b
-  server: pnldir.connectads.ir
-  port: 2054
-  type: vless
-  uuid: 37d5517c-c793-4d5b-a0d4-52b7f0fc3d56
-  udp: true
-  tls: true
-  servername: www.microsoft.com
-  reality-opts:
-    public-key: urYWV1N_c9XDL_B6Ji2sGJcDsOtBlTR_gsIlL5DYYVE
-    short-id: c3d4e5f6
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
 - name: 🌐 32-0xradikal | GB | 1AFE27 · e00e4e
   server: 57.128.184.79
   port: 19999
@@ -8580,33 +8330,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: 🌐 32-0xradikal | DE | 879B20 · d9aa5a
-  server: 23.227.38.74
-  port: 2083
-  type: vless
-  uuid: f06b7460-1371-4dfa-a37d-be983ae74827
-  udp: true
-  tls: true
-  servername: q27h5LVb4y.E6hg6rfynS.WoRkERS.dEv
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: q27h5LVb4y.E6hg6rfynS.WoRkERS.dEv
-  cipher: auto
-- name: 🌐 32-0xradikal | US | 761F82 · a1f07c
-  server: 178.105.105.182
-  port: 8443
-  type: trojan
-  password: 0c075281-23c1-4e73-b52f-86e6991a537c
-  udp: true
-  sni: k5acb.jtpy.bwj.8g.edush.ccwu.cc
-  network: ws
-  ws-opts:
-    path: /pg/li8571-f86256e9bb5299f2
-    headers:
-      Host: k5acb.jtpy.bwj.8g.edush.ccwu.cc
 - name: 🌐 32-0xradikal | NG | C286E0 · 654c99
   server: 82.41.188.107
   port: 443
@@ -8690,35 +8413,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: 🌐 32-0xradikal | US | 32CFBB · f6e38a
-  server: 185.250.180.103
-  port: 443
-  type: vless
-  uuid: f3dbaf82-6151-ea0c-5fca-9baaff1ffbcb
-  udp: true
-  tls: true
-  servername: k0bqq.vgqb.an1.a6.edui.bbroot.com
-  network: ws
-  ws-opts:
-    path: /pg/li8571-f86256e9bb5299f2
-    headers:
-      Host: k0bqq.vgqb.an1.a6.edui.bbroot.com
-  cipher: auto
-- name: 🌐 32-0xradikal | JP | 27B3BC · d2f2c9
-  server: saas.sin.fan
-  port: 443
-  type: vless
-  uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
-  udp: true
-  tls: true
-  servername: vp22.1145678.xyz
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /playlist
-    headers:
-      Host: vp22.1145678.xyz
-  cipher: auto
 - name: 🌐 32-0xradikal | DE | 1ACB1A · 11b9df
   server: 13.33.53.41
   port: 443
@@ -8798,6 +8492,49 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: 🌐 32-0xradikal | US | 41C144 · ce73ae
+  server: www.wto.org
+  port: 8443
+  type: trojan
+  password: ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f
+  udp: true
+  sni: jiangjc.pages.dev
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: jiangjc.pages.dev
+- name: 🌐 32-0xradikal | US | 553E63 · e0c5c1
+  server: usir.vgs.net.tr
+  port: 443
+  type: vless
+  uuid: b9e92e24-c983-4e6d-9b9f-f36fc8d29ee7
+  udp: true
+  tls: true
+  encryption: mlkem768x25519plus.native.0rtt.LwKhz4TCnv9sz8Rwkf8MP7dn9SQVb7MYNIWF9QcCsAc
+  servername: digikala.vgs.net.tr
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /requestdatasources
+    host: usir.vgs.net.tr
+    mode: auto
+    x-padding-bytes: 100-1000
+  cipher: auto
+- name: 🌐 32-0xradikal | US | A408C8 · 5180a9
+  server: 188.114.99.0
+  port: 443
+  type: vless
+  uuid: f65b5a08-089d-4b82-b8c1-bb7e613d13ee
+  udp: true
+  tls: true
+  servername: us.koude.win
+  network: ws
+  ws-opts:
+    path: /warp
+    headers:
+      Host: us.koude.win
+  cipher: auto
 - name: 🌐 32-0xradikal | NL | 荷兰1F07 · 7ae248
   server: xinnusvpn.duckdns.org
   port: 8443
@@ -8820,20 +8557,6 @@ proxies:
   password: d4ca9415f0eac7897472e1e5b86d2e96
   sni: promo.betust.net
   skip-cert-verify: true
-- name: 🌐 32-0xradikal | US | 1C6878 · 266e35
-  server: 2.28.55.241
-  port: 443
-  type: vless
-  uuid: f3dbaf82-6151-ea0c-5fca-9baaff1ffbcb
-  udp: true
-  tls: true
-  servername: bvymczyhm7.ts.edui.bbroot.com
-  network: ws
-  ws-opts:
-    path: /pg/li8571-f86256e9bb5299f2
-    headers:
-      Host: bvymczyhm7.ts.edui.bbroot.com
-  cipher: auto
 - name: 🌐 32-0xradikal | US | 6006DB · 70309c
   server: 100.62.176.71
   port: 443
@@ -11196,6 +10919,23 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
+- name: 🌐 32-0xradikal | DE | 00302A · 10a49c
+  server: 91.107.169.224
+  port: 80
+  type: vmess
+  uuid: 014f8bf6-9221-4f99-838f-4c16ca90334f
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: false
+  servername: google.whatsapp.snapp.torob.basalam.dns-look.space
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: google.whatsapp.snapp.torob.basalam.dns-look.space.
+    v2ray-http-upgrade: true
+    v2ray-http-upgrade-fast-open: true
 - name: 🌐 32-0xradikal | DE | 47F7E2 · fe6f47
   server: 103.27.157.226
   port: 8443
@@ -12764,6 +12504,23 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: 🌐 32-0xradikal | RU | 90FF99 · cf3790
+  server: 92.243.66.100
+  port: 443
+  type: vless
+  uuid: 45e66283-51ea-4184-8104-bef27b73b989
+  udp: true
+  tls: true
+  servername: 3ac64dg.msk5.hopnode.icu
+  reality-opts:
+    public-key: 4nhF89BIEKCqs1qhHMVjYYh-cxtyd1_OlSQ43szlLn0
+    short-id: 36042356472229fd
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: df15f9ab7ee1
+  cipher: auto
 - name: 🌐 32-0xradikal | DE | 德国 DE 5620C4 · f1d1bb
   server: 31.58.191.140
   port: 8443
@@ -12788,6 +12545,21 @@ proxies:
   udp: true
 - name: 🌐 32-0xradikal | DE | 189391 · e46608
   server: 155.212.240.131
+  port: 2083
+  type: vless
+  uuid: telegram-chaNNEL-probabblynot
+  udp: true
+  tls: true
+  servername: Ovhgermany.faZeleXtremEisreaL.coM
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /@probabblynot
+    headers:
+      Host: ovhgermany.fazelextremeisreal.com
+  cipher: auto
+- name: 🌐 32-0xradikal | DE | 9366FB · b3721c
+  server: 192.144.19.236
   port: 2083
   type: vless
   uuid: telegram-chaNNEL-probabblynot
@@ -12910,36 +12682,6 @@ proxies:
   servername: de.autoparts244.net
   client-fingerprint: firefox
   cipher: auto
-- name: '🌐 35-hamzawih0 | Poland #02 VLESS · 4fd3eb'
-  type: vless
-  server: 199.19.77.70
-  port: 443
-  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
-  udp: true
-  network: tcp
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ
-    short-id: 495b02e4ce9bacd3
-  servername: da1c91t.es2.hopnode.icu
-  client-fingerprint: chrome
-  cipher: auto
-- name: '🌐 35-hamzawih0 | South Korea #02 VLESS · a1a6c2'
-  type: vless
-  server: 11a3aet.al1.safetunn.shop
-  port: 443
-  uuid: 3bdb9b1b-7d0f-4ec0-a9b5-e141ea66ce2d
-  udp: true
-  network: tcp
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: 7hfcirs6-nnlG8lUlMjxMjAkDYYqcTQ68QtZXFy6SWI
-    short-id: 8a554f2a5bffb13f
-  servername: 11a3aet.al1.safetunn.shop
-  client-fingerprint: firefox
-  cipher: auto
 - type: ss
   name: 🌐 36-yugezhang27 | 德国_youtube@资源分享师_01 · d69a72
   server: a-3f5364904830.cuivert.ir
@@ -12958,6 +12700,22 @@ proxies:
   udp: true
   tls: false
   skip-cert-verify: false
+- type: vless
+  name: 🌐 36-yugezhang27 | 俄罗斯_youtube@资源分享师_36 · f77377
+  server: 178.20.46.61
+  port: 2053
+  uuid: ec25f1e3-9a28-4222-ab0e-1f2d8ac8d426
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: spbu.ru
+  sni: spbu.ru
+  skip-cert-verify: false
+  client-fingerprint: qq
+  reality-opts:
+    public-key: e-PWE_TTSNjorZpA48yifjGLdzNnlo04IVDOzVHKNnQ
+    short-id: be6f7f3b9e3a816c
+  cipher: auto
 - cipher: aes-256-gcm
   name: '🌐 37-xifan001 | 个人 P8 | 英国 / GBR #5 · 1f4f9c'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
