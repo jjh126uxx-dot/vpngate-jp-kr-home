@@ -1,40 +1,66 @@
 proxies:
-- name: '[FR] 30-yy1588133 | 35 · 1709f2'
-  password: dongtaiwang.com
-  port: 22000
-  server: 62.210.124.146
-  skip-cert-verify: true
-  sni: www.microsoft.com
-  tls: false
-  type: hysteria2
-- name: '[FR] 21-auuuu4 | CAP-01 static #2 · 4ca013'
-  type: hysteria2
-  server: 51.77.217.70
-  port: 8444
-  password: capadma26f24cf:3ZtQ1zDfeljXsFWQUWI0y5Bi
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: f60kKHxrdcf8Ic4W
-- name: '[FR] 21-auuuu4 | CAP-01 static #5 · a03179'
-  type: hysteria2
-  server: 51.77.217.70
-  port: 8445
-  password: capadma26f24cf:3ZtQ1zDfeljXsFWQUWI0y5Bi
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: f60kKHxrdcf8Ic4W
-- name: '[FR] 38-billow001 | 法国 020 · 2a9bfc'
+- name: '[FR] 32-0xradikal | FR | B0B0F6 · 1876b0'
+  server: 178.92.58.33
+  port: 11371
   type: vmess
-  network: tcp
-  server: 178.92.58.26
-  port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
   alterId: '0'
   cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[FR] 38-billow001 | FR | CCA9A2 · 37ff52'
+  type: vmess
+  server: 46.105.222.153
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+- name: '[FR] 03-nodesradar | France 47 · 94a4da'
+  type: vmess
+  server: 178.92.58.24
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: '[FR] 38-billow001 | FR | 408856 · 39292b'
+  type: vmess
+  server: 178.93.91.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+- name: '[FR] 38-billow001 | FR | A6ECC7 · de56c0'
+  type: vmess
+  server: 178.93.91.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- alterId: '0'
+  cipher: auto
+  network: tcp
+  port: 1270
+  server: 178.92.58.8
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  name: '[FR] 17-anaer | 法国 008 · d88018'
 - name: '[FR] 32-0xradikal | FR | 5EEA17 · 24b3dc'
   server: 178.93.91.17
   port: 1270
@@ -46,26 +72,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- alterId: '0'
-  cipher: auto
-  network: tcp
-  port: 1270
-  server: 178.92.58.8
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  name: '[FR] 17-anaer | 法国 008 · d88018'
-- name: '[FR] 38-billow001 | 法国 007 · d3098e'
-  type: vmess
-  network: tcp
-  server: 178.92.58.33
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: '0'
-  cipher: auto
 - name: '[FR] 38-billow001 | 法国 009 · d88018'
   type: vmess
   network: tcp
@@ -76,62 +82,50 @@ proxies:
   tls: true
   alterId: '0'
   cipher: auto
-- name: '[FR] 03-nodesradar | France 49 · e2e46e'
+- name: '[FR] 38-billow001 | 法国 007 · d3098e'
   type: vmess
-  server: 178.92.58.8
-  port: 1270
+  network: tcp
+  server: 178.92.58.33
+  port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
   alterId: '0'
   cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: '[FR] 03-nodesradar | France 33 · dd48e4'
-  type: ss
-  server: 178.92.58.54
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[FR] 11-f0rc3run | FR · Paris · Shadowsocks · | 360 · dd48e4'
-  type: ss
-  server: 178.92.58.54
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[FR] 32-0xradikal | FR | 99FE95 · dd48e4'
-  server: 178.92.58.54
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[FR] 21-auuuu4 | FV-01 static · d428d0'
-  type: ss
-  server: 23.162.152.245
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: ySGkGhr2sKHV
-  udp: true
-- name: '[FR] 32-0xradikal | FR | 5FA16F · d428d0'
-  server: 23.162.152.245
-  port: 443
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: ySGkGhr2sKHV
-  udp: true
-- name: '[FR] 32-0xradikal | FR | 9B23法国 · b91c56'
+- name: '[FR] 38-billow001 | 法国 020 · 2a9bfc'
+  type: vmess
+  network: tcp
   server: 178.92.58.26
   port: 1270
-  type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
   alterId: '0'
   cipher: auto
+- name: '[FR] 11-f0rc3run | FR · Paris · Shadowsocks · | 393 · f39319'
+  type: ss
+  server: leviko-fr9789.shopingggg.ir
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-  tls: true
-  servername: xmfhlpy.com
+- name: '[FR] 31-ghafas | 892 · f39319'
+  type: ss
+  server: leviko-fr9789.shopingggg.ir
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[FR] 38-billow001 | 法国 008 · ec2409'
+  type: vmess
   network: tcp
+  server: 178.92.58.44
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: '0'
+  cipher: auto
 - name: '[FR] 03-nodesradar | France 36 · 7e01d7'
   type: ss
   server: 79.127.169.139
@@ -146,15 +140,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[FR] 31-ghafas | 475 · 936849'
-  type: vmess
-  server: 178.93.91.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
 - name: '[FR] 32-0xradikal | FR | 812289 · 7e01d7'
   server: 79.127.169.139
   port: 19999
@@ -162,38 +147,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[FR] 32-0xradikal | FR | 8D972B · 4c606e'
-  server: 178.92.58.8
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[FR] 38-billow001 | FR | A6ECC7 · de56c0'
-  type: vmess
-  server: 178.93.91.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[FR] 32-0xradikal | FR | 6C9042 · ae396b'
-  server: 178.92.58.44
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
 - name: '[FR] 03-nodesradar | France 23 · 95c3ab'
   type: vmess
   server: 178.92.58.24
@@ -213,6 +166,27 @@ proxies:
   cipher: auto
   tls: true
   servername: xmfhlpy.com
+- name: '[FR] 03-nodesradar | France 29 · 2b16b8'
+  type: ss
+  server: 178.92.58.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[FR] 11-f0rc3run | FR · Paris · Shadowsocks · | 385 · 2b16b8'
+  type: ss
+  server: 178.92.58.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[FR] 32-0xradikal | FR | E55047 · 2b16b8'
+  server: 178.92.58.18
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 - name: '[FR] 03-nodesradar | France 15 · ba405c'
   type: ss
   server: 178.92.58.27
@@ -227,13 +201,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[FR] 11-f0rc3run | FR · Paris · Shadowsocks · | 341 · 3692a6'
-  type: ss
-  server: 178.93.91.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - name: '[FR] 32-0xradikal | FR | 7A5C4A · ba405c'
   server: 178.92.58.27
   port: 19999
@@ -241,143 +208,16 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[FR] 03-nodesradar | France 05 · 7afd29'
-  type: ss
-  server: 79.127.134.247
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[FR] 11-f0rc3run | FR · Paris · Shadowsocks · | 366 · 7afd29'
-  type: ss
-  server: 79.127.134.247
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[FR] 32-0xradikal | FR | 297499 · 7afd29'
-  server: 79.127.134.247
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[FR] 03-nodesradar | France 17 · ab9bbd'
-  type: ss
-  server: 178.92.58.36
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[FR] 03-nodesradar | France 27 · 8f930d'
-  type: ss
-  server: 178.92.58.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[FR] 04-haiwanai | 法国 07 · ab9bbd'
-  type: ss
-  server: 178.92.58.36
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- cipher: aes-256-gcm
-  name: '[FR] 07-passionsu-su | [ermaozi] ss-FR-1626... #1 · ab9bbd'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 178.92.58.36
-  type: ss
-- name: '[FR] 11-f0rc3run | FR · Paris · Shadowsocks · | 351 · 8f930d'
-  type: ss
-  server: 178.92.58.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[FR] 11-f0rc3run | FR · Paris · Shadowsocks · | 395 · ab9bbd'
-  type: ss
-  server: 178.92.58.36
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- cipher: aes-256-gcm
-  name: '[FR] 14-peasoft | ss-FR-1626... #1 · ab9bbd'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 178.92.58.36
-  type: ss
-- cipher: aes-256-gcm
-  name: '[FR] 16-ermaozi | ss-FR-1626... #1 · ab9bbd'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 178.92.58.36
-  type: ss
-- cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 178.92.58.36
-  type: ss
-  name: '[FR] 17-anaer | ss-FR-1626... #1 · ab9bbd'
-- alterId: '0'
-  cipher: auto
+- name: '[FR] 38-billow001 | 法国 006 · f10f1d'
+  type: vmess
   network: tcp
+  server: 91.134.35.106
   port: 1270
-  server: 178.93.91.8
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   skip-cert-verify: true
   tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  name: '[FR] 17-anaer | 法国 011 · 0c5907'
-- name: '[FR] 29-hdyou | ss-FR-1626... #1 · ab9bbd'
-  type: ss
-  server: 178.92.58.36
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  udp: true
-- cipher: aes-256-gcm
-  name: '[FR] 30-yy1588133 | ss-FR-1626... #1 · ab9bbd'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 178.92.58.36
-  type: ss
-- name: '[FR] 32-0xradikal | FR | 6F48D4 · 8f930d'
-  server: 178.92.58.9
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[FR] 32-0xradikal | FR | C91304 · ab9bbd'
-  server: 178.92.58.36
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- cipher: aes-256-gcm
-  name: '[FR] 38-billow001 | ss-FR-1626... #1 · ab9bbd'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 178.92.58.36
-  type: ss
-- name: '[FR] 11-f0rc3run | FR · Paris · Shadowsocks · | 393 · f39319'
-  type: ss
-  server: leviko-fr9789.shopingggg.ir
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[FR] 31-ghafas | 892 · f39319'
-  type: ss
-  server: leviko-fr9789.shopingggg.ir
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
+  alterId: '0'
+  cipher: auto
 - name: '[FR] 03-nodesradar | France 39 · 3c6a10'
   type: ss
   server: 178.92.58.45
@@ -399,6 +239,133 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- name: '[FR] 03-nodesradar | France 22 · 1df7fd'
+  type: ss
+  server: 38.109.228.250
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[FR] 04-haiwanai | 法国 01 · dd99e4'
+  type: ss
+  server: 54.36.209.221
+  port: 22
+  cipher: chacha20-ietf-poly1305
+  password: rvwD6ST56X0IqCVxinkkz7
+  udp: true
+- cipher: chacha20-ietf-poly1305
+  name: '[FR] 07-passionsu-su | [ermaozi] ss-FR-1627... #1 · dd99e4'
+  password: rvwD6ST56X0IqCVxinkkz7
+  port: 22
+  server: 54.36.209.221
+  type: ss
+- name: '[FR] 11-f0rc3run | FR · Roubaix · Shadowsocks · | 414 · dd99e4'
+  type: ss
+  server: 54.36.209.221
+  port: 22
+  cipher: chacha20-ietf-poly1305
+  password: rvwD6ST56X0IqCVxinkkz7
+  udp: true
+- cipher: chacha20-ietf-poly1305
+  name: '[FR] 14-peasoft | ss-FR-1627... #1 · dd99e4'
+  password: rvwD6ST56X0IqCVxinkkz7
+  port: 22
+  server: 54.36.209.221
+  type: ss
+- cipher: chacha20-ietf-poly1305
+  name: '[FR] 16-ermaozi | ss-FR-1627... #1 · dd99e4'
+  password: rvwD6ST56X0IqCVxinkkz7
+  port: 22
+  server: 54.36.209.221
+  type: ss
+- cipher: chacha20-ietf-poly1305
+  password: rvwD6ST56X0IqCVxinkkz7
+  port: 22
+  server: 54.36.209.221
+  type: ss
+  name: '[FR] 17-anaer | ss-FR-1627... #1 · dd99e4'
+- cipher: chacha20-ietf-poly1305
+  name: '[FR] 30-yy1588133 | ss- #2 · dd99e4'
+  password: rvwD6ST56X0IqCVxinkkz7
+  port: 22
+  server: 54.36.209.221
+  type: ss
+- name: '[FR] 31-ghafas | 803 · dd99e4'
+  type: ss
+  server: 54.36.209.221
+  port: 22
+  cipher: chacha20-ietf-poly1305
+  password: rvwD6ST56X0IqCVxinkkz7
+  udp: true
+- name: '[FR] 32-0xradikal | FR | C429法国 · dd99e4'
+  server: 54.36.209.221
+  port: 22
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: rvwD6ST56X0IqCVxinkkz7
+  udp: true
+- alterId: '0'
+  cipher: auto
+  network: tcp
+  port: 11371
+  server: 178.92.58.24
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  name: '[FR] 17-anaer | 法国 014 · d8f6af'
+- name: '[FR] 38-billow001 | 法国 019 · d8f6af'
+  type: vmess
+  network: tcp
+  server: 178.92.58.24
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  skip-cert-verify: true
+  tls: true
+  alterId: '0'
+  cipher: auto
+- name: '[FR] 03-nodesradar | France 28 · 06b705'
+  type: ss
+  server: 172.99.189.248
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[FR] 03-nodesradar | France 13 · 146f9a'
+  type: ss
+  server: 38.109.228.21
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[FR] 11-f0rc3run | FR · Gravelines · Shadowsocks · | 409 · 491bbe'
+  type: ss
+  server: 162.19.28.118
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[FR] 11-f0rc3run | FR · Paris · Shadowsocks · | 428 · 146f9a'
+  type: ss
+  server: 38.109.228.21
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[FR] 11-f0rc3run | FR · Wattrelos · Shadowsocks · | 424 · 759435'
+  type: ss
+  server: 141.94.154.95
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[FR] 32-0xradikal | FR | 7991F3 · 491bbe'
+  server: 162.19.28.118
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 - name: '[FR] 32-0xradikal | FR | 7AB58D · 66124d'
   server: 178.92.58.24
   port: 11371
@@ -410,16 +377,58 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[FR] 03-nodesradar | France 29 · 2b16b8'
+- name: '[FR] 32-0xradikal | FR | 法国1400 · 759435'
+  server: 141.94.154.95
+  port: 19999
   type: ss
-  server: 178.92.58.18
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[FR] 03-nodesradar | France 45 · e0c9d2'
+  type: ss
+  server: 38.109.228.74
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[FR] 11-f0rc3run | FR · Paris · Shadowsocks · | 385 · 2b16b8'
+- alterId: '0'
+  cipher: auto
+  network: tcp
+  port: 1270
+  server: 178.93.91.8
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  name: '[FR] 17-anaer | 法国 011 · 0c5907'
+- name: '[FR] 11-f0rc3run | FR · Paris · Shadowsocks · | 425 · 55a1eb'
   type: ss
-  server: 178.92.58.18
+  server: 167.17.64.122
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[FR] 32-0xradikal | FR | 7B3DD5 · 55a1eb'
+  server: 167.17.64.122
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[FR] 32-0xradikal | FR | 9B23法国 · b91c56'
+  server: 178.92.58.26
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[FR] 11-f0rc3run | FR · Paris · Shadowsocks · | 461 · 4a793c'
+  type: ss
+  server: 167.17.64.72
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=

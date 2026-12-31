@@ -1,4 +1,16 @@
 proxies:
+- name: '[ID] 07-passionsu-su | [zhuhaiuk] ID - zhuhai.uk · dac8c5'
+  type: http
+  server: 103.86.117.202
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: '[ID] 09-zhuhaiuk | ID - zhuhai.uk · dac8c5'
+  type: http
+  server: 103.86.117.202
+  port: 443
+  tls: true
+  skip-cert-verify: true
 - name: '[ID] 24-share-daily | ID-HTTP-01 · 0ce965'
   type: http
   server: 103.87.68.50
@@ -54,6 +66,22 @@ proxies:
   network: ws
   ws-opts:
     path: /dkfjh222
+- name: '[ID] 32-0xradikal | ID | 605A2B · 56a00f'
+  server: 103.77.106.197
+  port: 443
+  type: vless
+  uuid: ca89d559-5459-4bce-8ace-dd46bc72c7e7
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.ubuntu.com
+  reality-opts:
+    public-key: mm8q031wZVhxgpgIGS7L59xgaTo6iaqWvUv6MbAx3RE
+    short-id: d89f9c220834f97d
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - alpn:
   - http/1.1
   client-fingerprint: chrome
