@@ -13,21 +13,6 @@ proxies:
     headers:
       Host: tjc.ensf.top
   cipher: auto
-- name: '[CN] 31-ghafas | 210 · aa5b8a'
-  type: vless
-  server: 190.93.244.215
-  port: 8443
-  uuid: 9983627b-bb13-483d-b789-05024496a239
-  network: ws
-  tls: true
-  ws-opts:
-    path: /api/v1/tjc_payment_intent
-    headers:
-      Host: tjc.ensf.top
-  servername: tjc.ensf.top
-  alpn:
-  - h2
-  cipher: auto
 - name: '[CN] 32-0xradikal | CN | 0F3A84 · 6b837a'
   server: 104.17.233.186
   port: 8443
@@ -56,6 +41,32 @@ proxies:
     headers:
       Host: tjc.ensf.top
   cipher: auto
+- name: '[CN] 31-ghafas | 210 · aa5b8a'
+  type: vless
+  server: 190.93.244.215
+  port: 8443
+  uuid: 9983627b-bb13-483d-b789-05024496a239
+  network: ws
+  tls: true
+  ws-opts:
+    path: /api/v1/tjc_payment_intent
+    headers:
+      Host: tjc.ensf.top
+  servername: tjc.ensf.top
+  alpn:
+  - h2
+  cipher: auto
+- name: '[CN] 31-ghafas | 273 · 89cc0d'
+  type: vmess
+  server: 120.48.133.162
+  port: 10086
+  uuid: 44e4b174-fc3d-44da-94c5-4ef12ddedd33
+  alterId: '0'
+  cipher: auto
+  tls: false
+  network: ws
+  ws-opts:
+    path: /
 - alterId: '0'
   cipher: auto
   network: http
@@ -87,17 +98,6 @@ proxies:
   type: vmess
   uuid: 418048af-a293-4b99-9b0c-98ca3580dd24
   name: '[CN] 17-anaer | 中国 070 · effecb'
-- name: '[CN] 31-ghafas | 273 · 89cc0d'
-  type: vmess
-  server: 120.48.133.162
-  port: 10086
-  uuid: 44e4b174-fc3d-44da-94c5-4ef12ddedd33
-  alterId: '0'
-  cipher: auto
-  tls: false
-  network: ws
-  ws-opts:
-    path: /
 - name: '[CN] 31-ghafas | 583 · a4972a'
   type: trojan
   server: 171.15.37.203
