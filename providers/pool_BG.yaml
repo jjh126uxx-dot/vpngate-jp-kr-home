@@ -16,6 +16,20 @@ proxies:
     path: /api/v1/events
   name: '[BG] 17-anaer | 保加利亚 001 · 73f08c'
   cipher: auto
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: firefox
+  network: tcp
+  port: 443
+  server: 103.5.203.71
+  servername: bg.hardyheron.space
+  tls: true
+  type: vless
+  udp: true
+  uuid: 6a3137ad-8cae-4598-b2e0-4f14c868d5dd
+  name: '[BG] 17-anaer | 保加利亚 | BGR 2 · 4646a2'
+  cipher: auto
 - name: '[BG] 24-share-daily | BG-HTTP-01 · 690b97'
   type: http
   server: 185.94.192.210
@@ -37,7 +51,37 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[BG] 31-ghafas | 保加利亚 · c878ad'
+- client-fingerprint: firefox
+  name: '[BG] 30-yy1588133 | 保加利亚 | BGR #1 · d9ef78'
+  network: xhttp
+  port: 443
+  server: 185.72.146.239
+  servername: api-bl.data-media-social.org
+  tls: true
+  type: vless
+  udp: true
+  uuid: d50399b4-6a8b-4487-8fff-3fe4b95147fd
+  xhttp-opts:
+    mode: auto
+    path: /data/d1a6ca
+  cipher: auto
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: firefox
+  name: '[BG] 30-yy1588133 | 保加利亚 | BGR #2 · 9ad205'
+  network: tcp
+  port: 443
+  server: 103.5.203.71
+  servername: bg.hardyheron.space
+  tls: true
+  type: vless
+  udp: true
+  uuid: 6a3137ad-8cae-4598-b2e0-4f14c868d5dd
+  ws-opts:
+    path: /
+  cipher: auto
+- name: '[BG] 31-ghafas | 628 · c878ad'
   type: trojan
   server: 185.141.60.248
   port: 8443
@@ -45,33 +89,3 @@ proxies:
   sni: bg.cloudload.org
   udp: true
   client-fingerprint: safari
-- name: '[BG] 32-0xradikal | BG | 保加利亚 BG 96F2D8 · 6300ce'
-  server: 45.142.44.227
-  port: 443
-  type: vless
-  uuid: d50399b4-6a8b-4487-8fff-3fe4b95147fd
-  udp: true
-  tls: true
-  servername: api-bl.data-media-social.org
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /data/d1a6ca
-    host: api-bl.data-media-social.org
-    mode: auto
-  cipher: auto
-- name: '[BG] 32-0xradikal | BG | 保加利亚 BG 9C3140 · d9ef78'
-  server: 185.72.146.239
-  port: 443
-  type: vless
-  uuid: d50399b4-6a8b-4487-8fff-3fe4b95147fd
-  udp: true
-  tls: true
-  servername: api-bl.data-media-social.org
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /data/d1a6ca
-    host: api-bl.data-media-social.org
-    mode: auto
-  cipher: auto

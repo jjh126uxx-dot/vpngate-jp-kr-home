@@ -1,22 +1,34 @@
 proxies:
-- name: '[EE] 14-peasoft | Telegram = · 2bb241'
-  obfs: salamander
-  obfs-password: 8be36a5c88bb383fc519239c2bb92bba
-  password: ae35dcfe-cc95-4f17-bcf6-e402a36fc3af
-  port: 8443
-  server: 79.98.37.253
-  sni: vpn-rating.space
-  tls: false
-  type: hysteria2
-- name: '[EE] 16-ermaozi | Telegram = · 2bb241'
-  obfs: salamander
-  obfs-password: 8be36a5c88bb383fc519239c2bb92bba
-  password: ae35dcfe-cc95-4f17-bcf6-e402a36fc3af
-  port: 8443
-  server: 79.98.37.253
-  sni: vpn-rating.space
-  tls: false
-  type: hysteria2
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: firefox
+  encryption: none
+  network: xhttp
+  port: 443
+  server: brba.onlinevsegda.com
+  servername: brba.onlinevsegda.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 8ab0ed9d-dc6f-44ff-944b-8ae53bbbb8f7
+  xhttp-opts:
+    host: brba.onlinevsegda.com
+    mode: packet-up
+    path: /assets/transport/
+    sc-max-each-post-bytes: 8192
+    seq-key: seq
+    seq-placement: query
+    session-key: session_id
+    session-placement: cookie
+    uplink-chunk-size: 2048
+    uplink-data-key: X-Data
+    uplink-data-placement: header
+    uplink-http-method: GET
+    x-padding-bytes: 100-1000
+  xudp: true
+  name: '[EE] 17-anaer | EE_1 · d5ec86'
+  cipher: auto
 - network: grpc
   port: 8443
   server: 95.85.224.3
@@ -26,7 +38,7 @@ proxies:
   type: vless
   udp: true
   uuid: 7e8f7489-e65f-4be6-93ed-867a74ec6759
-  name: '[EE] 17-anaer | 爱沙尼亚 014 · 567a48'
+  name: '[EE] 17-anaer | 爱沙尼亚 017 · 567a48'
   cipher: auto
 - name: '[EE] 24-share-daily | EE-HTTP-01 · 9bfab8'
   type: http
@@ -35,21 +47,7 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- client-fingerprint: chrome
-  flow: xtls-rprx-vision
-  name: '[EE] 30-yy1588133 | C hos[ ] · 29d10a'
-  network: tcp
-  port: 443
-  reality-opts:
-    public-key: aOSsn0B4042rLVuAjStrz6tpQDVwqtQ619j9FO7t120
-    short-id: 8f014b41474a5b8f
-  server: 144.31.34.176
-  servername: e6.cookiesvpn.top
-  tls: true
-  type: vless
-  uuid: da2eb7cb-3d82-597a-80de-ddde254f8b0e
-  cipher: auto
-- name: '[EE] 31-ghafas | 爱沙尼亚 · 76c160'
+- name: '[EE] 31-ghafas | 1136 · 76c160'
   type: hysteria2
   server: 79.98.37.253
   port: 8443
@@ -57,32 +55,39 @@ proxies:
   sni: vpn-rating.space
   obfs: salamander
   obfs-password: 8be36a5c88bb383fc519239c2bb92bba
-- name: '[EE] 31-ghafas | 爱沙尼亚 · 8a74dc'
-  type: vless
-  server: mainest.avecenturio.com
+- name: '[EE] 31-ghafas | 1340 · 7ddecd'
+  type: hysteria2
+  server: 94.183.170.54
   port: 443
-  uuid: b992a31d-b5ed-4df9-ba75-628ee095fa37
+  password: 89a4df1a-9b59-42e9-8dea-f859b0161d29
+  sni: w2y31bt.codyone.ru
+- name: '[EE] 31-ghafas | 150 · 87b7d9'
+  type: vless
+  server: 188.255.236.75
+  port: 443
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
   network: tcp
   tls: true
-  servername: tgemergency.avecenturio.com
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
+  servername: escloud.msemse.ru
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: Ec86IJ-TrJgOkDVbyF-z2Ikm691xqWb3Nsze1kH8DQg
+    short-id: 1ef6fb49
   flow: xtls-rprx-vision
   cipher: auto
-- name: '[EE] 31-ghafas | 爱沙尼亚 · d22160'
+- name: '[EE] 31-ghafas | 1508 · d22160'
   type: socks5
   server: ee-tal.pvdata.host
   port: 1080
   username: bEJ1M1MwS0N3dGdMQzlIaVdxTkZyNnV2OjFATW9qaXZwbg
   password: ''
-- name: '[EE] 31-ghafas | 爱沙尼亚 · d5895d'
+- name: '[EE] 31-ghafas | 94 · fea086'
   type: vless
   server: 132.243.65.220
   port: 8443
   uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
   network: tcp
-  tls: true
+  tls: false
   cipher: auto
 - name: '[EE] 32-0xradikal | EE | 49E8B5 · a1aa86'
   server: mainest.avecenturio.com
@@ -95,22 +100,6 @@ proxies:
   servername: tgemergency.avecenturio.com
   client-fingerprint: chrome
   network: tcp
-  cipher: auto
-- name: '[EE] 32-0xradikal | EE | 4E1B63 · 70eab2'
-  server: brba.onlinevsegda.com
-  port: 443
-  type: vless
-  uuid: 8ab0ed9d-dc6f-44ff-944b-8ae53bbbb8f7
-  udp: true
-  tls: true
-  servername: brba.onlinevsegda.com
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /assets/transport/
-    host: brba.onlinevsegda.com
-    mode: packet-up
-    x-padding-bytes: 100-1000
   cipher: auto
 - name: '[EE] 32-0xradikal | EE | 704ECC · 63c351'
   server: 179.254.115.246
@@ -128,67 +117,39 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[EE] 32-0xradikal | EE | D053A8 · 8c97d3'
-  server: 31.77.30.105
+- name: '[EE] 32-0xradikal | EE | E1C2F0 · b9732f'
+  server: 188.255.236.75
   port: 443
   type: vless
-  uuid: c415fdc6-d7cb-4fff-8bae-1da3bb3efab5
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
   udp: true
   tls: true
-  servername: player.vimeo.com
+  flow: xtls-rprx-vision
+  servername: escloud.msemse.ru
   reality-opts:
-    public-key: UZKrOusu0M0i3gnqDanh2yXXkTibNEjj41Hsvah2XlI
-    short-id: ''
+    public-key: Ec86IJ-TrJgOkDVbyF-z2Ikm691xqWb3Nsze1kH8DQg
+    short-id: 1ef6fb49
     support-x25519mlkem768: true
   client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: player.vimeo.com
-  cipher: auto
-- name: '[EE] 32-0xradikal | EE | 爱沙尼亚 EE B9B91C · e420ec'
-  server: 31.177.111.141
-  port: 443
-  type: vless
-  uuid: f1cdc512-1061-4f94-86f7-cac1870f5b9b
-  udp: true
-  tls: true
-  servername: 31.177.111.141
-  client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /service/events/404a24ab3a2c/
-    headers:
-      Host: 31.177.111.141
-  cipher: auto
-- name: '[EE] 35-hamzawih0 | Estonia #01 VLESS · d1afbc'
-  type: vless
-  server: 132.243.74.237
-  port: 443
-  uuid: 2f760737-2ca5-4ad3-8881-8cbf7f285e70
-  udp: true
   network: tcp
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    public-key: GgDVXWgb8cfOPlhlDjdXqfYVK5bKJzFhw4J2XIULvDw
-  servername: hyspera.embercascade.org
-  client-fingerprint: firefox
   cipher: auto
-- name: '[EE] 39-lanzm | EE_1 · 9376e7'
-  server: 132.243.65.220
-  port: 8443
+- name: '[EE] 39-lanzm | EE_1 · b544e5'
+  server: brba.onlinevsegda.com
+  port: 443
   type: vless
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  uuid: 8ab0ed9d-dc6f-44ff-944b-8ae53bbbb8f7
   tls: true
   udp: true
-  sni: ee3.relayhub.icu
-  servername: ee3.relayhub.icu
-  client-fingerprint: chrome
+  sni: brba.onlinevsegda.com
+  servername: brba.onlinevsegda.com
+  client-fingerprint: firefox
   network: xhttp
   alpn:
   - h2
   - http/1.1
+  packet-encoding: xudp
   ws-opts:
-    path: /connect
+    path: /assets/transport/
+    headers:
+      Host: brba.onlinevsegda.com
   cipher: auto

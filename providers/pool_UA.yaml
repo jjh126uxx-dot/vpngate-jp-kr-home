@@ -1,19 +1,4 @@
 proxies:
-- client-fingerprint: chrome
-  network: xhttp
-  port: 8443
-  server: 193.111.204.137
-  servername: atlas.yoopiyo.ru
-  tls: true
-  type: vless
-  udp: true
-  uuid: 4aa54b4c-55b0-42c7-8b30-d3847a9b0dde
-  xhttp-opts:
-    host: atlas.yoopiyo.ru
-    mode: packet-up
-    path: /api/cart/sync/
-  name: '[UA] 17-anaer | 乌克兰 001 · 642f7b'
-  cipher: auto
 - alterId: '0'
   cipher: auto
   network: ws
@@ -26,7 +11,7 @@ proxies:
     headers:
       Host: 94.131.14.177
     path: /vmess
-  name: '[UA] 17-anaer | 乌克兰 002 · 4f4c16'
+  name: '[UA] 17-anaer | 乌克兰 001 · 4f4c16'
 - alterId: '0'
   cipher: auto
   network: ws
@@ -39,7 +24,30 @@ proxies:
     headers:
       Host: internet.life.com.by
     path: /vmess
-  name: '[UA] 17-anaer | 乌克兰 003 · 1b07f4'
+  name: '[UA] 17-anaer | 乌克兰 002 · 1b07f4'
+- alterId: '0'
+  cipher: auto
+  network: ws
+  port: 443
+  server: sw-94.131.10.5.nip.io
+  skip-cert-verify: true
+  type: vmess
+  uuid: 88d476c1-48f7-4d3d-a0e6-acccbff02db6
+  ws-opts:
+    headers:
+      Host: sw-94.131.10.5.nip.io
+    path: /
+  name: '[UA] 17-anaer | 乌克兰 003 · ae18e3'
+- alterId: '0'
+  cipher: auto
+  network: grpc
+  port: 443
+  server: 95.164.37.67
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 81594e2a-a2a1-4190-9a62-dc389f829807
+  name: '[UA] 17-anaer | 乌克兰 004 · 7b9c0a'
 - alterId: '0'
   cipher: auto
   network: tcp
@@ -49,33 +57,12 @@ proxies:
   type: vmess
   uuid: 00abfc28-d7d2-4787-f2a3-da1c2f38d7b8
   name: '[UA] 17-anaer | 乌克兰 013 · 16698a'
-- client-fingerprint: chrome
-  network: xhttp
-  port: 443
-  server: ip.wit.cluod.avngshop.ir
-  servername: decdn5.gymyoga.ir
-  skip-cert-verify: false
-  tfo: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: 0dfd64b9-3592-40dd-a73a-194a5686cdc2
-  name: '[UA] 17-anaer | 乌克兰 020 · ac5c0b'
-  cipher: auto
-- name: '[UA] 31-ghafas | 乌克兰 · 5a5fca'
+- name: '[UA] 31-ghafas | 1555 · 5a5fca'
   type: socks5
   server: 194.44.255.112
   port: 8090
   username: Og
   password: ''
-- name: '[UA] 31-ghafas | 乌克兰 · 8f3b21'
-  type: trojan
-  server: 89.116.180.49
-  port: 443
-  password: f18d6149-e214-8554-e737-f7523c8b2eea
-  sni: 89.116.180.49
-  udp: true
-  client-fingerprint: chrome
 - name: '[UA] 32-0xradikal | UA | 32D22C · 6202ec'
   server: 217.12.210.29
   port: 443

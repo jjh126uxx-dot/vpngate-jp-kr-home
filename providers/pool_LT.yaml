@@ -1,4 +1,48 @@
 proxies:
+- name: '[LT] 32-0xradikal | LT | 立陶宛 LT 0802F6 · dc851b'
+  server: 157.22.192.234
+  port: 443
+  type: vless
+  uuid: d96d4e3a-a2ff-4f63-979e-632b79d16fcb
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.lamoda.ru
+  reality-opts:
+    public-key: 0QKHNeUlTml7kO4c7nGYQTs8za2_lG1S4m3aRcR0yWg
+    short-id: 14b06766e0c1d3b2
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- alterId: '64'
+  cipher: auto
+  network: ws
+  port: 30000
+  server: 85.206.168.71
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 418048af-a293-4b99-9b0c-98ca3580dd24
+  ws-opts:
+    headers:
+      Host: www.93271626.xyz
+    path: /path/191019072927
+  name: '[LT] 17-anaer | 立陶宛 001 · 1a3fc0'
+- alterId: '0'
+  cipher: auto
+  network: ws
+  port: 443
+  server: mbt.ircf.space
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 79770a32-9607-4919-9483-0f1794559390
+  ws-opts:
+    headers:
+      Host: mbt.ircf.space
+    path: /juYLyvNBpY0LBOAommy2aJE
+  name: '[LT] 17-anaer | 立陶宛 002 · 373fda'
 - client-fingerprint: chrome
   network: grpc
   port: 443
@@ -10,7 +54,7 @@ proxies:
   type: vless
   udp: true
   uuid: 3f25b15b-1777-4c08-9ade-60336ac92a82
-  name: '[LT] 17-anaer | 立陶宛 001 · 87d743'
+  name: '[LT] 17-anaer | 立陶宛 003 · 87d743'
   cipher: auto
 - client-fingerprint: unsafe
   network: ws
@@ -27,21 +71,7 @@ proxies:
     headers:
       Host: amzihve0uvgs.l9z3peezungs.workers.dev
     path: /stream/PANEL_ZEUS/2be88f1accda?TELEGRAM--B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub--TELEGRAM
-  name: '[LT] 17-anaer | 立陶宛 002 · 5ffa5c'
-  cipher: auto
-- client-fingerprint: chrome
-  flow: xtls-rprx-vision
-  network: tcp
-  port: 443
-  server: app.streamru19.net
-  servername: app.streamru19.net
-  skip-cert-verify: false
-  tfo: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: 72bbc413-5e5a-4ccc-900e-6be220b0de03
-  name: '[LT] 17-anaer | 立陶宛 003 · 5a38d8'
+  name: '[LT] 17-anaer | 立陶宛 004 · 5ffa5c'
   cipher: auto
 - client-fingerprint: chrome
   network: ws
@@ -58,15 +88,32 @@ proxies:
     headers:
       Host: o685y.save-node.com
     path: /api/se1k2rfxlsuer3ry4u6e84kl8rqp721p
-  name: '[LT] 17-anaer | 立陶宛 004 · 1656bf'
+  name: '[LT] 17-anaer | 立陶宛 005 · 1656bf'
   cipher: auto
-- name: '[LT] 31-ghafas | 立陶宛 · 0dbcf8'
+- name: '[LT] 31-ghafas | 726 · 8f3b21'
   type: trojan
-  server: 89.116.250.94
+  server: 89.116.180.49
   port: 443
-  password: bpb-trojan
-  sni: bpb.my79801.com
+  password: f18d6149-e214-8554-e737-f7523c8b2eea
+  sni: 89.116.180.49
   udp: true
+  client-fingerprint: chrome
+- name: '[LT] 32-0xradikal | LT | 2F1900 · 430db0'
+  server: 143.203.216.2
+  port: 8443
+  type: vless
+  uuid: ec25f1e3-9a28-4222-ab0e-1f2d8ac8d426
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: max.ru
+  reality-opts:
+    public-key: EVrXNyxaF7gfm8gWVr8UtMOAluOn3nmZfKxPQn-5Fj0
+    short-id: ddb96e4b4dc953d5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[LT] 37-xifan001 | 机房 P78 | LT - zhuhai.uk · 8e2c1b'
   type: http
   server: 89.124.11.9

@@ -1,38 +1,18 @@
 proxies:
-- name: '[IE] 05-looomix | SS-1273 · 0bda30'
-  type: ss
-  server: 68.219.212.137
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: pHdEVbCpZP3kvv0d
-  udp: true
-- name: '[IE] 11-f0rc3run | IE · Dublin · Shadowsocks · | 108 · 0bda30'
-  type: ss
-  server: 68.219.212.137
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: pHdEVbCpZP3kvv0d
-  udp: true
-- alterId: '0'
+- alterId: '64'
   cipher: auto
-  network: tcp
-  port: 11371
-  server: 185.204.92.15
+  network: ws
+  port: 30000
+  server: 185.108.128.57
   skip-cert-verify: true
   tls: true
   type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  name: '[IE] 17-anaer | 爱尔兰 001 · 7251eb'
-- alterId: '0'
-  cipher: auto
-  network: tcp
-  port: 11371
-  server: 185.204.92.6
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  name: '[IE] 17-anaer | 爱尔兰 002 · 3575a9'
+  uuid: 5aab3936-16d7-4377-8c33-0d77f2d295ee
+  ws-opts:
+    headers:
+      Host: www.14601176.xyz
+    path: /path/191019072927
+  name: '[IE] 17-anaer | 爱尔兰 001 · ccaa3b'
 - client-fingerprint: chrome
   flow: xtls-rprx-vision
   network: tcp
@@ -45,7 +25,7 @@ proxies:
   type: vless
   udp: true
   uuid: 8a723566-5ff9-4b26-bc76-0409f129f889
-  name: '[IE] 17-anaer | 爱尔兰 003 · 7708bb'
+  name: '[IE] 17-anaer | 爱尔兰 002 · 7708bb'
   cipher: auto
 - network: tcp
   port: 443
@@ -56,11 +36,22 @@ proxies:
   type: vless
   udp: true
   uuid: 91ae0ee9-8e0e-40fa-a641-8521d822ebfc
-  name: '[IE] 17-anaer | 爱尔兰 005 · 503ec7'
+  name: '[IE] 17-anaer | 爱尔兰 004 · 503ec7'
   cipher: auto
-- name: '[IE] 24-share-daily | IE-HTTP-01 · e40ae7'
+- network: tcp
+  port: 2098
+  server: 6708d19d9f.xorvia.ir
+  skip-cert-verify: false
+  tfo: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: c9f0caa1-6365-41ee-a326-d04386bd7190
+  name: '[IE] 17-anaer | 爱尔兰 005 · 71e10a'
+  cipher: auto
+- name: '[IE] 24-share-daily | IE-HTTP-01 · 7e65ff'
   type: http
-  server: 149.88.96.1
+  server: 149.88.96.12
   port: 443
   udp: true
   tls: true
@@ -79,77 +70,63 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[IE] 24-share-daily | IE-HTTP-04 · 7e65ff'
+- name: '[IE] 24-share-daily | IE-HTTP-04 · e40ae7'
   type: http
-  server: 149.88.96.12
+  server: 149.88.96.1
   port: 443
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[IE] 26-awesome-vpn | Ireland/Dublin [爱尔兰:Mahdi0024/ProxyCollect · f692f3'
+- name: '[IE] 26-awesome-vpn | Ireland/Dublin [爱尔兰:SoliSpirit/v2ray-confi · 60a6a1'
   type: ss
-  server: 34.247.184.34
+  server: 54.72.102.206
   port: 443
-  password: omCbLzOw74i4g1MkbDZZeSmjPvFbdeSxUzZOsh+sZt4=
+  password: N1nfdDhh6qR5gkgv/z+AB0rU2t3zkKDM2vSWQ2kK4aU=
   cipher: 2022-blake3-chacha20-poly1305
   udp: true
-- name: '[IE] 31-ghafas | 11 · bc5a1d'
-  type: ss
-  server: 108.129.170.145
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: wZz7goSzOWaLvfTMtXcfkCmsXpRJA60yl6Reo8UzKMo=
-  udp: true
-- name: '[IE] 31-ghafas | 12 · d072f9'
-  type: ss
-  server: 54.195.167.96
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: v97Hz5ediHp2BrJcq5Vknn10Xw6w/Lz/q7xQ3+/mCj8=
-  udp: true
-- name: '[IE] 31-ghafas | 13 · 3786af'
-  type: ss
-  server: 34.242.86.74
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: y9RqGlm3DxwvmFxl+wmbCcCkxdN6gnFU7RNd02+u3rs=
-  udp: true
-- name: '[IE] 31-ghafas | 15 · 89137d'
+- name: '[IE] 31-ghafas | 1012 · 89137d'
   type: ss
   server: 176.34.158.52
   port: 443
   cipher: aes-256-cfb
   password: amazonskr05
   udp: true
-- name: '[IE] 31-ghafas | 16 · 60a6a1'
+- name: '[IE] 31-ghafas | 1036 · ae49a4'
   type: ss
-  server: 54.72.102.206
+  server: 34.245.145.19
   port: 443
   cipher: 2022-blake3-chacha20-poly1305
-  password: N1nfdDhh6qR5gkgv/z+AB0rU2t3zkKDM2vSWQ2kK4aU=
+  password: mSWFe+EQZHV6hoiALEeGn/8fA3LWPy/3KbOAgLZYy10=
   udp: true
-- name: '[IE] 31-ghafas | 17 · 28c651'
+- name: '[IE] 31-ghafas | 1038 · 28c651'
   type: ss
   server: 3.250.223.202
   port: 443
   cipher: aes-256-cfb
   password: amazonskr05
   udp: true
-- name: '[IE] 31-ghafas | 18 · f75553'
+- name: '[IE] 31-ghafas | 1046 · 7bd958'
   type: ss
-  server: 3.250.34.76
+  server: 54.154.83.249
   port: 443
   cipher: 2022-blake3-chacha20-poly1305
-  password: nf/AMlpsWBQakG6pZ+DDC5XG79ZxDwMpsN4W/yozwKc=
+  password: 3kh4/J3OM5B0V03ZIW0j930uHcP5HwXLrJgtc0YhW5Y=
   udp: true
-- name: '[IE] 31-ghafas | 爱尔兰 · 2d2325'
+- name: '[IE] 31-ghafas | 1060 · 267342'
   type: ss
-  server: 34.250.4.112
+  server: 3.254.102.136
   port: 443
-  cipher: aes-256-cfb
-  password: amazonskr05
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE=
   udp: true
-- name: '[IE] 31-ghafas | 爱尔兰 · 685766'
+- name: '[IE] 31-ghafas | 1073 · 0e482e'
+  type: ss
+  server: 34.241.13.130
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE=
+  udp: true
+- name: '[IE] 31-ghafas | 168 · 685766'
   type: vless
   server: aws50-3e74.ir-learn.com
   port: 443
@@ -163,7 +140,7 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   cipher: auto
-- name: '[IE] 31-ghafas | 爱尔兰 · a796b0'
+- name: '[IE] 31-ghafas | 223 · a796b0'
   type: vless
   server: 52.210.159.34
   port: 443
@@ -177,36 +154,34 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   cipher: auto
-- name: '[IE] 32-0xradikal | IE | 6爱尔兰74A · e49894'
-  server: aws23-5f99.ir-learn.com
-  port: 443
-  type: vless
-  uuid: 8ebb90ec-bc3e-4a67-b230-040cb9fd2229
-  udp: true
-  tls: true
-  servername: aws23-5f99.ir-learn.com
-  network: ws
-  ws-opts:
-    path: /Cpanel/Api/Logs/key=zeycbuposcufu3uki6vctw6uicg7idwpngkik274sbbbs2jbrfsxp5mg3kp4txzu
-    headers:
-      Host: aws23-5f99.ir-learn.com
-  cipher: auto
-- name: '[IE] 32-0xradikal | IE | B2F9D3 · 0bda30'
+- name: '[IE] 31-ghafas | 799 · 0bda30'
+  type: ss
   server: 68.219.212.137
   port: 443
-  type: ss
   cipher: chacha20-ietf-poly1305
   password: pHdEVbCpZP3kvv0d
   udp: true
-- type: ss
-  name: '[IE] 36-yugezhang27 | 爱尔兰_youtube@资源分享师_50 · 73066f'
-  server: 34.254.180.71
+- name: '[IE] 31-ghafas | 819 · 4bdcb4'
+  type: ss
+  server: 34.243.27.88
   port: 443
-  password: N1nfdDhh6qR5gkgv/z+AB0rU2t3zkKDM2vSWQ2kK4aU=
   cipher: 2022-blake3-chacha20-poly1305
+  password: b30VZLo90J6k5yvdNrJEWuMEWLx7BieBt304aI9mTyo=
   udp: true
-  tls: false
-  skip-cert-verify: false
+- name: '[IE] 31-ghafas | 865 · 2d2325'
+  type: ss
+  server: 34.250.4.112
+  port: 443
+  cipher: aes-256-cfb
+  password: amazonskr05
+  udp: true
+- name: '[IE] 31-ghafas | 996 · 044c90'
+  type: ss
+  server: 74.234.59.81
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: znEtjgHLXH4FBLic
+  udp: true
 - name: '[IE] 38-billow001 | 爱尔兰 002 · 3575a9'
   type: vmess
   network: tcp

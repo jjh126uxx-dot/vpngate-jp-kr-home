@@ -1,5 +1,5 @@
 proxies:
-- name: '[IN] 11-f0rc3run | IN · Mumbai · Vmess · | 959 · d122e4'
+- name: '[IN] 11-f0rc3run | IN · Mumbai · Vmess · | 1029 · d122e4'
   type: vmess
   server: 152.67.8.205
   port: 80
@@ -47,7 +47,7 @@ proxies:
   network: ws
   port: 443
   server: 202.78.162.5
-  skip-cert-verify: false
+  skip-cert-verify: true
   tls: true
   type: vmess
   uuid: 2ff97c6d-8557-42a4-b43f-19c77c5959ea
@@ -55,7 +55,7 @@ proxies:
     headers:
       Host: irsoft.sytes.net
     path: /
-  name: '[IN] 17-anaer | 印度 001 · dea790'
+  name: '[IN] 17-anaer | 印度 001 · 72c03f'
 - alterId: '4'
   cipher: auto
   network: ws
@@ -71,23 +71,6 @@ proxies:
     path: /ws
   name: '[IN] 17-anaer | 印度 002 · 399904'
 - client-fingerprint: chrome
-  network: ws
-  port: 443
-  server: 40.80.94.58
-  servername: wallweb-fae2.shipzo.tech
-  skip-cert-verify: false
-  tfo: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: 6b08d5f8-26dc-4188-9367-08383530a4a2
-  ws-opts:
-    headers:
-      Host: wallweb-fae2.shipzo.tech
-    path: /vless
-  name: '[IN] 17-anaer | 印度 003 · 722cc2'
-  cipher: auto
-- client-fingerprint: chrome
   flow: xtls-rprx-vision
   network: tcp
   port: 9443
@@ -99,7 +82,7 @@ proxies:
   type: vless
   udp: true
   uuid: 7a46821a-fbd6-36e8-6a92-31b25d114920
-  name: '[IN] 17-anaer | 印度 004 · f35886'
+  name: '[IN] 17-anaer | 印度 003 · f35886'
   cipher: auto
 - network: xhttp
   port: 443
@@ -111,57 +94,27 @@ proxies:
   type: vless
   udp: true
   uuid: 93761b91-be43-4f3f-af40-65ea34d3eae2
-  name: '[IN] 17-anaer | 印度 005 · b9242d'
+  name: '[IN] 17-anaer | 印度 004 · b9242d'
   cipher: auto
-- network: ws
+- client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  name: '[IN] 30-yy1588133 | D hos[ ] · c38197'
   port: 443
-  server: india-cf.ztjcloud.org
-  servername: india-cf.ztjcloud.org
+  reality-opts:
+    public-key: QjOuYcUbO920rTpCeD4qbiodA-d20-0NXYi9AlBF4WY
+    short-id: 9096f999ed9ddabd
+  server: 168.113.131.244
+  servername: 5-ru-mirror.statiqo.link
   tls: true
   type: vless
-  udp: true
-  uuid: 39a6a2e9-194b-44f0-ba08-b4b83b2c9024
-  ws-opts:
-    headers:
-      Host: india-cf.ztjcloud.org
-    path: /vlessws
-  name: '[IN] 17-anaer | 印度 | IND · 9d8a2a'
+  uuid: 1390d2fe-7f7b-000c-baa6-3ec6af82a592
   cipher: auto
-- name: '[IN] 24-share-daily | IN-HTTP-01 · acf65d'
-  type: http
-  server: 129.154.248.18
-  port: 443
-  udp: true
-  tls: true
-  skip-cert-verify: true
-- name: '[IN] 30-yy1588133 | 印度 | IND · 9d8a2a'
-  server: india-cf.ztjcloud.org
-  port: 443
-  type: vless
-  uuid: 39a6a2e9-194b-44f0-ba08-b4b83b2c9024
-  tls: true
-  servername: india-cf.ztjcloud.org
-  network: ws
-  ws-opts:
-    path: /vlessws
-    headers:
-      Host: india-cf.ztjcloud.org
-  udp: true
-  cipher: auto
-- name: '[IN] 31-ghafas | 印度 · 9e8f15'
-  type: hysteria2
-  server: mumbai-3.nezhasu.com
-  port: 443
-  password: 2b195c17-5ff5-4b0d-a809-210b92212394
-  sni: mumbai-3.nezhasu.com
-  skip-cert-verify: true
-- name: '[IN] 37-xifan001 | 个人 P8 | IN 个人 / · 5d94a7'
-  type: http
-  server: 103.1.100.17
-  port: 443
-  tls: true
-  skip-cert-verify: true
-  udp: true
+- name: '[IN] 31-ghafas | 1550 · 80a5cf'
+  type: socks5
+  server: 139.59.1.14
+  port: 1080
+  username: Og
+  password: ''
 - name: '[IN] 37-xifan001 | 个人 P8 | IN 个人 · 56e47c'
   type: http
   server: 161.248.65.133

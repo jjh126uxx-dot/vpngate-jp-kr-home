@@ -1,15 +1,5 @@
 proxies:
-- name: '[LV] 11-f0rc3run | LV · Riga · Vmess · | 584 · 54a3df'
-  type: vmess
-  server: 87.82.206.15
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: '[LV] 11-f0rc3run | LV · Riga · Vmess · | 585 · 54a3df'
+- name: '[LV] 11-f0rc3run | LV · Riga · Vmess · | 707 · 54a3df'
   type: vmess
   server: 87.82.206.15
   port: 11371
@@ -20,56 +10,44 @@ proxies:
   tls: true
   servername: xmfhlpy.com
 - client-fingerprint: chrome
-  flow: xtls-rprx-vision
-  port: 8443
-  reality-opts:
-    public-key: xs_cgkZ8npeVh9BcygN5ubWVbJreqg5kq0qftxNXcn0
-    short-id: 2213b3d6
-  server: 31.58.46.81
-  servername: lsm.lv
+  name: '[LV] 30-yy1588133 | 拉脱维亚 | LVA #1 · 44e4fb'
+  network: ws
+  port: 443
+  server: 31.56.197.165
+  servername: shazam.wbciran.com
   tls: true
   type: vless
   udp: true
-  uuid: 61256f14-a0a7-5bbe-864d-af285fb94799
-  name: '[LV] 17-anaer | LV【高速节点： · fbe8d2'
+  uuid: b538377e-c372-414d-bd02-becfed21852f
+  ws-opts:
+    headers:
+      Host: shazam.wbciran.com
+    path: /usiHjIz
   cipher: auto
-- name: '[LV] 31-ghafas | 拉脱维亚 · 649af5'
+- name: '[LV] 31-ghafas | 1163 · 649af5'
   type: hysteria2
   server: 104.165.205.42
   port: 8443
   password: 54d2f622-fd71-4f5f-8813-832b68f4ca3b
   sni: speedtestmark.com
-- name: '[LV] 31-ghafas | 拉脱维亚 · a5d48e'
-  type: hysteria2
-  server: 31.76.62.148
-  port: 4444
-  password: a35c508f-4d5d-4531-842e-6e9d43c762c0
-  sni: lv2.nexfile.net
-- name: '[LV] 31-ghafas | 拉脱维亚 · cbd7f6'
+- name: '[LV] 31-ghafas | 1187 · cbd7f6'
   type: hysteria2
   server: 185.236.22.181
   port: 443
   password: 1e66c28d-0132-43a2-9cd7-713bce32aed7
   sni: media.embrofree.org
-- name: '[LV] 32-0xradikal | LV | 147327 · 273e4b'
-  server: c77a4fx.lv2.velvetoak.icu
-  port: 443
-  type: vless
-  uuid: 98bf19ec-4054-47ad-96e0-f129ad5c994e
+- name: '[LV] 31-ghafas | 1388 · c38d06'
+  type: tuic
+  server: 146.19.247.219
+  port: 50043
+  uuid: e033ef6e-ab4b-47d4-a523-ff568d2c8dbb
+  password: strong-secret-pass-777
   udp: true
-  tls: true
-  servername: c77a4fx.lv2.velvetoak.icu
-  reality-opts:
-    public-key: 44EqSKDl3LRlL3ltMm6tZA7X2HVGKzHP0zSsMztwdkk
-    short-id: 4da863c443954194
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: c77a4fx.lv2.velvetoak.icu
-    mode: auto
-  cipher: auto
+  congestion-controller: bbr
+  sni: 146.19.247.219
+  skip-cert-verify: false
+  alpn:
+  - h3
 - name: '[LV] 32-0xradikal | LV | 34DD4E · b15746'
   server: 72.56.53.26
   port: 443
@@ -82,22 +60,6 @@ proxies:
   reality-opts:
     public-key: JC22U77q6jkMdLSaJHu21s8dhQ-eVqhEYU2zVWmUgR8
     short-id: 1b2a3f
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
-- name: '[LV] 32-0xradikal | LV | 598BEA · 56f0b4'
-  server: 95.181.167.79
-  port: 13449
-  type: vless
-  uuid: fb7f13f5-5ee8-4fe0-a401-d7fbc643477d
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: studio.noralvio.com
-  reality-opts:
-    public-key: p7DmitbILtTL75hd1iDau7lQe_UI6qN9OCkXGIHKgy4
-    short-id: dad9818930514b8f
     support-x25519mlkem768: true
   client-fingerprint: chrome
   network: tcp
@@ -117,6 +79,24 @@ proxies:
     support-x25519mlkem768: true
   client-fingerprint: chrome
   network: tcp
+  cipher: auto
+- name: '[LV] 32-0xradikal | LV | 拉脱维亚 LV 355C72 · 2f7c57'
+  server: 179.254.174.154
+  port: 9471
+  type: vless
+  uuid: e619af60-043e-4636-878e-0add35e36791
+  udp: true
+  tls: true
+  servername: dzen.ru
+  reality-opts:
+    public-key: FQHucknbcDZArmJcsWHS8FEeVxooGL2jCRgf1yYK-ik
+    short-id: 7062de7476118c96
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /api/v3/lv
+    host: dzen.ru
   cipher: auto
 - name: '[LV] 38-billow001 | 拉脱维亚 | LVA · 47fd3e'
   server: 144.31.174.188

@@ -1,4 +1,32 @@
 proxies:
+- name: '[MY] 32-0xradikal | 马来西亚 | 0A1D7F · e8e7f1'
+  server: 104.129.165.25
+  port: 2052
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-2be88f1accda
+  udp: true
+  tls: false
+  servername: amzihve0uvgs.l9z3peezungs.workers.dev
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/2be88f1accda?TELEGRAM--B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub--TELEGRAM
+    headers:
+      Host: amzihve0uvgs.l9z3peezungs.workers.dev
+  cipher: auto
+- name: '[MY] 32-0xradikal | 马来西亚 | 3B74C2 · 7fa178'
+  server: 104.254.140.192
+  port: 2083
+  type: vless
+  uuid: 50414e45-4c5f-5a45-5553-2be88f1accda
+  udp: true
+  tls: true
+  servername: amzihve0uvgs.l9z3peezungs.workers.dev
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/2be88f1accda?TELEGRAM--B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub--TELEGRAM
+    headers:
+      Host: amzihve0uvgs.l9z3peezungs.workers.dev
+  cipher: auto
 - name: '[MY] 14-peasoft | trojan-MY-... · 84414a'
   password: 5931134d1cde66bf83a54acdfebe7ab2
   port: 443
@@ -23,23 +51,6 @@ proxies:
   type: vmess
   uuid: aedc66b8-99d7-4a21-8310-61870e7f870d
   name: '[MY] 17-anaer | 马来西亚 001 · bc15d9'
-- client-fingerprint: chrome
-  network: ws
-  port: 8443
-  server: 8.39.125.60
-  servername: shshjsidi.pages.dev
-  skip-cert-verify: false
-  tfo: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: 40a6146d-c4e3-4e2d-87e4-ab5ad161ecce
-  ws-opts:
-    headers:
-      Host: shshjsidi.pages.dev
-    path: /
-  name: '[MY] 17-anaer | 马来西亚 002 · 78e131'
-  cipher: auto
 - alterId: '0'
   cipher: auto
   network: tcp
@@ -48,26 +59,75 @@ proxies:
   skip-cert-verify: true
   type: vmess
   uuid: 08aa8499-d616-4ff1-d6ab-ce0c522824aa
-  name: '[MY] 17-anaer | 马来西亚 003 · c11d82'
+  name: '[MY] 17-anaer | 马来西亚 069 · c11d82'
+- client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: v9ps4FHYtHJtJTYOdiNHhtUvllNkLVLKOnGidDvvlh4
+    short-id: 8bf0455972fa9141
+  server: 104.233.251.153
+  servername: www.17173.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: cd5bb976-aef8-4bf5-8561-53c5fb7ab6c5
+  name: '[MY] 17-anaer | 马来西亚 | MYS · b13ad8'
+  cipher: auto
 - name: '[MY] 30-yy1588133 | trojan-MY-... · 84414a'
   password: 5931134d1cde66bf83a54acdfebe7ab2
   port: 443
   server: 47.250.84.25
   type: trojan
-- name: '[MY] 31-ghafas | 马来西亚 · 076a7a'
-  type: ss
-  server: 38.60.192.176
-  port: 990
-  cipher: chacha20-ietf-poly1305
-  password: ARgvGZywA+gacgGV26Bvmu05+wZmRW/j+AdU+Z8Bt44=
+- name: '[MY] 30-yy1588133 | 马来西亚 | MYS · b13ad8'
+  server: 104.233.251.153
+  port: 443
+  type: vless
+  uuid: cd5bb976-aef8-4bf5-8561-53c5fb7ab6c5
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: v9ps4FHYtHJtJTYOdiNHhtUvllNkLVLKOnGidDvvlh4
+    short-id: 8bf0455972fa9141
+  servername: www.17173.com
+  client-fingerprint: chrome
+  network: tcp
   udp: true
-- name: '[MY] 31-ghafas | 马来西亚 · d8a15a'
+  cipher: auto
+- name: '[MY] 31-ghafas | 110 · 6234dd'
+  type: vless
+  server: 43.216.6.242
+  port: 443
+  uuid: 464a5541-f5b0-436c-8a6c-10c8e1a82f32
+  network: tcp
+  tls: true
+  servername: curo.com.my
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: HqCeCccgsefWlDinmkGHZ-k7Dv4cEK91RLR4H2c6DQg
+    short-id: 4caa2a7de1080e0d
+  flow: xtls-rprx-vision
+  cipher: auto
+- name: '[MY] 31-ghafas | 519 · 6826f2'
+  type: vmess
+  server: 47.250.45.234
+  port: 8613
+  uuid: 80039b4d-bac0-4f89-82c7-54fad3b0a1ea
+  alterId: '0'
+  cipher: auto
+  tls: false
+  network: ws
+  ws-opts:
+    path: /arki?ed=2048
+- name: '[MY] 31-ghafas | 605 · 347a89'
   type: trojan
   server: 47.250.84.25
   port: 443
   password: 5931134d1cde66bf83a54acdfebe7ab2
   sni: 47.250.84.25
   udp: true
+  client-fingerprint: chrome
 - name: '[MY] 32-0xradikal | MY | 马来西亚8E37 · d84cfd'
   server: 47.250.135.244
   port: 10000

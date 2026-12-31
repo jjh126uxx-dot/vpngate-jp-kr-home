@@ -1,4 +1,34 @@
 proxies:
+- name: '[MD] 32-0xradikal | 摩尔多瓦 | 摩尔多瓦 摩尔多瓦 1摩尔多瓦965 · 281059'
+  server: 194.58.71.15
+  port: 8444
+  type: vless
+  uuid: fd2d497a-8aa5-4786-a0ef-5ac778d249f3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: krystal.io
+  reality-opts:
+    public-key: Y1ZoQxT8m5qWwj3ed9S6D98XO1Zs5f3RFqFa_StSeFg
+    short-id: bd2ca7f06ad0298d
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- alterId: '64'
+  cipher: auto
+  network: ws
+  port: 443
+  server: 178.175.135.155
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 7e4219ae-8bf1-4f79-902b-4f259c64533d
+  ws-opts:
+    headers:
+      Host: www.22860692.xyz
+    path: /path/191019072927
+  name: '[MD] 17-anaer | 摩尔多瓦 001 · 11d9be'
 - client-fingerprint: chrome
   name: '[MD] 27-oversizexl | MD_1 · 72787a'
   network: ws
@@ -33,38 +63,7 @@ proxies:
   xudp: true
   servername: eded-52n.pages.dev
   cipher: auto
-- name: '[MD] 31-ghafas | 摩尔多瓦 · 3412af'
-  type: trojan
-  server: 185.236.233.111
-  port: 2053
-  password: ba74833c-8c0f-4dcd-8cbc-13e3c32d3765
-  sni: ftp.debian.org
-  udp: true
-- name: '[MD] 31-ghafas | 摩尔多瓦 · 88326f'
-  type: tuic
-  server: 45.120.179.89
-  port: 50043
-  uuid: e033ef6e-ab4b-47d4-a523-ff568d2c8dbb
-  password: strong-secret-pass-777
-  udp: true
-  congestion-controller: bbr
-  sni: 45.120.179.89
-  skip-cert-verify: false
-  alpn:
-  - h3
-- name: '[MD] 31-ghafas | 摩尔多瓦 · b03f4f'
-  type: tuic
-  server: 94.131.105.125
-  port: 50043
-  uuid: e033ef6e-ab4b-47d4-a523-ff568d2c8dbb
-  password: strong-secret-pass-777
-  udp: true
-  congestion-controller: bbr
-  sni: 94.131.105.125
-  skip-cert-verify: false
-  alpn:
-  - h3
-- name: '[MD] 31-ghafas | 摩尔多瓦 · c20d48'
+- name: '[MD] 31-ghafas | 17 · c20d48'
   type: vless
   server: 194.102.105.69
   port: 443
@@ -77,47 +76,6 @@ proxies:
     public-key: vmfBYuIZJyp4UALCypVQObv91pn1NfkpYnOePp4JyDI
     short-id: ''
   flow: xtls-rprx-vision
-  cipher: auto
-- name: '[MD] 31-ghafas | 摩尔多瓦 · dd3dcd'
-  type: tuic
-  server: 103.231.73.181
-  port: 50043
-  uuid: e033ef6e-ab4b-47d4-a523-ff568d2c8dbb
-  password: strong-secret-pass-777
-  udp: true
-  congestion-controller: bbr
-  sni: 103.231.73.181
-  skip-cert-verify: false
-  alpn:
-  - h3
-- name: '[MD] 31-ghafas | 摩尔多瓦 · e5af43'
-  type: tuic
-  server: 94.131.101.19
-  port: 50043
-  uuid: e033ef6e-ab4b-47d4-a523-ff568d2c8dbb
-  password: strong-secret-pass-777
-  udp: true
-  congestion-controller: bbr
-  sni: 94.131.101.19
-  skip-cert-verify: false
-  alpn:
-  - h3
-- name: '[MD] 32-0xradikal | MD | E063D0 · 5d9b81'
-  server: cb57b63d.metricdraft.tech
-  port: 443
-  type: vless
-  uuid: 5083e1cc-54c3-4a67-98f6-bec3d6be64a5
-  udp: true
-  tls: true
-  servername: cb57b63d.metricdraft.tech
-  client-fingerprint: safari
-  network: xhttp
-  xhttp-opts:
-    path: /conv4/stream/75e7a0a0a0b9e6e202c990e54f5c5ecc
-    host: cb57b63d.metricdraft.tech
-    mode: auto
-    x-padding-bytes: 100-1000
-    no-grpc-header: false
   cipher: auto
 - name: '[MD] 39-lanzm | MD_摩尔多瓦 · a6ab33'
   type: vless

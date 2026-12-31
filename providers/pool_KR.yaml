@@ -1,14 +1,44 @@
 proxies:
-- name: '[KR] 01-source | 韩国 · 1ab90d'
-  type: anytls
-  server: dns.85s.me
-  port: 6566
-  password: 794dc0dc-c736-422c-80ba-9f47e2856677
+- name: '[KR] 32-0xradikal | KR | 07A735 · e7591d'
+  server: 89.19.49.175
+  port: 443
+  type: vless
+  uuid: 7e2f2c84-98dc-46a5-a641-83bd90625bd2
   udp: true
-  skip-cert-verify: true
-  ech-opts:
-    enable: true
-    config: AEb+DQBCogAgACDhjhoq67zw/1K3V819qRokerr4iGkZySEUkwjmDH2jMAAIAAEAAQABAAMAD2VjaC5leGFtcGxlLmNvbQAA
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.ubuntu.com
+  reality-opts:
+    public-key: LXK0Tpr1hvjmn46-5LmXg3S_vcpmAZPmoi19jQK_7DE
+    short-id: f0b83ca39040cf62
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[KR] 32-0xradikal | KR | E3B6韩国 · 893986'
+  server: 152.69.226.63
+  port: 25555
+  type: vless
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+  udp: true
+  tls: false
+  servername: 152.69.226.63
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 152.69.226.63
+  cipher: auto
+- name: '[KR] 14-peasoft | vless-KR-1... · d57d7e'
+  network: ws
+  port: 25555
+  server: 152.69.226.63
+  tls: false
+  type: vless
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+  ws-opts:
+    path: /
+  cipher: auto
 - name: '[KR] 16-ermaozi | vless-KR-1... · d57d7e'
   network: ws
   port: 25555
@@ -29,24 +59,13 @@ proxies:
     path: /
   name: '[KR] 17-anaer | vless-KR-1... · d57d7e'
   cipher: auto
-- name: '[KR] 30-yy1588133 | vless- #1 · d57d7e'
+- name: '[KR] 30-yy1588133 | vless-KR-1... · d57d7e'
   network: ws
   port: 25555
   server: 152.69.226.63
   tls: false
   type: vless
   uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
-  ws-opts:
-    path: /
-  cipher: auto
-- name: '[KR] 32-0xradikal | KR | 6913F7 · d57d7e'
-  server: 152.69.226.63
-  port: 25555
-  type: vless
-  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
-  udp: true
-  tls: false
-  network: ws
   ws-opts:
     path: /
   cipher: auto
@@ -60,19 +79,6 @@ proxies:
   ws-opts:
     path: /
   cipher: auto
-- alterId: '0'
-  cipher: auto
-  network: ws
-  port: 80
-  server: 132.145.80.230
-  skip-cert-verify: true
-  type: vmess
-  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
-  ws-opts:
-    headers:
-      Host: 132.145.80.230
-    path: /cctv13.m3u8
-  name: '[KR] 17-anaer | 韩国 003 · 493d5f'
 - name: '[KR] 32-0xradikal | KR | C1BBF7 · d65cc7'
   server: 132.145.80.230
   port: 80
@@ -101,24 +107,47 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[KR] 11-f0rc3run | KR · Seoul · Vmess · | 891 · 14be23'
-  type: vmess
-  server: 132.145.80.230
-  port: 80
-  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
-  alterId: '0'
-  cipher: auto
-  udp: true
-  network: ws
-  ws-opts:
-    path: /cctv13.m3u8
 - cipher: chacha20-ietf-poly1305
-  name: '[KR] 30-yy1588133 | ss-KR-1126... · 712da3'
+  name: '[KR] 14-peasoft | ss-KR-1126... · 712da3'
   password: '12242'
   port: 10099
   server: 115.161.136.145
   type: ss
-- name: '[KR] 32-0xradikal | KR | 韩国3192 · 6deb39'
+- cipher: chacha20-ietf-poly1305
+  name: '[KR] 16-ermaozi | ss-KR-1126... · 712da3'
+  password: '12242'
+  port: 10099
+  server: 115.161.136.145
+  type: ss
+- name: '[KR] 11-f0rc3run | KR · Seoul · Vmess · | 924 · bf8626'
+  type: vmess
+  server: 141.164.34.105
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[KR] 15-ripaojiedian | 韩国 · 181ed8'
+  server: 152.67.211.114
+  port: 58337
+  type: vless
+  uuid: 92ab1244-9730-48d4-a899-2eb0619bd04f
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  servername: firefly-free-nodes-91k.pages.dev
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: firefly-free-nodes-91k.pages.dev
+    v2ray-http-upgrade: false
+  udp: true
+  cipher: auto
+- name: '[KR] 32-0xradikal | KR | 509C35 · 6deb39'
   server: 141.164.34.105
   port: 8443
   type: vless
@@ -156,68 +185,42 @@ proxies:
   port: 1090
   username: VDJjbE0wUWxNMFE2Og==
   udp: true
+- name: '[KR] 22-longyang1233 | SOCKS5-02-121.169.46.116 · b41035'
+  port: 1090
+  server: 121.169.46.116
+  tls: false
+  type: socks5
+  username: T2clM0QlM0Q6
 - name: '[KR] 25-shuaidaoya | KR²_1 | GPT | X | History · b41035'
   port: 1090
   server: 121.169.46.116
   tls: false
   type: socks5
   username: T2clM0QlM0Q6
-- name: '[KR] 07-passionsu-su | D hos · fc3cc7'
-  port: 1080
-  server: 183.106.215.208
+- name: '[KR] 07-passionsu-su | [zhuhaiuk] KR - zhuhai.uk · fc3cc7'
   type: socks5
+  server: 183.106.215.208
+  port: 1080
+- name: '[KR] 09-zhuhaiuk | KR - zhuhai.uk · fc3cc7'
+  type: socks5
+  server: 183.106.215.208
+  port: 1080
 - port: 1080
   server: 183.106.215.208
   type: socks5
-  name: '[KR] 17-anaer | KR - zhuhai.uk 02 · fc3cc7'
-- name: '[KR] 22-longyang1233 | SOCKS5-02-183.106.215.208 · fc3cc7'
+  name: '[KR] 17-anaer | KR - zhuhai.uk · fc3cc7'
+- name: '[KR] 22-longyang1233 | SOCKS5-30-183.106.215.208 · fc3cc7'
   type: socks5
   server: 183.106.215.208
   port: 1080
-- name: '[KR] 30-yy1588133 | D hos · fc3cc7'
-  port: 1080
-  server: 183.106.215.208
+- name: '[KR] 30-yy1588133 | KR - zhuhai.uk · fc3cc7'
   type: socks5
+  server: 183.106.215.208
+  port: 1080
 - name: '[KR] 37-xifan001 | 机房 P78 | KR_32/ /R002-260618 · fc3cc7'
   port: 1080
   server: 183.106.215.208
   type: socks5
-  udp: true
-- type: vless
-  server: 3.34.141.249
-  port: 443
-  uuid: 7e68e32f-8015-4f37-9082-70e8b0b58043
-  network: tcp
-  tls: true
-  udp: true
-  flow: xtls-rprx-vision
-  servername: awp-viewer.dtsolution.io
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: DHOrfoin7TeRpnIoU3d6qT5Yrq3QPVFp49kApATA4iE
-    short-id: e04a526b0b09c765
-    support-x25519mlkem768: true
-  name: '[KR] 02-lemonnova | 韩国 < f6c527 · ae7e0a'
-  cipher: auto
-- name: '[KR] 09-zhuhaiuk | KR - zhuhai.uk 02 · c430ba'
-  type: ss
-  server: 107.174.178.50
-  port: 10093
-  cipher: aes-128-gcm
-  password: zbks5bFgbYeSpZyEQ6QY0Xiw
-- name: '[KR] 09-zhuhaiuk | KR - zhuhai.uk · 8d85d5'
-  type: anytls
-  server: h1.woyaosongwaimai.top
-  port: 55014
-  password: 9a172c5c-65b1-42a6-9d76-8e7f50e603df
-  udp: true
-  sni: atlkr1.jueduibupao.top
-- name: '[KR] 11-f0rc3run | KR · Seoul · Shadowsocks · | 817 · 3a3009'
-  type: ss
-  server: 158.247.216.148
-  port: 50066
-  cipher: aes-256-gcm
-  password: pYZ0ZzFviAsg4Yq2aRuN
   udp: true
 - name: '[KR] 12-nostalume | HYSTERIA2 · wzmwayne · 1347e9'
   type: hysteria2
@@ -233,85 +236,81 @@ proxies:
   skip-cert-verify: true
   sni: www.bing.com,kr
   password: 1671a252e2a97dc2bda4e515475931da
-- auth: 7e68e32f-8015-4f37-9082-70e8b0b58043
-  fingerprint: 89:61:86:FE:B2:0C:B7:40:31:87:A4:5F:F3:BD:5D:DC:8B:FB:DD:41:9D:77:9D:55:D7:86:18:9D:36:73:1A:69
-  name: '[KR] 14-peasoft | 韩国 | KOR #1 · 88a5d6'
-  password: 7e68e32f-8015-4f37-9082-70e8b0b58043
-  port: 443
-  server: 3.38.97.5
-  skip-cert-verify: true
-  sni: www.bing.com
-  tls: false
+- name: '[KR] 12-nostalume | HYSTERIA2 · wzmwayne · f817c1'
   type: hysteria2
-- name: '[KR] 15-ripaojiedian | 韩国 · 42e1f3'
-  server: prem-n1.go-cdn.dev
-  port: 34038
-  type: vless
-  uuid: E236E279-7C1B-4A20-9AD6-DA0E067D0592
-  tls: true
-  tfo: false
-  flow: xtls-rprx-vision
+  server: 132.226.226.189
+  port: 50160
   skip-cert-verify: true
-  servername: prem.pythoncdn.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-  cipher: auto
-- name: '[KR] 15-ripaojiedian | 韩国2 · 5e3cc3'
-  server: 107.149.126.51
+  sni: 132.226.226.189%252ckr
+  password: 1671a252e2a97dc2bda4e515475931da
+- name: '[KR] 13-snakem982 | 韩国 | KOR 2 · a30ff7'
+  server: 43.203.192.202
   port: 443
   type: vless
-  uuid: cd5bb976-aef8-4bf5-8561-53c5fb7ab6c5
+  uuid: 7e68e32f-8015-4f37-9082-70e8b0b58043
   tls: true
-  tfo: false
   flow: xtls-rprx-vision
-  skip-cert-verify: true
   reality-opts:
-    public-key: e1beBiMjrdapDLRqDbOpKDFxJNMc6PsK4jCTNlfIOwU
-    short-id: bd4d01addd9e9d51
-  servername: www.17173.com
+    public-key: DHOrfoin7TeRpnIoU3d6qT5Yrq3QPVFp49kApATA4iE
+    short-id: e04a526b0b09c765
+  servername: www.newlearnsoft.co.kr
   client-fingerprint: chrome
   network: tcp
   udp: true
   cipher: auto
+- name: '[KR] 13-snakem982 | 韩国 | KOR · 261c77'
+  server: 43.203.192.202
+  port: 443
+  type: hysteria2
+  password: 7e68e32f-8015-4f37-9082-70e8b0b58043
+  auth: 7e68e32f-8015-4f37-9082-70e8b0b58043
+  fingerprint: 89:61:86:FE:B2:0C:B7:40:31:87:A4:5F:F3:BD:5D:DC:8B:FB:DD:41:9D:77:9D:55:D7:86:18:9D:36:73:1A:69
+  sni: www.bing.com
+  skip-cert-verify: true
 - auth: 7e68e32f-8015-4f37-9082-70e8b0b58043
   fingerprint: 89:61:86:FE:B2:0C:B7:40:31:87:A4:5F:F3:BD:5D:DC:8B:FB:DD:41:9D:77:9D:55:D7:86:18:9D:36:73:1A:69
-  name: '[KR] 16-ermaozi | 韩国 | KOR #1 · 88a5d6'
+  name: '[KR] 14-peasoft | 韩国 | KOR #1 · 0b0744'
   password: 7e68e32f-8015-4f37-9082-70e8b0b58043
   port: 443
-  server: 3.38.97.5
+  server: 43.203.192.202
   skip-cert-verify: true
   sni: www.bing.com
   tls: false
   type: hysteria2
-- password: upJe6h4G8KWJGndm3S2OfU3mIgaG
+- auth: 7e68e32f-8015-4f37-9082-70e8b0b58043
+  fingerprint: 89:61:86:FE:B2:0C:B7:40:31:87:A4:5F:F3:BD:5D:DC:8B:FB:DD:41:9D:77:9D:55:D7:86:18:9D:36:73:1A:69
+  name: '[KR] 16-ermaozi | 韩国 | KOR #1 · 0b0744'
+  password: 7e68e32f-8015-4f37-9082-70e8b0b58043
   port: 443
-  server: 64.176.238.120
+  server: 43.203.192.202
   skip-cert-verify: true
-  sni: www.microsoft.com
-  type: hysteria2
-  name: '[KR] 17-anaer | KR - zhuhai.uk · 426874'
-- cipher: chacha20-ietf-poly1305
-  password: NGmZZD-VDMrdpAkaML3pxBfL
-  port: 2056
-  server: 177.2.185.199
-  type: ss
-  udp: true
-  name: '[KR] 17-anaer | KR_1 · ef9491'
-- alterId: '1'
-  cipher: auto
-  network: ws
-  port: 8888
-  server: 54.180.96.67
-  skip-cert-verify: false
+  sni: www.bing.com
   tls: false
-  type: vmess
-  uuid: ae7486f9-d7b7-4f26-97a0-dc5b093dfa89
-  ws-opts:
-    headers:
-      Host: 54.180.96.67
-    path: /
-  name: '[KR] 17-anaer | 韩国 001 · b4799e'
+  type: hysteria2
+- name: '[KR] 16-ermaozi | 韩国 | KOR 2 · a30ff7'
+  server: 43.203.192.202
+  port: 443
+  type: vless
+  uuid: 7e68e32f-8015-4f37-9082-70e8b0b58043
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: DHOrfoin7TeRpnIoU3d6qT5Yrq3QPVFp49kApATA4iE
+    short-id: e04a526b0b09c765
+  servername: www.newlearnsoft.co.kr
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  cipher: auto
+- name: '[KR] 16-ermaozi | 韩国 | KOR · 261c77'
+  server: 43.203.192.202
+  port: 443
+  type: hysteria2
+  password: 7e68e32f-8015-4f37-9082-70e8b0b58043
+  auth: 7e68e32f-8015-4f37-9082-70e8b0b58043
+  fingerprint: 89:61:86:FE:B2:0C:B7:40:31:87:A4:5F:F3:BD:5D:DC:8B:FB:DD:41:9D:77:9D:55:D7:86:18:9D:36:73:1A:69
+  sni: www.bing.com
+  skip-cert-verify: true
 - alterId: '0'
   cipher: auto
   network: ws
@@ -324,7 +323,34 @@ proxies:
     headers:
       Host: mizban888.servecounterstrike.com
     path: /
-  name: '[KR] 17-anaer | 韩国 002 · 6212ca'
+  name: '[KR] 17-anaer | 韩国 001 · 6212ca'
+- alterId: '1'
+  cipher: auto
+  network: ws
+  port: 8888
+  server: 54.180.96.67
+  skip-cert-verify: true
+  type: vmess
+  uuid: ae7486f9-d7b7-4f26-97a0-dc5b093dfa89
+  ws-opts:
+    headers:
+      Host: 54.180.96.67
+    path: /
+  name: '[KR] 17-anaer | 韩国 002 · 152fbb'
+- alterId: '0'
+  cipher: auto
+  network: ws
+  port: 443
+  server: fullaccesstokoreannetsubnode1.azurewebsites.net
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 274f11c6-f69b-40b9-8966-f39e06e97be7
+  ws-opts:
+    headers:
+      Host: fullaccesstokoreannetsubnode1.azurewebsites.net
+    path: /ws
+  name: '[KR] 17-anaer | 韩国 003 · 44a3d2'
 - alterId: '0'
   cipher: auto
   network: tcp
@@ -333,29 +359,7 @@ proxies:
   skip-cert-verify: true
   type: vmess
   uuid: ac1b933d-afff-4487-93ef-f57130a55dff
-  name: '[KR] 17-anaer | 韩国 008 · 3657ec'
-- client-fingerprint: chrome
-  flow: xtls-rprx-vision
-  network: tcp
-  port: 443
-  reality-opts:
-    public-key: DHOrfoin7TeRpnIoU3d6qT5Yrq3QPVFp49kApATA4iE
-    short-id: e04a526b0b09c765
-  server: 3.38.97.5
-  servername: awp-viewer.dtsolution.io
-  tls: true
-  type: vless
-  udp: true
-  uuid: 7e68e32f-8015-4f37-9082-70e8b0b58043
-  name: '[KR] 17-anaer | 韩国 | KOR 2 · 6e58a8'
-  cipher: auto
-- cipher: chacha20-ietf-poly1305
-  password: 7e68e32f-8015-4f37-9082-70e8b0b58043
-  port: 8443
-  server: 3.38.97.5
-  type: ss
-  udp: true
-  name: '[KR] 17-anaer | 韩国 | KOR · 2db6ca'
+  name: '[KR] 17-anaer | 韩国 010 · 3657ec'
 - client-fingerprint: chrome
   flow: xtls-rprx-vision
   network: tcp
@@ -419,138 +423,59 @@ proxies:
   uuid: 31904E3E-F57B-41D1-BDB2-CB6D3A496232
   servername: s0.awsstatic.com
   cipher: auto
-- name: '[KR] 30-yy1588133 | 253614 | Telegram = · 263f16'
-  password: f6207505171a5f7e7cb36ae9
-  port: 443
-  server: 158.180.78.108
-  skip-cert-verify: true
-  sni: www.bing.com
-  tls: false
-  type: hysteria2
-- name: '[KR] 30-yy1588133 | A res[ ] · c8df50'
-  password: 47f74d8a-31f4-40fa-bea1-7a4643fd77ca
-  port: 56778
-  server: 177.0.139.170
-  skip-cert-verify: true
-  sni: www.lamer.com.jp
-  type: anytls
-  udp: true
-- name: '[KR] 30-yy1588133 | KR - zhuhai.uk 02 · c430ba'
-  type: ss
-  server: 107.174.178.50
-  port: 10093
-  cipher: aes-128-gcm
-  password: zbks5bFgbYeSpZyEQ6QY0Xiw
-- name: '[KR] 30-yy1588133 | KR - zhuhai.uk · 8d85d5'
-  type: anytls
-  server: h1.woyaosongwaimai.top
-  port: 55014
-  password: 9a172c5c-65b1-42a6-9d76-8e7f50e603df
-  udp: true
-  sni: atlkr1.jueduibupao.top
-- cipher: chacha20-ietf-poly1305
-  name: '[KR] 30-yy1588133 | KR_1 · ef9491'
-  password: NGmZZD-VDMrdpAkaML3pxBfL
-  port: 2056
-  server: 177.2.185.199
-  type: ss
-  udp: true
 - auth: 7e68e32f-8015-4f37-9082-70e8b0b58043
   fingerprint: 89:61:86:FE:B2:0C:B7:40:31:87:A4:5F:F3:BD:5D:DC:8B:FB:DD:41:9D:77:9D:55:D7:86:18:9D:36:73:1A:69
-  name: '[KR] 30-yy1588133 | 韩国 | KOR #1 · 88a5d6'
+  name: '[KR] 30-yy1588133 | 韩国 | KOR #1 · 0b0744'
   password: 7e68e32f-8015-4f37-9082-70e8b0b58043
   port: 443
-  server: 3.38.97.5
+  server: 43.203.192.202
   skip-cert-verify: true
   sni: www.bing.com
   tls: false
   type: hysteria2
-- name: '[KR] 30-yy1588133 | 韩国 | KOR 2 · 6e58a8'
-  server: 3.38.97.5
-  port: 443
-  type: vless
-  uuid: 7e68e32f-8015-4f37-9082-70e8b0b58043
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: DHOrfoin7TeRpnIoU3d6qT5Yrq3QPVFp49kApATA4iE
-    short-id: e04a526b0b09c765
-  servername: awp-viewer.dtsolution.io
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-  cipher: auto
-- name: '[KR] 30-yy1588133 | 韩国 | KOR · 2db6ca'
-  server: 3.38.97.5
-  port: 8443
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: 7e68e32f-8015-4f37-9082-70e8b0b58043
-  udp: true
-- name: '[KR] 31-ghafas | 10 · 294d66'
+- name: '[KR] 31-ghafas | 1144 · 294d66'
   type: hysteria2
   server: 3.36.93.74
   port: 443
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
   skip-cert-verify: true
-- name: '[KR] 31-ghafas | 11 · 606098'
+- name: '[KR] 31-ghafas | 1149 · 606098'
   type: hysteria2
   server: 3.36.96.245
   port: 443
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
   skip-cert-verify: true
-- name: '[KR] 31-ghafas | 12 · 2eece0'
+- name: '[KR] 31-ghafas | 1210 · 2eece0'
   type: hysteria2
   server: vpn-kr-003.fastervpn.world
   port: 443
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
   skip-cert-verify: true
-- name: '[KR] 31-ghafas | 13 · 15e7ba'
+- name: '[KR] 31-ghafas | 1237 · 15e7ba'
   type: hysteria2
   server: vpn-kr-002.fastervpn.world
   port: 443
   password: H7mP2xY9kJ4nQ9wR5tF6vB3z
   skip-cert-verify: true
-- name: '[KR] 31-ghafas | 15 · a290f1'
-  type: hysteria2
-  server: 82.41.188.213
-  port: 26023
-  password: ytH68qMBjuAqCoht
-  sni: us17.h1cloud.asia
-- name: '[KR] 31-ghafas | 16 · 5d82dc'
+- name: '[KR] 31-ghafas | 1326 · 5d82dc'
   type: hysteria2
   server: 152-69-231-175.liao.kdns.fr
   port: 50160
   password: 1beb216e3f60aea9555dae60d219a5ca
   sni: 127.0.0.1
-- name: '[KR] 31-ghafas | 17 · 03f1a4'
+- name: '[KR] 31-ghafas | 1333 · 03f1a4'
   type: hysteria2
   server: 132.226.226.189
   port: 50160
   password: 1671a252e2a97dc2bda4e515475931da
   sni: www.bing.com,kr
-- name: '[KR] 31-ghafas | 18 · e34516'
+- name: '[KR] 31-ghafas | 1336 · e34516'
   type: hysteria2
   server: 152.69.231.175
   port: 50160
   password: 1beb216e3f60aea9555dae60d219a5ca
   sni: 'off'
-- name: '[KR] 31-ghafas | 19 · 910097'
-  type: hysteria2
-  server: 3.38.97.5
-  port: 443
-  password: 7e68e32f-8015-4f37-9082-70e8b0b58043
-  sni: www.bing.com
-  skip-cert-verify: true
-- name: '[KR] 31-ghafas | 韩国 · 14af1b'
-  type: vmess
-  server: 217.142.138.61
-  port: 80
-  uuid: ac1b933d-afff-4487-93ef-f57130a55dff
-  alterId: '0'
-  cipher: auto
-  tls: false
-- name: '[KR] 31-ghafas | 韩国 · 8aba73'
+- name: '[KR] 31-ghafas | 288 · 8aba73'
   type: vmess
   server: 132.145.80.230
   port: 80
@@ -563,13 +488,29 @@ proxies:
     path: /cctv13.m3u8
     headers:
       Host: kr02.a0a.xyz
-- name: '[KR] 31-ghafas | 韩国 · ab6cb5'
+- name: '[KR] 31-ghafas | 527 · ab6cb5'
   type: trojan
   server: 43.200.1.210
   port: 443
   password: 31591f6d-a620-4d78-80c1-a2c1625f8192
   sni: 43.200.1.210
   udp: true
+- name: '[KR] 32-0xradikal | KR | 642951 · 015bef'
+  server: cf2.466688.xyz
+  port: 2083
+  type: vless
+  uuid: 58d57e0d-0126-42f5-9acf-032204d732a2
+  udp: true
+  tls: true
+  encryption: mlkem768x25519plus.native.0rtt.Ej6qiVXuHk3zJ8TYzROpyIPQbFMAL94-aS7wleMmYnY
+  servername: rnus1.466688.xyz
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /secure-xhttp?https://t.me/QiangLieTuiJian
+    host: rnus1.466688.xyz
+    mode: packet-up
+  cipher: auto
 - name: '[KR] 32-0xradikal | KR | A26DD0 · 22c1c6'
   server: 43.200.1.210
   port: 443
@@ -578,25 +519,19 @@ proxies:
   udp: true
   sni: 43.200.1.210
   network: tcp
-- name: '[KR] 32-0xradikal | KR | 韩国27韩国 · 3a3009'
-  server: 158.247.216.148
-  port: 50066
-  type: ss
-  cipher: aes-256-gcm
-  password: pYZ0ZzFviAsg4Yq2aRuN
-  udp: true
-- name: '[KR] 35-hamzawih0 | South Korea #01 VLESS · 9a0925'
+- name: '[KR] 35-hamzawih0 | South Korea #01 VLESS · 2aa76c'
   type: vless
-  server: 57be90t.de27.quorral.top
+  server: 723670t.de25.rushfield.top
   port: 443
-  uuid: f6a929d7-cba1-4c81-aad5-bfbb0b07e300
+  uuid: f7fb58cc-dd38-437f-8186-c87f9d91c243
   udp: true
   network: tcp
+  flow: xtls-rprx-vision
   tls: true
   reality-opts:
-    public-key: rR6vq26ycks7H-l3BsILkoGGrstERiq29OBK3f0iJh8
-    short-id: e950fff12c72c79d
-  servername: 57be90t.de27.quorral.top
+    public-key: E9XXA3EYDVdvzOuTLrJQivJvF5Dt9PH_uIXwTZhbI1E
+    short-id: a99415785d56e056
+  servername: 723670t.de25.rushfield.top
   client-fingerprint: firefox
   cipher: auto
 - name: '[KR] 37-xifan001 | 个人 P8 | 韩国 / KOR · 1850a9'
