@@ -84,6 +84,19 @@ proxies:
   grpc-opts:
     grpc-service-name: 138-124-86-230-sslip-io
   cipher: auto
+- name: '[SE] 29-hdyou | vless-SE-1... #2 · 4e9a78'
+  type: vless
+  server: 138.124.86.230
+  port: 48115
+  uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
+  udp: true
+  tls: true
+  servername: 138-124-86-230.sslip.io
+  skip-cert-verify: true
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 138-124-86-230-sslip-io
+  cipher: auto
 - cipher: aes-256-gcm
   name: '[SE] 38-billow001 | ss-SE-1625... · 2efe59'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -217,19 +230,6 @@ proxies:
   port: 19999
   server: 151.247.88.27
   type: ss
-- name: '[SE] 29-hdyou | vless-SE-1... #2 · 4e9a78'
-  type: vless
-  server: 138.124.86.230
-  port: 48115
-  uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
-  udp: true
-  tls: true
-  servername: 138-124-86-230.sslip.io
-  skip-cert-verify: true
-  network: grpc
-  grpc-opts:
-    grpc-service-name: 138-124-86-230-sslip-io
-  cipher: auto
 - name: '[SE] 03-nodesradar | Sweden 12 · 28c1af'
   type: ss
   server: 138.199.55.248
@@ -1580,26 +1580,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[SE] 32-0xradikal | SE | 瑞典 SE E09C63 · c01e1f'
-  server: kx7.pythonmakemigreat.wiki
-  port: 8443
-  type: vless
-  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
-  udp: true
-  tls: true
-  servername: cdn.study.golangwikito.cfd
-  reality-opts:
-    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
-    short-id: ''
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: cdn.study.golangwikito.cfd
-    mode: packet-up
-    x-padding-bytes: 100-500
-  cipher: auto
 - name: '[SE] 13-snakem982 | 瑞典 | DEU 6 · c96f45'
   server: r7.pythonmakemigreat.wiki
   port: 8443
@@ -1784,6 +1764,26 @@ proxies:
     mode: packet-up
     x-padding-bytes: 100-500
   udp: true
+  cipher: auto
+- name: '[SE] 32-0xradikal | SE | 瑞典 SE E09C63 · c01e1f'
+  server: kx7.pythonmakemigreat.wiki
+  port: 8443
+  type: vless
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  udp: true
+  tls: true
+  servername: cdn.study.golangwikito.cfd
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+    short-id: ''
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: cdn.study.golangwikito.cfd
+    mode: packet-up
+    x-padding-bytes: 100-500
   cipher: auto
 - name: '[SE] 32-0xradikal | SE | 01368D · 450ec4'
   server: 143.246.195.157

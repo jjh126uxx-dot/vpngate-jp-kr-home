@@ -1,13 +1,4 @@
 proxies:
-- name: '[IT] 21-auuuu4 | CAP-01 static #2 · 6a5bb2'
-  type: hysteria2
-  server: 57.131.38.163
-  port: 8444
-  password: capadm7792ee98:F0N5vY8ihGmvjBd8hEKJcuEt
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: XeOkp8byYwmJn2rw
 - cipher: aes-256-gcm
   name: '[IT] 38-billow001 | ss-IT-1619... #2 · a68a29'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -1642,16 +1633,6 @@ proxies:
   servername: xmfhlpy.com
   sni: xmfhlpy.com
   skip-cert-verify: false
-- name: '[IT] 38-billow001 | IT | 1AEBC7 · dd7296'
-  type: vmess
-  server: 185.164.175.78
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
 - name: '[IT] 11-f0rc3run | IT · Milan · Vmess · | 904 · 731459'
   type: vmess
   server: 185.164.175.69
@@ -1845,6 +1826,16 @@ proxies:
   tls: true
   skip-cert-verify: true
   udp: true
+- name: '[IT] 38-billow001 | IT | 5242意大利 · 3f1d3c'
+  type: vmess
+  server: 185.164.175.62
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
 - name: '[IT] 03-nodesradar | Italy 16 · a8b2c9'
   type: ss
   server: 91.201.65.122
@@ -1854,22 +1845,6 @@ proxies:
   udp: true
 - name: '[IT] 32-0xradikal | IT | 842824 · cec817'
   server: 202.50.253.115
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
-- name: '[IT] 32-0xradikal | IT | D3A8C6 · ed136a'
-  server: 202.50.253.43
   port: 52014
   type: vless
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
@@ -1917,19 +1892,6 @@ proxies:
   tls: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alterId: '0'
-  cipher: auto
-  name: '[IT] 30-yy1588133 | D hos[ ] · bcbe10'
-  network: tcp
-  port: 11371
-  server: 202.50.253.87
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  xudp: true
 - name: '[IT] 31-ghafas | 280 · 148935'
   type: vmess
   server: 202.50.253.78
@@ -2092,22 +2054,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[IT] 32-0xradikal | IT | DC9382 · edeb0e'
-  server: 202.50.253.106
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
 - name: '[IT] 32-0xradikal | IT | 7E215E · af2671'
   server: 202.50.253.96
   port: 11371
@@ -2458,6 +2404,19 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
+- alterId: '0'
+  cipher: auto
+  name: '[IT] 30-yy1588133 | D hos[ ] · bcbe10'
+  network: tcp
+  port: 11371
+  server: 202.50.253.87
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
 - name: '[IT] 32-0xradikal | IT | 983A59 · 65337a'
   server: 202.50.253.69
   port: 11371
@@ -2685,6 +2644,22 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[IT] 32-0xradikal | IT | DC9382 · edeb0e'
+  server: 202.50.253.106
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[IT] 12-nostalume | VMESS · shaoyouvip · 6deab8'
   type: vmess
   server: 202.50.253.60
@@ -2849,6 +2824,22 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[IT] 32-0xradikal | IT | D3A8C6 · ed136a'
+  server: 202.50.253.43
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[IT] 32-0xradikal | IT | 304C51 · b04fe0'
   server: 202.50.253.70
   port: 52014
@@ -2941,6 +2932,16 @@ proxies:
   tls: true
   alterId: '0'
   cipher: auto
+- name: '[IT] 38-billow001 | IT | 1AEBC7 · dd7296'
+  type: vmess
+  server: 185.164.175.78
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
 - name: '[IT] 38-billow001 | IT | 意大利6332 · ae2553'
   type: vmess
   server: 185.164.175.26
@@ -3148,17 +3149,6 @@ proxies:
   tls: true
   alterId: '0'
   cipher: auto
-- name: '[IT] 32-0xradikal | IT | CB60B8 · f1e2cb'
-  server: 185.164.175.69
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
 - name: '[IT] 32-0xradikal | IT | 725AAA · cd84f0'
   server: 185.164.175.51
   port: 11371
@@ -3205,25 +3195,6 @@ proxies:
   alterId: '0'
   cipher: auto
   udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: '[IT] 11-f0rc3run | IT · Milan · Vmess · | 890 · 209595'
-  type: vmess
-  server: 81.22.36.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: '[IT] 31-ghafas | 311 · 209595'
-  type: vmess
-  server: 81.22.36.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
   tls: true
   servername: xmfhlpy.com
 - name: '[IT] 32-0xradikal | IT | 627824 · ec49ce'
@@ -3290,6 +3261,17 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
+- name: '[IT] 32-0xradikal | IT | CB60B8 · f1e2cb'
+  server: 185.164.175.69
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
 - name: '[IT] 32-0xradikal | IT | F44FCC · 25cf39'
   server: 185.164.175.115
   port: 52014
@@ -3306,6 +3288,26 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[IT] 38-billow001 | IT | 74E3F7 · 1b2c33'
+  type: vmess
+  server: 185.164.175.51
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
+- name: '[IT] 38-billow001 | IT | 38意大利71 · 9f458f'
+  type: vmess
+  server: 185.164.175.42
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
 - name: '[IT] 11-f0rc3run | IT · Milan · Vmess · | 962 · 02d372'
   type: vmess
   server: 185.164.175.151
@@ -3332,6 +3334,17 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[IT] 32-0xradikal | IT | A323意大利 · 305b77'
+  server: 185.164.175.98
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
 - name: '[IT] 37-xifan001 | 个人 P8 | IT 个人 · 7c3e8c'
   type: http
   server: 83.103.36.213
@@ -3339,8 +3352,8 @@ proxies:
   tls: true
   skip-cert-verify: true
   udp: true
-- name: '[IT] 32-0xradikal | IT | A323意大利 · 305b77'
-  server: 185.164.175.98
+- name: '[IT] 32-0xradikal | IT | 9FC68C · b7977d'
+  server: 185.164.175.80
   port: 1270
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -3357,6 +3370,22 @@ proxies:
   tls: true
   skip-cert-verify: true
   udp: true
+- name: '[IT] 32-0xradikal | IT | 意大利3030 · 0ce3e4'
+  server: 81.22.36.7
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[IT] 32-0xradikal | IT | 0942A5 · 7685f2'
   server: 185.164.175.153
   port: 1270
@@ -3368,6 +3397,16 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
+- name: '[IT] 11-f0rc3run | IT · Milan · Vmess · | 921 · b4bee6'
+  type: vmess
+  server: 185.164.175.26
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
 - name: '[IT] 32-0xradikal | IT | 6D5714 · 5312b8'
   server: 213.109.192.190
   port: 443
@@ -3421,13 +3460,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[IT] 37-xifan001 | 个人 P8 | IT 机房 / 138.66.65.52:443 · 69a4f2'
-  type: http
-  server: 138.66.65.52
-  port: 443
-  tls: true
-  skip-cert-verify: true
-  udp: true
 - name: '[IT] 32-0xradikal | IT | F413A5 · 209975'
   server: 185.164.175.106
   port: 52014
@@ -3444,6 +3476,13 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[IT] 37-xifan001 | 个人 P8 | IT 机房 / 138.66.65.52:443 · 69a4f2'
+  type: http
+  server: 138.66.65.52
+  port: 443
+  tls: true
+  skip-cert-verify: true
+  udp: true
 - name: '[IT] 32-0xradikal | IT | 4E3080 · 4c6e08'
   server: 185.164.175.52
   port: 52014
@@ -3476,8 +3515,38 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[IT] 11-f0rc3run | IT · Milan · Vmess · | 890 · 209595'
+  type: vmess
+  server: 81.22.36.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[IT] 31-ghafas | 311 · 209595'
+  type: vmess
+  server: 81.22.36.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
 - name: '[IT] 32-0xradikal | IT | 433681 · 470eae'
   server: 185.164.175.6
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[IT] 32-0xradikal | IT | 1AEBC7 · c2e8a2'
+  server: 185.164.175.78
   port: 11371
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -3501,27 +3570,6 @@ proxies:
   tls: true
   skip-cert-verify: true
   udp: true
-- name: '[IT] 32-0xradikal | IT | 9FC68C · b7977d'
-  server: 185.164.175.80
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[IT] 11-f0rc3run | IT · Milan · Vmess · | 921 · b4bee6'
-  type: vmess
-  server: 185.164.175.26
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
 - alterId: '0'
   cipher: auto
   name: '[IT] 14-peasoft | 意大利 | ITA #1 · 26a0d5'
@@ -3653,33 +3701,6 @@ proxies:
   port: 1080
   username: dWZDb2JoeWR6NFdkOkpkRmxyWmhxSFA=
   password: ''
-- name: '[IT] 32-0xradikal | IT | 1AEBC7 · c2e8a2'
-  server: 185.164.175.78
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[IT] 32-0xradikal | IT | 意大利3030 · 0ce3e4'
-  server: 81.22.36.7
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
 - name: '[IT] 37-xifan001 | 机房 P78 | IT 个人 · 15e564'
   type: http
   server: 195.231.110.164
@@ -3687,36 +3708,6 @@ proxies:
   tls: true
   skip-cert-verify: true
   udp: true
-- name: '[IT] 38-billow001 | IT | 38意大利71 · 9f458f'
-  type: vmess
-  server: 185.164.175.42
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[IT] 38-billow001 | IT | 5242意大利 · 3f1d3c'
-  type: vmess
-  server: 185.164.175.62
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[IT] 38-billow001 | IT | 74E3F7 · 1b2c33'
-  type: vmess
-  server: 185.164.175.51
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
 - name: '[IT] 39-lanzm | IT_1 · 376a9b'
   server: 202.50.253.60
   port: 11371

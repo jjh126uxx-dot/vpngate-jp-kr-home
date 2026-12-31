@@ -1,53 +1,4 @@
 proxies:
-- cipher: rc4-md5
-  name: '[US] 06-au1rxx | shadowsocks · 3356f6'
-  password: 14fFPrbezE3HDZzsMOr6
-  port: 8080
-  server: 79.110.53.169
-  type: ss
-  udp: true
-- name: '[US] 06-au1rxx | hysteria2 · a3a1c2'
-  password: 2EeD-bWmZtzgHNfxBnUGWwwBOhPym0NjGkYVqOn8dvEIuTy6
-  port: 8443
-  server: 16.216.65.131
-  skip-cert-verify: true
-  sni: 'off'
-  type: hysteria2
-- name: '[US] 31-ghafas | 1023 · df1cc4'
-  type: ss
-  server: 49.51.39.148
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: LCvps-199-168-136-193-bak8443
-  udp: true
-- name: '[US] 32-0xradikal | US | DBEC27 · df1cc4'
-  server: 49.51.39.148
-  port: 443
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: LCvps-199-168-136-193-bak8443
-  udp: true
-- alterId: '0'
-  cipher: auto
-  name: '[US] 08-passionsu-su-2 | A res[ ] · b38238'
-  port: 35123
-  server: 38.246.244.198
-  type: vmess
-  uuid: 03bfb8fd-f09e-48a9-e52e-930577fb1853
-- alterId: '0'
-  cipher: auto
-  name: '[US] 30-yy1588133 | A res[ ] · b38238'
-  port: 35123
-  server: 38.246.244.198
-  type: vmess
-  uuid: 03bfb8fd-f09e-48a9-e52e-930577fb1853
-- name: '[US] 19-hulibuld | US | hysteria2 · 4df231'
-  server: 179.254.94.184
-  port: 8443
-  udp: true
-  type: hysteria2
-  password: 0b396097d052915ef304b40d2bda6a2d
-  skip-cert-verify: true
 - name: '[US] 26-awesome-vpn | United States/San Jose [美国:Surfboardv2ray/ · 9837c6'
   type: hysteria2
   server: 23.82.99.162
@@ -258,6 +209,18 @@ proxies:
   cipher: aes-256-gcm
   password: pKEW8JPByTVTLtM
   udp: true
+- name: '[US] 31-ghafas | 1360 · d57dfe'
+  type: tuic
+  server: quick2.634570.xyz
+  port: 33556
+  uuid: 4aa8b639-21ab-45df-acf3-1b9f9a605e35
+  password: alvin9999.com
+  udp: true
+  congestion-controller: cubic
+  sni: quick2.634570.xyz
+  skip-cert-verify: false
+  alpn:
+  - h3
 - name: '[US] 21-auuuu4 | CAP-01 static #4 · c9a0a6'
   type: hysteria2
   server: 74.208.55.79
@@ -457,6 +420,14 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
+- name: '[US] 19-hulibuld | US | hysteria2 · 6b0732'
+  server: 209.50.228.248
+  port: 2443
+  udp: true
+  type: hysteria2
+  password: b652305a-0c63-4527-8cb3-0ea582076124
+  skip-cert-verify: true
+  sni: ma2.freeguard.org
 - name: '[US] 21-auuuu4 | FV-01 static #4 · e8e01d'
   type: ss
   server: 108.181.88.2
@@ -513,25 +484,3 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: '[US] 32-0xradikal | US | 4D1F73 · 1aa25a'
-  server: 185.242.5.234
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[US] 32-0xradikal | US | 728CB9 · 34f73a'
-  server: 45.43.206.152
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp

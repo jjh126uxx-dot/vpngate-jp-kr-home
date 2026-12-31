@@ -1,60 +1,23 @@
 proxies:
-- name: '[HK] 32-0xradikal | HK | 4F7BFE · 4b3055'
-  server: 181.215.18.22
+- name: '[HK] 30-yy1588133 | D hos[ ] · 6a6e74'
   port: 443
-  type: vless
-  uuid: b0f584cf-d5a1-41db-92a5-aa5b22b24bed
-  udp: true
+  server: fan.240104.xyz
+  skip-cert-verify: true
   tls: true
-  flow: xtls-rprx-vision
-  servername: www.ubuntu.com
-  reality-opts:
-    public-key: nN-dapb9wZH7U5qxQ4PyJUnftMJO1KQK6pUqA_1feHE
-    short-id: fac2b6838ebd77f9
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
-- name: '[HK] 12-nostalume | VMESS · clashstair · e23506'
-  type: vmess
-  server: 47.86.198.75
-  port: 80
-  uuid: f0d3987f-84f5-417d-95ad-2a2f3df2a00c
-  alterId: '0'
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /spn.html
-    headers:
-      Host: realname.chinatelecomhk.com
-- name: '[HK] 12-nostalume | VMESS · clashstair · e23506 (2)'
-  type: vmess
-  server: 47.86.198.75
-  port: 80
-  uuid: f0d3987f-84f5-417d-95ad-2a2f3df2a00c
-  alterId: '0'
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /spn.html
-    headers:
-      Host: realname.chinatelecomhk.com
-- name: '[HK] 32-0xradikal | HK | 2A6D06 · 2defc8'
-  server: 85.155.149.171
-  port: 443
-  type: vless
-  uuid: 9285b55d-ad50-4908-a1ad-9be28427c462
+  type: http
   udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: www.ubuntu.com
-  reality-opts:
-    public-key: TA40HnnTC91oXccGREVMJzWD_eOUbD2ZNeCowk6oOh0
-    short-id: 131762b75bb6de0e
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
+- name: '[HK] 07-passionsu-su | D hos[ ] · 4d92df'
+  password: pLBgZ2mOWDopvTI6CUWu5ZkI
+  port: 31003
+  server: 2.26.204.46
+  type: socks5
+  username: socks
+- name: '[HK] 12-nostalume | SOCKS5 · wzmwayne · 4d92df'
+  type: socks5
+  server: 2.26.204.46
+  port: 31003
+  username: socks
+  password: pLBgZ2mOWDopvTI6CUWu5ZkI
 - name: '[HK] 22-longyang1233 | SOCKS5-10-2.26.204.46 · 4d92df'
   password: pLBgZ2mOWDopvTI6CUWu5ZkI
   port: 31003
@@ -185,6 +148,22 @@ proxies:
     path: /
     headers:
       Host: www.pubgmobile.com
+- name: '[HK] 32-0xradikal | HK | 2A6D06 · 2defc8'
+  server: 85.155.149.171
+  port: 443
+  type: vless
+  uuid: 9285b55d-ad50-4908-a1ad-9be28427c462
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.ubuntu.com
+  reality-opts:
+    public-key: TA40HnnTC91oXccGREVMJzWD_eOUbD2ZNeCowk6oOh0
+    short-id: 131762b75bb6de0e
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[HK] 09-zhuhaiuk | HK - zhuhai.uk · 08c9aa'
   type: socks5
   server: 47.242.19.215
