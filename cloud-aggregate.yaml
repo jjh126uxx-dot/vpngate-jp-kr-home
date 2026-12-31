@@ -83,6 +83,18 @@ proxy-providers:
       interval: 0
       timeout: 5000
       lazy: false
+  pool_MO:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_MO.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://cp.cloudflare.com/generate_204
+      expected-status: '204'
+      interval: 0
+      timeout: 5000
+      lazy: false
   pool_auto_JP:
     type: http
     url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_JP.yaml
@@ -1870,6 +1882,7 @@ proxy-groups:
   - 🇨🇳 中国
   - 🇹🇼 台灣
   - 🇭🇰 香港
+  - 🇲🇴 澳门
   - 🇯🇵 日本
   - 🇰🇷 韩国
   - 🇸🇬 新加坡
@@ -1994,6 +2007,7 @@ proxy-groups:
   - 🇨🇳 中国
   - 🇹🇼 台灣
   - 🇭🇰 香港
+  - 🇲🇴 澳门
   - 🇯🇵 日本
   - 🇰🇷 韩国
   - 🇸🇬 新加坡
@@ -2105,6 +2119,7 @@ proxy-groups:
   - pool_TW
   - pool_auto_HK
   - pool_HK
+  - pool_MO
   - pool_auto_JP
   - pool_JP
   - pool_auto_KR
@@ -2365,6 +2380,25 @@ proxy-groups:
   - pool_HK
   - pool_all_rest
   filter: '^\[HK\]\ '
+- name: 🇲🇴 澳门 · 自动选择
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 5000
+  lazy: true
+- name: 🇲🇴 澳门
+  type: select
+  proxies:
+  - 🇲🇴 澳门 · 自动选择
+  interval: 0
+  timeout: 5000
+  lazy: true
+  use:
+  - pool_top
+  - pool_MO
+  - pool_all_rest
+  filter: '^\[MO\]\ '
 - name: 🇯🇵 日本 · 自动选择
   type: url-test
   use:

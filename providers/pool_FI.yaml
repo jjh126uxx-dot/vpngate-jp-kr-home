@@ -1,4 +1,13 @@
 proxies:
+- name: '[FI] 21-auuuu4 | CAP-01 static · 56a139'
+  type: hysteria2
+  server: 95.216.27.15
+  port: 8445
+  password: capadm258b1ab7:8RdoQaU08L9NVHgURjbzIxER
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: DWDmNNRqwYLowEfP
 - alpn:
   - h2
   - http/1.1
@@ -830,6 +839,25 @@ proxies:
     mode: auto
     x-padding-bytes: 100-1000
     no-grpc-header: false
+  cipher: auto
+- name: '[FI] 32-0xradikal | FI | FD006F · bd4ec2'
+  server: 78.40.209.238
+  port: 443
+  type: vless
+  uuid: a1e766a0-bc27-4d08-a462-98ac9e26db31
+  udp: true
+  tls: true
+  servername: mennetwork.com
+  reality-opts:
+    public-key: pCeD1QRrKZk3GFSJ1HPYi7nsDiOaViF5LeJUosmgQx0
+    short-id: 6789f9d3
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: sempre.moscow
+    mode: auto
   cipher: auto
 - name: '[FI] 32-0xradikal | FI | 芬兰 FI 44EEBD · bcf401'
   server: 153.80.254.18
