@@ -1,14 +1,34 @@
 proxies:
-- alterId: '0'
-  cipher: auto
-  network: tcp
-  port: 1270
-  server: 82.47.142.8
-  skip-cert-verify: true
+- name: '[HR] 03-nodesradar | Croatia 02 · 8f473b'
+  type: ss
+  server: 82.47.142.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[HR] 11-f0rc3run | HR · Zagreb · Shadowsocks · | 673 · 8f473b'
+  type: ss
+  server: 82.47.142.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[HR] 32-0xradikal | HR | E41D44 · d9032c'
+  server: 82.47.142.16
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
   tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  name: '[HR] 17-anaer | 克罗地亚 039 · 45f689'
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[HR] 09-zhuhaiuk | HR - zhuhai.uk · cb47a3'
   type: http
   server: 154.47.29.161
