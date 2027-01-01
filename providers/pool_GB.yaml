@@ -1,10 +1,4 @@
 proxies:
-- name: '[GB] 31-ghafas | 1128 · b2359c'
-  type: hysteria2
-  server: 23.81.37.216
-  port: 2443
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  sni: wa.freeguard.org
 - name: '[GB] 32-0xradikal | GB | 2D51E0 · cdff06'
   server: 149.7.16.241
   port: 1270
@@ -915,6 +909,12 @@ proxies:
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   name: '[GB] 17-anaer | 欧洲 002 · c0ac5e'
+- name: '[GB] 31-ghafas | 1128 · b2359c'
+  type: hysteria2
+  server: 23.81.37.216
+  port: 2443
+  password: b652305a-0c63-4527-8cb3-0ea582076124
+  sni: wa.freeguard.org
 - name: '[GB] 32-0xradikal | GB | 0DC63B · 9a2a77'
   server: 172.99.190.137
   port: 19999
@@ -1771,17 +1771,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[GB] 32-0xradikal | GB | 699F07 · 937b9a'
-  server: 38.114.120.110
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
 - name: '[GB] 11-f0rc3run | GB · London · Shadowsocks · | 260 · dfc738'
   type: ss
   server: 38.114.120.177
@@ -3010,6 +2999,17 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[GB] 32-0xradikal | GB | 699F07 · 937b9a'
+  server: 38.114.120.110
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
 - name: '[GB] 32-0xradikal | GB | 977014 · 4f0ff0'
   server: 172.99.190.111
   port: 52014
@@ -3663,6 +3663,22 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[GB] 19-hulibuld | ?? | vless · 636da0'
+  server: 188.114.99.137
+  port: 2083
+  udp: true
+  type: vless
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  tls: true
+  servername: site.check-looks.space
+  skip-cert-verify: true
+  client-fingerprint: qq
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+  cipher: auto
 - name: '[GB] 32-0xradikal | GB | 6806A0 · 2a3117'
   server: 172.99.190.170
   port: 52014
@@ -3679,13 +3695,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[GB] 37-xifan001 | 机房 P42 | GB 个人 · 16bdf9'
-  type: http
-  server: 152.71.251.13
-  port: 443
-  tls: true
-  skip-cert-verify: true
-  udp: true
 - name: '[GB] 39-lanzm | 英国 | CB7DAC · 9193ad'
   server: 172.67.247.113
   port: 2083
@@ -3703,6 +3712,13 @@ proxies:
     headers:
       Host: site.check-looks.space
   cipher: auto
+- name: '[GB] 37-xifan001 | 机房 P42 | GB 个人 · 16bdf9'
+  type: http
+  server: 152.71.251.13
+  port: 443
+  tls: true
+  skip-cert-verify: true
+  udp: true
 - name: '[GB] 32-0xradikal | GB | 0A54E3 · cb17df'
   server: 142.202.51.113
   port: 52014
@@ -3749,30 +3765,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[GB] 19-hulibuld | ?? | vless · 636da0'
-  server: 188.114.99.137
-  port: 2083
-  udp: true
-  type: vless
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  tls: true
-  servername: site.check-looks.space
-  skip-cert-verify: true
-  client-fingerprint: qq
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-  cipher: auto
-- name: '[GB] 29-hdyou | vless-GB-1... #2 · 7bda60'
-  type: vless
-  server: 57.129.131.200
-  port: 4443
-  uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
-  udp: true
-  skip-cert-verify: true
-  cipher: auto
 - name: '[GB] 32-0xradikal | 英国 | BBA8E6 · 714917'
   server: 91.107.188.129
   port: 2083
@@ -3787,6 +3779,14 @@ proxies:
     path: /
     headers:
       Host: site.check-looks.space
+  cipher: auto
+- name: '[GB] 29-hdyou | vless-GB-1... #2 · 7bda60'
+  type: vless
+  server: 57.129.131.200
+  port: 4443
+  uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
+  udp: true
+  skip-cert-verify: true
   cipher: auto
 - name: '[GB] 31-ghafas | 235 · f0692f'
   type: vless
@@ -4195,6 +4195,22 @@ proxies:
       Host: rockdash113.argonaft2.online
     path: /api
   name: '[GB] 17-anaer | vless-GB-1... #1 · 5a2b0c'
+  cipher: auto
+- client-fingerprint: chrome
+  encryption: none
+  network: xhttp
+  port: 443
+  server: es1.efv.me
+  servername: es1.efv.me
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  uuid: a44e64bc-72fb-41e6-97ac-54ab1b97d7b9
+  ws-opts:
+    headers:
+      Host: es1.efv.me
+    path: /api/v2/upload/3fbb8f8682ada65ff65a0ae3
+  name: '[GB] 17-anaer | 英国 001 · 29726a'
   cipher: auto
 - client-fingerprint: firefox
   grpc-opts:
