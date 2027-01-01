@@ -1703,6 +1703,18 @@ proxy-providers:
       interval: 0
       timeout: 5000
       lazy: false
+  pool_EG:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_EG.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://cp.cloudflare.com/generate_204
+      expected-status: '204'
+      interval: 0
+      timeout: 5000
+      lazy: false
   pool_auto_NG:
     type: http
     url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_NG.yaml
@@ -1893,6 +1905,7 @@ proxy-groups:
   - 🇦🇲 亚美尼亚
   - 🇬🇪 格鲁吉亚
   - 🇿🇦 南非
+  - 🇪🇬 埃及
   - 🇳🇬 尼日利亚
   - 🇬🇭 加纳
   - 🇸🇸 南苏丹
@@ -2013,6 +2026,7 @@ proxy-groups:
   - 🇦🇲 亚美尼亚
   - 🇬🇪 格鲁吉亚
   - 🇿🇦 南非
+  - 🇪🇬 埃及
   - 🇳🇬 尼日利亚
   - 🇬🇭 加纳
   - 🇸🇸 南苏丹
@@ -2172,6 +2186,7 @@ proxy-groups:
   - pool_GE
   - pool_auto_ZA
   - pool_ZA
+  - pool_EG
   - pool_auto_NG
   - pool_NG
   - pool_GH
@@ -4326,6 +4341,25 @@ proxy-groups:
   - pool_ZA
   - pool_all_rest
   filter: '^\[ZA\]\ '
+- name: 🇪🇬 埃及 · 自动选择
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 5000
+  lazy: true
+- name: 🇪🇬 埃及
+  type: select
+  proxies:
+  - 🇪🇬 埃及 · 自动选择
+  interval: 0
+  timeout: 5000
+  lazy: true
+  use:
+  - pool_top
+  - pool_EG
+  - pool_all_rest
+  filter: '^\[EG\]\ '
 - name: 🇳🇬 尼日利亚 · 自动选择
   type: url-test
   use:
