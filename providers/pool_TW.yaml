@@ -1,20 +1,4 @@
 proxies:
-- name: '[TW] 32-0xradikal | TW | D7D642 · 202b2f'
-  server: 35.236.181.93
-  port: 443
-  type: vless
-  uuid: e3c64d9b-ae65-4c95-b262-0821b77d0b69
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: www.apple.com
-  reality-opts:
-    public-key: uIIATCsIbBkFm2RPUL6ZS4dGnebgpuZT__F-ZFY2j3U
-    short-id: af7c64
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
 - name: '[TW] 12-nostalume | HYSTERIA2 · wzmwayne · 14f147'
   type: hysteria2
   server: vpn-tw-002.fastervpn.world
@@ -22,14 +6,6 @@ proxies:
   skip-cert-verify: true
   sni: vpn-tw-002.fastervpn.world%25255cu0026insecure%25253d1%25255cu0026allowinsecure%25253d1
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-- name: '[TW] 12-nostalume | TROJAN · wzmwayne · 0f41a1'
-  type: trojan
-  server: iikk.j7qe.47mb.a.rros.cc
-  port: 9444
-  skip-cert-verify: true
-  sni: ''
-  udp: true
-  password: V9uirQlKS-ZRd4jw9MbQI9HsMQbyeMo4VHWtfXIj6sk
 - name: '[TW] 15-ripaojiedian | 台湾 · 622e69'
   server: 104.192.82.52
   port: 443
@@ -289,6 +265,15 @@ proxies:
   port: 50099
   cipher: chacha20-ietf-poly1305
   password: b1ae0fce-9340-4f2e-882d-fdb2218e2e2b
+  udp: true
+- name: '[TW] 37-xifan001 | TW 个人 P8 | TW - zhuhai.uk · e371ff'
+  type: http
+  server: tw4-cdn-route.couldflare-cdn.com
+  port: 443
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+  password: exaxgqkKkd0TAMrCxeonWg==
+  tls: true
+  skip-cert-verify: true
   udp: true
 - type: anytls
   name: '[TW] 37-xifan001 | TW 个人 P8 | _TW_台湾_IPV4 · 7f5d17'

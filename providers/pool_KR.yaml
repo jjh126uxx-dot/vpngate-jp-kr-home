@@ -9,43 +9,23 @@ proxies:
   ech-opts:
     enable: true
     config: AEb+DQBCogAgACDhjhoq67zw/1K3V819qRokerr4iGkZySEUkwjmDH2jMAAIAAEAAQABAAMAD2VjaC5leGFtcGxlLmNvbQAA
-- name: '[KR] 12-nostalume | HYSTERIA2 · wzmwayne · 80ac14'
+- name: '[KR] 31-ghafas | 1192 · a074d7'
   type: hysteria2
-  server: 132.226.226.189
-  port: 50160
-  skip-cert-verify: true
-  sni: www.bing.com
-  password: 1671a252e2a97dc2bda4e515475931da
-- name: '[KR] 11-f0rc3run | KR · Seoul · Vmess · | 924 · bf8626'
-  type: vmess
-  server: 141.164.34.105
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: '[KR] 32-0xradikal | KR | 4F4E2B · 3bd671'
-  server: 64.176.226.66
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[KR] 32-0xradikal | KR | 509C35 · 6deb39'
-  server: 141.164.34.105
-  port: 8443
+  server: 193.122.106.29
+  port: 20000
+  password: C0DD7bgChaltqnh/T2az6ijM
+  sni: hy2-kr.whuiy.xyz
+  obfs: salamander
+  obfs-password: C0DD7bgChaltqnh/T2az6ijM
+- name: '[KR] 32-0xradikal | KR | B7179B · 7d99b9'
+  server: 141.164.54.56
+  port: 52014
   type: vless
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
   tls: true
   flow: xtls-rprx-vision
-  servername: adfstat.yandex.ru
+  servername: cloudflare.com
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
@@ -53,24 +33,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[KR] 37-xifan001 | 机房 P78 | KR - zhuhai.uk · dbd8e0'
-  type: socks5
-  server: 121.169.46.116
-  port: 1090
-  username: VDJjbE0wUWxNMFE2Og==
-  udp: true
-- name: '[KR] 32-0xradikal | KR | DCBEC5 · 5112ca'
-  server: 140.238.2.81
-  port: 39892
-  type: vmess
-  uuid: 2f05e358-0758-45ef-98c0-23e975ad2c46
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: false
-  network: ws
-  ws-opts:
-    path: /2f05e358-0758-45ef-98c0-23e975ad2c46-vm
 - name: '[KR] 07-passionsu-su | [zhuhaiuk] KR - zhuhai.uk · fc3cc7'
   type: socks5
   server: 183.106.215.208
@@ -96,6 +58,44 @@ proxies:
   server: 183.106.215.208
   type: socks5
   udp: true
+- name: '[KR] 32-0xradikal | KR | DCBEC5 · 5112ca'
+  server: 140.238.2.81
+  port: 39892
+  type: vmess
+  uuid: 2f05e358-0758-45ef-98c0-23e975ad2c46
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: false
+  network: ws
+  ws-opts:
+    path: /2f05e358-0758-45ef-98c0-23e975ad2c46-vm
+- name: '[KR] 32-0xradikal | KR | C1BBF7 · d65cc7'
+  server: 132.145.80.230
+  port: 80
+  type: vmess
+  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: false
+  network: ws
+  ws-opts:
+    path: /cctv13.m3u8
+- name: '[KR] 32-0xradikal | KR | E3B6韩国 · 893986'
+  server: 152.69.226.63
+  port: 25555
+  type: vless
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+  udp: true
+  tls: false
+  servername: 152.69.226.63
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 152.69.226.63
+  cipher: auto
 - name: '[KR] 11-f0rc3run | KR · Chuncheon · Vmess · | 564 · 838ed1'
   type: vmess
   server: 129.154.61.196
@@ -130,6 +130,19 @@ proxies:
     path: /2f05e358-0758-45ef-98c0-23e975ad2c46-vm
     headers:
       Host: www.bing.com
+- name: '[KR] 11-f0rc3run | KR · Seoul · Vmess · | 783 · e83431'
+  type: vmess
+  server: 217.142.138.61
+  port: 80
+  uuid: ac1b933d-afff-4487-93ef-f57130a55dff
+  alterId: '0'
+  cipher: auto
+  udp: true
+  network: http
+  http-opts:
+    method: GET
+    path:
+    - /
 - name: '[KR] 12-nostalume | HYSTERIA2 · wzmwayne · 1347e9'
   type: hysteria2
   server: 132.226.226.189
@@ -403,6 +416,17 @@ proxies:
   uuid: 31904E3E-F57B-41D1-BDB2-CB6D3A496232
   servername: s0.awsstatic.com
   cipher: auto
+- name: '[KR] 29-hdyou | vless-KR-1... · b4136c'
+  type: vless
+  server: 152.69.226.63
+  port: 25555
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+  udp: true
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /
+  cipher: auto
 - auth: 7e68e32f-8015-4f37-9082-70e8b0b58043
   fingerprint: 89:61:86:FE:B2:0C:B7:40:31:87:A4:5F:F3:BD:5D:DC:8B:FB:DD:41:9D:77:9D:55:D7:86:18:9D:36:73:1A:69
   name: '[KR] 30-yy1588133 | 韩国 | KOR #1 · 0b0744'
@@ -513,18 +537,6 @@ proxies:
   udp: true
   sni: 43.200.1.210
   network: tcp
-- name: '[KR] 32-0xradikal | KR | C1BBF7 · d65cc7'
-  server: 132.145.80.230
-  port: 80
-  type: vmess
-  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: false
-  network: ws
-  ws-opts:
-    path: /cctv13.m3u8
 - name: '[KR] 35-hamzawih0 | South Korea #01 VLESS · 2aa76c'
   type: vless
   server: 723670t.de25.rushfield.top
@@ -547,6 +559,12 @@ proxies:
   password: bd596c57-76fe-4da7-8832-4fa46c67d02d
   sni: www.biliimg.com
   skip-cert-verify: true
+  udp: true
+- name: '[KR] 37-xifan001 | 机房 P78 | KR - zhuhai.uk · dbd8e0'
+  type: socks5
+  server: 121.169.46.116
+  port: 1090
+  username: VDJjbE0wUWxNMFE2Og==
   udp: true
 - name: '[KR] 38-billow001 | KR | 7E8798 · 838ed1'
   type: vmess

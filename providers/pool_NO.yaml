@@ -1,30 +1,4 @@
 proxies:
-- name: '[NO] 11-f0rc3run | NO · Oslo · Vmess · | 927 · 01d09a'
-  type: vmess
-  server: 84.75.165.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: '[NO] 32-0xradikal | NO | 8E045A · 4038bf'
-  server: 84.75.165.16
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
 - client-fingerprint: chrome
   encryption: none
   flow: xtls-rprx-vision
@@ -53,3 +27,20 @@ proxies:
   ws-opts:
     path: /
   client-fingerprint: chrome
+- name: '[NO] 32-0xradikal | NO | 816671 · c96385'
+  server: 144.31.217.127
+  port: 443
+  type: vless
+  uuid: 44674be3-f15e-4be9-9f87-4e9b3ded106f
+  udp: true
+  tls: true
+  servername: neaf2fd.meshstatic.uk
+  reality-opts:
+    public-key: 0i_3nil6CswXhfaGCDcvTnpazWsXt6g3odPoMnIbcRs
+    short-id: 963e48fffa28d49f
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: e5a7bdb1f8ee
+  cipher: auto
