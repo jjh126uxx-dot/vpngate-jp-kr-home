@@ -1,40 +1,76 @@
 proxies:
-- name: '[HK] 31-ghafas | 1244 · d2d858'
-  type: hysteria2
-  server: 38.180.95.5
-  port: 22881
-  password: 052933f5-18d3-4590-84e0-cb0d2a48d529
-  sni: hk1031yd.luoyun2.com
-  obfs: salamander
-  obfs-password: w8uG5sRFPzP6Gb3B
-- name: '[HK] 38-billow001 | HK | 065FA6 · cbe3fa'
-  type: vmess
-  server: 151.247.44.15
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
+- name: '[HK] 01-source | 香港 高速 04 · 20aef9'
+  type: anytls
+  server: dnsjp.85s.me
+  port: 5045
+  password: 794dc0dc-c736-422c-80ba-9f47e2856677
+  udp: true
   skip-cert-verify: true
-- password: '6666'
-  port: 6666
-  server: 8.210.157.145
+  ech-opts:
+    enable: true
+    config: AEb+DQBCpwAgACDnk/VKAhDYAo1xd2dH4gGx1kMlHtouosEv7AMsSIPNJQAIAAEAAQABAAMAD2VjaC5leGFtcGxlLmNvbQAA
+- name: '[HK] 01-source | 香港 高速 05 · 20aef9'
+  type: anytls
+  server: dnsjp.85s.me
+  port: 5045
+  password: 794dc0dc-c736-422c-80ba-9f47e2856677
+  udp: true
+  skip-cert-verify: true
+  ech-opts:
+    enable: true
+    config: AEb+DQBCpwAgACDnk/VKAhDYAo1xd2dH4gGx1kMlHtouosEv7AMsSIPNJQAIAAEAAQABAAMAD2VjaC5leGFtcGxlLmNvbQAA
+- name: '[HK] 32-0xradikal | HK | 14096C · 173650'
+  server: 42.200.230.114
+  port: 443
+  type: vless
+  uuid: 6fd67056-b936-4e7c-bf43-fc4b69c965d8
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: fastcdn.hoyoverse.com
+  reality-opts:
+    public-key: 9yekigKaUTSYpxtiZ0LFCP7Axfy9s-TCHhX4wY0lZGA
+    short-id: f3d8f175622f37
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[HK] 22-longyang1233 | SOCKS5-33-8.210.222.7 · 43b8ba'
   type: socks5
+  server: 8.210.222.7
+  port: 6666
   username: '6666'
-  name: '[HK] 17-anaer | HK - zhuhai.uk · 52d6b5'
-- name: '[HK] 22-longyang1233 | SOCKS5-35-8.210.157.145 · 52d6b5'
   password: '6666'
-  port: 6666
-  server: 8.210.157.145
-  type: socks5
-  username: '6666'
-- name: '[HK] 30-yy1588133 | HK - zhuhai.uk · 52d6b5'
-  type: socks5
-  server: 8.210.157.145
-  port: 6666
-  username: '6666'
-  password: '6666'
+- name: '[HK] 07-passionsu-su | [ermaozi] ᴛᴇʟᴇɢʀᴀᴍ ɪᴅ = @ꜰxxɴᴇᴛ · 426f8e'
+  obfs: salamander
+  obfs-password: 7M4RXPFcQyQEGbkxBPfXo4bilMhCW2U9
+  password: eBTe6Ax2pUts8oMEWoYVDfnSlHfkLffQ
+  port: 5010
+  server: 152.32.254.68
+  skip-cert-verify: true
+  sni: 152.32.254.68
+  tls: false
+  type: hysteria2
+- obfs: salamander
+  obfs-password: 7M4RXPFcQyQEGbkxBPfXo4bilMhCW2U9
+  password: eBTe6Ax2pUts8oMEWoYVDfnSlHfkLffQ
+  port: 5010
+  server: 152.32.254.68
+  skip-cert-verify: true
+  sni: 152.32.254.68
+  tls: false
+  type: hysteria2
+  name: '[HK] 17-anaer | ᴛᴇʟᴇɢʀᴀᴍ ɪᴅ = @ꜰxxɴᴇᴛ · 426f8e'
+- name: '[HK] 30-yy1588133 | ᴛᴇʟᴇɢʀᴀᴍ ɪᴅ = @ꜰxxɴᴇᴛ · 426f8e'
+  obfs: salamander
+  obfs-password: 7M4RXPFcQyQEGbkxBPfXo4bilMhCW2U9
+  password: eBTe6Ax2pUts8oMEWoYVDfnSlHfkLffQ
+  port: 5010
+  server: 152.32.254.68
+  skip-cert-verify: true
+  sni: 152.32.254.68
+  tls: false
+  type: hysteria2
 - name: '[HK] 07-passionsu-su | D hos[ ] · 4d92df'
   password: pLBgZ2mOWDopvTI6CUWu5ZkI
   port: 31003
@@ -59,99 +95,6 @@ proxies:
   server: 2.26.204.46
   type: socks5
   username: socks
-- name: '[HK] 37-xifan001 | 机房 P78 | HK - zhuhai.uk · c5af1e'
-  type: http
-  server: fan.240104.xyz
-  port: 443
-  tls: true
-  sni: fan.240104.xyz
-  skip-cert-verify: true
-  udp: true
-- name: '[HK] 34-mhmdxahmd | HK香港 · 6bfc7e'
-  type: http
-  server: fan.240104.xyz
-  port: 443
-  tls: true
-- cipher: chacha20-ietf-poly1305
-  name: '[HK] 30-yy1588133 | C hos[ ] · 083108'
-  password: lengyue!
-  port: 8313
-  server: vpn.ruby-chatgpt.cn
-  type: ss
-  udp: true
-- name: '[HK] 13-snakem982 | 香港 | HKG 2 · ef98c0'
-  server: 8.217.1.203
-  port: 8443
-  type: vless
-  uuid: 8b17beac-b143-447d-aa68-14cbb121a602
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 74P0QFvaK6B13rHsxR_t0lqRlg4YLuORD4VaHr5Jd38
-    short-id: 0bf55f64
-  servername: www.apple.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-  cipher: auto
-- name: '[HK] 16-ermaozi | 香港 | HKG 2 · ef98c0'
-  server: 8.217.1.203
-  port: 8443
-  type: vless
-  uuid: 8b17beac-b143-447d-aa68-14cbb121a602
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 74P0QFvaK6B13rHsxR_t0lqRlg4YLuORD4VaHr5Jd38
-    short-id: 0bf55f64
-  servername: www.apple.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-  cipher: auto
-- name: '[HK] 23-sunmiao4458 | 香港 | HKG 2 · ef98c0'
-  server: 8.217.1.203
-  port: 8443
-  type: vless
-  uuid: 8b17beac-b143-447d-aa68-14cbb121a602
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 74P0QFvaK6B13rHsxR_t0lqRlg4YLuORD4VaHr5Jd38
-    short-id: 0bf55f64
-  servername: www.apple.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-  cipher: auto
-- name: '[HK] 32-0xradikal | HK | 791AA7 · ef98c0'
-  server: 8.217.1.203
-  port: 8443
-  type: vless
-  uuid: 8b17beac-b143-447d-aa68-14cbb121a602
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: www.apple.com
-  reality-opts:
-    public-key: 74P0QFvaK6B13rHsxR_t0lqRlg4YLuORD4VaHr5Jd38
-    short-id: 0bf55f64
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
-- name: '[HK] 09-zhuhaiuk | HK - zhuhai.uk 02 · 360ac6'
-  type: socks5
-  server: 8.217.208.190
-  port: 3060
-  username: '123'
-  password: '123'
-- name: '[HK] 22-longyang1233 | SOCKS5-34-8.217.208.190 · 360ac6'
-  type: socks5
-  server: 8.217.208.190
-  port: 3060
-  username: '123'
-  password: '123'
 - name: '[HK] 32-0xradikal | HK | 570F14 · 40438c'
   server: 156.245.232.239
   port: 35043
@@ -167,6 +110,88 @@ proxies:
     path: /
     headers:
       Host: www.pubgmobile.com
+- name: '[HK] 38-billow001 | HK | F125F6 · 6f4872'
+  type: vmess
+  server: 156.245.232.239
+  port: 35043
+  uuid: b15e481d-17e4-41a8-84c2-23d4f0514d9a
+  alterId: '0'
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 156.245.232.239
+- name: '[HK] 34-mhmdxahmd | HK香港 · 6bfc7e'
+  type: http
+  server: fan.240104.xyz
+  port: 443
+  tls: true
+- password: '6666'
+  port: 6666
+  server: 8.210.157.145
+  type: socks5
+  username: '6666'
+  name: '[HK] 17-anaer | HK - zhuhai.uk · 52d6b5'
+- name: '[HK] 22-longyang1233 | SOCKS5-35-8.210.157.145 · 52d6b5'
+  password: '6666'
+  port: 6666
+  server: 8.210.157.145
+  type: socks5
+  username: '6666'
+- name: '[HK] 30-yy1588133 | HK - zhuhai.uk · 52d6b5'
+  type: socks5
+  server: 8.210.157.145
+  port: 6666
+  username: '6666'
+  password: '6666'
+- name: '[HK] 09-zhuhaiuk | HK - zhuhai.uk 02 · 360ac6'
+  type: socks5
+  server: 8.217.208.190
+  port: 3060
+  username: '123'
+  password: '123'
+- name: '[HK] 22-longyang1233 | SOCKS5-34-8.217.208.190 · 360ac6'
+  type: socks5
+  server: 8.217.208.190
+  port: 3060
+  username: '123'
+  password: '123'
+- name: '[HK] 11-f0rc3run | HK · Hong Kong · Vmess · | 1045 · dd4ee2'
+  type: vmess
+  server: 156.245.232.239
+  port: 35043
+  uuid: b15e481d-17e4-41a8-84c2-23d4f0514d9a
+  alterId: '0'
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+- name: '[HK] 12-nostalume | VMESS · clashstair · e23506'
+  type: vmess
+  server: 47.86.198.75
+  port: 80
+  uuid: f0d3987f-84f5-417d-95ad-2a2f3df2a00c
+  alterId: '0'
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /spn.html
+    headers:
+      Host: realname.chinatelecomhk.com
+- name: '[HK] 12-nostalume | VMESS · clashstair · e23506 (2)'
+  type: vmess
+  server: 47.86.198.75
+  port: 80
+  uuid: f0d3987f-84f5-417d-95ad-2a2f3df2a00c
+  alterId: '0'
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /spn.html
+    headers:
+      Host: realname.chinatelecomhk.com
 - name: '[HK] 09-zhuhaiuk | HK - zhuhai.uk · 08c9aa'
   type: socks5
   server: 47.242.19.215
@@ -192,69 +217,20 @@ proxies:
   username: admin
   password: admin
   udp: true
-- name: '[HK] 38-billow001 | HK | 01F06C · 0eac9f'
+- name: '[HK] 18-jiedianshouce | node-006 · 4f3037'
   type: vmess
-  server: 87.83.171.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  server: ven.spread-dev.com
+  port: 8566
+  uuid: 213c7cab-7214-4dbd-bb39-3fc149c6787a
   alterId: '0'
   cipher: auto
   tls: true
-  servername: ''
-  skip-cert-verify: true
-- name: '[HK] 38-billow001 | HK | F5E9FC · d6e326'
-  type: vmess
-  server: 151.247.44.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
-- cipher: chacha20-ietf-poly1305
-  name: '[HK] 30-yy1588133 | C hos[ ] · d8b9f3'
-  password: FZh5icSzB5JbuesNccpBP7LL
-  port: 8388
-  server: vpn.ruby-chatgpt.cn
-  type: ss
-  udp: true
-- name: '[HK] 38-billow001 | HK | F125F6 · 6f4872'
-  type: vmess
-  server: 156.245.232.239
-  port: 35043
-  uuid: b15e481d-17e4-41a8-84c2-23d4f0514d9a
-  alterId: '0'
-  cipher: auto
+  servername: ven.spread-dev.com
   network: ws
   ws-opts:
-    path: /
+    path: /b27d73a/
     headers:
-      Host: 156.245.232.239
-- alterId: '0'
-  cipher: auto
-  network: ws
-  port: 80
-  server: 47.86.198.75
-  skip-cert-verify: true
-  type: vmess
-  uuid: f0d3987f-84f5-417d-95ad-2a2f3df2a00c
-  ws-opts:
-    headers:
-      Host: realname.chinatelecomhk.com
-    path: /spn.html
-  name: '[HK] 17-anaer | 香港 028 · 6b3fca'
-- name: '[HK] 11-f0rc3run | HK · Hong Kong · Vmess · | 1045 · dd4ee2'
-  type: vmess
-  server: 156.245.232.239
-  port: 35043
-  uuid: b15e481d-17e4-41a8-84c2-23d4f0514d9a
-  alterId: '0'
-  cipher: auto
-  udp: true
-  network: ws
-  ws-opts:
-    path: /
+      Host: ven.spread-dev.com
 - name: '[HK] 13-snakem982 | 香港 | HKG · e5bde5'
   server: 8.210.92.38
   port: 443
@@ -1197,6 +1173,13 @@ proxies:
   uuid: 5f28b4e5-3174-4823-99f7-e59bdc49bb68
   servername: www.apple.com
   cipher: auto
+- cipher: chacha20-ietf-poly1305
+  name: '[HK] 30-yy1588133 | C hos[ ] · 083108'
+  password: lengyue!
+  port: 8313
+  server: vpn.ruby-chatgpt.cn
+  type: ss
+  udp: true
 - alterId: '0'
   cipher: auto
   name: '[HK] 30-yy1588133 | C hos[ ] · 21c03e'
@@ -1221,6 +1204,13 @@ proxies:
     headers:
       host: 893337652dc54fdffbd025f33133e843.mobgslb.tbcache.com
     path: /
+- cipher: chacha20-ietf-poly1305
+  name: '[HK] 30-yy1588133 | C hos[ ] · d8b9f3'
+  password: FZh5icSzB5JbuesNccpBP7LL
+  port: 8388
+  server: vpn.ruby-chatgpt.cn
+  type: ss
+  udp: true
 - alterId: '0'
   cipher: auto
   name: '[HK] 30-yy1588133 | D hos[ ] · 667119'
@@ -1322,6 +1312,14 @@ proxies:
   port: 443
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
   sni: https://t.me/clashv8\u0001f1e8\u0001f1f3
+- name: '[HK] 31-ghafas | 1244 · d2d858'
+  type: hysteria2
+  server: 38.180.95.5
+  port: 22881
+  password: 052933f5-18d3-4590-84e0-cb0d2a48d529
+  sni: hk1031yd.luoyun2.com
+  obfs: salamander
+  obfs-password: w8uG5sRFPzP6Gb3B
 - name: '[HK] 31-ghafas | 1362 · 2720a4'
   type: tuic
   server: 45.192.193.54
@@ -1390,17 +1388,6 @@ proxies:
   network: ws
   ws-opts:
     path: /arki?ed=2048
-- name: '[HK] 31-ghafas | 326 · f628fb'
-  type: vmess
-  server: 47.83.171.176
-  port: 20292
-  uuid: 57f5c2bd-bb79-4fd8-eea1-a84d1ddf3a21
-  alterId: '0'
-  cipher: auto
-  tls: false
-  network: ws
-  ws-opts:
-    path: /
 - name: '[HK] 31-ghafas | 334 · c24709'
   type: vmess
   server: 47.244.120.197
