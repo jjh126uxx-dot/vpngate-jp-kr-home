@@ -1,8 +1,8 @@
 proxies:
-- name: '[IN] 21-auuuu4 | CAP-01 static #3 · 6dc4b8'
+- name: '[IN] 21-auuuu4 | CAP-01 static #2 · 63ac2b'
   type: hysteria2
   server: 194.61.31.126
-  port: 8445
+  port: 8444
   password: capadmf1d2526a:kLv257VD0xaNnv8Zni55g7dC
   sni: vpn.local
   skip-cert-verify: true
@@ -104,6 +104,20 @@ proxies:
   udp: true
   uuid: 93761b91-be43-4f3f-af40-65ea34d3eae2
   name: '[IN] 17-anaer | 印度 004 · b9242d'
+  cipher: auto
+- name: '[IN] 21-auuuu4 | CAP-01 static #5 · 0f1983'
+  type: vless
+  server: 194.61.31.126
+  port: 2053
+  uuid: 3c523f54-704e-42b8-84e6-3bc23c1158d4
+  network: tcp
+  tls: true
+  servername: www.apple.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 5_-ncZs7cENEH51O_uM5YeF3psaKwQLoFNXjj5HztGI
+    short-id: 83877c9bc8b1934e
+  skip-cert-verify: false
   cipher: auto
 - client-fingerprint: firefox
   flow: xtls-rprx-vision

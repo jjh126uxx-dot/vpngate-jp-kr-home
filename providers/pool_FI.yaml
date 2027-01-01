@@ -342,6 +342,20 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   cipher: auto
+- name: '[FI] 21-auuuu4 | CAP-01 static #4 · 02d968'
+  type: vless
+  server: 95.216.27.15
+  port: 2054
+  uuid: 2c647b3a-fc63-4b86-bddc-9450a4fd9f09
+  network: tcp
+  tls: true
+  servername: www.google.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: Tkkg6_NdththGNMt1e0fPoXL7Fp4N2EvZQST4yarBCM
+    short-id: abc0f18b2c98bc7e
+  skip-cert-verify: false
+  cipher: auto
 - server: fina.amanservice.online
   port: 443
   type: vless
@@ -775,6 +789,22 @@ proxies:
   grpc-opts:
     grpc-service-name: www_grpc
   cipher: auto
+- name: '[FI] 32-0xradikal | FI | 40芬兰08 · 8b2f92'
+  server: 5da348t.fi21.h1clayd.shop
+  port: 443
+  type: vless
+  uuid: 2fdf0aa3-2133-471b-a20e-c1abcf3fee74
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: 5da348t.fi21.h1clayd.shop
+  reality-opts:
+    public-key: YTIQithMLctGvyJ_jWKFwogPPLql_i0Sp9eD5-wlRnA
+    short-id: 25df9556b53873fd
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[FI] 32-0xradikal | FI | 42F1B3 · 53fb9a'
   server: s.vnexjet.ir
   port: 9443
@@ -802,6 +832,38 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[FI] 32-0xradikal | FI | 69芬兰08 · 9bd99d'
+  server: 2.26.52.146
+  port: 2053
+  type: vless
+  uuid: 6cc640c4-6c30-47a0-92bb-e9b8251d188e
+  udp: true
+  tls: true
+  servername: www.asus.com
+  reality-opts:
+    public-key: tPQRefXOJunsTsqgywAqflGivA-7fjxLEXHCY37UgSI
+    short-id: a1b2c3d4e5f6a7b8
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: grpc
+  cipher: auto
+- name: '[FI] 32-0xradikal | FI | 8028FB · 56b96d'
+  server: cdn.dobrotogether.fun
+  port: 443
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
+  udp: true
+  tls: true
+  servername: cdn.dobrotogether.fun
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /session-ws
+    headers:
+      Host: cdn.dobrotogether.fun
+  cipher: auto
 - name: '[FI] 32-0xradikal | FI | 9D8DEE · 82b9e3'
   server: 107.149.35.6
   port: 11371
@@ -813,6 +875,25 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
+- name: '[FI] 32-0xradikal | FI | B586芬兰 · efb37e'
+  server: 78.17.39.27
+  port: 9443
+  type: vless
+  uuid: 67f34ab2-5c3f-4bd8-a9b2-f7f6633338a6
+  udp: true
+  tls: true
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: u_uo3UxJOOjVyAA_438Ao6Y9hnFQUgFxno_SqJWoOXE
+    short-id: 287769a7df6f6685
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /finland3-connect
+    host: www.cloudflare.com
+    mode: packet-up
+  cipher: auto
 - name: '[FI] 32-0xradikal | FI | C97F35 · 0364aa'
   server: 193.233.23.187
   port: 4443

@@ -1,4 +1,18 @@
 proxies:
+- name: '[CL] 04-haiwanai | 智利 01 · a36ab9'
+  type: vless
+  server: 130.94.104.132
+  port: 443
+  uuid: 8380a294-f800-4fa1-aa02-fdaaf1e60316
+  udp: true
+  tls: true
+  servername: www.ubuntu.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: H_NDltkkoiXHN7v6zYSlt3lCIUetCY_Bxx9V3Saf83s
+    short-id: fc3c7dcee5b06c3b
+  flow: xtls-rprx-vision
+  cipher: auto
 - name: '[CL] 39-lanzm | CL | 6FA772 · 6eae69'
   server: 130.94.104.132
   port: 443
@@ -18,20 +32,6 @@ proxies:
   reality-opts:
     public-key: H_NDltkkoiXHN7v6zYSlt3lCIUetCY_Bxx9V3Saf83s
     short-id: fc3c7dcee5b06c3b
-  cipher: auto
-- name: '[CL] 04-haiwanai | 智利 01 · a36ab9'
-  type: vless
-  server: 130.94.104.132
-  port: 443
-  uuid: 8380a294-f800-4fa1-aa02-fdaaf1e60316
-  udp: true
-  tls: true
-  servername: www.ubuntu.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: H_NDltkkoiXHN7v6zYSlt3lCIUetCY_Bxx9V3Saf83s
-    short-id: fc3c7dcee5b06c3b
-  flow: xtls-rprx-vision
   cipher: auto
 - client-fingerprint: chrome
   flow: xtls-rprx-vision
@@ -107,13 +107,3 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[CL] 11-f0rc3run | CL · Santiago · Vmess · | 849 · 849c10'
-  type: vmess
-  server: 207.210.103.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
