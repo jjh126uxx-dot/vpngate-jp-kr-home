@@ -1,13 +1,41 @@
 proxies:
-- name: '[IN] 21-auuuu4 | CAP-01 static #2 · 63ac2b'
-  type: hysteria2
-  server: 194.61.31.126
-  port: 8444
-  password: capadmf1d2526a:kLv257VD0xaNnv8Zni55g7dC
-  sni: vpn.local
-  skip-cert-verify: true
-  obfs: salamander
-  obfs-password: 4Aq0dfygV4UbmCmN
+- name: '[IN] 11-f0rc3run | IN · Delhi · Shadowsocks · | 348 · eacdcc'
+  type: ss
+  server: 155.117.141.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[IN] 11-f0rc3run | IN · Delhi · Vmess · | 681 · a5fd58'
+  type: vmess
+  server: 155.117.141.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[IN] 11-f0rc3run | IN · Delhi · Vmess · | 696 · 709511'
+  type: vmess
+  server: 155.117.141.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[IN] 11-f0rc3run | IN · Delhi · Vmess · | 709 · 709511'
+  type: vmess
+  server: 155.117.141.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
 - name: '[IN] 11-f0rc3run | IN · Mumbai · Vmess · | 1029 · d122e4'
   type: vmess
   server: 152.67.8.205
@@ -19,6 +47,16 @@ proxies:
   network: ws
   ws-opts:
     path: /
+- name: '[IN] 12-nostalume | VMESS · radikal · 280ae1'
+  type: vmess
+  server: 155.117.141.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
 - alterId: '0'
   cipher: auto
   h2-opts: {}
@@ -105,6 +143,33 @@ proxies:
   uuid: 93761b91-be43-4f3f-af40-65ea34d3eae2
   name: '[IN] 17-anaer | 印度 004 · b9242d'
   cipher: auto
+- name: '[IN] 21-auuuu4 | CAP-01 static #2 · 63ac2b'
+  type: hysteria2
+  server: 194.61.31.126
+  port: 8444
+  password: capadmf1d2526a:kLv257VD0xaNnv8Zni55g7dC
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: 4Aq0dfygV4UbmCmN
+- name: '[IN] 21-auuuu4 | CAP-01 static #3 · 6dc4b8'
+  type: hysteria2
+  server: 194.61.31.126
+  port: 8445
+  password: capadmf1d2526a:kLv257VD0xaNnv8Zni55g7dC
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: 4Aq0dfygV4UbmCmN
+- name: '[IN] 21-auuuu4 | CAP-01 static #4 · c6b1e9'
+  type: hysteria2
+  server: 194.61.31.126
+  port: 8446
+  password: capadmf1d2526a:kLv257VD0xaNnv8Zni55g7dC
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: 4Aq0dfygV4UbmCmN
 - name: '[IN] 21-auuuu4 | CAP-01 static #5 · 0f1983'
   type: vless
   server: 194.61.31.126
@@ -119,6 +184,22 @@ proxies:
     short-id: 83877c9bc8b1934e
   skip-cert-verify: false
   cipher: auto
+- server: 135.126.72.14
+  port: 443
+  type: vless
+  uuid: f3fc37d0-262c-4545-bfb6-89905405ed14
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.wikipedia.org
+  reality-opts:
+    public-key: dY1BlEfqsT3LNPjCkXoPL81jXjR3Pw7x0d6V4J-_bzk
+    short-id: 8c2a1950542261ea
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  name: '[IN] 28-hoooou | 印度01 | 机房 | 纯净度100.0% · ebed62'
+  cipher: auto
 - client-fingerprint: firefox
   flow: xtls-rprx-vision
   name: '[IN] 30-yy1588133 | D hos[ ] · c38197'
@@ -132,6 +213,26 @@ proxies:
   type: vless
   uuid: 1390d2fe-7f7b-000c-baa6-3ec6af82a592
   cipher: auto
+- name: '[IN] 31-ghafas | 1550 · 80a5cf'
+  type: socks5
+  server: 139.59.1.14
+  port: 1080
+  username: Og
+  password: ''
+- name: '[IN] 31-ghafas | 187 · 4756e4'
+  type: vless
+  server: 155.117.141.7
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: random
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  flow: xtls-rprx-vision
+  cipher: auto
 - name: '[IN] 31-ghafas | 292 · 04270c'
   type: vmess
   server: 152.67.8.205
@@ -143,6 +244,60 @@ proxies:
   network: ws
   ws-opts:
     path: /
+- name: '[IN] 32-0xradikal | IN | 1E941C · 7637c8'
+  server: 155.117.141.16
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[IN] 32-0xradikal | IN | 2A9印度9 · 280ae1'
+  server: 155.117.141.17
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[IN] 32-0xradikal | IN | 5685A2 · 6dd834'
+  server: 155.117.141.15
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[IN] 32-0xradikal | IN | F320EA · ea4cb2'
+  server: 155.117.141.7
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[IN] 37-xifan001 | 个人 P8 | IN 个人 / · 5d94a7'
   type: http
   server: 103.1.100.17
@@ -164,3 +319,23 @@ proxies:
   tls: true
   skip-cert-verify: true
   udp: true
+- name: '[IN] 38-billow001 | IN | 7B883F · d42ce5'
+  type: vmess
+  server: 155.117.141.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+- name: '[IN] 38-billow001 | IN | 印度2F20 · 1532a8'
+  type: vmess
+  server: 155.117.141.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true

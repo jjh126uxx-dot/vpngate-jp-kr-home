@@ -1,4 +1,46 @@
 proxies:
+- name: '[TR] 10-komeiji6 | 土耳其 | VPN·广播 | 01 · f068f7'
+  client-fingerprint: chrome
+  encryption: none
+  network: xhttp
+  port: 443
+  server: 185.132.55.139
+  tls: true
+  type: vless
+  udp: true
+  uuid: ec25f1e3-9a28-4222-ab0e-1f2d8ac8d426
+  xhttp-opts:
+    headers:
+      Accept: application/vnd.api+json,+application/json,+text/plain,+*/*
+      Accept-Language: ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7
+      Cache-Control: no-cache
+      Pragma: no-cache
+    host: 185.132.55.139
+    mode: packet-up
+    path: /api/v4/media/session/poll
+    reuse-settings:
+      c-max-reuse-times: 128-256
+      h-keep-alive-period: 30
+      h-max-request-times: 600-1000
+      h-max-reusable-secs: 1800-3600
+      max-concurrency: 8-16
+      max-connections: '0'
+    seq-key: offset
+    seq-placement: query
+    session-key: media_sid
+    session-placement: path
+    uplink-data-key: X-Playback-Token
+    uplink-data-placement: header
+    uplink-http-method: GET
+    x-padding-bytes: 48-320
+    x-padding-key: q
+    x-padding-method: tokenish
+    x-padding-obfs-mode: true
+    x-padding-placement: query
+  xudp: true
+  packet-encoding: xudp
+  servername: 185.132.55.139
+  cipher: auto
 - name: '[TR] 11-f0rc3run | TR · Istanbul · Shadowsocks · | 980 · fa0e51'
   type: ss
   server: trtn.fusetea.ir

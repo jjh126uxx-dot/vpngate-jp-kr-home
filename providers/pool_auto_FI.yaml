@@ -13,6 +13,20 @@ proxies:
     method: GET
     path:
     - /3x
+- name: '[FI] 03-nodesradar | Finland 01 · 2fa17d'
+  type: ss
+  server: 107.149.35.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[FI] 11-f0rc3run | FI · Helsinki · Shadowsocks · | 568 · 2fa17d'
+  type: ss
+  server: 107.149.35.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 - name: '[FI] 11-f0rc3run | FI · Helsinki · Shadowsocks · | 569 · d785eb'
   type: ss
   server: 107.149.35.9
@@ -34,39 +48,12 @@ proxies:
     method: GET
     path:
     - /3x
-- name: '[FI] 11-f0rc3run | FI · Helsinki · Vmess · | 572 · 6641be'
-  type: vmess
-  server: 185.212.149.7
-  port: 52080
-  uuid: ec3c8b97-f308-4fee-aa16-95e2c7595acd
-  alterId: '0'
-  cipher: auto
-  udp: true
-  network: http
-  http-opts:
-    method: GET
-    path:
-    - /3x
 - name: '[FI] 31-ghafas | 1250 · 407c24'
   type: hysteria2
   server: 31.76.19.245
   port: 24446
   password: 2fdf0aa3-2133-471b-a20e-c1abcf3fee74
   sni: zerovpnn.duckdns.org
-- name: '[FI] 03-nodesradar | Finland 01 · 2fa17d'
-  type: ss
-  server: 107.149.35.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[FI] 11-f0rc3run | FI · Helsinki · Shadowsocks · | 568 · 2fa17d'
-  type: ss
-  server: 107.149.35.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - name: '[FI] 11-f0rc3run | FI · Helsinki · Vmess · | 889 · d9df9b'
   type: vmess
   server: 107.149.35.6
@@ -98,16 +85,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[FI] 11-f0rc3run | FI · Helsinki · Vmess · | 901 · 56a5bb'
-  type: vmess
-  server: 107.149.35.15
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
 - name: '[FI] 32-0xradikal | FI | 0D9芬兰1 · 2a9f06'
   server: 107.149.35.16
   port: 52014
@@ -227,90 +204,20 @@ proxies:
     host: fi1.relaysurf.icu
     mode: packet-up
   cipher: auto
-- name: '[FI] 13-snakem982 | 芬兰 | DEU 13 · 86a471'
-  server: 31.77.248.237
-  port: 8443
+- name: '[FI] 32-0xradikal | FI | E73895 · 7ccdde'
+  server: 31.76.30.224
+  port: 8010
   type: vless
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  uuid: 43875cea-4940-4e9c-8362-b3858171968f
+  udp: true
   tls: true
-  alpn:
-  - h2
-  - http/1.1
-  servername: fi1.relaysurf.icu
+  servername: fi1.detectivegame.world
   client-fingerprint: chrome
   network: xhttp
   xhttp-opts:
-    path: /connect
-    mode: packet-up
-  udp: true
-  cipher: auto
-- alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  name: '[FI] 14-peasoft | 芬兰 | DEU #13 · 86a471'
-  network: xhttp
-  port: 8443
-  server: 31.77.248.237
-  servername: fi1.relaysurf.icu
-  tls: true
-  type: vless
-  udp: true
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  xhttp-opts:
-    mode: packet-up
-    path: /connect
-  cipher: auto
-- alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  name: '[FI] 16-ermaozi | 芬兰 | DEU #13 · 86a471'
-  network: xhttp
-  port: 8443
-  server: 31.77.248.237
-  servername: fi1.relaysurf.icu
-  tls: true
-  type: vless
-  udp: true
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  xhttp-opts:
-    mode: packet-up
-    path: /connect
-  cipher: auto
-- name: '[FI] 23-sunmiao4458 | 芬兰 | DEU 13 · 86a471'
-  server: 31.77.248.237
-  port: 8443
-  type: vless
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  tls: true
-  alpn:
-  - h2
-  - http/1.1
-  servername: fi1.relaysurf.icu
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /connect
-    mode: packet-up
-  udp: true
-  cipher: auto
-- alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  name: '[FI] 30-yy1588133 | 芬兰 | DEU #13 · 86a471'
-  network: xhttp
-  port: 8443
-  server: 31.77.248.237
-  servername: fi1.relaysurf.icu
-  tls: true
-  type: vless
-  udp: true
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  xhttp-opts:
-    mode: packet-up
-    path: /connect
+    path: /xh
+    host: fi1.detectivegame.world
+    mode: auto
   cipher: auto
 - server: 31.77.248.237
   port: 8443
@@ -357,21 +264,31 @@ proxies:
     host: fi1.relaysurf.icu
     mode: packet-up
   cipher: auto
-- name: '[FI] 39-lanzm | FI | 249B46 · 51df79'
-  server: fi-outgress.cdn.msemse.ru
+- name: '[FI] 11-f0rc3run | FI · Helsinki · Vmess · | 901 · 56a5bb'
+  type: vmess
+  server: 107.149.35.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[FI] 32-0xradikal | FI | 59553D · 57cb81'
+  server: leviko-al7241.shopingggg.ir
   port: 443
   type: vless
-  uuid: 06285b43-b428-4512-9e49-715154406d4a
-  tls: true
+  uuid: 991a2857-4944-42d7-b5da-cd62e102efee
   udp: true
-  sni: fi-outgress.cdn.msemse.ru
-  servername: fi-outgress.cdn.msemse.ru
+  tls: true
   flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  network: tcp
+  servername: fi1.s812331.shop
   reality-opts:
-    public-key: 9wwyOpRPvpdPCyzLiV_6HQNG8gJdpFkrw0oyS0FcCww
-    short-id: 56cf3d9448b626bf
+    public-key: Eu9Z6KZECXrwDMXBiNritZRaAR-O62AyOEh5_w-8xHE
+    short-id: e5853a24e1dcb789
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
   cipher: auto
 - server: fi-outgress.cdn.msemse.ru
   port: 443
@@ -525,37 +442,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[FI] 32-0xradikal | FI | 59553D · 57cb81'
-  server: leviko-al7241.shopingggg.ir
-  port: 443
-  type: vless
-  uuid: 991a2857-4944-42d7-b5da-cd62e102efee
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: fi1.s812331.shop
-  reality-opts:
-    public-key: Eu9Z6KZECXrwDMXBiNritZRaAR-O62AyOEh5_w-8xHE
-    short-id: e5853a24e1dcb789
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
-- name: '[FI] 32-0xradikal | FI | E73895 · 7ccdde'
-  server: 31.76.30.224
-  port: 8010
-  type: vless
-  uuid: 43875cea-4940-4e9c-8362-b3858171968f
-  udp: true
-  tls: true
-  servername: fi1.detectivegame.world
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /xh
-    host: fi1.detectivegame.world
-    mode: auto
-  cipher: auto
 - name: '[FI] 32-0xradikal | FI | 29芬兰18 · 8dda6c'
   server: 66.151.34.234
   port: 443
@@ -586,6 +472,22 @@ proxies:
     support-x25519mlkem768: true
   client-fingerprint: chrome
   network: tcp
+  cipher: auto
+- name: '[FI] 39-lanzm | FI | 249B46 · 51df79'
+  server: fi-outgress.cdn.msemse.ru
+  port: 443
+  type: vless
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  tls: true
+  udp: true
+  sni: fi-outgress.cdn.msemse.ru
+  servername: fi-outgress.cdn.msemse.ru
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  network: tcp
+  reality-opts:
+    public-key: 9wwyOpRPvpdPCyzLiV_6HQNG8gJdpFkrw0oyS0FcCww
+    short-id: 56cf3d9448b626bf
   cipher: auto
 - name: '[FI] 32-0xradikal | FI | 芬兰 FI 885250 · 52fc39'
   server: 45.88.182.244
