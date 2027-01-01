@@ -263,18 +263,6 @@ proxy-providers:
       interval: 0
       timeout: 5000
       lazy: false
-  pool_auto_ID:
-    type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_ID.yaml
-    interval: 3600
-    proxy: DIRECT
-    health-check:
-      enable: true
-      url: https://cp.cloudflare.com/generate_204
-      expected-status: '204'
-      interval: 60
-      timeout: 5000
-      lazy: false
   pool_ID:
     type: http
     url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_ID.yaml
@@ -851,18 +839,6 @@ proxy-providers:
       interval: 0
       timeout: 5000
       lazy: false
-  pool_auto_IS:
-    type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_IS.yaml
-    interval: 3600
-    proxy: DIRECT
-    health-check:
-      enable: true
-      url: https://cp.cloudflare.com/generate_204
-      expected-status: '204'
-      interval: 60
-      timeout: 5000
-      lazy: false
   pool_IS:
     type: http
     url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_IS.yaml
@@ -1187,18 +1163,6 @@ proxy-providers:
       interval: 0
       timeout: 5000
       lazy: false
-  pool_auto_MK:
-    type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_MK.yaml
-    interval: 3600
-    proxy: DIRECT
-    health-check:
-      enable: true
-      url: https://cp.cloudflare.com/generate_204
-      expected-status: '204'
-      interval: 60
-      timeout: 5000
-      lazy: false
   pool_MK:
     type: http
     url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_MK.yaml
@@ -1257,18 +1221,6 @@ proxy-providers:
       url: https://cp.cloudflare.com/generate_204
       expected-status: '204'
       interval: 0
-      timeout: 5000
-      lazy: false
-  pool_auto_RU:
-    type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_RU.yaml
-    interval: 3600
-    proxy: DIRECT
-    health-check:
-      enable: true
-      url: https://cp.cloudflare.com/generate_204
-      expected-status: '204'
-      interval: 60
       timeout: 5000
       lazy: false
   pool_RU:
@@ -1547,6 +1499,18 @@ proxy-providers:
       interval: 60
       timeout: 5000
       lazy: false
+  pool_CO:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_CO.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://cp.cloudflare.com/generate_204
+      expected-status: '204'
+      interval: 0
+      timeout: 5000
+      lazy: false
   pool_AE:
     type: http
     url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_AE.yaml
@@ -1583,16 +1547,16 @@ proxy-providers:
       interval: 0
       timeout: 5000
       lazy: false
-  pool_auto_BH:
+  pool_BH:
     type: http
-    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_auto_BH.yaml
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_BH.yaml
     interval: 3600
     proxy: DIRECT
     health-check:
-      enable: true
+      enable: false
       url: https://cp.cloudflare.com/generate_204
       expected-status: '204'
-      interval: 60
+      interval: 0
       timeout: 5000
       lazy: false
   pool_auto_OM:
@@ -2092,7 +2056,6 @@ proxy-groups:
   - pool_auto_VN
   - pool_VN
   - pool_PH
-  - pool_auto_ID
   - pool_ID
   - pool_KH
   - pool_LA
@@ -2141,7 +2104,6 @@ proxy-groups:
   - pool_SE
   - pool_auto_FI
   - pool_FI
-  - pool_auto_IS
   - pool_IS
   - pool_auto_EE
   - pool_EE
@@ -2169,13 +2131,11 @@ proxy-groups:
   - pool_HR
   - pool_BA
   - pool_SI
-  - pool_auto_MK
   - pool_MK
   - pool_MD
   - pool_auto_UA
   - pool_UA
   - pool_BY
-  - pool_auto_RU
   - pool_RU
   - pool_auto_US
   - pool_US
@@ -2199,10 +2159,11 @@ proxy-groups:
   - pool_PE
   - pool_EC
   - pool_auto_CO
+  - pool_CO
   - pool_AE
   - pool_SA
   - pool_KW
-  - pool_auto_BH
+  - pool_BH
   - pool_auto_OM
   - pool_auto_IR
   - pool_IR
@@ -2552,7 +2513,6 @@ proxy-groups:
   type: url-test
   use:
   - pool_top
-  - pool_auto_ID
   url: https://cp.cloudflare.com/generate_204
   expected-status: '204'
   interval: 60
@@ -2572,7 +2532,6 @@ proxy-groups:
   lazy: true
   use:
   - pool_top
-  - pool_auto_ID
   - pool_ID
   - pool_all_rest
   filter: '^\[ID\]\ '
@@ -2894,6 +2853,7 @@ proxy-groups:
 - name: 🇫🇷 法国 · 自动选择
   type: url-test
   use:
+  - pool_top
   - pool_auto_FR
   url: https://cp.cloudflare.com/generate_204
   expected-status: '204'
@@ -2913,8 +2873,8 @@ proxy-groups:
   timeout: 5000
   lazy: true
   use:
-  - pool_auto_FR
   - pool_top
+  - pool_auto_FR
   - pool_FR
   - pool_all_rest
   filter: '^\[FR\]\ '
@@ -3273,19 +3233,12 @@ proxy-groups:
   - pool_all_rest
   filter: '^\[FI\]\ '
 - name: 🇮🇸 冰岛 · 自动选择
-  type: url-test
-  use:
-  - pool_auto_IS
-  url: https://cp.cloudflare.com/generate_204
-  expected-status: '204'
-  interval: 60
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
   timeout: 5000
-  tolerance: 0
-  max-failed-times: 100
-  lazy: false
-  empty-fallback: REJECT
-  filter: '^\[IS\]\ '
-  hidden: true
+  lazy: true
 - name: 🇮🇸 冰岛
   type: select
   proxies:
@@ -3294,7 +3247,6 @@ proxy-groups:
   timeout: 5000
   lazy: true
   use:
-  - pool_auto_IS
   - pool_top
   - pool_IS
   - pool_all_rest
@@ -3673,19 +3625,12 @@ proxy-groups:
   - pool_all_rest
   filter: '^\[SI\]\ '
 - name: 🇲🇰 北马其顿 · 自动选择
-  type: url-test
-  use:
-  - pool_auto_MK
-  url: https://cp.cloudflare.com/generate_204
-  expected-status: '204'
-  interval: 60
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
   timeout: 5000
-  tolerance: 0
-  max-failed-times: 100
-  lazy: false
-  empty-fallback: REJECT
-  filter: '^\[MK\]\ '
-  hidden: true
+  lazy: true
 - name: 🇲🇰 北马其顿
   type: select
   proxies:
@@ -3694,7 +3639,6 @@ proxy-groups:
   timeout: 5000
   lazy: true
   use:
-  - pool_auto_MK
   - pool_top
   - pool_MK
   - pool_all_rest
@@ -3765,19 +3709,12 @@ proxy-groups:
   - pool_all_rest
   filter: '^\[BY\]\ '
 - name: 🇷🇺 俄罗斯 · 自动选择
-  type: url-test
-  use:
-  - pool_auto_RU
-  url: https://cp.cloudflare.com/generate_204
-  expected-status: '204'
-  interval: 60
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
   timeout: 5000
-  tolerance: 0
-  max-failed-times: 100
-  lazy: false
-  empty-fallback: REJECT
-  filter: '^\[RU\]\ '
-  hidden: true
+  lazy: true
 - name: 🇷🇺 俄罗斯
   type: select
   proxies:
@@ -3786,7 +3723,6 @@ proxy-groups:
   timeout: 5000
   lazy: true
   use:
-  - pool_auto_RU
   - pool_top
   - pool_RU
   - pool_all_rest
@@ -4138,6 +4074,7 @@ proxy-groups:
   use:
   - pool_auto_CO
   - pool_top
+  - pool_CO
   - pool_all_rest
   filter: '^\[CO\]\ '
 - name: 🇦🇪 阿拉伯联合酋长国 · 自动选择
@@ -4205,19 +4142,12 @@ proxy-groups:
   - pool_all_rest
   filter: '^\[KW\]\ '
 - name: 🇧🇭 巴林 · 自动选择
-  type: url-test
-  use:
-  - pool_auto_BH
-  url: https://cp.cloudflare.com/generate_204
-  expected-status: '204'
-  interval: 60
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
   timeout: 5000
-  tolerance: 0
-  max-failed-times: 100
-  lazy: false
-  empty-fallback: REJECT
-  filter: '^\[BH\]\ '
-  hidden: true
+  lazy: true
 - name: 🇧🇭 巴林
   type: select
   proxies:
@@ -4226,8 +4156,8 @@ proxy-groups:
   timeout: 5000
   lazy: true
   use:
-  - pool_auto_BH
   - pool_top
+  - pool_BH
   - pool_all_rest
   filter: '^\[BH\]\ '
 - name: 🇴🇲 阿曼 · 自动选择

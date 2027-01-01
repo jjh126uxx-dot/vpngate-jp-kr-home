@@ -6,15 +6,24 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[TR] 31-ghafas | 303 · 5479f9'
-  type: vmess
-  server: 168.222.66.15
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
+- name: '[TR] 32-0xradikal | TR | F0A6E4 · e1d879'
+  server: tr.subscriptionservice.ir
+  port: 8443
+  type: vless
+  uuid: 8fe8e9d1-0767-42ad-8a9f-829954eaffe5
+  udp: true
+  tls: false
+  encryption: mlkem768x25519plus.native.0rtt.i-mCIgozdUXjdnvwa_1h7C1tM-A4lq45e1XfJTCQawk
+  servername: play.googleapis.com
+  network: http
+  http-opts:
+    method: GET
+    path:
+    - /
+    headers:
+      Host:
+      - play.googleapis.com
   cipher: auto
-  tls: true
-  servername: xmfhlpy.com
 - name: '[TR] 32-0xradikal | TR | 6E3F9E · 3224dc'
   server: 168.222.66.17
   port: 1270
@@ -26,6 +35,15 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
+- name: '[TR] 31-ghafas | 329 · 90d10f'
+  type: vmess
+  server: 168.222.66.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
 - alterId: '0'
   cipher: auto
   network: tcp
@@ -46,6 +64,15 @@ proxies:
   tls: true
   alterId: '0'
   cipher: auto
+- name: '[TR] 31-ghafas | 303 · 5479f9'
+  type: vmess
+  server: 168.222.66.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
 - alterId: '0'
   cipher: auto
   network: tcp
@@ -66,42 +93,6 @@ proxies:
   tls: true
   alterId: '0'
   cipher: auto
-- name: '[TR] 11-f0rc3run | TR · Istanbul · Vmess · | 1008 · 3e35c8'
-  type: vmess
-  server: 168.222.66.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  client-fingerprint: chrome
-- name: '[TR] 31-ghafas | 329 · 90d10f'
-  type: vmess
-  server: 168.222.66.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-- name: '[TR] 32-0xradikal | TR | 206E7A · 656684'
-  server: 168.222.66.7
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
 - name: '[TR] 32-0xradikal | TR | 734AA0 · 2be225'
   server: 168.222.66.15
   port: 11371
@@ -113,8 +104,8 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[TR] 32-0xradikal | TR | EAA5FE · bd79c3'
-  server: 168.222.66.16
+- name: '[TR] 32-0xradikal | TR | 206E7A · 656684'
+  server: 168.222.66.7
   port: 52014
   type: vless
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
