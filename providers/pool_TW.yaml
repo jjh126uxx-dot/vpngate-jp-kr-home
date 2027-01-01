@@ -1,17 +1,4 @@
 proxies:
-- name: '[TW] 31-ghafas | 1270 · 8b6a10'
-  type: hysteria2
-  server: 160.187.100.109
-  port: 443
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  skip-cert-verify: true
-- name: '[TW] 12-nostalume | HYSTERIA2 · wzmwayne · 1cdb51'
-  type: hysteria2
-  server: vpn-tw-002.fastervpn.world
-  port: 443
-  skip-cert-verify: true
-  sni: 127.0.0.1
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
 - name: '[TW] 12-nostalume | HYSTERIA2 · wzmwayne · 14f147'
   type: hysteria2
   server: vpn-tw-002.fastervpn.world
@@ -279,6 +266,22 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: b1ae0fce-9340-4f2e-882d-fdb2218e2e2b
   udp: true
+- name: '[TW] 32-0xradikal | TW | FDC946 · 259195'
+  server: 35.229.169.241
+  port: 443
+  type: vless
+  uuid: 027a77be-3507-48c5-bf61-ff4c38cdb5e0
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.intel.com
+  reality-opts:
+    public-key: x0wk_mbiSjWea0E9WVxjIsr7N6EJeC08GQx7mL29JEE
+    short-id: 4f7bc5f8990f34c1
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[TW] 37-xifan001 | TW 个人 P8 | TW - zhuhai.uk · e371ff'
   type: http
   server: tw4-cdn-route.couldflare-cdn.com

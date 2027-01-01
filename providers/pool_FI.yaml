@@ -1,59 +1,4 @@
 proxies:
-- name: '[FI] 03-nodesradar | Finland 01 · 2fa17d'
-  type: ss
-  server: 107.149.35.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[FI] 11-f0rc3run | FI · Helsinki · Shadowsocks · | 568 · 2fa17d'
-  type: ss
-  server: 107.149.35.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[FI] 11-f0rc3run | FI · Helsinki · Vmess · | 901 · 56a5bb'
-  type: vmess
-  server: 107.149.35.15
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: '[FI] 32-0xradikal | FI | 9D8DEE · 82b9e3'
-  server: 107.149.35.6
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- alterId: '0'
-  cipher: auto
-  network: tcp
-  port: 11371
-  server: 107.149.35.6
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  name: '[FI] 17-anaer | 芬兰 526 · 1160c0'
-- name: '[FI] 38-billow001 | 芬兰 396 · 1160c0'
-  type: vmess
-  network: tcp
-  server: 107.149.35.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: '0'
-  cipher: auto
 - name: '[FI] 03-nodesradar | Finland 02 · de2b0d'
   type: ss
   server: 213.176.92.148
@@ -386,6 +331,17 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: iDtGSHvG2ia2paEC61rQrSjnKW9ac5-j
   udp: true
+- name: '[FI] 19-hulibuld | ?? | vless · 0930c9'
+  server: f-input-1.kryvento.ir
+  port: 443
+  udp: true
+  type: vless
+  uuid: f45a9021-3ce4-419b-9c43-c1f1703ee168
+  tls: true
+  servername: f-output-1.kryvento.ir
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  cipher: auto
 - server: fina.amanservice.online
   port: 443
   type: vless
@@ -716,6 +672,20 @@ proxies:
   flow: xtls-rprx-vision
   client-fingerprint: chrome
   cipher: auto
+- name: '[FI] 31-ghafas | 25 · d3523a'
+  type: vless
+  server: fi-outgress.cdn.msemse.ru
+  port: 443
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  network: tcp
+  tls: true
+  servername: fi-outgress.cdn.msemse.ru
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: 9wwyOpRPvpdPCyzLiV_6HQNG8gJdpFkrw0oyS0FcCww
+    short-id: 56cf3d9448b626bf
+  flow: xtls-rprx-vision
+  cipher: auto
 - name: '[FI] 31-ghafas | 566 · 168da5'
   type: trojan
   server: 31.76.102.62
@@ -767,21 +737,6 @@ proxies:
   xhttp-opts:
     path: /20bc1d07aa38
     host: www.microsoft.com
-  cipher: auto
-- name: '[FI] 32-0xradikal | FI | 168AAF · f37973'
-  server: 31.76.30.253
-  port: 8010
-  type: vless
-  uuid: 43875cea-4940-4e9c-8362-b3858171968f
-  udp: true
-  tls: true
-  servername: fi2.detectivegame.world
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /xh
-    host: fi2.detectivegame.world
-    mode: auto
   cipher: auto
 - name: '[FI] 32-0xradikal | FI | 35EF9D · 391d53'
   server: s.vnexjet.ir
@@ -847,6 +802,17 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[FI] 32-0xradikal | FI | 9D8DEE · 82b9e3'
+  server: 107.149.35.6
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
 - name: '[FI] 32-0xradikal | FI | C97F35 · 0364aa'
   server: 193.233.23.187
   port: 4443
@@ -865,6 +831,21 @@ proxies:
     path: /
     host: www.wikipedia.org
     mode: auto
+  cipher: auto
+- name: '[FI] 32-0xradikal | FI | D01626 · ab6a60'
+  server: cdn.playremote.stream
+  port: 443
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
+  udp: true
+  tls: true
+  servername: cdn.playremote.stream
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /session-ws
+    headers:
+      Host: cdn.playremote.stream
   cipher: auto
 - name: '[FI] 32-0xradikal | FI | E71624 · de2b0d'
   server: 213.176.92.148
@@ -898,22 +879,6 @@ proxies:
   port: 40647
   server: 213.176.92.148
   type: ss
-- name: '[FI] 39-lanzm | FI | D4芬兰11 · 695453'
-  server: 95.129.236.176
-  port: 443
-  type: vless
-  uuid: 00000000-0000-0001-0000-000000000000
-  tls: true
-  udp: true
-  sni: cdn.playremote.stream
-  servername: cdn.playremote.stream
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /session-ws
-    headers:
-      Host: cdn.playremote.stream
-  cipher: auto
 - name: '[FI] 39-lanzm | FI_1 · e60a2d'
   server: ona.cryo-networks.com
   port: 443

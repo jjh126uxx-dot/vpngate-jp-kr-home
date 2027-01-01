@@ -1,36 +1,22 @@
 proxies:
-- name: '[VN] 29-hdyou | vless-VN-1... #1 · e3d5a0'
+- name: '[VN] 32-0xradikal | VN | 越南41E0 · 71ca0d'
+  server: 103.162.14.250
+  port: 25272
   type: vless
-  server: 150.95.109.109
-  port: 2086
-  uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
-  udp: true
-  skip-cert-verify: true
-  cipher: auto
-- name: '[VN] 32-0xradikal | VN | 976C26 · 193b72'
-  server: 146.196.67.231
-  port: 443
-  type: vless
-  uuid: 1f0815cc-b9e7-4511-ad27-c01c73fcbf91
+  uuid: f592a058-bfb6-447e-b849-fd169b65b301
   udp: true
   tls: true
-  flow: xtls-rprx-vision
-  servername: www.ubuntu.com
+  servername: www.cloudflare.com
   reality-opts:
-    public-key: xzoeT1M64Upr5hikGDMBSLOUDUYVt-GZjkMGb9_yNj0
-    short-id: 602f784758e1b5c1
+    public-key: G5fbtso9OktJfpHqg7demmUt8zfjnnEAL_QDRqvOzEU
+    short-id: f3a10622fe
     support-x25519mlkem768: true
   client-fingerprint: chrome
-  network: tcp
-  cipher: auto
-- name: '[VN] 32-0xradikal | VN | 越南68F9 · ac3a76'
-  server: 150.95.109.109
-  port: 2086
-  type: vless
-  uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
-  udp: true
-  tls: false
-  network: tcp
+  network: http
+  http-opts:
+    method: GET
+    path:
+    - /
   cipher: auto
 - alterId: '0'
   cipher: auto
@@ -112,6 +98,14 @@ proxies:
   port: 38388
   server: 103.186.154.173
   type: ss
+- name: '[VN] 29-hdyou | vless-VN-1... #1 · e3d5a0'
+  type: vless
+  server: 150.95.109.109
+  port: 2086
+  uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
+  udp: true
+  skip-cert-verify: true
+  cipher: auto
 - name: '[VN] 31-ghafas | 1477 · 8d8972'
   type: socks5
   server: 221.133.22.195
@@ -136,23 +130,4 @@ proxies:
   reality-opts:
     public-key: G5fbtso9OktJfpHqg7demmUt8zfjnnEAL_QDRqvOzEU
     short-id: f3a10622fe
-  cipher: auto
-- name: '[VN] 32-0xradikal | VN | 越南41E0 · 71ca0d'
-  server: 103.162.14.250
-  port: 25272
-  type: vless
-  uuid: f592a058-bfb6-447e-b849-fd169b65b301
-  udp: true
-  tls: true
-  servername: www.cloudflare.com
-  reality-opts:
-    public-key: G5fbtso9OktJfpHqg7demmUt8zfjnnEAL_QDRqvOzEU
-    short-id: f3a10622fe
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: http
-  http-opts:
-    method: GET
-    path:
-    - /
   cipher: auto
