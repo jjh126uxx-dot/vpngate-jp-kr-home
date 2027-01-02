@@ -8,6 +8,15 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: 4Aq0dfygV4UbmCmN
+- name: '[IN] 21-auuuu4 | CAP-01 static #4 · c6b1e9'
+  type: hysteria2
+  server: 194.61.31.126
+  port: 8446
+  password: capadmf1d2526a:kLv257VD0xaNnv8Zni55g7dC
+  sni: vpn.local
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: 4Aq0dfygV4UbmCmN
 - name: '[IN] 31-ghafas | 292 · 04270c'
   type: vmess
   server: 152.67.8.205
@@ -35,13 +44,17 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[IN] 37-xifan001 | 个人 P8 | IN 个人 / · 5d94a7'
-  type: http
-  server: 103.1.100.17
-  port: 443
-  tls: true
-  skip-cert-verify: true
+- name: '[IN] 11-f0rc3run | IN · Mumbai · Vmess · | 1029 · d122e4'
+  type: vmess
+  server: 152.67.8.205
+  port: 80
+  uuid: 9db4c708-aef8-4359-821b-38e47990be0d
+  alterId: '0'
+  cipher: auto
   udp: true
+  network: ws
+  ws-opts:
+    path: /
 - alterId: '0'
   cipher: auto
   h2-opts: {}
