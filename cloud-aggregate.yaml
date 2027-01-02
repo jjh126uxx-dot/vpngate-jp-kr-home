@@ -2944,7 +2944,6 @@ proxy-groups:
 - name: 🇳🇿 新西兰 · 自动选择
   type: url-test
   use:
-  - pool_top
   - pool_auto_NZ
   url: https://cp.cloudflare.com/generate_204
   expected-status: '204'
@@ -2964,14 +2963,15 @@ proxy-groups:
   timeout: 5000
   lazy: true
   use:
-  - pool_top
   - pool_auto_NZ
+  - pool_top
   - pool_NZ
   - pool_all_rest
   filter: '^\[NZ\]\ '
 - name: 🇬🇧 英国 · 自动选择
   type: url-test
   use:
+  - pool_top
   - pool_auto_GB
   url: https://cp.cloudflare.com/generate_204
   expected-status: '204'
@@ -2991,8 +2991,8 @@ proxy-groups:
   timeout: 5000
   lazy: true
   use:
-  - pool_auto_GB
   - pool_top
+  - pool_auto_GB
   - pool_GB
   - pool_all_rest
   filter: '^\[GB\]\ '

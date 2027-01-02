@@ -6,19 +6,19 @@ proxies:
   cipher: aes-256-gcm
   password: cdBIDV42DCwnfIN
   udp: true
-- name: '[CA] 03-nodesradar | Canada 02 · 965b00'
-  type: ss
-  server: 138.197.141.58
-  port: 8080
-  cipher: rc4-md5
-  password: 14fFPrbezE3HDZzsMOr6
-  udp: true
 - name: '[CA] 05-looomix | CA-SS-647 · 2ff621'
   type: ss
   server: 192.99.151.230
   port: 8388
   cipher: aes-256-gcm
   password: itzvpn@321
+  udp: true
+- name: '[CA] 03-nodesradar | Canada 02 · 965b00'
+  type: ss
+  server: 138.197.141.58
+  port: 8080
+  cipher: rc4-md5
+  password: 14fFPrbezE3HDZzsMOr6
   udp: true
 - name: '[CA] 05-looomix | CA-SS-029 · d5650d'
   type: ss
@@ -57,17 +57,6 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: KCxd7iT2uwrrWvLM
-- name: '[CA] 30-yy1588133 | D hos[ ] · d10dab'
-  obfs: salamander
-  obfs-password: KCxd7iT2uwrrWvLM
-  password: capadm0121188a:7GwCxrA3X6hhmf5ivbcHqNUl
-  port: 8444
-  server: 66.70.179.198
-  servername: vpn.local
-  skip-cert-verify: true
-  sni: vpn.local
-  tls: true
-  type: hysteria2
 - cipher: aes-256-gcm
   name: '[CA] 14-peasoft | ss-CA-1559... · a70ef6'
   password: cdBIDV42DCwnfIN
@@ -110,27 +99,57 @@ proxies:
   type: ss
   cipher: rc4-md5
   password: 14fFPrbezE3HDZzsMOr6
-- name: '[CA] 05-looomix | CA-SS-1116 · c748b1'
+- name: '[CA] 04-haiwanai | 加拿大 08 · 9894ed'
   type: ss
-  server: 51.222.200.165
-  port: 5000
+  server: 51.222.12.127
+  port: 445
   cipher: aes-256-gcm
-  password: Y6R9pAtvxxzmGC
+  password: zDNVedRFPQexG9v
   udp: true
-- name: '[CA] 31-ghafas | 881 · c748b1'
+- name: '[CA] 05-looomix | CA-SS-1115 · 9894ed'
   type: ss
-  server: 51.222.200.165
-  port: 5000
+  server: 51.222.12.127
+  port: 445
   cipher: aes-256-gcm
-  password: Y6R9pAtvxxzmGC
+  password: zDNVedRFPQexG9v
   udp: true
-- name: '[CA] 32-0xradikal | CA | 004741 · c748b1'
-  server: 51.222.200.165
-  port: 5000
+- cipher: aes-256-gcm
+  name: '[CA] 14-peasoft | ss-CA-1538... · 9894ed'
+  password: zDNVedRFPQexG9v
+  port: 445
+  server: 51.222.12.127
+  type: ss
+- cipher: aes-256-gcm
+  name: '[CA] 16-ermaozi | ss-CA-1538... · 9894ed'
+  password: zDNVedRFPQexG9v
+  port: 445
+  server: 51.222.12.127
+  type: ss
+- cipher: aes-256-gcm
+  password: zDNVedRFPQexG9v
+  port: 445
+  server: 51.222.12.127
+  type: ss
+  name: '[CA] 17-anaer | ss-CA-1538... · 9894ed'
+- cipher: aes-256-gcm
+  name: '[CA] 30-yy1588133 | ss-CA-1538... · 9894ed'
+  password: zDNVedRFPQexG9v
+  port: 445
+  server: 51.222.12.127
+  type: ss
+- name: '[CA] 32-0xradikal | CA | 9D1584 · 9894ed'
+  server: 51.222.12.127
+  port: 445
   type: ss
   cipher: aes-256-gcm
-  password: Y6R9pAtvxxzmGC
+  password: zDNVedRFPQexG9v
   udp: true
+- cipher: aes-256-gcm
+  name: '[CA] 38-billow001 | ss-CA-1538... · 9894ed'
+  password: zDNVedRFPQexG9v
+  port: 445
+  server: 51.222.12.127
+  type: ss
 - alterId: '0'
   cipher: auto
   network: tcp
@@ -140,80 +159,9 @@ proxies:
   type: vmess
   uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
   name: '[CA] 17-anaer | 加拿大 478 · fcd14f'
-- name: '[CA] 38-billow001 | 加拿大 012 · 581f1a'
-  type: vmess
-  network: tcp
-  server: 178.93.212.206
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: '0'
-  cipher: auto
-- name: '[CA] 31-ghafas | 372 · 1559c5'
-  type: vmess
-  server: 23.162.200.198
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: '0'
-  cipher: auto
-  tls: false
-  servername: guanwang.awsno.com
-- name: '[CA] 05-looomix | CA-SS-565 · cd1e68'
-  type: ss
-  server: 178.93.212.108
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 07-passionsu-su | CA-178.93.212.108-0178 · cd1e68'
-  server: 178.93.212.108
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 069 · cd1e68'
-  type: ss
-  server: 178.93.212.108
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 29-hdyou | 加拿大 · cd1e68'
-  type: ss
-  server: 178.93.212.108
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-- name: '[CA] 30-yy1588133 | CA-178.93.212.108-0178 · cd1e68'
-  server: 178.93.212.108
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 32-0xradikal | CA | 259670 · cd1e68'
-  server: 178.93.212.108
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 38-billow001 | 加拿大 · cd1e68'
-  server: 178.93.212.108
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: '[CA] 04-haiwanai | 加拿大 02 · 0ff7d0'
   type: ss
   server: 178.93.212.63
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 05-looomix | CA-SS-568 · b7e7f4'
-  type: ss
-  server: 178.93.212.135
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -232,12 +180,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[CA] 07-passionsu-su | CA-178.93.212.135-0205 · b7e7f4'
-  server: 178.93.212.135
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: '[CA] 07-passionsu-su | CA-178.93.212.171-0166 · 782f5c'
   server: 178.93.212.171
   port: 19999
@@ -253,13 +195,6 @@ proxies:
 - name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 061 · 782f5c'
   type: ss
   server: 178.93.212.171
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 076 · b7e7f4'
-  type: ss
-  server: 178.93.212.135
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -302,18 +237,6 @@ proxies:
   port: 19999
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   cipher: aes-256-gcm
-- name: '[CA] 29-hdyou | 加拿大 · b7e7f4'
-  type: ss
-  server: 178.93.212.135
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-- name: '[CA] 30-yy1588133 | CA-178.93.212.135-0205 · b7e7f4'
-  server: 178.93.212.135
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: '[CA] 30-yy1588133 | CA-178.93.212.171-0166 · 782f5c'
   server: 178.93.212.171
   port: 19999
@@ -326,13 +249,6 @@ proxies:
   port: 19999
   server: 178.93.212.63
   type: ss
-- name: '[CA] 32-0xradikal | CA | 21加拿大18 · b7e7f4'
-  server: 178.93.212.135
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - name: '[CA] 32-0xradikal | CA | 2AB955 · 0ff7d0'
   server: 178.93.212.63
   port: 19999
@@ -366,12 +282,95 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 38-billow001 | 加拿大 · b7e7f4'
-  server: 178.93.212.135
+- name: '[CA] 32-0xradikal | CA | 0527F6 · 17bfec'
+  server: 178.93.212.197
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  network: tcp
+- name: '[CA] 04-haiwanai | 加拿大 01 · c84256'
+  type: ss
+  server: 178.93.212.117
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 05-looomix | CA-SS-566 · c84256'
+  type: ss
+  server: 178.93.212.117
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- cipher: aes-256-gcm
+  name: '[CA] 07-passionsu-su | [ermaozi] ss-CA-1625... #3 · c84256'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.212.117
+  type: ss
+- name: '[CA] 11-f0rc3run | CA · Toronto · Shadowsocks · | 085 · c84256'
+  type: ss
+  server: 178.93.212.117
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- cipher: aes-256-gcm
+  name: '[CA] 14-peasoft | ss-CA-1625... #3 · c84256'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.212.117
+  type: ss
+- cipher: aes-256-gcm
+  name: '[CA] 16-ermaozi | ss-CA-1625... #3 · c84256'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.212.117
+  type: ss
+- cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.212.117
+  type: ss
+  name: '[CA] 17-anaer | ss-CA-1625... #3 · c84256'
+- name: '[CA] 29-hdyou | ss-CA-1625... #3 · c84256'
+  type: ss
+  server: 178.93.212.117
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+- cipher: aes-256-gcm
+  name: '[CA] 30-yy1588133 | ss-CA-1625... #2 · c84256'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.212.117
+  type: ss
+- name: '[CA] 31-ghafas | 793 · c84256'
+  type: ss
+  server: 178.93.212.117
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CA] 32-0xradikal | CA | AFCE44 · c84256'
+  server: 178.93.212.117
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- cipher: aes-256-gcm
+  name: '[CA] 38-billow001 | ss-CA-1625... #3 · c84256'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 178.93.212.117
+  type: ss
 - name: '[CA] 38-billow001 | CA | 3ADBBD · 69f5e7'
   type: vmess
   server: 178.93.212.143
@@ -414,6 +413,15 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[CA] 31-ghafas | 413 · 87e4a3'
+  type: vmess
+  server: 178.93.212.69
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
 - name: '[CA] 32-0xradikal | CA | C4加拿大80 · 59a2fa'
   server: 178.93.212.216
   port: 19999
@@ -421,15 +429,3 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[CA] 38-billow001 | 加拿大 · 59a2fa'
-  server: 178.93.212.216
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '[CA] 07-passionsu-su | CA-178.93.212.81-0183 · 047a02'
-  server: 178.93.212.81
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=

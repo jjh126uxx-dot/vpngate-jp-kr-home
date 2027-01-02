@@ -8,6 +8,38 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: 4Aq0dfygV4UbmCmN
+- name: '[IN] 12-nostalume | VLESS · wzmwayne · 0cbe2c'
+  type: vless
+  server: 217.217.250.170
+  port: 443
+  reality-opts:
+    public-key: wzyuVMzVnJzVqc-3JTjMNq_Rzpr4HnOTQmPofxuM_Ro
+    short-id: 79ce32eef8138ae8
+  uuid: 0fcaa241-ef61-41a2-89b8-55e8e668ead8
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: www.ubuntu.com
+  sni: www.ubuntu.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[IN] 32-0xradikal | IN | 08E338 · e2554d'
+  server: 107.181.139.171
+  port: 443
+  type: vless
+  uuid: 78ea4c6f-83ea-4140-889f-5e37287c8325
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.ubuntu.com
+  reality-opts:
+    public-key: bYWQEASj7rrUvsNWYzY_J50yc1RaafLYKKHHK8rhJy4
+    short-id: 11b0a75d9423e3c6
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[IN] 32-0xradikal | 印度 | 203ACA · 55dc7e'
   server: 217.217.250.170
   port: 443
@@ -39,38 +71,13 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[IN] 32-0xradikal | IN | 08E338 · e2554d'
-  server: 107.181.139.171
+- name: '[IN] 37-xifan001 | 个人 P8 | IN 个人 / · 5d94a7'
+  type: http
+  server: 103.1.100.17
   port: 443
-  type: vless
-  uuid: 78ea4c6f-83ea-4140-889f-5e37287c8325
-  udp: true
   tls: true
-  flow: xtls-rprx-vision
-  servername: www.ubuntu.com
-  reality-opts:
-    public-key: bYWQEASj7rrUvsNWYzY_J50yc1RaafLYKKHHK8rhJy4
-    short-id: 11b0a75d9423e3c6
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
-- name: '[IN] 12-nostalume | VLESS · wzmwayne · 0cbe2c'
-  type: vless
-  server: 217.217.250.170
-  port: 443
-  reality-opts:
-    public-key: wzyuVMzVnJzVqc-3JTjMNq_Rzpr4HnOTQmPofxuM_Ro
-    short-id: 79ce32eef8138ae8
-  uuid: 0fcaa241-ef61-41a2-89b8-55e8e668ead8
-  flow: xtls-rprx-vision
+  skip-cert-verify: true
   udp: true
-  tls: true
-  servername: www.ubuntu.com
-  sni: www.ubuntu.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  cipher: auto
 - name: '[IN] 32-0xradikal | 印度 | 446B3B · 91e458'
   server: 103.227.210.196
   port: 443
@@ -87,10 +94,3 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[IN] 37-xifan001 | 个人 P8 | IN 个人 / · 5d94a7'
-  type: http
-  server: 103.1.100.17
-  port: 443
-  tls: true
-  skip-cert-verify: true
-  udp: true

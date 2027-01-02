@@ -1,18 +1,4 @@
 proxies:
-- name: '[CO] 05-looomix | SS-1255 · 5b5b66'
-  type: ss
-  server: 78.105.114.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[CO] 11-f0rc3run | CO · Bogotá · Shadowsocks · | 466 · 5b5b66'
-  type: ss
-  server: 78.105.114.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - name: '[CO] 11-f0rc3run | CO · Bogotá · Shadowsocks · | 475 · 4f0384'
   type: ss
   server: 78.105.114.18
@@ -27,16 +13,20 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[CO] 38-billow001 | CO | 838C2A · cf9cff'
-  type: vmess
-  server: 78.105.114.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ''
-  skip-cert-verify: true
+- name: '[CO] 05-looomix | SS-1255 · 5b5b66'
+  type: ss
+  server: 78.105.114.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[CO] 11-f0rc3run | CO · Bogotá · Shadowsocks · | 466 · 5b5b66'
+  type: ss
+  server: 78.105.114.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 - name: '[CO] 38-billow001 | 哥伦比亚 064 · 375eda'
   type: vmess
   network: tcp
@@ -47,6 +37,16 @@ proxies:
   tls: true
   alterId: '0'
   cipher: auto
+- name: '[CO] 38-billow001 | CO | 838C2A · cf9cff'
+  type: vmess
+  server: 78.105.114.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ''
+  skip-cert-verify: true
 - name: '[CO] 11-f0rc3run | CO · Bogotá · Vmess · | 983 · 549e27'
   type: vmess
   server: 78.105.114.15
@@ -85,6 +85,22 @@ proxies:
   cipher: auto
   tls: true
   servername: xmfhlpy.com
+- name: '[CO] 32-0xradikal | CO | 哥伦比亚92FF · 5f35fd'
+  server: 78.105.114.16
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[CO] 32-0xradikal | CO | 28FEAC · f21fd1'
   server: 78.105.114.8
   port: 1270
@@ -107,22 +123,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[CO] 32-0xradikal | CO | 哥伦比亚92FF · 5f35fd'
-  server: 78.105.114.16
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
 - name: '[CO] 32-0xradikal | CO | 7E0哥伦比亚2 · fcb0da'
   server: 78.105.114.7
   port: 52014
