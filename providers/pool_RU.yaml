@@ -1,18 +1,19 @@
 proxies:
-- name: '[RU] 32-0xradikal | 俄罗斯 | 8028FB · 56b96d'
+- name: '[RU] 31-ghafas | 51 · 7092bb'
+  type: vless
   server: cdn.dobrotogether.fun
   port: 443
-  type: vless
   uuid: 00000000-0000-0001-0000-000000000000
-  udp: true
-  tls: true
-  servername: cdn.dobrotogether.fun
-  client-fingerprint: chrome
   network: ws
+  tls: true
   ws-opts:
     path: /session-ws
     headers:
       Host: cdn.dobrotogether.fun
+  servername: cdn.dobrotogether.fun
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
   cipher: auto
 - name: '[RU] 18-jiedianshouce | node-139 · ab6a60'
   server: cdn.playremote.stream
@@ -44,21 +45,22 @@ proxies:
     headers:
       Host: cdn.playremote.stream
   cipher: auto
-- alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  name: '[RU] 07-passionsu-su | U ukn[ ] · 1b9ecd'
+- client-fingerprint: chrome
   network: ws
   port: 443
-  server: cdn.playremote.stream
-  servername: cdn.playremote.stream
+  server: cdn.dobrotogether.fun
+  servername: cdn.dobrotogether.fun
+  skip-cert-verify: false
+  tfo: false
   tls: true
   type: vless
+  udp: true
   uuid: 00000000-0000-0001-0000-000000000000
   ws-opts:
     headers:
-      Host: cdn.playremote.stream
+      Host: cdn.dobrotogether.fun
     path: /session-ws
+  name: '[RU] 17-anaer | 俄罗斯 012 · fc800c'
   cipher: auto
 - alpn:
   - http/1.1
@@ -76,20 +78,53 @@ proxies:
       Host: cdn.playremote.stream
     path: /session-ws
   cipher: auto
-- name: '[RU] 07-passionsu-su | [ermaozi] 俄罗斯 | RUS 2 · 5a2b0c'
-  server: 201.24.113.15
-  port: 7443
-  type: vless
-  uuid: 69d4ab17-6127-4dd2-a5da-b583f29c1993
+- alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  name: '[RU] 30-yy1588133 | U ukn[ ] · e35c9c'
+  network: ws
+  port: 443
+  server: 95.129.236.176
+  servername: cdn.playremote.stream
   tls: true
-  servername: rockdash113.argonaft2.online
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
+  ws-opts:
+    headers:
+      Host: cdn.playremote.stream
+    path: /session-ws
+  cipher: auto
+- name: '[RU] 39-lanzm | 俄罗斯 | D4俄罗斯11 · 695453'
+  server: 95.129.236.176
+  port: 443
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
+  tls: true
+  udp: true
+  sni: cdn.playremote.stream
+  servername: cdn.playremote.stream
   client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /api
+    path: /session-ws
     headers:
-      Host: rockdash113.argonaft2.online
-  udp: true
+      Host: cdn.playremote.stream
+  cipher: auto
+- alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  name: '[RU] 07-passionsu-su | U ukn[ ] · 1b9ecd'
+  network: ws
+  port: 443
+  server: cdn.playremote.stream
+  servername: cdn.playremote.stream
+  tls: true
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
+  ws-opts:
+    headers:
+      Host: cdn.playremote.stream
+    path: /session-ws
   cipher: auto
 - name: '[RU] 10-komeiji6 | 俄罗斯 | 非代理·原生 | 01 · 1b9ecd'
   type: vless
@@ -108,13 +143,101 @@ proxies:
     headers:
       Host: cdn.playremote.stream
   cipher: auto
-- name: '[RU] 11-f0rc3run | RU · Moscow · Shadowsocks · | 331 · 5d38de'
-  type: ss
-  server: 136.176.124.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  name: '[RU] 30-yy1588133 | U ukn[ ] · 1b9ecd'
+  network: ws
+  port: 443
+  server: cdn.playremote.stream
+  servername: cdn.playremote.stream
+  tls: true
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
+  ws-opts:
+    headers:
+      Host: cdn.playremote.stream
+    path: /session-ws
+  cipher: auto
+- name: '[RU] 31-ghafas | 67 · 1b9ecd'
+  type: vless
+  server: cdn.playremote.stream
+  port: 443
+  uuid: 00000000-0000-0001-0000-000000000000
+  network: ws
+  tls: true
+  ws-opts:
+    path: /session-ws
+    headers:
+      Host: cdn.playremote.stream
+  servername: cdn.playremote.stream
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[RU] 32-0xradikal | 俄罗斯 | 8028FB · 56b96d'
+  server: cdn.dobrotogether.fun
+  port: 443
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
   udp: true
+  tls: true
+  servername: cdn.dobrotogether.fun
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /session-ws
+    headers:
+      Host: cdn.dobrotogether.fun
+  cipher: auto
+- name: '[RU] 29-hdyou | 俄罗斯 · 9e0fc6'
+  type: vless
+  server: cdn.playremote.stream
+  port: 443
+  uuid: 00000000-0000-0001-0000-000000000000
+  udp: true
+  tls: true
+  servername: cdn.playremote.stream
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /session-ws
+    headers:
+      Host: cdn.playremote.stream
+  cipher: auto
+- client-fingerprint: chrome
+  flow: ''
+  network: ws
+  port: 443
+  server: cdn.playremote.stream
+  servername: cdn.playremote.stream
+  skip-cert-verify: false
+  tfo: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: 00000000-0000-0001-0000-000000000000
+  ws-opts:
+    headers:
+      Host: cdn.playremote.stream
+    path: /session-ws
+  name: '[RU] 17-anaer | 俄罗斯 013 · 100f0b'
+  cipher: auto
+- name: '[RU] 07-passionsu-su | [ermaozi] 俄罗斯 | RUS 2 · 5a2b0c'
+  server: 201.24.113.15
+  port: 7443
+  type: vless
+  uuid: 69d4ab17-6127-4dd2-a5da-b583f29c1993
+  tls: true
+  servername: rockdash113.argonaft2.online
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /api
+    headers:
+      Host: rockdash113.argonaft2.online
+  udp: true
+  cipher: auto
 - name: '[RU] 12-nostalume | VLESS · clashstair · 5a2b0c'
   type: vless
   server: 201.24.113.15
@@ -144,16 +267,6 @@ proxies:
     headers:
       Host: rockdash113.argonaft2.online
   cipher: auto
-- name: '[RU] 12-nostalume | VMESS · radikal · 1c96f8'
-  type: vmess
-  server: 136.176.124.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
 - name: '[RU] 13-snakem982 | 俄罗斯 | RUS · 2f21b5'
   server: 143.246.207.12
   port: 8443
@@ -308,41 +421,6 @@ proxies:
   udp: true
   uuid: 00000000-0000-0001-0000-000000000000
   name: '[RU] 17-anaer | 俄罗斯 011 · 01dd9a'
-  cipher: auto
-- client-fingerprint: chrome
-  network: ws
-  port: 443
-  server: cdn.dobrotogether.fun
-  servername: cdn.dobrotogether.fun
-  skip-cert-verify: false
-  tfo: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: 00000000-0000-0001-0000-000000000000
-  ws-opts:
-    headers:
-      Host: cdn.dobrotogether.fun
-    path: /session-ws
-  name: '[RU] 17-anaer | 俄罗斯 012 · fc800c'
-  cipher: auto
-- client-fingerprint: chrome
-  flow: ''
-  network: ws
-  port: 443
-  server: cdn.playremote.stream
-  servername: cdn.playremote.stream
-  skip-cert-verify: false
-  tfo: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: 00000000-0000-0001-0000-000000000000
-  ws-opts:
-    headers:
-      Host: cdn.playremote.stream
-    path: /session-ws
-  name: '[RU] 17-anaer | 俄罗斯 013 · 100f0b'
   cipher: auto
 - network: tcp
   port: 13423
@@ -740,53 +818,6 @@ proxies:
   xudp: true
   servername: user-6a917f32.noooo.win
   cipher: auto
-- name: '[RU] 29-hdyou | 俄罗斯 · 9e0fc6'
-  type: vless
-  server: cdn.playremote.stream
-  port: 443
-  uuid: 00000000-0000-0001-0000-000000000000
-  udp: true
-  tls: true
-  servername: cdn.playremote.stream
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /session-ws
-    headers:
-      Host: cdn.playremote.stream
-  cipher: auto
-- alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  name: '[RU] 30-yy1588133 | U ukn[ ] · 1b9ecd'
-  network: ws
-  port: 443
-  server: cdn.playremote.stream
-  servername: cdn.playremote.stream
-  tls: true
-  type: vless
-  uuid: 00000000-0000-0001-0000-000000000000
-  ws-opts:
-    headers:
-      Host: cdn.playremote.stream
-    path: /session-ws
-  cipher: auto
-- alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  name: '[RU] 30-yy1588133 | U ukn[ ] · e35c9c'
-  network: ws
-  port: 443
-  server: 95.129.236.176
-  servername: cdn.playremote.stream
-  tls: true
-  type: vless
-  uuid: 00000000-0000-0001-0000-000000000000
-  ws-opts:
-    headers:
-      Host: cdn.playremote.stream
-    path: /session-ws
-  cipher: auto
 - client-fingerprint: firefox
   name: '[RU] 30-yy1588133 | 俄罗斯 | RUS #1 · 6300ce'
   network: xhttp
@@ -1050,22 +1081,6 @@ proxies:
   network: tcp
   tls: true
   cipher: auto
-- name: '[RU] 31-ghafas | 51 · 7092bb'
-  type: vless
-  server: cdn.dobrotogether.fun
-  port: 443
-  uuid: 00000000-0000-0001-0000-000000000000
-  network: ws
-  tls: true
-  ws-opts:
-    path: /session-ws
-    headers:
-      Host: cdn.dobrotogether.fun
-  servername: cdn.dobrotogether.fun
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  cipher: auto
 - name: '[RU] 31-ghafas | 63 · b8ea4e'
   type: vless
   server: 78.159.250.199
@@ -1078,22 +1093,6 @@ proxies:
     public-key: drY21DHNOr6ezJLA2B10mzTExeJ9-gVBfTBNLwVBtWI
     short-id: ''
   flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  cipher: auto
-- name: '[RU] 31-ghafas | 67 · 1b9ecd'
-  type: vless
-  server: cdn.playremote.stream
-  port: 443
-  uuid: 00000000-0000-0001-0000-000000000000
-  network: ws
-  tls: true
-  ws-opts:
-    path: /session-ws
-    headers:
-      Host: cdn.playremote.stream
-  servername: cdn.playremote.stream
-  alpn:
-  - http/1.1
   client-fingerprint: chrome
   cipher: auto
 - name: '[RU] 31-ghafas | 783 · a02882'
@@ -1109,24 +1108,6 @@ proxies:
   port: 22
   cipher: chacha20-ietf-poly1305
   password: YxcLKKJQXxQYojaF
-  udp: true
-- name: '[RU] 32-0xradikal | RU | 09D1FF · 1c96f8'
-  server: 136.176.124.8
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
-- name: '[RU] 32-0xradikal | RU | 45549E · 5d38de'
-  server: 136.176.124.9
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: '[RU] 32-0xradikal | RU | 6B5俄罗斯7 · 15f3cb'
   server: 193.233.89.39
@@ -1157,22 +1138,6 @@ proxies:
     path: /v1
     headers:
       Host: live.ok.ru
-  cipher: auto
-- name: '[RU] 32-0xradikal | RU | 7B31EF · 58a012'
-  server: 136.176.124.7
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
   cipher: auto
 - name: '[RU] 32-0xradikal | RU | D2E464 · 33dc81'
   server: 194.26.229.207
@@ -1288,42 +1253,6 @@ proxies:
   reality-opts:
     public-key: JAnDjHKuc2biWdqqXD9nPtARVsR2oJ8DgqpTljhcfUM
     short-id: 5483a67ef2a63f1a
-  cipher: auto
-- type: vless
-  name: '[RU] 36-yugezhang27 | 俄罗斯_youtube@资源分享师_36 · f77377'
-  server: 178.20.46.61
-  port: 2053
-  uuid: ec25f1e3-9a28-4222-ab0e-1f2d8ac8d426
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: spbu.ru
-  sni: spbu.ru
-  skip-cert-verify: false
-  client-fingerprint: qq
-  reality-opts:
-    public-key: e-PWE_TTSNjorZpA48yifjGLdzNnlo04IVDOzVHKNnQ
-    short-id: be6f7f3b9e3a816c
-  cipher: auto
-- name: '[RU] 38-billow001 | 俄罗斯 010 · b93b7b'
-  type: vmess
-  network: tcp
-  server: 185.164.175.133
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: '0'
-  cipher: auto
-- name: '[RU] 38-billow001 | 俄罗斯 013 · f9175f'
-  type: vmess
-  network: tcp
-  server: 185.164.175.98
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  skip-cert-verify: true
-  tls: true
-  alterId: '0'
   cipher: auto
 - name: '[RU] 39-lanzm | RU | 6B5俄罗斯7 · 6ce50b'
   server: 193.233.89.39
