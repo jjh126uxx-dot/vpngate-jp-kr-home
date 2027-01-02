@@ -2972,7 +2972,6 @@ proxy-groups:
 - name: 🇬🇧 英国 · 自动选择
   type: url-test
   use:
-  - pool_top
   - pool_auto_GB
   url: https://cp.cloudflare.com/generate_204
   expected-status: '204'
@@ -2992,8 +2991,8 @@ proxy-groups:
   timeout: 5000
   lazy: true
   use:
-  - pool_top
   - pool_auto_GB
+  - pool_top
   - pool_GB
   - pool_all_rest
   filter: '^\[GB\]\ '
@@ -3946,6 +3945,7 @@ proxy-groups:
 - name: 🇺🇸 美国 · 自动选择
   type: url-test
   use:
+  - pool_top
   - pool_auto_US
   url: https://cp.cloudflare.com/generate_204
   expected-status: '204'
@@ -3965,8 +3965,8 @@ proxy-groups:
   timeout: 5000
   lazy: true
   use:
-  - pool_auto_US
   - pool_top
+  - pool_auto_US
   - pool_US
   - pool_all_rest
   filter: '^\[US\]\ '

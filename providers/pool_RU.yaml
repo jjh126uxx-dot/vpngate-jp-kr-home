@@ -29,6 +29,21 @@ proxies:
     headers:
       Host: cdn.playremote.stream
   cipher: auto
+- name: '[RU] 32-0xradikal | 俄罗斯 | 8028FB · 56b96d'
+  server: cdn.dobrotogether.fun
+  port: 443
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
+  udp: true
+  tls: true
+  servername: cdn.dobrotogether.fun
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /session-ws
+    headers:
+      Host: cdn.dobrotogether.fun
+  cipher: auto
 - alpn:
   - http/1.1
   client-fingerprint: chrome
@@ -682,6 +697,20 @@ proxies:
   tls: true
   servername: oecxdhvdfbmwptoldi.fcloudservices.lat
   skip-cert-verify: true
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[RU] 19-hulibuld | RU | vless · 1f00fd'
+  server: 157.22.192.233
+  port: 443
+  udp: true
+  type: vless
+  uuid: 235235d8-698d-4d1e-8174-f81d8ec0991d
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.wildberries.ru
+  reality-opts:
+    public-key: H-qLz5id6T1EZqkQfiLR4L313-UdNuNq30Dw5uT-sjI
+    short-id: 843f1527bf032568
   client-fingerprint: chrome
   cipher: auto
 - name: '[RU] 19-hulibuld | RU | vless · 2d60cf'

@@ -1,25 +1,84 @@
 proxies:
-- name: '[HK] 16-ermaozi | 香港_speednode_0034 · 6a6e74'
+- name: '[HK] 01-source | 香港 高速 04 · 20aef9'
+  type: anytls
+  server: dnsjp.85s.me
+  port: 5045
+  password: 794dc0dc-c736-422c-80ba-9f47e2856677
+  udp: true
+  skip-cert-verify: true
+  ech-opts:
+    enable: true
+    config: AEb+DQBCpwAgACDnk/VKAhDYAo1xd2dH4gGx1kMlHtouosEv7AMsSIPNJQAIAAEAAQABAAMAD2VjaC5leGFtcGxlLmNvbQAA
+- name: '[HK] 01-source | 香港 高速 05 · 20aef9'
+  type: anytls
+  server: dnsjp.85s.me
+  port: 5045
+  password: 794dc0dc-c736-422c-80ba-9f47e2856677
+  udp: true
+  skip-cert-verify: true
+  ech-opts:
+    enable: true
+    config: AEb+DQBCpwAgACDnk/VKAhDYAo1xd2dH4gGx1kMlHtouosEv7AMsSIPNJQAIAAEAAQABAAMAD2VjaC5leGFtcGxlLmNvbQAA
+- name: '[HK] 34-mhmdxahmd | HK香港 · 6bfc7e'
+  type: http
+  server: fan.240104.xyz
   port: 443
-  server: fan.240104.xyz
-  skip-cert-verify: true
   tls: true
-  type: http
+- name: '[HK] 11-f0rc3run | HK · Ho Man Tin · Vmess · | 974 · dfe7c3'
+  type: vmess
+  server: 103.225.22.54
+  port: 56780
+  uuid: 17e42a50-debe-461d-91ea-0fca3b99fb9f
+  alterId: '0'
+  cipher: auto
   udp: true
-- port: 443
-  server: fan.240104.xyz
-  skip-cert-verify: true
-  tls: true
+  network: ws
+  ws-opts:
+    path: /17e42a50-debe-461d-91ea-0fca3b99fb9f-vm
+    headers:
+      Host: www.bing.com
+- name: '[HK] 31-ghafas | 162 · eeedfb'
+  type: vless
+  server: 202.85.53.7
+  port: 48826
+  uuid: c190fa36-269d-4de8-9a34-79125242f061
+  network: ws
+  tls: false
+  ws-opts:
+    path: /?ed
+    headers:
+      Host: 202.85.53.7
+  cipher: auto
+- name: '[HK] 07-passionsu-su | [zhuhaiuk] HK - zhuhai.uk · bc7e4d'
   type: http
-  udp: true
-  name: '[HK] 17-anaer | 香港_speednode_0034 · 6a6e74'
-- name: '[HK] 30-yy1588133 | D hos[ ] · 6a6e74'
+  server: 151.242.183.28
   port: 443
-  server: fan.240104.xyz
-  skip-cert-verify: true
   tls: true
-  type: http
-  udp: true
+  skip-cert-verify: true
+- name: '[HK] 31-ghafas | 348 · 4ced54'
+  type: vmess
+  server: 156.245.232.239
+  port: 35043
+  uuid: b15e481d-17e4-41a8-84c2-23d4f0514d9a
+  alterId: '0'
+  cipher: auto
+  tls: false
+  network: ws
+  ws-opts:
+    path: /
+- alterId: '0'
+  cipher: auto
+  network: ws
+  port: 80
+  server: 47.86.198.75
+  skip-cert-verify: true
+  type: vmess
+  uuid: f0d3987f-84f5-417d-95ad-2a2f3df2a00c
+  ws-opts:
+    headers:
+      Host: realname.chinatelecomhk.com
+    path: /spn.html
+  name: '[HK] 17-anaer | 香港 028 · 6b3fca'
 - name: '[HK] 30-yy1588133 | D hos[ ] · 656300'
   password: 'null'
   port: 443
@@ -28,6 +87,22 @@ proxies:
   tls: true
   type: http
   username: 'null'
+- name: '[HK] 32-0xradikal | HK | 4F7BFE · 4b3055'
+  server: 181.215.18.22
+  port: 443
+  type: vless
+  uuid: b0f584cf-d5a1-41db-92a5-aa5b22b24bed
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.ubuntu.com
+  reality-opts:
+    public-key: nN-dapb9wZH7U5qxQ4PyJUnftMJO1KQK6pUqA_1feHE
+    short-id: fac2b6838ebd77f9
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[HK] 38-billow001 | HK | F125F6 · 6f4872'
   type: vmess
   server: 156.245.232.239
@@ -40,18 +115,18 @@ proxies:
     path: /
     headers:
       Host: 156.245.232.239
-- name: '[HK] 32-0xradikal | HK | 14096C · 173650'
-  server: 42.200.230.114
-  port: 443
+- name: '[HK] 32-0xradikal | HK | 6A4859 · f9b33b'
+  server: 151.247.44.16
+  port: 52014
   type: vless
-  uuid: 6fd67056-b936-4e7c-bf43-fc4b69c965d8
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
   tls: true
   flow: xtls-rprx-vision
-  servername: fastcdn.hoyoverse.com
+  servername: cloudflare.com
   reality-opts:
-    public-key: 9yekigKaUTSYpxtiZ0LFCP7Axfy9s-TCHhX4wY0lZGA
-    short-id: f3d8f175622f37
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
     support-x25519mlkem768: true
   client-fingerprint: chrome
   network: tcp
@@ -131,6 +206,35 @@ proxies:
   network: tcp
   udp: true
   cipher: auto
+- name: '[HK] 18-jiedianshouce | node-006 · 4f3037'
+  type: vmess
+  server: ven.spread-dev.com
+  port: 8566
+  uuid: 213c7cab-7214-4dbd-bb39-3fc149c6787a
+  alterId: '0'
+  cipher: auto
+  tls: true
+  servername: ven.spread-dev.com
+  network: ws
+  ws-opts:
+    path: /b27d73a/
+    headers:
+      Host: ven.spread-dev.com
+- name: '[HK] 32-0xradikal | HK | 570F14 · 40438c'
+  server: 156.245.232.239
+  port: 35043
+  type: vmess
+  uuid: b15e481d-17e4-41a8-84c2-23d4f0514d9a
+  alterId: '0'
+  cipher: auto
+  udp: true
+  tls: false
+  servername: www.pubgmobile.com
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: www.pubgmobile.com
 - name: '[HK] 07-passionsu-su | D hos[ ] · 4d92df'
   password: pLBgZ2mOWDopvTI6CUWu5ZkI
   port: 31003
@@ -155,26 +259,17 @@ proxies:
   server: 2.26.204.46
   type: socks5
   username: socks
-- name: '[HK] 34-mhmdxahmd | HK香港 · 6bfc7e'
-  type: http
-  server: fan.240104.xyz
-  port: 443
-  tls: true
-- name: '[HK] 32-0xradikal | HK | 570F14 · 40438c'
+- name: '[HK] 11-f0rc3run | HK · Hong Kong · Vmess · | 1045 · dd4ee2'
+  type: vmess
   server: 156.245.232.239
   port: 35043
-  type: vmess
   uuid: b15e481d-17e4-41a8-84c2-23d4f0514d9a
   alterId: '0'
   cipher: auto
   udp: true
-  tls: false
-  servername: www.pubgmobile.com
   network: ws
   ws-opts:
     path: /
-    headers:
-      Host: www.pubgmobile.com
 - name: '[HK] 09-zhuhaiuk | HK - zhuhai.uk 02 · 360ac6'
   type: socks5
   server: 8.217.208.190
@@ -187,42 +282,6 @@ proxies:
   port: 3060
   username: '123'
   password: '123'
-- name: '[HK] 07-passionsu-su | [ermaozi] ᴛᴇʟᴇɢʀᴀᴍ ɪᴅ = @ꜰxxɴᴇᴛ · 426f8e'
-  obfs: salamander
-  obfs-password: 7M4RXPFcQyQEGbkxBPfXo4bilMhCW2U9
-  password: eBTe6Ax2pUts8oMEWoYVDfnSlHfkLffQ
-  port: 5010
-  server: 152.32.254.68
-  skip-cert-verify: true
-  sni: 152.32.254.68
-  tls: false
-  type: hysteria2
-- obfs: salamander
-  obfs-password: 7M4RXPFcQyQEGbkxBPfXo4bilMhCW2U9
-  password: eBTe6Ax2pUts8oMEWoYVDfnSlHfkLffQ
-  port: 5010
-  server: 152.32.254.68
-  skip-cert-verify: true
-  sni: 152.32.254.68
-  tls: false
-  type: hysteria2
-  name: '[HK] 17-anaer | ᴛᴇʟᴇɢʀᴀᴍ ɪᴅ = @ꜰxxɴᴇᴛ · 426f8e'
-- name: '[HK] 30-yy1588133 | ᴛᴇʟᴇɢʀᴀᴍ ɪᴅ = @ꜰxxɴᴇᴛ · 426f8e'
-  obfs: salamander
-  obfs-password: 7M4RXPFcQyQEGbkxBPfXo4bilMhCW2U9
-  password: eBTe6Ax2pUts8oMEWoYVDfnSlHfkLffQ
-  port: 5010
-  server: 152.32.254.68
-  skip-cert-verify: true
-  sni: 152.32.254.68
-  tls: false
-  type: hysteria2
-- name: '[HK] 22-longyang1233 | SOCKS5-33-8.210.222.7 · 43b8ba'
-  type: socks5
-  server: 8.210.222.7
-  port: 6666
-  username: '6666'
-  password: '6666'
 - password: '6666'
   port: 6666
   server: 8.210.157.145
@@ -241,17 +300,12 @@ proxies:
   port: 6666
   username: '6666'
   password: '6666'
-- name: '[HK] 11-f0rc3run | HK · Hong Kong · Vmess · | 1045 · dd4ee2'
-  type: vmess
-  server: 156.245.232.239
-  port: 35043
-  uuid: b15e481d-17e4-41a8-84c2-23d4f0514d9a
-  alterId: '0'
-  cipher: auto
-  udp: true
-  network: ws
-  ws-opts:
-    path: /
+- name: '[HK] 22-longyang1233 | SOCKS5-33-8.210.222.7 · 43b8ba'
+  type: socks5
+  server: 8.210.222.7
+  port: 6666
+  username: '6666'
+  password: '6666'
 - name: '[HK] 09-zhuhaiuk | HK - zhuhai.uk · 08c9aa'
   type: socks5
   server: 47.242.19.215
@@ -277,20 +331,6 @@ proxies:
   username: admin
   password: admin
   udp: true
-- name: '[HK] 18-jiedianshouce | node-006 · 4f3037'
-  type: vmess
-  server: ven.spread-dev.com
-  port: 8566
-  uuid: 213c7cab-7214-4dbd-bb39-3fc149c6787a
-  alterId: '0'
-  cipher: auto
-  tls: true
-  servername: ven.spread-dev.com
-  network: ws
-  ws-opts:
-    path: /b27d73a/
-    headers:
-      Host: ven.spread-dev.com
 - name: '[HK] 11-f0rc3run | HK · Hong Kong · Shadowsocks · | 641 · 81b816'
   type: ss
   server: 38.207.142.92
@@ -1385,17 +1425,6 @@ proxies:
   network: ws
   ws-opts:
     path: /blue
-- name: '[HK] 31-ghafas | 348 · 4ced54'
-  type: vmess
-  server: 156.245.232.239
-  port: 35043
-  uuid: b15e481d-17e4-41a8-84c2-23d4f0514d9a
-  alterId: '0'
-  cipher: auto
-  tls: false
-  network: ws
-  ws-opts:
-    path: /
 - name: '[HK] 31-ghafas | 376 · bd90d7'
   type: vmess
   server: 38.55.96.246
@@ -1651,17 +1680,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[HK] 32-0xradikal | HK | 52B86F · d8a1e6'
-  server: 87.83.171.8
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: '0'
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  network: tcp
 - name: '[HK] 32-0xradikal | HK | 944970 · 6a104f'
   server: copies-prevent-corporate-matt.trycloudflare.com
   port: 443
