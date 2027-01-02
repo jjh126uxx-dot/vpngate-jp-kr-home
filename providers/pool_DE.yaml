@@ -1,25 +1,4 @@
 proxies:
-- name: '[DE] 03-nodesradar | Germany 062 · d66ec6'
-  type: ss
-  server: 95.177.109.37
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[DE] 31-ghafas | 1020 · d66ec6'
-  type: ss
-  server: 95.177.109.37
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[DE] 32-0xradikal | DE | 1FF349 · d66ec6'
-  server: 95.177.109.37
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - name: '[DE] 03-nodesradar | Germany 019 · 0eab94'
   type: ss
   server: 151.242.31.90
@@ -73,6 +52,13 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- name: '[DE] 03-nodesradar | Germany 062 · d66ec6'
+  type: ss
+  server: 95.177.109.37
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 - name: '[DE] 04-haiwanai | 德国 01 · 1fc5c0'
   type: ss
   server: 64.204.147.180
@@ -117,6 +103,20 @@ proxies:
   port: 19999
   server: 64.204.147.180
   type: ss
+- name: '[DE] 31-ghafas | 1020 · d66ec6'
+  type: ss
+  server: 95.177.109.37
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[DE] 32-0xradikal | DE | 1FF349 · d66ec6'
+  server: 95.177.109.37
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 - name: '[DE] 32-0xradikal | DE | 959670 · 1fc5c0'
   server: 64.204.147.180
   port: 19999
@@ -2710,6 +2710,14 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[DE] 31-ghafas | 425 · 317f8f'
+  type: vmess
+  server: 178.105.180.142
+  port: 4443
+  uuid: b99e21ea-def6-4645-ae5b-a304f906f32b
+  alterId: '0'
+  cipher: auto
+  tls: false
 - name: '[DE] 32-0xradikal | DE | 6C930B · fe2913'
   server: 64.204.147.198
   port: 19999
@@ -3068,6 +3076,14 @@ proxies:
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[DE] 12-nostalume | VMESS · ts-sf-v2ray · 9480a9'
+  type: vmess
+  server: 178.105.180.142
+  port: 4443
+  uuid: b99e21ea-def6-4645-ae5b-a304f906f32b
+  alterId: '0'
+  cipher: auto
+  network: tcp
 - alterId: '0'
   cipher: auto
   network: tcp
@@ -3322,14 +3338,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[DE] 12-nostalume | VMESS · ts-sf-v2ray · 9480a9'
-  type: vmess
-  server: 178.105.180.142
-  port: 4443
-  uuid: b99e21ea-def6-4645-ae5b-a304f906f32b
-  alterId: '0'
-  cipher: auto
-  network: tcp
 - alterId: '0'
   cipher: auto
   network: tcp
@@ -3361,14 +3369,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
-- name: '[DE] 31-ghafas | 425 · 317f8f'
-  type: vmess
-  server: 178.105.180.142
-  port: 4443
-  uuid: b99e21ea-def6-4645-ae5b-a304f906f32b
-  alterId: '0'
-  cipher: auto
-  tls: false
 - name: '[DE] 32-0xradikal | DE | 德国162F · 0dafe4'
   server: 82.153.62.98
   port: 1270
@@ -3583,12 +3583,6 @@ proxies:
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   name: '[DE] 17-anaer | 德国 042 · ae7b86'
-- name: '[DE] 31-ghafas | 1220 · a370be'
-  type: hysteria2
-  server: 195.128.101.253
-  port: 2443
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  sni: ka2.freeguard.org
 - name: '[DE] 38-billow001 | 德国 | A574A1 · c8a120'
   type: vmess
   server: 82.153.62.78
@@ -4765,13 +4759,6 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: '[DE] 24-share-daily | DE-HTTP-22 · ad12b1'
-  type: http
-  server: 87.249.132.97
-  port: 443
-  udp: true
-  tls: true
-  skip-cert-verify: true
 - name: '[DE] 32-0xradikal | DE | 34DE0E · d24806'
   server: 64.204.147.206
   port: 1270
@@ -4847,13 +4834,6 @@ proxies:
   skip-cert-verify: false
   client-fingerprint: random
   cipher: auto
-- name: '[DE] 24-share-daily | DE-HTTP-20 · a80f6c'
-  type: http
-  server: 149.36.50.129
-  port: 443
-  udp: true
-  tls: true
-  skip-cert-verify: true
 - name: '[DE] 31-ghafas | 460 · 821dd3'
   type: vmess
   server: 64.204.147.96
@@ -4913,6 +4893,22 @@ proxies:
   cipher: auto
 - name: '[DE] 32-0xradikal | DE | 969130 · 96ecb8'
   server: 64.204.147.43
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
+- name: '[DE] 32-0xradikal | DE | D4FD96 · 4af96a'
+  server: 95.177.109.35
   port: 52014
   type: vless
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
@@ -5390,22 +5386,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[DE] 32-0xradikal | DE | D4FD96 · 4af96a'
-  server: 95.177.109.35
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
 - name: '[DE] 38-billow001 | DE | 18E98D · 06260c'
   type: vmess
   server: 185.176.204.6
@@ -6665,20 +6645,6 @@ proxies:
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   name: '[DE] 17-anaer | 德国 470 · 98f6ad'
-- name: '[DE] 24-share-daily | DE-HTTP-06 · 42b488'
-  type: http
-  server: 87.249.132.97
-  port: 9443
-  udp: true
-  tls: true
-  skip-cert-verify: true
-- name: '[DE] 24-share-daily | DE-HTTP-28 · 42b488'
-  type: http
-  server: 87.249.132.97
-  port: 9443
-  udp: true
-  tls: true
-  skip-cert-verify: true
 - name: '[DE] 31-ghafas | 300 · 51427f'
   type: vmess
   server: 64.204.147.60
@@ -7720,13 +7686,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[DE] 24-share-daily | DE-HTTP-16 · d1dbe8'
-  type: http
-  server: 149.36.50.1
-  port: 443
-  udp: true
-  tls: true
-  skip-cert-verify: true
 - name: '[DE] 07-passionsu-su | [ermaozi] 德国_speednode_0011 · 408e90'
   port: 9002
   server: 158.173.154.1
@@ -7942,28 +7901,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[DE] 24-share-daily | DE-HTTP-29 · 7869c1'
-  type: http
-  server: 149.36.50.129
-  port: 443
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  password: None
-- name: '[DE] 24-share-daily | DE-HTTP-03 · ff5ef1'
-  type: http
-  server: 149.36.50.157
-  port: 443
-  udp: true
-  tls: true
-  skip-cert-verify: true
-- name: '[DE] 24-share-daily | DE-HTTP-23 · ff5ef1'
-  type: http
-  server: 149.36.50.157
-  port: 443
-  udp: true
-  tls: true
-  skip-cert-verify: true
 - name: '[DE] 32-0xradikal | DE | 165A15 · a99ce7'
   server: 82.153.62.97
   port: 52014
@@ -8127,14 +8064,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[DE] 07-passionsu-su | [ermaozi] DE_21 · c3d2be'
-  password: None
-  port: 443
-  server: 149.36.50.1
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
 - name: '[DE] 07-passionsu-su | [ermaozi] 德国_speednode_0013 · ff4732'
   port: 9002
   server: 158.173.154.5
@@ -8156,14 +8085,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- password: None
-  port: 443
-  server: 149.36.50.1
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  name: '[DE] 17-anaer | DE_21 · c3d2be'
 - port: 9002
   server: 158.173.154.5
   skip-cert-verify: true
@@ -8178,14 +8099,6 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[DE] 24-share-daily | DE-HTTP-02 · c3d2be'
-  type: http
-  server: 149.36.50.1
-  port: 443
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  password: None
 - name: '[DE] 24-share-daily | DE-HTTP-12 · ff4732'
   type: http
   server: 158.173.154.5
@@ -8235,14 +8148,6 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-- name: '[DE] 30-yy1588133 | C hos[ ] · c3d2be'
-  password: None
-  port: 443
-  server: 149.36.50.1
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
 - name: '[DE] 30-yy1588133 | D hos[ ] · ff4732'
   port: 9002
   server: 158.173.154.5
@@ -8442,6 +8347,14 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
+- name: '[DE] 37-xifan001 | 机房 P78 | DE_181/ /R002-260618 · 287525'
+  port: 443
+  server: 176.94.74.21
+  skip-cert-verify: true
+  sni: 176.94.74.21
+  tls: true
+  type: http
+  udp: true
 - name: '[DE] 32-0xradikal | DE | 459C1F · 09de02'
   server: 159.195.207.238
   port: 49313
@@ -8653,14 +8566,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[DE] 37-xifan001 | 机房 P78 | DE_181/ /R002-260618 · 287525'
-  port: 443
-  server: 176.94.74.21
-  skip-cert-verify: true
-  sni: 176.94.74.21
-  tls: true
-  type: http
-  udp: true
 - name: '[DE] 24-share-daily | DE-HTTP-35 · d190f8'
   type: http
   server: 167.172.172.190
@@ -8807,23 +8712,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- client-fingerprint: chrome
-  network: ws
-  port: 443
-  server: lay-prairie-corporation-lines.trycloudflare.com
-  servername: lay-prairie-corporation-lines.trycloudflare.com
-  skip-cert-verify: false
-  tfo: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: 73cb2e66-0fe3-463d-96b5-ddc2ffbb7050
-  ws-opts:
-    headers:
-      Host: lay-prairie-corporation-lines.trycloudflare.com
-    path: /AXiiovrXQp
-  name: '[DE] 17-anaer | 德国 748 · 42c01a'
-  cipher: auto
 - alpn:
   - h3
   client-fingerprint: chrome
@@ -8940,20 +8828,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[DE] 31-ghafas | 112 · baaf97'
-  type: vless
-  server: 47.254.173.61
-  port: 443
-  uuid: 47ac34ba-cbf3-42c0-8c36-8d43bab5df6a
-  network: tcp
-  tls: true
-  servername: www.ubuntu.com
-  reality-opts:
-    public-key: 5i36yRZcBsvvqZgslhSdChRsbW-SVxwA4UEC-_5eKDc
-    short-id: ed01ae834922b965
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  cipher: auto
 - name: '[DE] 31-ghafas | 101 · d257ce'
   type: vless
   server: 91.98.98.152
@@ -9014,23 +8888,6 @@ proxies:
     short-id: 7a76f3c4b9dd
   servername: www.cloudflare.com
   client-fingerprint: chrome
-  cipher: auto
-- client-fingerprint: chrome
-  flow: xtls-rprx-vision
-  network: tcp
-  port: 443
-  reality-opts:
-    public-key: 5i36yRZcBsvvqZgslhSdChRsbW-SVxwA4UEC-_5eKDc
-    short-id: ed01ae834922b965
-  server: 47.254.173.61
-  servername: www.ubuntu.com
-  skip-cert-verify: true
-  tfo: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: 47ac34ba-cbf3-42c0-8c36-8d43bab5df6a
-  name: '[DE] 17-anaer | 德国2 · 2c0f59'
   cipher: auto
 - name: '[DE] 32-0xradikal | DE | 293A3E · f89715'
   server: jdvymxi.cvewfjg.shop
@@ -9139,22 +8996,6 @@ proxies:
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   name: '[DE] 17-anaer | 德国 462 · e76406'
-- name: '[DE] 32-0xradikal | DE | 711F28 · c983d7'
-  server: 46.28.69.209
-  port: 443
-  type: vless
-  uuid: f129b529-b45c-4c42-887f-9c311e157b5d
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: www.ubuntu.com
-  reality-opts:
-    public-key: u2PdzKen_5-t9FgXTEMyNTWEEjbVYDeBsWCTJxrZjhs
-    short-id: 4258ff6011769b10
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: tcp
-  cipher: auto
 - name: '[DE] 19-hulibuld | 德国 | vless · 1f00fd'
   server: 157.22.192.233
   port: 443
@@ -9169,32 +9010,18 @@ proxies:
     short-id: 843f1527bf032568
   client-fingerprint: chrome
   cipher: auto
-- name: '[DE] 31-ghafas | 德国 · 069e57'
-  type: vless
-  server: 151.241.173.112
-  port: 443
-  uuid: 1e938e70-de83-4ab3-94dd-7413e5341366
-  network: tcp
-  tls: true
-  servername: www.apple.com
-  reality-opts:
-    public-key: v5nETViDgQBMLUaX3SDx785goXpunHLMVTVQ-p-fTEk
-    short-id: 8a8fb1485bee7c6b
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  cipher: auto
-- name: '[DE] 32-0xradikal | DE | D7005E · 069e57'
-  server: 151.241.173.112
+- name: '[DE] 32-0xradikal | DE | 711F28 · c983d7'
+  server: 46.28.69.209
   port: 443
   type: vless
-  uuid: 1e938e70-de83-4ab3-94dd-7413e5341366
+  uuid: f129b529-b45c-4c42-887f-9c311e157b5d
   udp: true
   tls: true
   flow: xtls-rprx-vision
-  servername: www.apple.com
+  servername: www.ubuntu.com
   reality-opts:
-    public-key: v5nETViDgQBMLUaX3SDx785goXpunHLMVTVQ-p-fTEk
-    short-id: 8a8fb1485bee7c6b
+    public-key: u2PdzKen_5-t9FgXTEMyNTWEEjbVYDeBsWCTJxrZjhs
+    short-id: 4258ff6011769b10
     support-x25519mlkem768: true
   client-fingerprint: chrome
   network: tcp
@@ -9314,6 +9141,36 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
+- name: '[DE] 31-ghafas | 德国 · 069e57'
+  type: vless
+  server: 151.241.173.112
+  port: 443
+  uuid: 1e938e70-de83-4ab3-94dd-7413e5341366
+  network: tcp
+  tls: true
+  servername: www.apple.com
+  reality-opts:
+    public-key: v5nETViDgQBMLUaX3SDx785goXpunHLMVTVQ-p-fTEk
+    short-id: 8a8fb1485bee7c6b
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  cipher: auto
+- name: '[DE] 32-0xradikal | DE | D7005E · 069e57'
+  server: 151.241.173.112
+  port: 443
+  type: vless
+  uuid: 1e938e70-de83-4ab3-94dd-7413e5341366
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.apple.com
+  reality-opts:
+    public-key: v5nETViDgQBMLUaX3SDx785goXpunHLMVTVQ-p-fTEk
+    short-id: 8a8fb1485bee7c6b
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[DE] 32-0xradikal | DE | F0D14A · 8b53f8'
   server: 79.127.141.120
   port: 1270
@@ -9335,12 +9192,11 @@ proxies:
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   name: '[DE] 17-anaer | 德国 475 · 17e4f1'
-- name: '[DE] 31-ghafas | 1400 · 34ae3a'
+- name: '[DE] 22-longyang1233 | SOCKS5-01-91.107.179.68 · 7736b0'
+  port: 10809
+  server: 91.107.179.68
   type: socks5
-  server: 157.90.113.23
-  port: 9052
-  username: Og
-  password: ''
+  udp: true
 - alterId: '0'
   cipher: auto
   network: tcp
@@ -9393,6 +9249,23 @@ proxies:
     support-x25519mlkem768: true
   client-fingerprint: chrome
   network: tcp
+  cipher: auto
+- client-fingerprint: chrome
+  network: ws
+  port: 443
+  server: 104.21.46.87
+  servername: lunex.zonexbest.xyz
+  skip-cert-verify: false
+  tfo: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: 1bcc3093-5dc5-45a1-becc-4bf133cb1267
+  ws-opts:
+    headers:
+      Host: lunex.zonexbest.xyz
+    path: /Lunex
+  name: '[DE] 17-anaer | 德国 602 · 13877e'
   cipher: auto
 - alterId: '0'
   cipher: auto
@@ -9451,6 +9324,23 @@ proxies:
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   name: '[DE] 17-anaer | 德国 516 · ac72e5'
+- client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: 5i36yRZcBsvvqZgslhSdChRsbW-SVxwA4UEC-_5eKDc
+    short-id: ed01ae834922b965
+  server: 47.254.173.61
+  servername: www.ubuntu.com
+  skip-cert-verify: true
+  tfo: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: 47ac34ba-cbf3-42c0-8c36-8d43bab5df6a
+  name: '[DE] 17-anaer | 德国2 · 2c0f59'
+  cipher: auto
 - name: '[DE] 32-0xradikal | DE | 德国 DE F722德国 · 17dc7a'
   server: 94.103.90.148
   port: 8111
@@ -9476,12 +9366,6 @@ proxies:
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   name: '[DE] 17-anaer | 德国 016 · 5538f7'
-- port: 443
-  server: 185.44.107.166
-  skip-cert-verify: true
-  tls: true
-  type: http
-  name: '[DE] 17-anaer | DE - zhuhai.uk 03 · 83f1b8'
 - name: '[DE] 32-0xradikal | DE | A9CCE5 · 39a7b6'
   server: 64.204.147.97
   port: 52014
@@ -9519,23 +9403,6 @@ proxies:
   servername: static.214.145.90.157.clients.your-server.de
   client-fingerprint: chrome
   network: tcp
-  cipher: auto
-- client-fingerprint: chrome
-  network: ws
-  port: 443
-  server: 104.21.46.87
-  servername: lunex.zonexbest.xyz
-  skip-cert-verify: false
-  tfo: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: 1bcc3093-5dc5-45a1-becc-4bf133cb1267
-  ws-opts:
-    headers:
-      Host: lunex.zonexbest.xyz
-    path: /Lunex
-  name: '[DE] 17-anaer | 德国 602 · 13877e'
   cipher: auto
 - server: 104.21.46.87
   port: 443
@@ -9588,11 +9455,21 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: '[DE] 22-longyang1233 | SOCKS5-01-91.107.179.68 · 7736b0'
-  port: 10809
-  server: 91.107.179.68
-  type: socks5
+- name: '[DE] 32-0xradikal | DE | 德国 DE 5620C4 · f1d1bb'
+  server: 31.58.191.140
+  port: 8443
+  type: vless
+  uuid: ddba5bcc-f901-4188-bdb1-a1e725463763
   udp: true
+  tls: true
+  servername: aws.amazon.com
+  reality-opts:
+    public-key: X77b9yraSB4efd1T1sw-9uy_CnyDUUsoE7JmmNeYUjc
+    short-id: 75add29ad308a69f
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: tcp
+  cipher: auto
 - name: '[DE] 19-hulibuld | DE | vless · c914f3'
   server: 94.103.90.148
   port: 8111
@@ -9747,6 +9624,14 @@ proxies:
   port: 443
   server: 47.87.179.3
   type: ss
+- name: '[DE] 07-passionsu-su | [ermaozi] DE_21 · c3d2be'
+  password: None
+  port: 443
+  server: 149.36.50.1
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
 - name: '[DE] 07-passionsu-su | [ermaozi] Telegram #16 · 20b0b8'
   obfs: salamander
   obfs-password: Telegram@vpnjey
@@ -11240,6 +11125,12 @@ proxies:
 - port: 443
   server: 185.44.107.166
   skip-cert-verify: true
+  tls: true
+  type: http
+  name: '[DE] 17-anaer | DE - zhuhai.uk 03 · 83f1b8'
+- port: 443
+  server: 185.44.107.166
+  skip-cert-verify: true
   sni: 185.44.107.166
   tls: true
   type: http
@@ -11358,6 +11249,14 @@ proxies:
   type: ss
   udp: true
   name: '[DE] 17-anaer | DE_2 · 36099a'
+- password: None
+  port: 443
+  server: 149.36.50.1
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: '[DE] 17-anaer | DE_21 · c3d2be'
 - password: 'null'
   port: 443
   server: 172.64.69.89
@@ -13325,6 +13224,71 @@ proxies:
   cipher: 2022-blake3-chacha20-poly1305
   password: qwIky5VjCT9N0Kg0XC2SV/oE4LLmoj2JgA679xSahxI=
   udp: true
+- name: '[DE] 24-share-daily | DE-HTTP-02 · c3d2be'
+  type: http
+  server: 149.36.50.1
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  password: None
+- name: '[DE] 24-share-daily | DE-HTTP-03 · ff5ef1'
+  type: http
+  server: 149.36.50.157
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[DE] 24-share-daily | DE-HTTP-06 · 42b488'
+  type: http
+  server: 87.249.132.97
+  port: 9443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[DE] 24-share-daily | DE-HTTP-16 · d1dbe8'
+  type: http
+  server: 149.36.50.1
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[DE] 24-share-daily | DE-HTTP-20 · a80f6c'
+  type: http
+  server: 149.36.50.129
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[DE] 24-share-daily | DE-HTTP-22 · ad12b1'
+  type: http
+  server: 87.249.132.97
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[DE] 24-share-daily | DE-HTTP-23 · ff5ef1'
+  type: http
+  server: 149.36.50.157
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[DE] 24-share-daily | DE-HTTP-28 · 42b488'
+  type: http
+  server: 87.249.132.97
+  port: 9443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: '[DE] 24-share-daily | DE-HTTP-29 · 7869c1'
+  type: http
+  server: 149.36.50.129
+  port: 443
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  password: None
 - name: '[DE] 24-share-daily | DE-SS-01 · 2c5ae3'
   type: ss
   server: a-3f5364904830.cuivert.ir
@@ -13598,6 +13562,14 @@ proxies:
       Host: eu02.123450908.xyz
     path: /rain1226
   cipher: auto
+- name: '[DE] 30-yy1588133 | C hos[ ] · c3d2be'
+  password: None
+  port: 443
+  server: 149.36.50.1
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
 - cipher: 2022-blake3-chacha20-poly1305
   name: '[DE] 30-yy1588133 | D mob[ ] · 134f5a'
   password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
@@ -14403,6 +14375,20 @@ proxies:
   server: dc1.evilnet.lat
   port: 443
   password: cf4bb54a-7b88-4edf-962b-8068c7ecfffa
+- name: '[DE] 31-ghafas | 112 · baaf97'
+  type: vless
+  server: 47.254.173.61
+  port: 443
+  uuid: 47ac34ba-cbf3-42c0-8c36-8d43bab5df6a
+  network: tcp
+  tls: true
+  servername: www.ubuntu.com
+  reality-opts:
+    public-key: 5i36yRZcBsvvqZgslhSdChRsbW-SVxwA4UEC-_5eKDc
+    short-id: ed01ae834922b965
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  cipher: auto
 - name: '[DE] 31-ghafas | 1130 · f43d34'
   type: hysteria2
   server: 91.107.174.32
@@ -14716,6 +14702,12 @@ proxies:
   skip-cert-verify: false
   alpn:
   - h3
+- name: '[DE] 31-ghafas | 1400 · 34ae3a'
+  type: socks5
+  server: 157.90.113.23
+  port: 9052
+  username: Og
+  password: ''
 - name: '[DE] 31-ghafas | 1420 · 300faf'
   type: socks5
   server: 91.109.47.96
