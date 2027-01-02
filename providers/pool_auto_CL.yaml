@@ -1,17 +1,23 @@
 proxies:
-- name: '[CL] 04-haiwanai | 智利 01 · a36ab9'
-  type: vless
+- name: '[CL] 39-lanzm | CL | 6FA772 · 6eae69'
   server: 130.94.104.132
   port: 443
+  type: vless
   uuid: 8380a294-f800-4fa1-aa02-fdaaf1e60316
-  udp: true
   tls: true
+  udp: true
+  sni: www.ubuntu.com
   servername: www.ubuntu.com
+  flow: xtls-rprx-vision
   client-fingerprint: chrome
+  network: tcp
+  ws-opts:
+    path: /
+    headers:
+      Host: www.ubuntu.com
   reality-opts:
     public-key: H_NDltkkoiXHN7v6zYSlt3lCIUetCY_Bxx9V3Saf83s
     short-id: fc3c7dcee5b06c3b
-  flow: xtls-rprx-vision
   cipher: auto
 - client-fingerprint: chrome
   flow: xtls-rprx-vision
@@ -87,23 +93,17 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[CL] 39-lanzm | CL | 6FA772 · 6eae69'
+- name: '[CL] 04-haiwanai | 智利 01 · a36ab9'
+  type: vless
   server: 130.94.104.132
   port: 443
-  type: vless
   uuid: 8380a294-f800-4fa1-aa02-fdaaf1e60316
-  tls: true
   udp: true
-  sni: www.ubuntu.com
+  tls: true
   servername: www.ubuntu.com
-  flow: xtls-rprx-vision
   client-fingerprint: chrome
-  network: tcp
-  ws-opts:
-    path: /
-    headers:
-      Host: www.ubuntu.com
   reality-opts:
     public-key: H_NDltkkoiXHN7v6zYSlt3lCIUetCY_Bxx9V3Saf83s
     short-id: fc3c7dcee5b06c3b
+  flow: xtls-rprx-vision
   cipher: auto
