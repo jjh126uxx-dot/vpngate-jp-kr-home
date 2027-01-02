@@ -1619,6 +1619,18 @@ proxy-providers:
       interval: 0
       timeout: 5000
       lazy: false
+  pool_SA:
+    type: http
+    url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_SA.yaml
+    interval: 3600
+    proxy: DIRECT
+    health-check:
+      enable: false
+      url: https://cp.cloudflare.com/generate_204
+      expected-status: '204'
+      interval: 0
+      timeout: 5000
+      lazy: false
   pool_KW:
     type: http
     url: https://raw.githubusercontent.com/jjh126uxx-dot/vpngate-jp-kr-home/main/providers/pool_KW.yaml
@@ -1959,6 +1971,7 @@ proxy-groups:
   - 🇪🇨 厄瓜多尔
   - 🇨🇴 哥伦比亚
   - 🇦🇪 阿拉伯联合酋长国
+  - 🇸🇦 沙特阿拉伯
   - 🇰🇼 科威特
   - 🇧🇭 巴林
   - 🇴🇲 阿曼
@@ -2083,6 +2096,7 @@ proxy-groups:
   - 🇪🇨 厄瓜多尔
   - 🇨🇴 哥伦比亚
   - 🇦🇪 阿拉伯联合酋长国
+  - 🇸🇦 沙特阿拉伯
   - 🇰🇼 科威特
   - 🇧🇭 巴林
   - 🇴🇲 阿曼
@@ -2245,6 +2259,7 @@ proxy-groups:
   - pool_auto_CO
   - pool_auto_AE
   - pool_AE
+  - pool_SA
   - pool_KW
   - pool_auto_BH
   - pool_auto_OM
@@ -4283,6 +4298,25 @@ proxy-groups:
   - pool_AE
   - pool_all_rest
   filter: '^\[AE\]\ '
+- name: 🇸🇦 沙特阿拉伯 · 自动选择
+  type: select
+  proxies:
+  - REJECT
+  interval: 0
+  timeout: 5000
+  lazy: true
+- name: 🇸🇦 沙特阿拉伯
+  type: select
+  proxies:
+  - 🇸🇦 沙特阿拉伯 · 自动选择
+  interval: 0
+  timeout: 5000
+  lazy: true
+  use:
+  - pool_top
+  - pool_SA
+  - pool_all_rest
+  filter: '^\[SA\]\ '
 - name: 🇰🇼 科威特 · 自动选择
   type: select
   proxies:
