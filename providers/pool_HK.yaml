@@ -1,4 +1,44 @@
 proxies:
+- port: 8080
+  server: 34.96.238.40
+  skip-cert-verify: true
+  type: http
+  name: '[HK] 17-anaer | HK_1 · 056d62'
+- name: '[HK] 30-yy1588133 | HK_1 · 056d62'
+  port: 8080
+  server: 34.96.238.40
+  skip-cert-verify: true
+  type: http
+- name: '[HK] 13-snakem982 | 香港 | HKG 2 · ef98c0'
+  server: 8.217.1.203
+  port: 8443
+  type: vless
+  uuid: 8b17beac-b143-447d-aa68-14cbb121a602
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 74P0QFvaK6B13rHsxR_t0lqRlg4YLuORD4VaHr5Jd38
+    short-id: 0bf55f64
+  servername: www.apple.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  cipher: auto
+- name: '[HK] 16-ermaozi | 香港 | HKG 2 · ef98c0'
+  server: 8.217.1.203
+  port: 8443
+  type: vless
+  uuid: 8b17beac-b143-447d-aa68-14cbb121a602
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 74P0QFvaK6B13rHsxR_t0lqRlg4YLuORD4VaHr5Jd38
+    short-id: 0bf55f64
+  servername: www.apple.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  cipher: auto
 - name: '[HK] 23-sunmiao4458 | 香港 | HKG 2 · ef98c0'
   server: 8.217.1.203
   port: 8443
@@ -290,17 +330,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   cipher: auto
-- name: '[HK] 31-ghafas | 376 · bd90d7'
-  type: vmess
-  server: 38.55.96.246
-  port: 2082
-  uuid: e8d0f1ad-1b9c-4d92-a334-449dc4c38ff8
-  alterId: '0'
-  cipher: auto
-  tls: false
-  network: ws
-  ws-opts:
-    path: /vmess
 - name: '[HK] 11-f0rc3run | HK · Hong Kong · Shadowsocks · | 641 · 81b816'
   type: ss
   server: 38.207.142.92
@@ -485,11 +514,6 @@ proxies:
   server: 34.150.88.71
   type: ss
   udp: true
-- port: 8080
-  server: 34.96.238.40
-  skip-cert-verify: true
-  type: http
-  name: '[HK] 17-anaer | HK_1 · 056d62'
 - alpn:
   - http/1.1
   client-fingerprint: chrome
@@ -1290,19 +1314,6 @@ proxies:
     headers:
       host: 893337652dc54fdffbd025f33133e843.mobgslb.tbcache.com
     path: /
-- name: '[HK] 30-yy1588133 | HK_1 · 056d62'
-  port: 8080
-  server: 34.96.238.40
-  skip-cert-verify: true
-  type: http
-- ip: 10.0.12.162/16
-  name: '[HK] 30-yy1588133 | U ukn[ ] · 1e0b5c'
-  port: 14506
-  private-key: 2M/wNsQwdXX0FjmQvRAtLpa9z6O+KCVZU45h3Nit9U4=
-  public-key: kg88goEfYrqSGtjofC4yjSWWy86EtDw0F6OU6mf6LWo=
-  server: 103.190.125.24
-  type: wireguard
-  udp: true
 - alpn:
   - http/1.1
   client-fingerprint: chrome
